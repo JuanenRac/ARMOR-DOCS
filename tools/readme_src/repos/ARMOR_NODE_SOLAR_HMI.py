@@ -164,34 +164,34 @@ BUILD = P(
 )
 
 DOES_TEXT = P(
-    "Reads the server's solar answer, judges it, guards the PIN, draws the screens on a computer and compiles a firmware for the board that can sign in, keep its settings, join Wi-Fi and take a signed update, all off by default and set up from the serial console.",
-    "Lee la respuesta solar del servidor, la juzga, protege el PIN, dibuja las pantallas en el ordenador y compila un firmware para la placa que puede iniciar sesión, guardar sus ajustes, usar Wi-Fi y aceptar una actualización firmada, todo apagado por defecto y configurado por la consola serie.",
-    "Liest die Solar-Antwort des Servers, bewertet sie, schützt die PIN, zeichnet die Bildschirme am Computer und übersetzt eine Firmware, die sich anmelden, Einstellungen speichern, WLAN nutzen und ein signiertes Update annehmen kann, alles standardmäßig aus und über die serielle Konsole eingerichtet.",
-    "Lit la réponse solaire du serveur, la juge, protège le PIN, dessine les écrans sur ordinateur et compile un firmware qui peut se connecter, garder ses réglages, rejoindre le Wi-Fi et accepter une mise à jour signée, tout désactivé par défaut et réglé par la console série.",
-    "Legge la risposta solare del server, la valuta, protegge il PIN, disegna le schermate al computer e compila un firmware che può accedere, conservare le impostazioni, usare il Wi-Fi e accettare un aggiornamento firmato, tutto spento per difetto e impostato dalla console seriale.",
-    "サーバーの太陽光応答の読み取りと判定、PIN の保護、コンピュータ上での画面描画、そしてサインイン、設定保存、Wi-Fi 接続、署名付き更新に対応するファームウェアのビルド（すべて既定で無効、シリアルコンソールで設定）。",
-    "读取并判断服务器的太阳能应答、保护 PIN、在电脑上绘制界面，并编译可登录、保存设置、连接 Wi-Fi 和接受签名更新的固件（全部默认关闭，通过串口控制台设置）。",
-    "Lê a resposta solar do servidor, avalia-a, protege o PIN, desenha os ecrãs no computador e compila um firmware que pode iniciar sessão, guardar as definições, usar Wi-Fi e aceitar uma atualização assinada, tudo desligado por omissão e configurado pela consola série.",
+    "Reads the server's solar answer, judges it, guards the PIN, draws the screens on a computer and compiles a firmware for the board that can sign in, keep its settings, join Wi-Fi and take a signed update, all off by default and set up from the serial console or with a keyboard on the screen.",
+    "Lee la respuesta solar del servidor, la juzga, protege el PIN, dibuja las pantallas en el ordenador y compila un firmware para la placa que puede iniciar sesión, guardar sus ajustes, usar Wi-Fi y aceptar una actualización firmada, todo apagado por defecto y configurado por la consola serie o con un teclado en la pantalla.",
+    "Liest die Solar-Antwort des Servers, bewertet sie, schützt die PIN, zeichnet die Bildschirme am Computer und übersetzt eine Firmware, die sich anmelden, Einstellungen speichern, WLAN nutzen und ein signiertes Update annehmen kann, alles standardmäßig aus und über die serielle Konsole oder eine Bildschirmtastatur eingerichtet.",
+    "Lit la réponse solaire du serveur, la juge, protège le PIN, dessine les écrans sur ordinateur et compile un firmware qui peut se connecter, garder ses réglages, rejoindre le Wi-Fi et accepter une mise à jour signée, tout désactivé par défaut et réglé par la console série ou avec un clavier à l'écran.",
+    "Legge la risposta solare del server, la valuta, protegge il PIN, disegna le schermate al computer e compila un firmware che può accedere, conservare le impostazioni, usare il Wi-Fi e accettare un aggiornamento firmato, tutto spento per difetto e impostato dalla console seriale o con una tastiera sullo schermo.",
+    "サーバーの太陽光応答の読み取りと判定、PIN の保護、コンピュータ上での画面描画、そしてサインイン、設定保存、Wi-Fi 接続、署名付き更新に対応するファームウェアのビルド（すべて既定で無効、シリアルコンソールまたは画面のキーボードで設定）。",
+    "读取并判断服务器的太阳能应答、保护 PIN、在电脑上绘制界面，并编译可登录、保存设置、连接 Wi-Fi 和接受签名更新的固件（全部默认关闭，通过串口控制台或屏幕键盘设置）。",
+    "Lê a resposta solar do servidor, avalia-a, protege o PIN, desenha os ecrãs no computador e compila um firmware que pode iniciar sessão, guardar as definições, usar Wi-Fi e aceitar uma atualização assinada, tudo desligado por omissão e configurado pela consola série ou com um teclado no ecrã.",
 )
 DOES_NOT_TEXT = P(
-    "Send an order to a battery, set itself up from the screen, or run on the board (never tried).",
-    "Enviar órdenes a una batería, configurarse desde la pantalla ni correr en la placa (nunca probado).",
-    "Befehle an eine Batterie senden, sich am Bildschirm einrichten lassen oder auf der Platine laufen (nie versucht).",
-    "Envoyer un ordre à une batterie, se configurer depuis l'écran ou tourner sur la carte (jamais essayé).",
-    "Inviare ordini a una batteria, configurarsi dallo schermo o girare sulla scheda (mai provato).",
-    "バッテリーへの命令送信、画面上での初期設定、基板上での動作（未実施）。",
-    "向电池发送指令、在屏幕上完成设置，或在电路板上运行（从未尝试）。",
-    "Enviar ordens a uma bateria, configurar-se a partir do ecrã ou correr na placa (nunca tentado).",
+    "Send an order to a battery or run on the board (never tried).",
+    "Enviar órdenes a una batería ni correr en la placa (nunca probado).",
+    "Befehle an eine Batterie senden oder auf der Platine laufen (nie versucht).",
+    "Envoyer un ordre à une batterie ou tourner sur la carte (jamais essayé).",
+    "Inviare ordini a una batteria o girare sulla scheda (mai provato).",
+    "バッテリーへの命令送信、基板上での動作（未実施）。",
+    "向电池发送指令，或在电路板上运行（从未尝试）。",
+    "Enviar ordens a uma bateria ou correr na placa (nunca tentado).",
 )
 NEXT_ITEMS = P(
-    ["The first power-up on the board with the board check screen.", "Try the sign-in, the reading link, Wi-Fi and an update on the board.", "Setting up from the screen instead of the serial console.", "The board layer shared with ARMOR-NODE-HMI."],
-    ["El primer encendido en la placa con la pantalla de comprobación.", "Probar en la placa el inicio de sesión, el enlace de lectura, la Wi-Fi y una actualización.", "Configurar desde la pantalla en lugar de la consola serie.", "La capa de placa compartida con ARMOR-NODE-HMI."],
-    ["Das erste Einschalten auf der Platine mit dem Platinentest.", "Anmeldung, Leseanbindung, WLAN und ein Update auf der Platine erproben.", "Einrichtung am Bildschirm statt über die serielle Konsole.", "Die mit ARMOR-NODE-HMI gemeinsame Platinenschicht."],
-    ["La première mise sous tension avec l'écran de contrôle.", "Essayer sur la carte la connexion, le lien de lecture, le Wi-Fi et une mise à jour.", "La configuration depuis l'écran au lieu de la console série.", "La couche carte partagée avec ARMOR-NODE-HMI."],
-    ["La prima accensione sulla scheda con la schermata di controllo.", "Provare sulla scheda l'accesso, il collegamento di lettura, il Wi-Fi e un aggiornamento.", "La configurazione dallo schermo invece che dalla console seriale.", "Lo strato di scheda condiviso con ARMOR-NODE-HMI."],
-    ["基板確認画面を使った基板での初回起動。", "基板上でサインイン、読み取り接続、Wi-Fi、更新を試す。", "シリアルコンソールの代わりに画面で設定する。", "ARMOR-NODE-HMI と共有する基板レイヤー。"],
-    ["借助电路板检查界面在板上首次上电。", "在板上试验登录、读取连接、Wi-Fi 和更新。", "用屏幕代替串口控制台进行设置。", "与 ARMOR-NODE-HMI 共享的板级层。"],
-    ["O primeiro arranque na placa com o ecrã de verificação.", "Experimentar na placa o início de sessão, a ligação de leitura, o Wi-Fi e uma atualização.", "Configurar a partir do ecrã em vez da consola série.", "A camada de placa partilhada com o ARMOR-NODE-HMI."],
+    ["The first power-up on the board with the board check screen.", "Try the sign-in, the reading link, Wi-Fi and an update on the board.", "Try the setup with the keyboard on the screen on the board.", "The board layer shared with ARMOR-NODE-HMI."],
+    ["El primer encendido en la placa con la pantalla de comprobación.", "Probar en la placa el inicio de sesión, el enlace de lectura, la Wi-Fi y una actualización.", "Probar en la placa la configuración con el teclado en pantalla.", "La capa de placa compartida con ARMOR-NODE-HMI."],
+    ["Das erste Einschalten auf der Platine mit dem Platinentest.", "Anmeldung, Leseanbindung, WLAN und ein Update auf der Platine erproben.", "Die Einrichtung mit der Bildschirmtastatur auf der Platine erproben.", "Die mit ARMOR-NODE-HMI gemeinsame Platinenschicht."],
+    ["La première mise sous tension avec l'écran de contrôle.", "Essayer sur la carte la connexion, le lien de lecture, le Wi-Fi et une mise à jour.", "Essayer sur la carte la configuration avec le clavier à l'écran.", "La couche carte partagée avec ARMOR-NODE-HMI."],
+    ["La prima accensione sulla scheda con la schermata di controllo.", "Provare sulla scheda l'accesso, il collegamento di lettura, il Wi-Fi e un aggiornamento.", "Provare sulla scheda la configurazione con la tastiera sullo schermo.", "Lo strato di scheda condiviso con ARMOR-NODE-HMI."],
+    ["基板確認画面を使った基板での初回起動。", "基板上でサインイン、読み取り接続、Wi-Fi、更新を試す。", "基板上で画面キーボードによる設定を試す。", "ARMOR-NODE-HMI と共有する基板レイヤー。"],
+    ["借助电路板检查界面在板上首次上电。", "在板上试验登录、读取连接、Wi-Fi 和更新。", "在板上试验用屏幕键盘进行设置。", "与 ARMOR-NODE-HMI 共享的板级层。"],
+    ["O primeiro arranque na placa com o ecrã de verificação.", "Experimentar na placa o início de sessão, a ligação de leitura, o Wi-Fi e uma atualização.", "Experimentar na placa a configuração com o teclado no ecrã.", "A camada de placa partilhada com o ARMOR-NODE-HMI."],
 )
 
 ALT = P(
