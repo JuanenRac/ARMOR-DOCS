@@ -63,13 +63,13 @@
     },
     {
       "project": "ARMOR-NODE-SOLAR-HMI",
-      "version": "0.0.2",
-      "commit": "f259da0868feecdab67da2267582f5654cf1fba4"
+      "version": "0.0.3",
+      "commit": "0c7f8af76dbae925efcb9ce84885b7b215eb6379"
     },
     {
       "project": "ARMOR-SERVER",
-      "version": "0.8.3.2",
-      "commit": "c7130c233a182a24fd9069a089cbee74cbaed22d"
+      "version": "0.8.3.3",
+      "commit": "76ea21f20b3f4a1384b6935f52925a5298a6eba0"
     },
     {
       "project": "ARMOR-SERVER-AI",
@@ -83,8 +83,8 @@
     },
     {
       "project": "ARMOR-STUDIO",
-      "version": "0.8.3.3",
-      "commit": "0bae5ba2ee2ccc3b2bab576b16ea3576478e0a88"
+      "version": "0.8.3.4",
+      "commit": "985192eeb9522d5b353e341717883256fbf9dd5e"
     },
     {
       "project": "ARMOR-UPDATER",
