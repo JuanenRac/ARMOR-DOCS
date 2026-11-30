@@ -4,10 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.2.5] - Catalogue of the releases of the night, solar screen described as running on its board
+
 - **The README of the solar touch screen says that it runs on the board:** the source of its eight READMEs (`tools/readme_src/repos/ARMOR_NODE_SOLAR_HMI.py`) now describes what is tried (the screens, the link to the server, the setup, the clock, the PIN, the update check), its known limits (the Wi-Fi radio) and what is not done, with the status lights of a `functional` screen with `bench` evidence.
-
 - **The catalogue, the computed facts and the test counts are current:** the project catalogue and `data/manifest_facts.json` follow the newest releases, and the README sources of the server and of Studio give the figures their test runs print.
-
 - **The solar touch screen is part of the Complete role:** `data/update-profiles.json` lists ARMOR-NODE-SOLAR-HMI in that profile only, and the line about it in the related projects says that its firmware compiles and has never run on a board.
 - **ARMOR-NODE-SOLAR-HMI in the architecture and the capability matrix:** the diagram, the table of concerns and two matrix rows (its firmware compiles and has never run on a board).
 - The README of the alarm node lists `server.refuse_pause_armed`, on by default: a pause or a standby is refused while the panel guards, and how to turn it off.
