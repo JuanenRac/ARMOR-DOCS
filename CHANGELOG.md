@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.2.6] - Catalogue of the second batch of versions
+
+- **The catalogue lists the second batch of versions of the day:** the contract, the server, Studio, the solar node and the solar screen.
 - **The signed registry of releases lists the new versions:** `data/releases.json` and its signature name the commit of every release published since the last registry (the solar screen 0.0.5, the node, the server, Studio, the contract and this repository), checked with the pinned key.
 
 ## [0.8.2.5] - Catalogue of the releases of the night, solar screen described as running on its board
