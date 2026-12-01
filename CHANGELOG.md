@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The catalogue and the signed registry list the newest releases:** Studio 0.8.3.8 and the solar touch screen 0.0.7, checked with the pinned key. The computed facts of the manifests and the READMEs of the family are up to date.
+
 - **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
 
 - **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.

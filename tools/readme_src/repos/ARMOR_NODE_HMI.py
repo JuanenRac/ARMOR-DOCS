@@ -72,7 +72,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "The touch panel of the house: a 7-inch screen on the wall that shows the state of the system, arms and disarms it and acknowledges alarms, with a microphone and a speaker for the voice assistant to come (a node of the family on the Guition JC1060P470C, with its own web page for the settings)",
-    "honest": "What does not depend on the board is real and tested on a computer (the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice conversation and the long answer of the speech service, the board's pins, the words of the screen in eight languages and the glyphs of its fonts, the release and signature checks: 102,399 checks in {{fact:ctest_cpp:ARMOR-NODE-HMI}} test programs) and so is the web page (run against a stand-in in a real browser). **The firmware has been built once (ESP-IDF 5.5.5, not checked by the continuous integration) and has never run on a board:** the screen, the touch, the sound and the link to the server are written from the maker's documents for this family of boards and need their first power-up. The speech service (ARMOR-VOICE-AI) answers this panel's requests, there is no wake word: it is push to talk.",
+    "honest": "What does not depend on the board is real and tested on a computer (the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice conversation and the long answer of the speech service, the board's pins, the words of the screen in eight languages and the glyphs of its fonts, the release and signature checks: The checks of {{fact:ctest_cpp:ARMOR-NODE-HMI}} test programs) and so is the web page (run against a stand-in in a real browser). **The firmware has been built once (ESP-IDF 5.5.5, not checked by the continuous integration) and has never run on a board:** the screen, the touch, the sound and the link to the server are written from the maker's documents for this family of boards and need their first power-up. The speech service (ARMOR-VOICE-AI) answers this panel's requests, there is no wake word: it is push to talk.",
     "glance": [
       [
         "Role",
@@ -105,7 +105,7 @@ TEXT = {
     ],
     "status": {
       "software": "The firmware compiles for the ESP32-P4 in GitHub Actions and has never run on a board.",
-      "tests": "102,399 checks in {{fact:ctest_cpp:ARMOR-NODE-HMI}} host programs pass (`ctest`): the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice exchange, the pins, the words of the screen in eight languages and the glyphs of its fonts.",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} host programs pass (`ctest`): the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice exchange, the pins, the words of the screen in eight languages and the glyphs of its fonts.",
       "protocols": "The exchange with the server and with the speech service ARMOR-VOICE-AI is tested against stand-ins; it is push to talk, plus an optional wake word (off by default) that has only run against stand-ins, and the number of the spoken challenge is shown on the screen.",
       "ui": "The web page runs against a stand-in in a real browser; the screen, the touch and the sound are written from the maker's documents and wait for their first power-up.",
       "hardware": "The firmware has not run on the board: nothing has run on real equipment yet.",
@@ -213,12 +213,12 @@ Python checks: the panel texts in eight languages, the tasks, the save paths, th
 
 The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is also exercised in a real browser against a stand-in node (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-`check_font_glyphs.py` checks that the fonts hold every glyph of the eight languages (98 rows); `test_clock` prints only `ok`.""",
+`check_font_glyphs.py` checks that the fonts hold every glyph of the eight languages (186 rows); `test_clock` prints only `ok`.""",
       "build": "`tools/build_node.sh` builds the image in the ESP-IDF 5.5.5 container and the release carries the image, its SHA-256 and its Ed25519 signature, one per board; the image is written by USB-C the first time and updated from the panel afterwards.",
       "troubleshooting": r"""| You see | Because | Do |
 |---|---|---|
 | You lost the password or the node no longer joins the network | A node with set-up and no address after 90 s opens its own Wi-Fi `ARMOR-SETUP-xxxxxx` (open `http://192.168.4.1/`) | To start again use *Factory reset* in the panel, or erase the node and install the firmware again over USB |
-| A fixed address is needed, or a wrong one was typed | DHCP or a fixed address (mask, gateway, DNS) is chosen on the *Network* page or on the first screen, on every board; it applies after a restart, and a wrong address does not open the set-up access point | Join the node's own Wi-Fi network (keep it switched on, *Wi-Fi* page), open `http://192.168.4.1/` and correct it; without that network, erase the node and install again over USB |
+| A fixed address is needed, or a wrong one was typed | DHCP or a fixed address (mask, gateway, DNS) is chosen on the *Network* page or on the first screen, on every board; it applies after a restart, and a wrong address does not open the set-up access point | On the panel's screen: the *Network* button, with an administrator's password. Otherwise: join the node's own Wi-Fi network (keep it switched on, *Wi-Fi* page), open `http://192.168.4.1/` and correct it; without that network, erase the node and install again over USB |
 | An update from GitHub is refused | The release has no checksum or signature, they do not match (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), has no image for this board (`e_no_asset_for_board`) or is for another project (`e_wrong_firmware`) | Nothing changed on the node; try again or let an administrator upload the file by hand |
 | The voice does not start | `voice.enabled` is off, or `voice.url` is `required` or `invalid` | Turn it on in the panel and give a valid address; changing the host erases the token |
 | The footer says sending, then confirmed or the reason | An order is on its way, was confirmed for a few seconds, or was refused and keeps its reason | Read the reason; the server decides, not the panel |""",
@@ -273,7 +273,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
     ],
     "status": {
       "software": "El firmware compila para el ESP32-P4 en GitHub Actions y nunca ha funcionado en una placa.",
-      "tests": "Pasan 102.399 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de host (`ctest`): los ajustes, lo que el panel sabe del servidor y cuándo está obsoleto, la alarma de coacción que nunca se muestra, el intercambio de voz, los pines, los textos de la pantalla en ocho idiomas y los glifos de sus fuentes.",
+      "tests": "Pasan {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de host (`ctest`): los ajustes, lo que el panel sabe del servidor y cuándo está obsoleto, la alarma de coacción que nunca se muestra, el intercambio de voz, los pines, los textos de la pantalla en ocho idiomas y los glifos de sus fuentes.",
       "protocols": "El intercambio con el servidor y con el servicio de voz ARMOR-VOICE-AI se prueba contra simulaciones; es pulsar para hablar, más una palabra de activación opcional (apagada por defecto) probada solo contra simulaciones, y el número del reto hablado se muestra en la pantalla.",
       "ui": "La página web se ha ejecutado contra una simulación en un navegador real; la pantalla, el táctil y el sonido están escritos a partir de los documentos del fabricante y esperan su primer encendido.",
       "hardware": "El firmware no ha funcionado en la placa: nada ha funcionado todavía con equipos reales.",
@@ -381,12 +381,12 @@ Comprobaciones Python: los textos del panel en ocho idiomas, las tareas, las rut
 
 Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el panel web también se ejercita en un navegador real contra un nodo de pruebas (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-`check_font_glyphs.py` comprueba que las fuentes tienen todos los glifos de los ocho idiomas (98 filas); `test_clock` solo imprime `ok`.""",
+`check_font_glyphs.py` comprueba que las fuentes tienen todos los glifos de los ocho idiomas (186 filas); `test_clock` solo imprime `ok`.""",
       "build": "`tools/build_node.sh` compila la imagen en el contenedor ESP-IDF 5.5.5 y la versión lleva la imagen, su SHA-256 y su firma Ed25519, una por placa; la imagen se graba por USB-C la primera vez y después se actualiza desde el panel.",
       "troubleshooting": r"""| Ves | Porque | Haz |
 |---|---|---|
 | Perdiste la contraseña o el nodo ya no se une a la red | Un nodo con puesta en marcha y sin dirección tras 90 s abre su propio Wi-Fi `ARMOR-SETUP-xxxxxx` (abre `http://192.168.4.1/`) | Para empezar de cero usa *Restablecer de fábrica* en el panel, o borra el nodo e instala de nuevo el firmware por USB |
-| Hace falta una dirección fija, o se puso una mala | DHCP o dirección fija (máscara, puerta de enlace, DNS) se elige en la página *Red* o en la primera pantalla, en todas las placas; se aplica al reiniciar, y una dirección mala no abre el punto de acceso de configuración | Conéctate a la red Wi-Fi propia del nodo (déjala activada, página *Wi-Fi*), abre `http://192.168.4.1/` y corrígela; sin esa red, borra el nodo e instala de nuevo por USB |
+| Hace falta una dirección fija, o se puso una mala | DHCP o dirección fija (máscara, puerta de enlace, DNS) se elige en la página *Red* o en la primera pantalla, en todas las placas; se aplica al reiniciar, y una dirección mala no abre el punto de acceso de configuración | En la pantalla del panel: botón *Red*, con la contraseña de un administrador. Si no: conéctate a la red Wi-Fi propia del nodo (déjala activada, página *Wi-Fi*), abre `http://192.168.4.1/` y corrígela; sin esa red, borra el nodo e instala de nuevo por USB |
 | Se rechaza una actualización desde GitHub | La versión no trae suma de comprobación ni firma, no coinciden (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), no trae imagen para esta placa (`e_no_asset_for_board`) o es de otro proyecto (`e_wrong_firmware`) | El nodo no cambió; reintenta o deja que un administrador suba el fichero a mano |
 | La voz no arranca | `voice.enabled` está apagado, o `voice.url` es `required` o `invalid` | Enciéndelo en el panel y da una dirección válida; cambiar de host borra el token |
 | El pie dice enviando, luego confirmada o el motivo | Una orden va en camino, se confirmó unos segundos, o se rechazó y conserva su motivo | Lee el motivo; decide el servidor, no el panel |""",
@@ -441,7 +441,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
     ],
     "status": {
       "software": "Die Firmware wird in GitHub Actions für den ESP32-P4 gebaut und lief nie auf einer Platine.",
-      "tests": "102.399 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-HMI}} Host-Programmen bestehen (`ctest`): die Einstellungen, was das Panel vom Server weiß und wann das veraltet ist, der nie angezeigte Zwangsalarm, der Sprachaustausch, die Pins, die Texte des Bildschirms in acht Sprachen und die Glyphen seiner Schriften.",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} Host-Programme bestehen (`ctest`): die Einstellungen, was das Panel vom Server weiß und wann das veraltet ist, der nie angezeigte Zwangsalarm, der Sprachaustausch, die Pins, die Texte des Bildschirms in acht Sprachen und die Glyphen seiner Schriften.",
       "protocols": "Der Austausch mit dem Server und mit dem Sprachdienst ARMOR-VOICE-AI ist gegen Nachbildungen getestet; es ist Push-to-Talk, dazu ein optionales Weckwort (standardmäßig aus), nur gegen Nachbildungen getestet, und die Zahl der gesprochenen Herausforderung erscheint auf dem Bildschirm.",
       "ui": "Die Webseite lief gegen eine Nachbildung in einem echten Browser; Bildschirm, Touch und Ton sind nach den Unterlagen des Herstellers geschrieben und warten auf das erste Einschalten.",
       "hardware": "Die Firmware lief nicht auf der Platine: Bisher lief nichts auf echten Geräten.",
@@ -549,12 +549,12 @@ Python-Prüfungen: die Panel-Texte in acht Sprachen, die Tasks, die Speicherpfad
 
 Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das Web-Panel wird außerdem in einem echten Browser gegen einen Ersatzknoten geprüft (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-`check_font_glyphs.py` prüft, dass die Schriften alle Glyphen der acht Sprachen enthalten (98 Zeilen); `test_clock` gibt nur `ok` aus.""",
+`check_font_glyphs.py` prüft, dass die Schriften alle Glyphen der acht Sprachen enthalten (186 Zeilen); `test_clock` gibt nur `ok` aus.""",
       "build": "`tools/build_node.sh` baut das Image im ESP-IDF-5.5.5-Container, und die Version trägt das Image, sein SHA-256 und seine Ed25519-Signatur, je eines pro Platine; das Image wird beim ersten Mal per USB-C geschrieben und danach vom Panel aktualisiert.",
       "troubleshooting": r"""| Sie sehen | Weil | Tun Sie |
 |---|---|---|
 | Du hast das Passwort verloren oder der Knoten tritt dem Netz nicht mehr bei | Ein Knoten in der Einrichtung ohne Adresse nach 90 s öffnet ein eigenes WLAN `ARMOR-SETUP-xxxxxx` (öffne `http://192.168.4.1/`) | Zum Neustart im Panel *Werksreset* nutzen oder den Knoten löschen und die Firmware über USB neu installieren |
-| Eine feste Adresse wird gebraucht, oder eine falsche wurde eingetragen | DHCP oder feste Adresse (Maske, Gateway, DNS) wählt man auf der Seite *Netzwerk* oder auf dem ersten Bildschirm, auf jeder Platine; es gilt nach einem Neustart, und eine falsche Adresse öffnet den Einrichtungs-Zugangspunkt nicht | Mit dem eigenen WLAN des Knotens verbinden (eingeschaltet lassen, Seite *WLAN*), `http://192.168.4.1/` öffnen und korrigieren; ohne dieses Netz den Knoten löschen und über USB neu installieren |
+| Eine feste Adresse wird gebraucht, oder eine falsche wurde eingetragen | DHCP oder feste Adresse (Maske, Gateway, DNS) wählt man auf der Seite *Netzwerk* oder auf dem ersten Bildschirm, auf jeder Platine; es gilt nach einem Neustart, und eine falsche Adresse öffnet den Einrichtungs-Zugangspunkt nicht | Am Bildschirm des Panels: Taste *Netzwerk*, mit dem Passwort eines Administrators. Sonst: mit dem eigenen WLAN des Knotens verbinden (eingeschaltet lassen, Seite *WLAN*), `http://192.168.4.1/` öffnen und korrigieren; ohne dieses Netz den Knoten löschen und über USB neu installieren |
 | Ein Update von GitHub wird abgelehnt | Die Version enthält keine Prüfsumme oder Signatur, sie passen nicht (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), hat kein Image für diese Platine (`e_no_asset_for_board`) oder gehört zu einem anderen Projekt (`e_wrong_firmware`) | Der Knoten blieb unverändert; erneut versuchen oder einen Administrator die Datei von Hand hochladen lassen |
 | Die Sprache startet nicht | `voice.enabled` ist aus, oder `voice.url` ist `required` oder `invalid` | Schalte es im Panel ein und gib eine gültige Adresse an; ein Hostwechsel löscht das Token |
 | Die Fußzeile sagt „sendet“, dann „bestätigt“ oder den Grund | Ein Befehl ist unterwegs, wurde einige Sekunden bestätigt oder abgelehnt und behält seinen Grund | Lies den Grund; der Server entscheidet, nicht das Panel |""",
@@ -609,7 +609,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
     ],
     "status": {
       "software": "Le firmware compile pour l'ESP32-P4 dans GitHub Actions et n'a jamais tourné sur une carte.",
-      "tests": "102 399 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmes d'hôte réussissent (`ctest`) : les réglages, ce que le panneau sait du serveur et quand c'est périmé, l'alarme sous contrainte qui n'est jamais affichée, l'échange vocal, les broches, les textes de l'écran en huit langues et les glyphes de ses polices.",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} programmes d'hôte réussissent (`ctest`) : les réglages, ce que le panneau sait du serveur et quand c'est périmé, l'alarme sous contrainte qui n'est jamais affichée, l'échange vocal, les broches, les textes de l'écran en huit langues et les glyphes de ses polices.",
       "protocols": "L'échange avec le serveur et avec le service vocal ARMOR-VOICE-AI est testé contre des simulations ; c'est du push-to-talk, plus un mot d'activation facultatif (désactivé par défaut) testé seulement contre des simulations, et le nombre du défi vocal s'affiche à l'écran.",
       "ui": "La page web a tourné contre une simulation dans un vrai navigateur ; l'écran, le tactile et le son sont écrits d'après les documents du fabricant et attendent leur première mise sous tension.",
       "hardware": "Le firmware n'a pas tourné sur la carte : rien n'a encore tourné sur de vrais équipements.",
@@ -717,12 +717,12 @@ Contrôles Python : les textes du panneau en huit langues, les tâches, les chem
 
 Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2) ; le panneau web est aussi exercé dans un vrai navigateur contre un nœud de substitution (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-`check_font_glyphs.py` vérifie que les polices ont tous les glyphes des huit langues (98 lignes) ; `test_clock` n'imprime que `ok`.""",
+`check_font_glyphs.py` vérifie que les polices ont tous les glyphes des huit langues (186 lignes) ; `test_clock` n'imprime que `ok`.""",
       "build": "`tools/build_node.sh` construit l'image dans le conteneur ESP-IDF 5.5.5 et la version porte l'image, son SHA-256 et sa signature Ed25519, une par carte ; l'image est écrite par USB-C la première fois, puis mise à jour depuis le panneau.",
       "troubleshooting": r"""| Vous voyez | Parce que | Faites |
 |---|---|---|
 | Vous avez perdu le mot de passe ou le nœud ne rejoint plus le réseau | Un nœud en configuration sans adresse après 90 s ouvre son propre Wi-Fi `ARMOR-SETUP-xxxxxx` (ouvrez `http://192.168.4.1/`) | Pour recommencer, utilisez *Réinitialisation d'usine* dans le panneau, ou effacez le nœud et réinstallez le micrologiciel par USB |
-| Il faut une adresse fixe, ou une mauvaise a été saisie | DHCP ou adresse fixe (masque, passerelle, DNS) se choisit dans la page *Réseau* ou sur le premier écran, sur toutes les cartes ; cela s'applique au redémarrage, et une mauvaise adresse n'ouvre pas le point d'accès de configuration | Rejoignez le réseau Wi-Fi propre du nœud (gardez-le activé, page *Wi-Fi*), ouvrez `http://192.168.4.1/` et corrigez-la ; sans ce réseau, effacez le nœud et réinstallez par USB |
+| Il faut une adresse fixe, ou une mauvaise a été saisie | DHCP ou adresse fixe (masque, passerelle, DNS) se choisit dans la page *Réseau* ou sur le premier écran, sur toutes les cartes ; cela s'applique au redémarrage, et une mauvaise adresse n'ouvre pas le point d'accès de configuration | Sur l'écran du panneau : bouton *Réseau*, avec le mot de passe d'un administrateur. Sinon : rejoignez le réseau Wi-Fi propre du nœud (gardez-le activé, page *Wi-Fi*), ouvrez `http://192.168.4.1/` et corrigez-la ; sans ce réseau, effacez le nœud et réinstallez par USB |
 | Une mise à jour depuis GitHub est refusée | La version n'a ni somme de contrôle ni signature, elles ne concordent pas (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), n'a pas d'image pour cette carte (`e_no_asset_for_board`) ou est d'un autre projet (`e_wrong_firmware`) | Le nœud n'a pas changé ; réessayez ou laissez un administrateur envoyer le fichier à la main |
 | La voix ne démarre pas | `voice.enabled` est désactivé, ou `voice.url` est `required` ou `invalid` | Activez-la dans le panneau et donnez une adresse valide ; changer d'hôte efface le jeton |
 | Le pied d'écran dit envoi, puis confirmée ou le motif | Un ordre est en route, a été confirmé quelques secondes, ou refusé et garde son motif | Lisez le motif ; c'est le serveur qui décide, pas le panneau |""",
@@ -777,7 +777,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
     ],
     "status": {
       "software": "Il firmware compila per l'ESP32-P4 in GitHub Actions e non ha mai girato su una scheda.",
-      "tests": "Superano 102.399 controlli in {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmi host (`ctest`): le impostazioni, ciò che il pannello sa del server e quando è obsoleto, l'allarme sotto minaccia che non viene mai mostrato, lo scambio vocale, i pin, i testi dello schermo in otto lingue e i glifi dei suoi caratteri.",
+      "tests": "Superano {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmi host (`ctest`): le impostazioni, ciò che il pannello sa del server e quando è obsoleto, l'allarme sotto minaccia che non viene mai mostrato, lo scambio vocale, i pin, i testi dello schermo in otto lingue e i glifi dei suoi caratteri.",
       "protocols": "Lo scambio con il server e con il servizio vocale ARMOR-VOICE-AI è provato contro simulazioni; è push to talk, più una parola di attivazione facoltativa (spenta per impostazione predefinita) provata solo contro simulazioni, e il numero della sfida vocale compare sullo schermo.",
       "ui": "La pagina web è stata eseguita contro una simulazione in un browser reale; lo schermo, il tocco e l'audio sono scritti dai documenti del produttore e attendono la prima accensione.",
       "hardware": "Il firmware non ha mai girato sulla scheda: nulla ha ancora funzionato su apparecchiature reali.",
@@ -885,12 +885,12 @@ Verifiche Python: i testi del pannello in otto lingue, i task, i percorsi di sal
 
 I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il pannello web è anche provato in un browser reale contro un nodo sostitutivo (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-`check_font_glyphs.py` verifica che i caratteri abbiano tutti i glifi delle otto lingue (98 righe); `test_clock` stampa solo `ok`.""",
+`check_font_glyphs.py` verifica che i caratteri abbiano tutti i glifi delle otto lingue (186 righe); `test_clock` stampa solo `ok`.""",
       "build": "`tools/build_node.sh` costruisce l'immagine nel container ESP-IDF 5.5.5 e la versione porta l'immagine, il suo SHA-256 e la sua firma Ed25519, una per scheda; l'immagine si scrive via USB-C la prima volta e poi si aggiorna dal pannello.",
       "troubleshooting": r"""| Vedi | Perché | Fai |
 |---|---|---|
 | Hai perso la password o il nodo non entra più in rete | Un nodo in configurazione senza indirizzo dopo 90 s apre un proprio Wi-Fi `ARMOR-SETUP-xxxxxx` (apri `http://192.168.4.1/`) | Per ricominciare usa *Ripristino di fabbrica* nel pannello, oppure cancella il nodo e reinstalla il firmware via USB |
-| Serve un indirizzo fisso, o ne è stato inserito uno sbagliato | DHCP o indirizzo fisso (maschera, gateway, DNS) si sceglie nella pagina *Rete* o nella prima schermata, su tutte le schede; si applica al riavvio, e un indirizzo sbagliato non apre il punto di accesso di configurazione | Collegati alla rete Wi-Fi propria del nodo (tienila accesa, pagina *Wi-Fi*), apri `http://192.168.4.1/` e correggilo; senza quella rete, cancella il nodo e reinstalla via USB |
+| Serve un indirizzo fisso, o ne è stato inserito uno sbagliato | DHCP o indirizzo fisso (maschera, gateway, DNS) si sceglie nella pagina *Rete* o nella prima schermata, su tutte le schede; si applica al riavvio, e un indirizzo sbagliato non apre il punto di accesso di configurazione | Sullo schermo del pannello: pulsante *Rete*, con la password di un amministratore. Altrimenti: collegati alla rete Wi-Fi propria del nodo (tienila accesa, pagina *Wi-Fi*), apri `http://192.168.4.1/` e correggilo; senza quella rete, cancella il nodo e reinstalla via USB |
 | Un aggiornamento da GitHub è rifiutato | La versione non ha checksum o firma, non corrispondono (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), non ha un'immagine per questa scheda (`e_no_asset_for_board`) o è di un altro progetto (`e_wrong_firmware`) | Il nodo non è cambiato; riprova o lascia che un amministratore carichi il file a mano |
 | La voce non parte | `voice.enabled` è spento, o `voice.url` è `required` o `invalid` | Accendila nel pannello e dai un indirizzo valido; cambiare host cancella il token |
 | Il piè di pagina dice invio, poi confermata o il motivo | Un ordine è in viaggio, è stato confermato per qualche secondo, o è stato rifiutato e conserva il suo motivo | Leggi il motivo; decide il server, non il pannello |""",
@@ -945,7 +945,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
     ],
     "status": {
       "software": "ファームウェアは GitHub Actions で ESP32-P4 向けにビルドできますが、基板では一度も動いていません。",
-      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} のホストプログラムで 102,399 件のチェックが通ります（`ctest`）：設定、パネルがサーバーについて知っていることとその古さ、決して表示しない脅迫警報、音声のやり取り、ピン、8 言語の画面文言とフォントのグリフ。",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} のホストプログラムでのチェックが通ります（`ctest`）：設定、パネルがサーバーについて知っていることとその古さ、決して表示しない脅迫警報、音声のやり取り、ピン、8 言語の画面文言とフォントのグリフ。",
       "protocols": "サーバーおよび音声サービス ARMOR-VOICE-AI とのやり取りは模擬に対してテストしています。プッシュトゥトークで、任意のウェイクワード（既定ではオフ）は模擬に対してのみテストし、音声チャレンジの番号は画面に表示します。",
       "ui": "Web ページは実ブラウザーで模擬に対して動かしました。画面、タッチ、音声は メーカーの資料をもとに書いたもので、初回の電源投入を待っています。",
       "hardware": "ファームウェアはボード上で動かしていません。実機ではまだ何も動かしていません。",
@@ -1053,12 +1053,12 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 
 ホストテストには任意の C++17 コンパイラ（Linux、WSL、MSYS2）が必要です。Web パネルは代役ノード（`tools/panel_mock.mjs`、`tools/panel_browser_test.mjs`）を相手に実際のブラウザでも検証します。
 
-`check_font_glyphs.py` が、フォントに 8 言語のすべてのグリフがあることを検査します（98 行）。`test_clock` は `ok` だけを出力します。""",
+`check_font_glyphs.py` が、フォントに 8 言語のすべてのグリフがあることを検査します（186 行）。`test_clock` は `ok` だけを出力します。""",
       "build": "`tools/build_node.sh` が ESP-IDF 5.5.5 コンテナでイメージをビルドし、リリースにはイメージ、その SHA-256 と Ed25519 署名が基板ごとに付きます。イメージは初回のみ USB-C で書き込み、その後はパネルから更新します。",
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
 |---|---|---|
 | パスワードを忘れた、またはノードがネットワークに参加しない | セットアップ中でアドレスがないノードは 90 秒後に独自の Wi-Fi `ARMOR-SETUP-xxxxxx` を開きます（`http://192.168.4.1/` を開く） | 最初からやり直すには、パネルの*工場出荷状態に戻す*を使うか、ノードを消去して USB からファームウェアを入れ直します |
-| 固定アドレスが必要、または誤ったアドレスを入力した | DHCP か固定アドレス（マスク、ゲートウェイ、DNS）は、どの基板でも*ネットワーク*ページか最初の画面で選びます。再起動後に反映され、アドレスが誤っていてもセットアップ用アクセスポイントは開きません | ノード独自の Wi-Fi ネットワークに接続し（*Wi-Fi* ページで有効のままにしておく）、`http://192.168.4.1/` を開いて修正します。そのネットワークがない場合は、ノードを消去して USB で入れ直します |
+| 固定アドレスが必要、または誤ったアドレスを入力した | DHCP か固定アドレス（マスク、ゲートウェイ、DNS）は、どの基板でも*ネットワーク*ページか最初の画面で選びます。再起動後に反映され、アドレスが誤っていてもセットアップ用アクセスポイントは開きません | パネルの画面で*ネット*ボタンを押し、管理者のパスワードで修正します。または、ノード独自の Wi-Fi ネットワークに接続し（*Wi-Fi* ページで有効のままにしておく）、`http://192.168.4.1/` を開いて修正します。そのネットワークがない場合は、ノードを消去して USB で入れ直します |
 | GitHub からの更新が拒否される | リリースにチェックサムや署名がない、一致しない（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`）、この基板用のイメージがない（`e_no_asset_for_board`）、または別プロジェクトのもの（`e_wrong_firmware`） | ノードは変更されていません。再試行するか、管理者が手動でファイルをアップロード |
 | 音声が始まらない | `voice.enabled` がオフ、または `voice.url` が `required` か `invalid` | パネルでオンにして有効なアドレスを入れる（ホストを変えるとトークンは消える） |
 | フッターが「送信中」のあと「確認済み」か理由を表示する | 命令が送信中、数秒間確認済み、または拒否されて理由が残っている状態 | 理由を読む（決めるのはサーバーでパネルではない） |""",
@@ -1113,7 +1113,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
     ],
     "status": {
       "software": "固件可在 GitHub Actions 中为 ESP32-P4 编译，但从未在电路板上运行。",
-      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} 个主机程序中的 102,399 项检查通过（`ctest`）：设置、面板对服务器的了解及其何时过期、从不显示的胁迫报警、语音交换、引脚、屏幕上八种语言的文字及其字体的字形。",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} 个主机程序的检查通过（`ctest`）：设置、面板对服务器的了解及其何时过期、从不显示的胁迫报警、语音交换、引脚、屏幕上八种语言的文字及其字体的字形。",
       "protocols": "与服务器和语音服务 ARMOR-VOICE-AI 的交互已对照模拟测试；采用按键说话，另有可选的唤醒词（默认关闭），仅对照模拟测试，语音挑战的号码显示在屏幕上。",
       "ui": "网页已在真实浏览器中对模拟运行过；屏幕、触摸和声音依据制造商的资料编写，等待首次上电。",
       "hardware": "固件尚未在板子上运行过：还没有在真实设备上运行过。",
@@ -1221,12 +1221,12 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 
 主机测试需要任意 C++17 编译器（Linux、WSL、MSYS2）；网页面板还会在真实浏览器中对着模拟节点（`tools/panel_mock.mjs`、`tools/panel_browser_test.mjs`）进行验证。
 
-`check_font_glyphs.py` 检查字体包含八种语言的所有字形（98 行）；`test_clock` 只输出 `ok`。""",
+`check_font_glyphs.py` 检查字体包含八种语言的所有字形（186 行）；`test_clock` 只输出 `ok`。""",
       "build": "`tools/build_node.sh` 在 ESP-IDF 5.5.5 容器中构建镜像，发布版带有镜像、其 SHA-256 和 Ed25519 签名，每块电路板一份；镜像第一次通过 USB-C 写入，之后从面板更新。",
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
 |---|---|---|
 | 忘记了密码，或节点不再加入网络 | 处于设置状态且 90 秒后仍无地址的节点会开启自己的 Wi-Fi `ARMOR-SETUP-xxxxxx`（打开 `http://192.168.4.1/`） | 要重新开始，请使用面板中的*恢复出厂设置*，或擦除节点并通过 USB 重新安装固件 |
-| 需要固定地址，或填错了地址 | 所有开发板都可在*网络*页面或首次设置画面选择 DHCP 或固定地址（掩码、网关、DNS）；重启后生效，地址填错不会开启设置接入点 | 连接节点自带的 Wi-Fi 网络（在 *Wi-Fi* 页面保持开启），打开 `http://192.168.4.1/` 修正；没有该网络时，请擦除节点并通过 USB 重新安装 |
+| 需要固定地址，或填错了地址 | 所有开发板都可在*网络*页面或首次设置画面选择 DHCP 或固定地址（掩码、网关、DNS）；重启后生效，地址填错不会开启设置接入点 | 在面板屏幕上点按*网络*按钮（需要管理员密码）修正；或者连接节点自带的 Wi-Fi 网络（在 *Wi-Fi* 页面保持开启），打开 `http://192.168.4.1/` 修正；没有该网络时，请擦除节点并通过 USB 重新安装 |
 | 来自 GitHub 的更新被拒绝 | 发布版缺少校验和或签名，或二者不匹配（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`），没有适用于此电路板的镜像（`e_no_asset_for_board`），或属于另一个项目（`e_wrong_firmware`） | 节点未发生任何变化；请重试，或由管理员手动上传文件 |
 | 语音无法启动 | `voice.enabled` 已关闭，或 `voice.url` 为 `required` 或 `invalid` | 在面板中开启并填写有效地址；更换主机会清除令牌 |
 | 页脚先显示发送中，然后显示已确认或原因 | 命令正在发送、已确认数秒，或被拒绝并保留原因 | 阅读原因；决定权在服务器而非面板 |""",
@@ -1281,7 +1281,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
     ],
     "status": {
       "software": "O firmware compila para o ESP32-P4 no GitHub Actions e nunca correu numa placa.",
-      "tests": "Passam 102.399 verificações em {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de anfitrião (`ctest`): as definições, o que o painel sabe do servidor e quando isso está desatualizado, o alarme de coação que nunca se mostra, a troca de voz, os pinos, os textos do ecrã em oito idiomas e os glifos dos seus tipos de letra.",
+      "tests": "Passam {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de anfitrião (`ctest`): as definições, o que o painel sabe do servidor e quando isso está desatualizado, o alarme de coação que nunca se mostra, a troca de voz, os pinos, os textos do ecrã em oito idiomas e os glifos dos seus tipos de letra.",
       "protocols": "A troca com o servidor e com o serviço de voz ARMOR-VOICE-AI é testada contra simulações; é premir para falar, mais uma palavra de ativação opcional (desligada por defeito) testada apenas contra simulações, e o número do desafio de voz aparece no ecrã.",
       "ui": "A página web correu contra uma simulação num navegador real; o ecrã, o toque e o som foram escritos a partir dos documentos do fabricante e esperam a primeira ligação.",
       "hardware": "O firmware não funcionou na placa: nada funcionou ainda em equipamentos reais.",
@@ -1389,12 +1389,12 @@ Verificações Python: os textos do painel em oito línguas, as tarefas, os cami
 
 Os testes de anfitrião precisam de qualquer compilador C++17 (Linux, WSL, MSYS2); o painel web também é exercitado num navegador real contra um nó de substituição (`tools/panel_mock.mjs`, `tools/panel_browser_test.mjs`).
 
-O `check_font_glyphs.py` verifica que os tipos de letra têm todos os glifos das oito línguas (98 linhas); o `test_clock` só imprime `ok`.""",
+O `check_font_glyphs.py` verifica que os tipos de letra têm todos os glifos das oito línguas (186 linhas); o `test_clock` só imprime `ok`.""",
       "build": "`tools/build_node.sh` compila a imagem no contentor ESP-IDF 5.5.5 e a versão leva a imagem, o seu SHA-256 e a sua assinatura Ed25519, uma por placa; a imagem grava-se por USB-C da primeira vez e depois atualiza-se a partir do painel.",
       "troubleshooting": r"""| Vê | Porque | Faça |
 |---|---|---|
 | Perdeu a palavra-passe ou o nó já não se liga à rede | Um nó em configuração e sem endereço após 90 s abre o seu próprio Wi-Fi `ARMOR-SETUP-xxxxxx` (abra `http://192.168.4.1/`) | Para recomeçar use *Reposição de fábrica* no painel, ou apague o nó e instale de novo o firmware por USB |
-| É preciso um endereço fixo, ou foi escrito um errado | DHCP ou endereço fixo (máscara, porta de ligação, DNS) escolhe-se na página *Rede* ou no primeiro ecrã, em todas as placas; aplica-se após reiniciar, e um endereço errado não abre o ponto de acesso de configuração | Ligue-se à rede Wi-Fi própria do nó (mantenha-a ligada, página *Wi-Fi*), abra `http://192.168.4.1/` e corrija-o; sem essa rede, apague o nó e instale de novo por USB |
+| É preciso um endereço fixo, ou foi escrito um errado | DHCP ou endereço fixo (máscara, porta de ligação, DNS) escolhe-se na página *Rede* ou no primeiro ecrã, em todas as placas; aplica-se após reiniciar, e um endereço errado não abre o ponto de acesso de configuração | No ecrã do painel: botão *Rede*, com a palavra-passe de um administrador. Senão: ligue-se à rede Wi-Fi própria do nó (mantenha-a ligada, página *Wi-Fi*), abra `http://192.168.4.1/` e corrija-o; sem essa rede, apague o nó e instale de novo por USB |
 | Uma atualização do GitHub é recusada | A versão não traz soma de verificação nem assinatura, não coincidem (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), não traz imagem para esta placa (`e_no_asset_for_board`) ou é de outro projeto (`e_wrong_firmware`) | O nó não mudou; tente de novo ou deixe um administrador enviar o ficheiro à mão |
 | A voz não arranca | `voice.enabled` está desligado, ou `voice.url` é `required` ou `invalid` | Ligue-a no painel e dê um endereço válido; mudar de anfitrião apaga o token |
 | O rodapé diz a enviar, depois confirmada ou o motivo | Uma ordem vai a caminho, foi confirmada durante alguns segundos, ou foi recusada e guarda o seu motivo | Leia o motivo; decide o servidor, não o painel |""",
