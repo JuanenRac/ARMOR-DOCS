@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The source of the README of ARMOR-STUDIO names the Solar Designer in the eight languages.
 - The capability matrix and the interfaces table count the 1502 conformance vectors of the contract (they said 1498).
 
 ## [0.8.2.6] - Catalogue of the second batch of versions
