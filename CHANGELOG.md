@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
+
 - **The test counts of the server and Studio READMEs are current:** 1479 and 2045.
 
 - The source of the README of ARMOR-STUDIO names the Solar Designer in the eight languages.
