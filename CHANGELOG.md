@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The capability matrix and the interfaces table count the 1502 conformance vectors of the contract (they said 1498).
+
 ## [0.8.2.6] - Catalogue of the second batch of versions
 
 - **The catalogue lists the second batch of versions of the day:** the contract, the server, Studio, the solar node and the solar screen.
