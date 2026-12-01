@@ -230,6 +230,7 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
       "troubleshooting": r"""| You see | Because | Do |
 |---|---|---|
 | You lost the password or the node no longer joins the network | A node with set-up and no address after 90 s opens its own Wi-Fi `ARMOR-SETUP-xxxxxx` (open `http://192.168.4.1/`) | To start again hold BOOT for 8 seconds in the first 30 seconds after power-up (erases settings and users), or use *Factory reset* in the panel |
+| A fixed address is needed, or a wrong one was typed | DHCP or a fixed address (mask, gateway, DNS) is chosen on the *Network* page or on the first screen, on every board; it applies after a restart, and a wrong address does not open the set-up access point | Join the node's own Wi-Fi network (keep it switched on, *Wi-Fi* page), open `http://192.168.4.1/` and correct it; as a last resort hold BOOT (see the row above) |
 | An update from GitHub is refused | The release has no checksum or signature, they do not match (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), has no image for this board (`e_no_asset_for_board`) or is for another project (`e_wrong_firmware`) | Nothing changed on the node; try again or let an administrator upload the file by hand |
 | A switch shows a fault | The contactor did not show open or closed as ordered (`kDidNotOpen`, `kDidNotClose`); it stays until acknowledged | Check the wiring of the auxiliary contact, then send `acknowledge` |
 | A command is refused | Switching is off (`switching_enabled` false), the token is invalid or expired, or the node was not armed just before | Arm again and send the order with the new token |""",
@@ -404,6 +405,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
       "troubleshooting": r"""| Ves | Porque | Haz |
 |---|---|---|
 | Perdiste la contraseña o el nodo ya no se une a la red | Un nodo con puesta en marcha y sin dirección tras 90 s abre su propio Wi-Fi `ARMOR-SETUP-xxxxxx` (abre `http://192.168.4.1/`) | Para empezar de cero mantén BOOT 8 segundos en los primeros 30 segundos tras encender (borra ajustes y usuarios), o usa *Restablecer de fábrica* en el panel |
+| Hace falta una dirección fija, o se puso una mala | DHCP o dirección fija (máscara, puerta de enlace, DNS) se elige en la página *Red* o en la primera pantalla, en todas las placas; se aplica al reiniciar, y una dirección mala no abre el punto de acceso de configuración | Conéctate a la red Wi-Fi propia del nodo (déjala activada, página *Wi-Fi*), abre `http://192.168.4.1/` y corrígela; como último recurso, mantén BOOT (ver la fila de arriba) |
 | Se rechaza una actualización desde GitHub | La versión no trae suma de comprobación ni firma, no coinciden (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), no trae imagen para esta placa (`e_no_asset_for_board`) o es de otro proyecto (`e_wrong_firmware`) | El nodo no cambió; reintenta o deja que un administrador suba el fichero a mano |
 | Un conmutador muestra un fallo | El contactor no mostró abierto o cerrado como se ordenó (`kDidNotOpen`, `kDidNotClose`); se queda hasta reconocerlo | Revisa el cableado del contacto auxiliar y envía `acknowledge` |
 | Se rechaza una orden | La maniobra está apagada (`switching_enabled` falso), el token no es válido o caducó, o el nodo no estaba armado justo antes | Arma otra vez y manda la orden con el token nuevo |""",
@@ -578,6 +580,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
       "troubleshooting": r"""| Sie sehen | Weil | Tun Sie |
 |---|---|---|
 | Du hast das Passwort verloren oder der Knoten tritt dem Netz nicht mehr bei | Ein Knoten in der Einrichtung ohne Adresse nach 90 s öffnet ein eigenes WLAN `ARMOR-SETUP-xxxxxx` (öffne `http://192.168.4.1/`) | Zum Neustart BOOT 8 Sekunden in den ersten 30 Sekunden nach dem Einschalten halten (löscht Einstellungen und Benutzer) oder im Panel *Werksreset* nutzen |
+| Eine feste Adresse wird gebraucht, oder eine falsche wurde eingetragen | DHCP oder feste Adresse (Maske, Gateway, DNS) wählt man auf der Seite *Netzwerk* oder auf dem ersten Bildschirm, auf jeder Platine; es gilt nach einem Neustart, und eine falsche Adresse öffnet den Einrichtungs-Zugangspunkt nicht | Mit dem eigenen WLAN des Knotens verbinden (eingeschaltet lassen, Seite *WLAN*), `http://192.168.4.1/` öffnen und korrigieren; als letzten Ausweg BOOT halten (siehe Zeile darüber) |
 | Ein Update von GitHub wird abgelehnt | Die Version enthält keine Prüfsumme oder Signatur, sie passen nicht (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), hat kein Image für diese Platine (`e_no_asset_for_board`) oder gehört zu einem anderen Projekt (`e_wrong_firmware`) | Der Knoten blieb unverändert; erneut versuchen oder einen Administrator die Datei von Hand hochladen lassen |
 | Ein Schalter zeigt einen Fehler | Das Schütz zeigte nicht offen oder geschlossen wie befohlen (`kDidNotOpen`, `kDidNotClose`); es bleibt bis zur Quittierung | Prüfe die Verdrahtung des Hilfskontakts, dann sende `acknowledge` |
 | Ein Befehl wird abgelehnt | Schalten ist aus (`switching_enabled` falsch), das Token ist ungültig oder abgelaufen, oder der Knoten war nicht kurz zuvor scharf gemacht | Erneut scharf machen und den Befehl mit dem neuen Token senden |""",
@@ -752,6 +755,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
       "troubleshooting": r"""| Vous voyez | Parce que | Faites |
 |---|---|---|
 | Vous avez perdu le mot de passe ou le nœud ne rejoint plus le réseau | Un nœud en configuration sans adresse après 90 s ouvre son propre Wi-Fi `ARMOR-SETUP-xxxxxx` (ouvrez `http://192.168.4.1/`) | Pour recommencer, maintenez BOOT 8 secondes dans les 30 premières secondes après la mise sous tension (efface réglages et utilisateurs), ou utilisez *Réinitialisation d'usine* dans le panneau |
+| Il faut une adresse fixe, ou une mauvaise a été saisie | DHCP ou adresse fixe (masque, passerelle, DNS) se choisit dans la page *Réseau* ou sur le premier écran, sur toutes les cartes ; cela s'applique au redémarrage, et une mauvaise adresse n'ouvre pas le point d'accès de configuration | Rejoignez le réseau Wi-Fi propre du nœud (gardez-le activé, page *Wi-Fi*), ouvrez `http://192.168.4.1/` et corrigez-la ; en dernier recours, maintenez BOOT (voir la ligne ci-dessus) |
 | Une mise à jour depuis GitHub est refusée | La version n'a ni somme de contrôle ni signature, elles ne concordent pas (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), n'a pas d'image pour cette carte (`e_no_asset_for_board`) ou est d'un autre projet (`e_wrong_firmware`) | Le nœud n'a pas changé ; réessayez ou laissez un administrateur envoyer le fichier à la main |
 | Un interrupteur montre un défaut | Le contacteur n'a pas montré ouvert ou fermé comme ordonné (`kDidNotOpen`, `kDidNotClose`) ; il reste jusqu'à l'acquittement | Vérifiez le câblage du contact auxiliaire, puis envoyez `acknowledge` |
 | Une commande est refusée | La manœuvre est désactivée (`switching_enabled` faux), le jeton est invalide ou expiré, ou le nœud n'était pas armé juste avant | Armez de nouveau et envoyez l'ordre avec le nouveau jeton |""",
@@ -926,6 +930,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
       "troubleshooting": r"""| Vedi | Perché | Fai |
 |---|---|---|
 | Hai perso la password o il nodo non entra più in rete | Un nodo in configurazione senza indirizzo dopo 90 s apre un proprio Wi-Fi `ARMOR-SETUP-xxxxxx` (apri `http://192.168.4.1/`) | Per ricominciare tieni premuto BOOT per 8 secondi nei primi 30 secondi dopo l'accensione (cancella impostazioni e utenti), o usa *Ripristino di fabbrica* nel pannello |
+| Serve un indirizzo fisso, o ne è stato inserito uno sbagliato | DHCP o indirizzo fisso (maschera, gateway, DNS) si sceglie nella pagina *Rete* o nella prima schermata, su tutte le schede; si applica al riavvio, e un indirizzo sbagliato non apre il punto di accesso di configurazione | Collegati alla rete Wi-Fi propria del nodo (tienila accesa, pagina *Wi-Fi*), apri `http://192.168.4.1/` e correggilo; come ultima risorsa tieni premuto BOOT (vedi la riga sopra) |
 | Un aggiornamento da GitHub è rifiutato | La versione non ha checksum o firma, non corrispondono (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), non ha un'immagine per questa scheda (`e_no_asset_for_board`) o è di un altro progetto (`e_wrong_firmware`) | Il nodo non è cambiato; riprova o lascia che un amministratore carichi il file a mano |
 | Un interruttore mostra un guasto | Il contattore non ha mostrato aperto o chiuso come ordinato (`kDidNotOpen`, `kDidNotClose`); resta fino al riconoscimento | Controlla il cablaggio del contatto ausiliario, poi invia `acknowledge` |
 | Un comando è rifiutato | La manovra è spenta (`switching_enabled` falso), il token non è valido o è scaduto, o il nodo non era armato poco prima | Arma di nuovo e invia l'ordine con il nuovo token |""",
@@ -1100,6 +1105,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
 |---|---|---|
 | パスワードを忘れた、またはノードがネットワークに参加しない | セットアップ中でアドレスがないノードは 90 秒後に独自の Wi-Fi `ARMOR-SETUP-xxxxxx` を開きます（`http://192.168.4.1/` を開く） | 最初からやり直すには、電源投入後 30 秒以内に BOOT を 8 秒押し続ける（設定とユーザーを消去）か、パネルの*工場出荷状態に戻す*を使います |
+| 固定アドレスが必要、または誤ったアドレスを入力した | DHCP か固定アドレス（マスク、ゲートウェイ、DNS）は、どの基板でも*ネットワーク*ページか最初の画面で選びます。再起動後に反映され、アドレスが誤っていてもセットアップ用アクセスポイントは開きません | ノード独自の Wi-Fi ネットワークに接続し（*Wi-Fi* ページで有効のままにしておく）、`http://192.168.4.1/` を開いて修正します。最後の手段は BOOT の長押しです（上の行を参照） |
 | GitHub からの更新が拒否される | リリースにチェックサムや署名がない、一致しない（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`）、この基板用のイメージがない（`e_no_asset_for_board`）、または別プロジェクトのもの（`e_wrong_firmware`） | ノードは変更されていません。再試行するか、管理者が手動でファイルをアップロード |
 | スイッチが故障を示す | 接触器が命令どおりの開閉を示さなかった（`kDidNotOpen`、`kDidNotClose`）。確認応答するまで残ります | 補助接点の配線を確認してから `acknowledge` を送る |
 | コマンドが拒否される | 開閉がオフ（`switching_enabled` が false）、トークンが無効か期限切れ、または直前にノードがアームされていない | もう一度アームして新しいトークンで命令を送る |""",
@@ -1274,6 +1280,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
 |---|---|---|
 | 忘记了密码，或节点不再加入网络 | 处于设置状态且 90 秒后仍无地址的节点会开启自己的 Wi-Fi `ARMOR-SETUP-xxxxxx`（打开 `http://192.168.4.1/`） | 要重新开始，请在上电后 30 秒内按住 BOOT 8 秒（会清除设置和用户），或使用面板中的*恢复出厂设置* |
+| 需要固定地址，或填错了地址 | 所有开发板都可在*网络*页面或首次设置画面选择 DHCP 或固定地址（掩码、网关、DNS）；重启后生效，地址填错不会开启设置接入点 | 连接节点自带的 Wi-Fi 网络（在 *Wi-Fi* 页面保持开启），打开 `http://192.168.4.1/` 修正；最后的办法是按住 BOOT（见上一行） |
 | 来自 GitHub 的更新被拒绝 | 发布版缺少校验和或签名，或二者不匹配（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`），没有适用于此电路板的镜像（`e_no_asset_for_board`），或属于另一个项目（`e_wrong_firmware`） | 节点未发生任何变化；请重试，或由管理员手动上传文件 |
 | 开关显示故障 | 接触器没有按命令显示断开或闭合（`kDidNotOpen`、`kDidNotClose`）；会保持到被确认 | 检查辅助触点的接线，然后发送 `acknowledge` |
 | 命令被拒绝 | 开关操作已关闭（`switching_enabled` 为 false）、令牌无效或已过期，或节点刚才没有布防 | 重新布防并用新令牌发送命令 |""",
@@ -1448,6 +1455,7 @@ A maior parte das verificações são varrimentos exaustivos das regras de manob
       "troubleshooting": r"""| Vê | Porque | Faça |
 |---|---|---|
 | Perdeu a palavra-passe ou o nó já não se liga à rede | Um nó em configuração e sem endereço após 90 s abre o seu próprio Wi-Fi `ARMOR-SETUP-xxxxxx` (abra `http://192.168.4.1/`) | Para recomeçar mantenha BOOT 8 segundos nos primeiros 30 segundos após ligar (apaga definições e utilizadores), ou use *Reposição de fábrica* no painel |
+| É preciso um endereço fixo, ou foi escrito um errado | DHCP ou endereço fixo (máscara, porta de ligação, DNS) escolhe-se na página *Rede* ou no primeiro ecrã, em todas as placas; aplica-se após reiniciar, e um endereço errado não abre o ponto de acesso de configuração | Ligue-se à rede Wi-Fi própria do nó (mantenha-a ligada, página *Wi-Fi*), abra `http://192.168.4.1/` e corrija-o; em último recurso mantenha o botão BOOT (ver a linha acima) |
 | Uma atualização do GitHub é recusada | A versão não traz soma de verificação nem assinatura, não coincidem (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), não traz imagem para esta placa (`e_no_asset_for_board`) ou é de outro projeto (`e_wrong_firmware`) | O nó não mudou; tente de novo ou deixe um administrador enviar o ficheiro à mão |
 | Um interruptor mostra uma falha | O contactor não mostrou aberto ou fechado como ordenado (`kDidNotOpen`, `kDidNotClose`); fica até ser reconhecido | Verifique a cablagem do contacto auxiliar e envie `acknowledge` |
 | Uma ordem é recusada | A manobra está desligada (`switching_enabled` falso), o token é inválido ou expirou, ou o nó não estava armado mesmo antes | Arme de novo e envie a ordem com o novo token |""",
