@@ -80,7 +80,7 @@ TEXT = {
       ],
       [
         "Languages",
-        "8 (1421 phrases per language, checked by `ios_lint.py`)",
+        "8 (1425 phrases per language, checked by `ios_lint.py`)",
       ],
       [
         "Runs on",
@@ -202,7 +202,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | The alarm policy and the alarm codes |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, batteries, electrical network and the client calls |
 
-The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 120 Swift files, 1421 phrases in 8 languages, 81 server paths. No test runs on a device.""",
+The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 120 Swift files, 1425 phrases in 8 languages, 81 server paths. No test runs on a device.""",
       "build": "The Xcode project is generated from `project.yml` with XcodeGen: choose a signing team, add the app icon to `App/Resources/Assets.xcassets/AppIcon.appiconset` and, for push, the installation's `GoogleService-Info.plist`. It has never been built in Xcode.",
       "troubleshooting": r"""| You see | Because | Do |
 |---|---|---|
@@ -240,7 +240,7 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
       ],
       [
         "Idiomas",
-        "8 (1421 frases por idioma, comprobadas por `ios_lint.py`)",
+        "8 (1425 frases por idioma, comprobadas por `ios_lint.py`)",
       ],
       [
         "Funciona en",
@@ -362,7 +362,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La política de alarmas y los códigos de alarma |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterías, red eléctrica y las llamadas del cliente |
 
-Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1421 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.""",
+Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.""",
       "build": "El proyecto de Xcode se genera desde `project.yml` con XcodeGen: elige un equipo de firma, añade el icono de la app a `App/Resources/Assets.xcassets/AppIcon.appiconset` y, para push, el `GoogleService-Info.plist` de la instalación. Nunca se ha compilado en Xcode.",
       "troubleshooting": r"""| Ves | Porque | Haz |
 |---|---|---|
@@ -400,7 +400,7 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
       ],
       [
         "Sprachen",
-        "8 (1421 Sätze je Sprache, von `ios_lint.py` geprüft)",
+        "8 (1425 Sätze je Sprache, von `ios_lint.py` geprüft)",
       ],
       [
         "Läuft auf",
@@ -522,7 +522,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | Die Alarmrichtlinie und die Alarmcodes |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, Batterien, Stromnetz und die Aufrufe des Clients |
 
-Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten Servers. `tools/ios_lint.py` besteht ohne Mac: 120 Swift-Dateien, 1421 Sätze in 8 Sprachen, 81 Serverpfade. Kein Test läuft auf einem Gerät.""",
+Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten Servers. `tools/ios_lint.py` besteht ohne Mac: 120 Swift-Dateien, 1425 Sätze in 8 Sprachen, 81 Serverpfade. Kein Test läuft auf einem Gerät.""",
       "build": "Das Xcode-Projekt wird aus `project.yml` mit XcodeGen erzeugt: Wähle ein Signing-Team, füge das App-Symbol zu `App/Resources/Assets.xcassets/AppIcon.appiconset` hinzu und für Push die `GoogleService-Info.plist` der Installation. Es wurde nie in Xcode gebaut.",
       "troubleshooting": r"""| Du siehst | Weil | Tu das |
 |---|---|---|
@@ -560,7 +560,7 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
       ],
       [
         "Langues",
-        "8 (1421 phrases par langue, vérifiées par `ios_lint.py`)",
+        "8 (1425 phrases par langue, vérifiées par `ios_lint.py`)",
       ],
       [
         "Fonctionne sur",
@@ -682,7 +682,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politique d'alarme et les codes d'alarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solaire, batteries, réseau électrique et appels du client |
 
-Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 120 fichiers Swift, 1421 phrases en 8 langues, 81 chemins du serveur. Aucun test ne tourne sur un appareil.""",
+Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 120 fichiers Swift, 1425 phrases en 8 langues, 81 chemins du serveur. Aucun test ne tourne sur un appareil.""",
       "build": "Le projet Xcode est généré depuis `project.yml` avec XcodeGen : choisis une équipe de signature, ajoute l'icône de l'app à `App/Resources/Assets.xcassets/AppIcon.appiconset` et, pour le push, le `GoogleService-Info.plist` de l'installation. Il n'a jamais été compilé dans Xcode.",
       "troubleshooting": r"""| Tu vois | Parce que | Fais |
 |---|---|---|
@@ -720,7 +720,7 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
       ],
       [
         "Lingue",
-        "8 (1421 frasi per lingua, verificate da `ios_lint.py`)",
+        "8 (1425 frasi per lingua, verificate da `ios_lint.py`)",
       ],
       [
         "Gira su",
@@ -842,7 +842,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politica degli allarmi e i codici di allarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solare, batterie, rete elettrica e chiamate del client |
 
-I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 120 file Swift, 1421 frasi in 8 lingue, 81 percorsi del server. Nessun test gira su un dispositivo.""",
+I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 120 file Swift, 1425 frasi in 8 lingue, 81 percorsi del server. Nessun test gira su un dispositivo.""",
       "build": "Il progetto Xcode si genera da `project.yml` con XcodeGen: scegli un team di firma, aggiungi l'icona dell'app a `App/Resources/Assets.xcassets/AppIcon.appiconset` e, per il push, il `GoogleService-Info.plist` dell'installazione. Non è mai stato compilato in Xcode.",
       "troubleshooting": r"""| Vedi | Perché | Fai |
 |---|---|---|
@@ -880,7 +880,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
       ],
       [
         "言語",
-        "8（言語ごとに 1421 フレーズ、`ios_lint.py` が検査）",
+        "8（言語ごとに 1425 フレーズ、`ios_lint.py` が検査）",
       ],
       [
         "動作環境",
@@ -1002,7 +1002,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | アラームポリシーとアラームコード |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太陽光、バッテリー、電力網、クライアントの呼び出し |
 
-{{fact:swift_tests:ARMOR-IOS-CONTROL}} 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1421 フレーズ、サーバーパス 81。実機で動くテストはありません。""",
+{{fact:swift_tests:ARMOR-IOS-CONTROL}} 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1425 フレーズ、サーバーパス 81。実機で動くテストはありません。""",
       "build": "Xcode プロジェクトは XcodeGen で `project.yml` から生成します。署名チームを選び、アプリのアイコンを `App/Resources/Assets.xcassets/AppIcon.appiconset` に、プッシュ用に設置環境の `GoogleService-Info.plist` を追加してください。Xcode でビルドしたことはありません。",
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
 |---|---|---|
@@ -1040,7 +1040,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "语言",
-        "8（每种语言 1421 条短语，由 `ios_lint.py` 检查）",
+        "8（每种语言 1425 条短语，由 `ios_lint.py` 检查）",
       ],
       [
         "运行位置",
@@ -1162,7 +1162,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | 报警策略和报警代码 |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太阳能、电池、电网和客户端调用 |
 
-这 {{fact:swift_tests:ARMOR-IOS-CONTROL}} 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1421 条短语、81 条服务器路径。没有任何测试在真机上运行。""",
+这 {{fact:swift_tests:ARMOR-IOS-CONTROL}} 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1425 条短语、81 条服务器路径。没有任何测试在真机上运行。""",
       "build": "Xcode 项目由 XcodeGen 根据 `project.yml` 生成：选择签名团队，把应用图标加入 `App/Resources/Assets.xcassets/AppIcon.appiconset`，推送还需加入安装环境的 `GoogleService-Info.plist`。从未在 Xcode 中构建过。",
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
 |---|---|---|
@@ -1200,7 +1200,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Línguas",
-        "8 (1421 frases por língua, verificadas pelo `ios_lint.py`)",
+        "8 (1425 frases por língua, verificadas pelo `ios_lint.py`)",
       ],
       [
         "Funciona em",
@@ -1322,7 +1322,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | A política de alarmes e os códigos de alarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterias, rede elétrica e as chamadas do cliente |
 
-Os {{fact:swift_tests:ARMOR-IOS-CONTROL}} testes usam dados de um servidor real. O `tools/ios_lint.py` passa sem Mac: 120 ficheiros Swift, 1421 frases em 8 línguas, 81 caminhos do servidor. Nenhum teste corre num dispositivo.""",
+Os {{fact:swift_tests:ARMOR-IOS-CONTROL}} testes usam dados de um servidor real. O `tools/ios_lint.py` passa sem Mac: 120 ficheiros Swift, 1425 frases em 8 línguas, 81 caminhos do servidor. Nenhum teste corre num dispositivo.""",
       "build": "O projeto Xcode gera-se a partir de `project.yml` com o XcodeGen: escolhe uma equipa de assinatura, junta o ícone da app a `App/Resources/Assets.xcassets/AppIcon.appiconset` e, para push, o `GoogleService-Info.plist` da instalação. Nunca foi compilado no Xcode.",
       "troubleshooting": r"""| Vê | Porque | Faça |
 |---|---|---|

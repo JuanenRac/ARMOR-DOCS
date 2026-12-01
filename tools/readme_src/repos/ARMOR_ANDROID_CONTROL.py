@@ -84,7 +84,7 @@ TEXT = {
       ],
       [
         "Languages",
-        "8 (1753 phrases per language, every phrase checked in all tables)",
+        "8 (1757 phrases per language, every phrase checked in all tables)",
       ],
       [
         "Runs on",
@@ -254,7 +254,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Idiomas",
-        "8 (1753 frases por idioma, cada frase comprobada en todas las tablas)",
+        "8 (1757 frases por idioma, cada frase comprobada en todas las tablas)",
       ],
       [
         "Funciona en",
@@ -424,7 +424,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Sprachen",
-        "8 (1753 Sätze je Sprache, jeder Satz in allen Tabellen geprüft)",
+        "8 (1757 Sätze je Sprache, jeder Satz in allen Tabellen geprüft)",
       ],
       [
         "Läuft auf",
@@ -594,7 +594,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Langues",
-        "8 (1753 phrases par langue, chaque phrase vérifiée dans toutes les tables)",
+        "8 (1757 phrases par langue, chaque phrase vérifiée dans toutes les tables)",
       ],
       [
         "Fonctionne sur",
@@ -764,7 +764,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Lingue",
-        "8 (1753 frasi per lingua, ogni frase verificata in tutte le tabelle)",
+        "8 (1757 frasi per lingua, ogni frase verificata in tutte le tabelle)",
       ],
       [
         "Gira su",
@@ -934,7 +934,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "言語",
-        "8（言語ごとに 1753 フレーズ、すべての表で検査）",
+        "8（言語ごとに 1757 フレーズ、すべての表で検査）",
       ],
       [
         "動作環境",
@@ -1104,7 +1104,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "语言",
-        "8（每种语言 1753 条，每条都在所有表中检查）",
+        "8（每种语言 1757 条，每条都在所有表中检查）",
       ],
       [
         "运行位置",
@@ -1274,7 +1274,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Línguas",
-        "8 (1753 frases por língua, cada frase verificada em todas as tabelas)",
+        "8 (1757 frases por língua, cada frase verificada em todas as tabelas)",
       ],
       [
         "Funciona em",
