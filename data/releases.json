@@ -8,8 +8,8 @@
     },
     {
       "project": "ARMOR-COMMON",
-      "version": "0.8.2.1",
-      "commit": "761212d59ebb81015453c868d8f98267148a1b13"
+      "version": "0.8.2.2",
+      "commit": "87418f046f399b14aa899a0390c8867383add19a"
     },
     {
       "project": "ARMOR-DEVOPS",
@@ -58,13 +58,13 @@
     },
     {
       "project": "ARMOR-NODE-SOLAR",
-      "version": "0.8.0.2",
-      "commit": "8becf754cd0e9df240f359cd158a09c3c785d2c9"
+      "version": "0.8.0.3",
+      "commit": "ccb60440e13635d617a9f324124ba2e4b7378f05"
     },
     {
       "project": "ARMOR-SERVER",
-      "version": "0.8.3.5",
-      "commit": "9015db176d779fa3cb9e5fe040cdb94380f57e02"
+      "version": "0.8.3.6",
+      "commit": "1376ec2391a10b0575b4e59a24cdfbef0ac01224"
     },
     {
       "project": "ARMOR-SERVER-AI",
@@ -78,8 +78,8 @@
     },
     {
       "project": "ARMOR-STUDIO",
-      "version": "0.8.3.6",
-      "commit": "9c5f71619b9b215060daadbe9db96376d65d349a"
+      "version": "0.8.3.7",
+      "commit": "e57138083f2f45315c282d02abac64ce2ef303fd"
     },
     {
       "project": "ARMOR-UPDATER",
