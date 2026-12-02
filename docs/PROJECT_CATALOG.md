@@ -13,12 +13,12 @@
 | ARMOR-NETWORK | 0.2.0 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
 | ARMOR-SERVER | 0.8.3.7 | Central event coordinator and web API | Established |
 | ARMOR-STUDIO | 0.8.3.8 | Web administration and calibration console | Established |
-| ARMOR-ANDROID-CONTROL | 0.8.1.3 | Android operator client | Established |
-| ARMOR-IOS-CONTROL | 0.1.0 | iPhone operator client | Scaffolding |
-| ARMOR-WATCH | 0.0.3 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
-| ARMOR-SERVER-AI | 0.3.5 | Camera movement observation service (CM5 today, Jetson planned) | Established |
+| ARMOR-ANDROID-CONTROL | 0.8.1.4 | Android operator client | Established |
+| ARMOR-IOS-CONTROL | 0.1.1 | iPhone operator client | Scaffolding |
+| ARMOR-WATCH | 0.0.4 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
+| ARMOR-SERVER-AI | 0.3.6 | Camera movement observation service (CM5 today, Jetson planned) | Established |
 | ARMOR-VISION | 0.2.0 | Camera zones, masks and detection rules | Functional |
-| ARMOR-VOICE-AI | 0.3.8 | Offline speech and intent gateway | Established |
+| ARMOR-VOICE-AI | 0.3.9 | Offline speech and intent gateway | Established |
 | ARMOR-HARDWARE | 0.3.1 | Open hardware and parametric enclosure designs | Functional |
 | ARMOR-DEVOPS | 0.8.0.0 | Repeatable deployment and operations | Established |
 | ARMOR-SIMULATOR | 0.4.1 | Offline telemetry and environment simulator | Established |
