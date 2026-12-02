@@ -1,46 +1,46 @@
 {
   "schema_version": "1.0",
   "train": "eco-1",
-  "contracts_version": "0.8.1.9",
+  "contracts_version": "0.8.2.2",
   "repositories": {
     "ARMOR-COMMON": {
-      "version": "0.8.1.9",
+      "version": "0.8.2.2",
       "contracts": null
     },
     "ARMOR-NODE-RADAR": {
-      "version": "0.8.1.6",
+      "version": "0.8.1.8",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-SOLAR": {
-      "version": "0.7.7",
+      "version": "0.8.0.4",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-ELECTRICAL": {
-      "version": "0.6.3",
+      "version": "0.6.4",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-ALARM": {
-      "version": "0.6.1",
+      "version": "0.6.3",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-HMI": {
-      "version": "0.5.2",
+      "version": "0.5.4",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-SOLAR-HMI": {
-      "version": "0.0.2",
+      "version": "0.0.8",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NETWORK": {
-      "version": "0.1.9",
+      "version": "0.2.0",
       "contracts": "0.8.1.6"
     },
     "ARMOR-SERVER": {
-      "version": "0.8.3.1",
+      "version": "0.8.3.7",
       "contracts": "0.8.1.6"
     },
     "ARMOR-STUDIO": {
-      "version": "0.8.3.3",
+      "version": "0.8.3.8",
       "contracts": "0.8.1.6"
     },
     "ARMOR-ANDROID-CONTROL": {
@@ -48,7 +48,7 @@
       "contracts": "0.8.1.6"
     },
     "ARMOR-IOS-CONTROL": {
-      "version": "0.0.9",
+      "version": "0.1.0",
       "contracts": "0.8.1.6"
     },
     "ARMOR-WATCH": {
@@ -60,7 +60,7 @@
       "contracts": "0.8.1.6"
     },
     "ARMOR-VISION": {
-      "version": "0.1.9",
+      "version": "0.2.0",
       "contracts": "0.8.1.6"
     },
     "ARMOR-VOICE-AI": {
@@ -68,23 +68,23 @@
       "contracts": "0.8.1.6"
     },
     "ARMOR-HARDWARE": {
-      "version": "0.3.0",
+      "version": "0.3.1",
       "contracts": "0.8.1.6"
     },
     "ARMOR-DEVOPS": {
-      "version": "0.7.9",
+      "version": "0.8.0.0",
       "contracts": "0.8.1.6"
     },
     "ARMOR-SIMULATOR": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "contracts": "0.8.1.6"
     },
     "ARMOR-UPDATER": {
-      "version": "0.2.5",
+      "version": "0.2.6",
       "contracts": "0.8.1.6"
     },
     "ARMOR-DOCS": {
-      "version": "0.8.2.4",
+      "version": "0.8.2.6",
       "contracts": "0.8.1.6"
     }
   }
