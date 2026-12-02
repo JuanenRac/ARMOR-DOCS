@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README of the iOS app tells how to get an unsigned build:** a short note in the eight languages in its Quick start about the manual *iOS unsigned build* workflow and how to sign the IPA with an own Apple ID in AltStore or Sideloadly.
+
 - **The number of tests is measured by the runners:** a weekly workflow collects the Python tests of every repository of the family (`tools/test_count_reader.py`), keeps the report as an artifact and proposes `data/test_counts.json`; `tools/doc_facts.py` (the `tests`, `unittest`, `kotlin_tests` and `tests_all` figures of the READMEs) follows that number, moved by the tests added or removed since, and the run fails when a README says another number.
 
 - **The catalogue and the signed registry list the newest releases:** Studio 0.8.3.8 and the solar touch screen 0.0.7, checked with the pinned key. The computed facts of the manifests and the READMEs of the family are up to date.
