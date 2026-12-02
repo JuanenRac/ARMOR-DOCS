@@ -43,6 +43,15 @@ class MeasuredCountTests(unittest.TestCase):
         self.write_measure(python=99, scan=2, exact=False)
         self.assertEqual(doc_facts.value("tests:ARMOR-X"), "2")
 
+    def test_the_structure_figures_are_checked_against_the_measured_number(self):
+        self.write_measure(python=5, scan=2)
+        docs = self.root / "ARMOR-X" / "docs"
+        docs.mkdir()
+        (docs / "structure.json").write_text(json.dumps({"tree": [{"name": "tests/", "desc": {"en": "5 tests of the package"}}]}), encoding="utf-8")
+        self.assertEqual(doc_facts.structure_problems(["ARMOR-X"]), [])
+        (docs / "structure.json").write_text(json.dumps({"tree": [{"name": "tests/", "desc": {"en": "2 tests of the package"}}]}), encoding="utf-8")
+        self.assertEqual(len(doc_facts.structure_problems(["ARMOR-X"])), 1)
+
     def test_import_measured_writes_the_file_from_a_report(self):
         report = self.root / "report.json"
         report.write_text(json.dumps({"schema": 1, "measured_in": "actions", "repos": {"ARMOR-X": {"count": 5, "method": "exact", "kinds": {"python": 5}, "exact_kinds": ["python"]}, "ARMOR-Y": {"count": 1, "method": "approx", "kinds": {"python": 1}, "exact_kinds": []}}}), encoding="utf-8")
