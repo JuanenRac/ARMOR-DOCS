@@ -428,7 +428,7 @@ def structure_problems(repositories: list[str] | None = None) -> list[str]:
                     continue
                 try:
                     if figure == "tests":
-                        real = tests(repository)
+                        real = _followed("tests", repository, tests(repository))   # the measured number, as the READMEs say it
                     elif figure == "test modules":
                         real = test_modules(repository)
                     elif figure == "schemas":
