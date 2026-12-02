@@ -29,11 +29,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 529,
-        "unittest": 529
+        "tests": 626,
+        "unittest": 626
       },
       "kinds": {
-        "python": 529
+        "python": 626
       }
     },
     "ARMOR-DOCS": {
@@ -65,11 +65,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 352,
-        "unittest": 352
+        "tests": 376,
+        "unittest": 376
       },
       "kinds": {
-        "python": 352
+        "python": 376
       }
     },
     "ARMOR-NODE-RADAR": {
@@ -113,11 +113,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 516,
-        "unittest": 516
+        "tests": 723,
+        "unittest": 723
       },
       "kinds": {
-        "python": 585
+        "python": 941
       }
     },
     "ARMOR-VISION": {
@@ -125,11 +125,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 390,
-        "unittest": 390
+        "tests": 402,
+        "unittest": 402
       },
       "kinds": {
-        "python": 390
+        "python": 402
       }
     },
     "ARMOR-VOICE-AI": {
@@ -137,11 +137,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 273,
-        "unittest": 273
+        "tests": 287,
+        "unittest": 287
       },
       "kinds": {
-        "python": 273
+        "python": 287
       }
     },
     "ARMOR-WATCH": {
