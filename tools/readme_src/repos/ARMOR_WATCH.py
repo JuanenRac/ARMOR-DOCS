@@ -37,7 +37,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              'says so, the watch drops every alert it receives.\n'
                              '* **Four small messages** (`relay`, `alert`, `alert_clear`, `alert_ack`) with limits and accepted and rejected examples in '
                              '`docs/watch_alert_contract.json`; the phone writes the texts in the language of the person, so the watch has nothing to translate.\n'
-                             '* **No sound or vibration of its own:** the watch adds none beyond the standard notification of the system.',
+                             '* **No notification, sound or vibration of its own:** the app shows an alert on its screen while it is open and reachable; whatever buzzes on the wrist comes from the system copying the notification of the phone. With the app closed or out of reach nothing is shown, and an alert that was not delivered live is not kept for later.',
                  'role': 'ARMOR-WATCH is the wrist end of the phone apps. [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) and '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) keep the session with '
                          '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER); the watch receives a short alert from the phone and sends back the identifier of an '
@@ -128,7 +128,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              'móvil no lo diga, el reloj descarta toda alerta que reciba.\n'
                              '* **Cuatro mensajes pequeños** (`relay`, `alert`, `alert_clear`, `alert_ack`) con límites y ejemplos aceptados y rechazados en '
                              '`docs/watch_alert_contract.json`; el móvil escribe los textos en el idioma de la persona, así que el reloj no tiene nada que traducir.\n'
-                             '* **Sin sonido ni vibración propios:** el reloj no añade ninguno más allá de la notificación estándar del sistema.',
+                             '* **Sin notificación, sonido ni vibración propios:** la app muestra el aviso en su pantalla mientras está abierta y al alcance; lo que vibre en la muñeca viene del sistema, que copia la notificación del móvil. Con la app cerrada o fuera de alcance no se muestra nada, y un aviso que no llegó en directo no se guarda para después.',
                  'role': 'ARMOR-WATCH es el extremo de muñeca de las apps del móvil. [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) y '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) mantienen la sesión con '
                          '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER); el reloj recibe una alerta corta del móvil y devuelve el identificador de una '
@@ -220,7 +220,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              'Telefon es nicht sagt, verwirft die Uhr jeden empfangenen Alarm.\n'
                              '* **Vier kleine Nachrichten** (`relay`, `alert`, `alert_clear`, `alert_ack`) mit Grenzen sowie angenommenen und abgelehnten Beispielen in '
                              '`docs/watch_alert_contract.json`; das Telefon schreibt die Texte in der Sprache der Person, die Uhr muss nichts übersetzen.\n'
-                             '* **Kein eigener Ton und keine eigene Vibration:** Die Uhr fügt über die Standardbenachrichtigung des Systems hinaus nichts hinzu.',
+                             '* **Keine eigene Benachrichtigung, kein eigener Ton und keine eigene Vibration:** Die App zeigt eine Meldung auf ihrem Bildschirm, solange sie offen und erreichbar ist; was am Handgelenk vibriert, kommt vom System, das die Benachrichtigung des Telefons spiegelt. Ist die App geschlossen oder außer Reichweite, wird nichts angezeigt, und eine nicht live zugestellte Meldung wird nicht für später aufbewahrt.',
                  'role': 'ARMOR-WATCH ist das Handgelenk-Ende der Telefon-Apps. [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) und '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) halten die Sitzung mit '
                          '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER); die Uhr empfängt vom Telefon einen kurzen Alarm und sendet die Kennung eines '
@@ -313,7 +313,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              'téléphone ; tant que le téléphone ne le dit pas, la montre jette toute alerte reçue.\n'
                              '* **Quatre petits messages** (`relay`, `alert`, `alert_clear`, `alert_ack`) avec limites et exemples acceptés et refusés dans '
                              "`docs/watch_alert_contract.json` ; le téléphone écrit les textes dans la langue de la personne, la montre n'a rien à traduire.\n"
-                             "* **Aucun son ni vibration propres :** la montre n'en ajoute pas au-delà de la notification standard du système.",
+                             "* **Aucune notification, aucun son ni vibration propres :** l'app affiche l'alerte sur son écran tant qu'elle est ouverte et à portée ; ce qui vibre au poignet vient du système, qui reprend la notification du téléphone. App fermée ou hors de portée, rien n'est affiché, et une alerte non livrée en direct n'est pas gardée pour plus tard.",
                  'role': 'ARMOR-WATCH est le bout du poignet des apps du téléphone. [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) et '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) gardent la session avec '
                          "[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ; la montre reçoit une courte alerte du téléphone et renvoie l'identifiant d'une "
@@ -406,7 +406,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              "nell'app del telefono; finché il telefono non lo dice, l'orologio scarta ogni avviso ricevuto.\n"
                              '* **Quattro piccoli messaggi** (`relay`, `alert`, `alert_clear`, `alert_ack`) con limiti ed esempi accettati e rifiutati in '
                              "`docs/watch_alert_contract.json`; il telefono scrive i testi nella lingua della persona, l'orologio non ha nulla da tradurre.\n"
-                             "* **Nessun suono o vibrazione propri:** l'orologio non ne aggiunge oltre alla notifica standard del sistema.",
+                             "* **Nessuna notifica, suono o vibrazione propri:** l'app mostra l'avviso sul suo schermo finché è aperta e a portata; ciò che vibra al polso viene dal sistema, che replica la notifica del telefono. Con l'app chiusa o fuori portata non si mostra nulla, e un avviso non consegnato in diretta non viene conservato per dopo.",
                  'role': "ARMOR-WATCH è l'estremità al polso delle app del telefono. [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) e "
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) mantengono la sessione con '
                          "[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER); l'orologio riceve un breve avviso dal telefono e restituisce l'identificatore di un "
@@ -494,7 +494,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              '* **既定ではオフです。** スマートフォンアプリでウォッチのアラート設定をオンにするまで、何もウォッチには届きません。スマートフォンが許可するまで、ウォッチは受信したアラートをすべて破棄します。\n'
                              '* **4 つの小さなメッセージ**（`relay`、`alert`、`alert_clear`、`alert_ack`）。上限と受理例・拒否例は `docs/watch_alert_contract.json` '
                              'にあります。テキストはスマートフォンが本人の言語で書くので、ウォッチに翻訳するものはありません。\n'
-                             '* **独自の音や振動はありません。** システム標準の通知以外は追加しません。',
+                             '* **独自の通知・音・振動はありません。** アプリは、開いていて通信できる間だけ画面に警報を表示します。手首が振動する場合、それはシステムがスマートフォンの通知をコピーしたものです。アプリが閉じている、または圏外のときは何も表示されず、リアルタイムで届かなかった警報は後のために保存されません。',
                  'role': 'ARMOR-WATCH は、スマートフォンアプリの手首側です。[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) と '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) が [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                          'とのセッションを保持し、ウォッチはスマートフォンから短いアラートを受け取り、本人が確認したアラームの識別子を返します。スマートフォンがそれを検査して実行します。',
@@ -573,7 +573,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              '* **只有手机与 ARMOR-SERVER 通信。** 手表不持有会话、密码或密钥，也不在手表上保存任何内容：它显示的内容在内存中，关闭应用后即被遗忘。\n'
                              '* **默认关闭。** 在手机应用中打开手表警报选项之前，手表什么也收不到；手机未允许时，手表会丢弃收到的所有警报。\n'
                              '* **四条小消息**（`relay`、`alert`、`alert_clear`、`alert_ack`），限制及被接受和被拒绝的示例见 `docs/watch_alert_contract.json`；文本由手机按用户的语言写好，手表无需翻译。\n'
-                             '* **没有自己的声音或振动：** 除系统标准通知外，手表不添加任何内容。',
+                             '* **没有自己的通知、声音或振动：** 应用只在打开且可达时才在自己的屏幕上显示警报；手腕上的震动来自系统对手机通知的镜像。应用关闭或超出范围时不会显示任何内容，未能实时送达的警报也不会保留到以后。',
                  'role': 'ARMOR-WATCH 是手机应用在手腕上的一端。[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 和 '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                          '保持会话；手表从手机接收简短警报，并回传用户已确认警报的标识符，由手机检查并执行。',
@@ -658,7 +658,7 @@ TEXT = {'en': {'tagline': 'The minimal A.R.M.O.R. watch: alarm notices and one t
                              'telemóvel não o disser, o relógio descarta todo o alerta que receba.\n'
                              '* **Quatro mensagens pequenas** (`relay`, `alert`, `alert_clear`, `alert_ack`) com limites e exemplos aceites e recusados em '
                              '`docs/watch_alert_contract.json`; o telemóvel escreve os textos na língua da pessoa, por isso o relógio não tem nada para traduzir.\n'
-                             '* **Sem som nem vibração próprios:** o relógio não acrescenta nenhum além da notificação normal do sistema.',
+                             '* **Sem notificação, som nem vibração próprios:** a app mostra o aviso no seu ecrã enquanto está aberta e ao alcance; o que vibra no pulso vem do sistema, que replica a notificação do telemóvel. Com a app fechada ou fora de alcance não se mostra nada, e um aviso que não chegou em direto não é guardado para depois.',
                  'role': 'O ARMOR-WATCH é o lado do pulso das apps do telemóvel. O [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) e o '
                          '[ARMOR-IOS-CONTROL](https://github.com/JuanenRac/ARMOR-IOS-CONTROL) mantêm a sessão com o '
                          '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER); o relógio recebe um alerta curto do telemóvel e devolve o identificador de um '
