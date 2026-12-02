@@ -1,0 +1,163 @@
+{
+  "measured_in": "actions",
+  "repos": {
+    "ARMOR-ANDROID-CONTROL": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "kotlin_tests": 658
+      },
+      "kinds": {
+        "python": 8
+      }
+    },
+    "ARMOR-COMMON": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 666,
+        "unittest": 666
+      },
+      "kinds": {
+        "python": 666
+      }
+    },
+    "ARMOR-DEVOPS": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 529,
+        "unittest": 529
+      },
+      "kinds": {
+        "python": 529
+      }
+    },
+    "ARMOR-DOCS": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 572,
+        "unittest": 572
+      },
+      "kinds": {
+        "python": 572
+      }
+    },
+    "ARMOR-HARDWARE": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 129,
+        "unittest": 129
+      },
+      "kinds": {
+        "python": 129
+      }
+    },
+    "ARMOR-NETWORK": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 352,
+        "unittest": 352
+      },
+      "kinds": {
+        "python": 352
+      }
+    },
+    "ARMOR-NODE-RADAR": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 13,
+        "unittest": 13
+      },
+      "kinds": {
+        "python": 8
+      }
+    },
+    "ARMOR-SERVER-AI": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 243,
+        "unittest": 243
+      },
+      "kinds": {
+        "python": 243
+      }
+    },
+    "ARMOR-SIMULATOR": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 445,
+        "unittest": 445
+      },
+      "kinds": {
+        "python": 445
+      }
+    },
+    "ARMOR-UPDATER": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 516,
+        "unittest": 516
+      },
+      "kinds": {
+        "python": 585
+      }
+    },
+    "ARMOR-VISION": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 390,
+        "unittest": 390
+      },
+      "kinds": {
+        "python": 390
+      }
+    },
+    "ARMOR-VOICE-AI": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "tests": 273,
+        "unittest": 273
+      },
+      "kinds": {
+        "python": 273
+      }
+    },
+    "ARMOR-WATCH": {
+      "exact_kinds": [
+        "python"
+      ],
+      "fact_scan": {
+        "kotlin_tests": 52,
+        "tests": 72,
+        "tests_all": 124,
+        "unittest": 72
+      },
+      "kinds": {
+        "python": 72
+      }
+    }
+  },
+  "schema": 1
+}
