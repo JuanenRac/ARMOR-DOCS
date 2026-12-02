@@ -17,11 +17,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 666,
-        "unittest": 666
+        "tests": 703,
+        "unittest": 703
       },
       "kinds": {
-        "python": 666
+        "python": 703
       }
     },
     "ARMOR-DEVOPS": {
@@ -41,11 +41,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 572,
-        "unittest": 572
+        "tests": 573,
+        "unittest": 573
       },
       "kinds": {
-        "python": 572
+        "python": 573
       }
     },
     "ARMOR-HARDWARE": {
@@ -101,11 +101,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 445,
-        "unittest": 445
+        "tests": 455,
+        "unittest": 455
       },
       "kinds": {
-        "python": 445
+        "python": 455
       }
     },
     "ARMOR-UPDATER": {
