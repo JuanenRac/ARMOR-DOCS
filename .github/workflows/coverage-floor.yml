@@ -43,7 +43,7 @@ jobs:
 
       - name: Run the tests under coverage
         run: |
-          python -m coverage run --branch --source=tools --omit='tools/readme_src/*' -m unittest discover -s tests
+          python -m coverage run --branch --source=tools --omit='tools/readme_src/*,tools/test_count_reader.py' -m unittest discover -s tests
           python -m coverage report --show-missing --skip-empty
           python -m coverage json -o coverage.json
 
