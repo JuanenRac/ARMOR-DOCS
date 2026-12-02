@@ -1,5 +1,5 @@
 {
-  "about": "The floor of the test coverage of tools/ (not the sources of the READMEs), measured by the workflow coverage-floor.yml: a figure a little under what the tests reach. Raise it only with a measured figure.",
+  "about": "The floor of the test coverage of tools/ (not the sources of the READMEs, nor the copy of the test count reader, which is tested where it lives and runs the runners of the suites only in GitHub Actions), measured by the workflow coverage-floor.yml: a figure a little under what the tests reach. Raise it only with a measured figure.",
   "lines": 87.0,
   "branches": 82.5
 }

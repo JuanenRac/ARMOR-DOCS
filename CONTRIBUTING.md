@@ -5,4 +5,5 @@
 3. **Texts that people read** (panels, messages, help) exist in eight languages: English, Spanish, French, Italian, German, Chinese, Japanese and European Portuguese.
 4. **A change to a message between components** starts in ARMOR-COMMON, which defines every message once, and comes with accepted and rejected examples.
 5. **Firmware is built and checked** before it is published; do not describe as working on a board what has only been built.
-6. Commits are written in English, small and about one thing. No secrets in the repository.
+6. **The number of tests** in a README is a figure of `tools/doc_facts.py`, never typed: the weekly count workflow measures it with the runners and `python tools/doc_facts.py --import-measured test-counts.json` writes `data/test_counts.json`.
+7. Commits are written in English, small and about one thing. No secrets in the repository.

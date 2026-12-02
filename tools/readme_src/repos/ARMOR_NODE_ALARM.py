@@ -76,7 +76,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Alarm node and panel: the zones, the arming, the delays, the siren and the PIN of the house's alarm, with the firmware of the node and the rules tested on a computer (nothing has run on a board)",
-    "honest": "What exists is the **core of the alarm** (what a zone is, how a wired loop read by the ADC becomes a state, the panel's rules: arming, delays, the alarm, the siren, the PIN with lockout) and the **firmware of the node** built on it (settings, web panel, messages with the server, the Zigbee radio's bridge, a Zigbee coordinator on the network, relays, Bluetooth, signed updates), which builds for both boards; the core, the settings, the messages and the panel in a real browser against a stand-in node are tested on a computer with 496,974 checks in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} test programs. **Nothing has run on a board or on a real installation, no zone has been wired and no siren connected, the node's own Zigbee conversation with a coordinator (local or on the network) is written and tested against a stand-in coordinator but has never run against a real coordinator or a real sensor, and this is not a certified alarm system.**",
+    "honest": "What exists is the **core of the alarm** (what a zone is, how a wired loop read by the ADC becomes a state, the panel's rules: arming, delays, the alarm, the siren, the PIN with lockout) and the **firmware of the node** built on it (settings, web panel, messages with the server, the Zigbee radio's bridge, a Zigbee coordinator on the network, relays, Bluetooth, signed updates), which builds for both boards; the core, the settings, the messages and the panel in a real browser against a stand-in node are tested on a computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} test programs. **Nothing has run on a board or on a real installation, no zone has been wired and no siren connected, the node's own Zigbee conversation with a coordinator (local or on the network) is written and tested against a stand-in coordinator but has never run against a real coordinator or a real sensor, and this is not a certified alarm system.**",
     "glance": [
       [
         "Role",
@@ -109,7 +109,7 @@ TEXT = {
     ],
     "status": {
       "software": "The firmware builds in the ESP-IDF 5.5.5 container for both boards (Wi-Fi and Ethernet).",
-      "tests": "496,974 checks in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} host programs pass (`ctest`): the zones, the wired loops read by the ADC, the arming, delays, siren and PIN rules, the settings and the messages.",
+      "tests": "All checks of {{fact:ctest_cpp:ARMOR-NODE-ALARM}} host programs pass (`ctest`): the zones, the wired loops read by the ADC, the arming, delays, siren and PIN rules, the settings and the messages.",
       "protocols": "The node's own Zigbee conversation with a coordinator, local or on the network, is tested only against a stand-in coordinator; it has never met a real coordinator or sensor.",
       "ui": "The web panel is exercised in a real browser against a stand-in node, not on a board.",
       "hardware": "No board built, no zone wired and no siren or Zigbee coordinator connected: nothing has run on a real installation.",
@@ -196,6 +196,7 @@ This is not a certified alarm system ([docs/SAFETY.md](docs/SAFETY.md)): it is a
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | The return pin, the millivolts below which the wire is shorted and up to which the siren is there (above it the wire is cut), the time a reading must hold to report or lift a fault (100-60000 ms) and whether the line is also read while the siren sounds |
 | `siren_loop.block_arming` | off | Refuse to arm without `force` while the siren's wiring is in fault (as with an open zone); the fault is reported either way |
 | `server.persist_replay_floor` | off | Keep in flash (at most every 30 s) the highest timestamp of a signed command taken and the last sequence number of the zone feed, so that a restart does not forget them; off because it writes flash |
+| `server.refuse_pause_armed` | on | Refuse a `pause` or a `standby` ordered by the server while the panel is armed, counting down or ringing (`busy_guarding`); a restart is still taken. Settings stored with `false` are kept; to turn it off, clear *Refuse pause while armed* in the panel, save and restart. Not tried on a board |
 
 Re-sounds after a silence are limited to 3 (`kMaxResounds`). The siren relay starts open on every restart and does not fall open when the broker is lost.""",
       "quickstart": r"""**Requirements:** a C++17 compiler for the host tests; the ESP-IDF 5.5.5 container to build the image; an ESP32-S3 board (Ethernet or Wi-Fi) with the base board.
@@ -228,6 +229,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
       "troubleshooting": r"""| You see | Because | Do |
 |---|---|---|
 | You lost the password or the node no longer joins the network | A node with set-up and no address after 90 s opens its own Wi-Fi `ARMOR-SETUP-xxxxxx` (open `http://192.168.4.1/`) | To start again hold BOOT for 8 seconds in the first 30 seconds after power-up (erases settings and users), or use *Factory reset* in the panel |
+| A fixed address is needed, or a wrong one was typed | DHCP or a fixed address (mask, gateway, DNS) is chosen on the *Network* page or on the first screen, on every board; it applies after a restart, and a wrong address does not open the set-up access point | Join the node's own Wi-Fi network (keep it switched on, *Wi-Fi* page), open `http://192.168.4.1/` and correct it; as a last resort hold BOOT (see the row above) |
 | An update from GitHub is refused | The release has no checksum or signature, they do not match (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), has no image for this board (`e_no_asset_for_board`) or is for another project (`e_wrong_firmware`) | Nothing changed on the node; try again or let an administrator upload the file by hand |
 | The panel will not arm | A zone is in `trouble` (the converter does not start or 5 rounds gave no reading) | Fix the wiring, or force the arming (the zone is then excluded and noted) |
 | The PIN is refused even when it is right | The panel is locked after failed attempts (even the right PIN is refused) | Wait `lockout_s`; the lockout survives a restart |
@@ -249,7 +251,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
   },
   "es": {
     "tagline": "Nodo y central de alarma: las zonas, el armado, los retardos, la sirena y el PIN de la alarma de la casa, con el firmware del nodo y las reglas probadas en un ordenador (nada ha corrido en una placa)",
-    "honest": "Lo que existe es el **núcleo de la alarma** (qué es una zona, cómo un bucle cableado leído por el ADC se convierte en un estado, las reglas de la central: armado, retardos, la alarma, la sirena, el PIN con bloqueo) y el **firmware del nodo** construido sobre él (ajustes, panel web, mensajes con el servidor, el puente de la radio Zigbee, un coordinador Zigbee en la red, relés, Bluetooth, actualizaciones firmadas), que compila para las dos placas; el núcleo, los ajustes, los mensajes y el panel en un navegador real contra un nodo de pega se prueban en un ordenador con 496.974 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de test. **Nada ha corrido en una placa ni en una instalación real, no se ha cableado ninguna zona ni conectado ninguna sirena, la conversación Zigbee del propio nodo con un coordinador (local o en la red) está escrita y probada contra un coordinador de pega pero nunca ha corrido contra un coordinador ni un sensor reales, y esto no es un sistema de alarma certificado.**",
+    "honest": "Lo que existe es el **núcleo de la alarma** (qué es una zona, cómo un bucle cableado leído por el ADC se convierte en un estado, las reglas de la central: armado, retardos, la alarma, la sirena, el PIN con bloqueo) y el **firmware del nodo** construido sobre él (ajustes, panel web, mensajes con el servidor, el puente de la radio Zigbee, un coordinador Zigbee en la red, relés, Bluetooth, actualizaciones firmadas), que compila para las dos placas; el núcleo, los ajustes, los mensajes y el panel en un navegador real contra un nodo de pega se prueban en un ordenador en {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de test. **Nada ha corrido en una placa ni en una instalación real, no se ha cableado ninguna zona ni conectado ninguna sirena, la conversación Zigbee del propio nodo con un coordinador (local o en la red) está escrita y probada contra un coordinador de pega pero nunca ha corrido contra un coordinador ni un sensor reales, y esto no es un sistema de alarma certificado.**",
     "glance": [
       [
         "Función",
@@ -282,7 +284,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
     ],
     "status": {
       "software": "El firmware compila en el contenedor ESP-IDF 5.5.5 para las dos placas (Wi-Fi y Ethernet).",
-      "tests": "Pasan 496.974 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de host (`ctest`): las zonas, los lazos cableados leídos por el ADC, las reglas de armado, retardos, sirena y PIN, los ajustes y los mensajes.",
+      "tests": "Pasan todas las comprobaciones de {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de host (`ctest`): las zonas, los lazos cableados leídos por el ADC, las reglas de armado, retardos, sirena y PIN, los ajustes y los mensajes.",
       "protocols": "La conversación Zigbee del propio nodo con un coordinador, local o en la red, solo se ha probado contra un coordinador simulado; nunca se ha encontrado con un coordinador o un sensor reales.",
       "ui": "El panel web se ha ejercitado en un navegador real contra un nodo simulado, no en una placa.",
       "hardware": "Ninguna placa construida, ninguna zona cableada y ninguna sirena o coordinador Zigbee conectados: nada ha funcionado en una instalación real.",
@@ -369,6 +371,7 @@ No es un sistema de alarma certificado ([docs/SAFETY.md](docs/SAFETY.md)): es un
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | El pin de retorno, los milivoltios por debajo de los cuales el cable está en cortocircuito y hasta los cuales la sirena está (por encima el cable está cortado), el tiempo que una lectura debe mantenerse para avisar o quitar un fallo (100-60000 ms) y si la línea también se lee mientras suena la sirena |
 | `siren_loop.block_arming` | off | Rechazar armar sin `force` mientras el cableado de la sirena esté en fallo (como con una zona abierta); el fallo se avisa en cualquier caso |
 | `server.persist_replay_floor` | off | Guardar en flash (como mucho cada 30 s) la marca de tiempo más alta de una orden firmada aceptada y el último número de secuencia de la fuente de zonas, para que un reinicio no los olvide; apagado porque escribe en flash |
+| `server.refuse_pause_armed` | on | Rechazar una `pause` o un `standby` ordenados por el servidor con el panel armado, en cuenta atrás o sonando (`busy_guarding`); el reinicio se sigue aceptando. Los ajustes guardados con `false` se mantienen; para apagarlo, desmarcar *Rechazar la pausa estando armado* en el panel, guardar y reiniciar. Sin probar en placa |
 
 Los resonidos tras un silencio se limitan a 3 (`kMaxResounds`). El relé de la sirena arranca abierto en cada reinicio y no cae a abierto si se pierde el broker.""",
       "quickstart": r"""**Requisitos:** un compilador C++17 para las pruebas de host; el contenedor ESP-IDF 5.5.5 para compilar la imagen; una placa ESP32-S3 (Ethernet o Wi-Fi) con la placa base.
@@ -401,6 +404,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
       "troubleshooting": r"""| Ves | Porque | Haz |
 |---|---|---|
 | Perdiste la contraseña o el nodo ya no se une a la red | Un nodo con puesta en marcha y sin dirección tras 90 s abre su propio Wi-Fi `ARMOR-SETUP-xxxxxx` (abre `http://192.168.4.1/`) | Para empezar de cero mantén BOOT 8 segundos en los primeros 30 segundos tras encender (borra ajustes y usuarios), o usa *Restablecer de fábrica* en el panel |
+| Hace falta una dirección fija, o se puso una mala | DHCP o dirección fija (máscara, puerta de enlace, DNS) se elige en la página *Red* o en la primera pantalla, en todas las placas; se aplica al reiniciar, y una dirección mala no abre el punto de acceso de configuración | Conéctate a la red Wi-Fi propia del nodo (déjala activada, página *Wi-Fi*), abre `http://192.168.4.1/` y corrígela; como último recurso, mantén BOOT (ver la fila de arriba) |
 | Se rechaza una actualización desde GitHub | La versión no trae suma de comprobación ni firma, no coinciden (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), no trae imagen para esta placa (`e_no_asset_for_board`) o es de otro proyecto (`e_wrong_firmware`) | El nodo no cambió; reintenta o deja que un administrador suba el fichero a mano |
 | La central no arma | Una zona está en `trouble` (el convertidor no arranca o 5 rondas sin lectura) | Arregla el cableado, o fuerza el armado (la zona queda entonces excluida y anotada) |
 | Se rechaza el PIN aunque sea correcto | La central está bloqueada tras intentos fallidos (se rechaza incluso el PIN correcto) | Espera `lockout_s`; el bloqueo sobrevive a un reinicio |
@@ -422,7 +426,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
   },
   "de": {
     "tagline": "Alarmknoten und Alarmzentrale: die Zonen, das Scharfschalten, die Verzögerungen, die Sirene und die PIN der Hausalarmanlage, mit der Firmware des Knotens und den auf einem Rechner getesteten Regeln (nichts lief auf einer Platine)",
-    "honest": "Es existiert der **Alarmkern** (was eine Zone ist, wie eine vom ADC gelesene verdrahtete Schleife zum Zustand wird, die Regeln der Zentrale: Scharfschalten, Verzögerungen, der Alarm, die Sirene, die PIN mit Sperre) und die darauf gebaute **Firmware des Knotens** (Einstellungen, Web-Panel, Nachrichten mit dem Server, die Brücke des Zigbee-Funkmoduls, ein Zigbee-Koordinator im Netzwerk, Relais, Bluetooth, signierte Updates), die für beide Platinen baut; der Kern, die Einstellungen, die Nachrichten und das Panel in einem echten Browser gegen einen Ersatzknoten werden auf einem Computer mit 496.974 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Testprogrammen getestet. **Nichts lief auf einer Platine oder einer echten Anlage, keine Zone wurde verdrahtet und keine Sirene angeschlossen, die Zigbee-Kommunikation des Knotens mit einem Koordinator (lokal oder im Netzwerk) ist geschrieben und gegen einen Ersatzkoordinator getestet, lief aber nie gegen einen echten Koordinator oder Sensor, und dies ist keine zertifizierte Alarmanlage.**",
+    "honest": "Es existiert der **Alarmkern** (was eine Zone ist, wie eine vom ADC gelesene verdrahtete Schleife zum Zustand wird, die Regeln der Zentrale: Scharfschalten, Verzögerungen, der Alarm, die Sirene, die PIN mit Sperre) und die darauf gebaute **Firmware des Knotens** (Einstellungen, Web-Panel, Nachrichten mit dem Server, die Brücke des Zigbee-Funkmoduls, ein Zigbee-Koordinator im Netzwerk, Relais, Bluetooth, signierte Updates), die für beide Platinen baut; der Kern, die Einstellungen, die Nachrichten und das Panel in einem echten Browser gegen einen Ersatzknoten werden auf einem Computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Testprogrammen getestet. **Nichts lief auf einer Platine oder einer echten Anlage, keine Zone wurde verdrahtet und keine Sirene angeschlossen, die Zigbee-Kommunikation des Knotens mit einem Koordinator (lokal oder im Netzwerk) ist geschrieben und gegen einen Ersatzkoordinator getestet, lief aber nie gegen einen echten Koordinator oder Sensor, und dies ist keine zertifizierte Alarmanlage.**",
     "glance": [
       [
         "Rolle",
@@ -455,7 +459,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
     ],
     "status": {
       "software": "Die Firmware wird im ESP-IDF-5.5.5-Container für beide Platinen (WLAN und Ethernet) gebaut.",
-      "tests": "496.974 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Host-Programmen bestehen (`ctest`): die Zonen, die vom ADC gelesenen verdrahteten Schleifen, die Regeln für Scharfschalten, Verzögerungen, Sirene und PIN, die Einstellungen und die Nachrichten.",
+      "tests": "Alle Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Host-Programmen bestehen (`ctest`): die Zonen, die vom ADC gelesenen verdrahteten Schleifen, die Regeln für Scharfschalten, Verzögerungen, Sirene und PIN, die Einstellungen und die Nachrichten.",
       "protocols": "Die Zigbee-Kommunikation des Knotens selbst mit einem Koordinator, lokal oder im Netz, ist nur gegen einen nachgebildeten Koordinator getestet; sie ist nie auf einen echten Koordinator oder Sensor getroffen.",
       "ui": "Das Web-Panel wurde in einem echten Browser gegen einen nachgebildeten Knoten erprobt, nicht auf einer Platine.",
       "hardware": "Keine Platine gebaut, keine Zone verdrahtet und weder Sirene noch Zigbee-Koordinator angeschlossen: Bisher lief nichts an einer echten Anlage.",
@@ -542,6 +546,7 @@ Dies ist kein zertifiziertes Alarmsystem ([docs/SAFETY.md](docs/SAFETY.md)): Es 
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | Der Rückleseanschluss, die Millivolt, unter denen die Leitung kurzgeschlossen ist und bis zu denen die Sirene da ist (darüber ist die Leitung unterbrochen), die Zeit, die ein Messwert halten muss, um eine Störung zu melden oder aufzuheben (100-60000 ms), und ob die Leitung auch gelesen wird, während die Sirene ertönt |
 | `siren_loop.block_arming` | off | Scharfschalten ohne `force` verweigern, solange die Verkabelung der Sirene gestört ist (wie bei einer offenen Zone); die Störung wird in jedem Fall gemeldet |
 | `server.persist_replay_floor` | off | Den höchsten Zeitstempel eines angenommenen signierten Befehls und die letzte Sequenznummer des Zonenfeeds (höchstens alle 30 s) im Flash behalten, damit ein Neustart sie nicht vergisst; aus, weil es den Flash beschreibt |
+| `server.refuse_pause_armed` | on | Eine vom Server angeordnete `pause` oder `standby` ablehnen, solange die Anlage scharf ist, herunterzählt oder läutet (`busy_guarding`); ein Neustart wird weiterhin angenommen. Mit `false` gespeicherte Einstellungen bleiben; zum Abschalten *Pause im scharfen Zustand ablehnen* im Panel abwählen, speichern und neu starten. Nicht auf einer Platine erprobt |
 
 Erneutes Auslösen nach einem Stummschalten ist auf 3 begrenzt (`kMaxResounds`). Das Sirenenrelais startet bei jedem Neustart offen und fällt nicht auf offen, wenn der Broker verloren geht.""",
       "quickstart": r"""**Voraussetzungen:** ein C++17-Compiler für die Host-Tests; der ESP-IDF-5.5.5-Container zum Bauen des Images; eine ESP32-S3-Platine (Ethernet oder WLAN) mit der Basisplatine.
@@ -574,6 +579,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
       "troubleshooting": r"""| Sie sehen | Weil | Tun Sie |
 |---|---|---|
 | Du hast das Passwort verloren oder der Knoten tritt dem Netz nicht mehr bei | Ein Knoten in der Einrichtung ohne Adresse nach 90 s öffnet ein eigenes WLAN `ARMOR-SETUP-xxxxxx` (öffne `http://192.168.4.1/`) | Zum Neustart BOOT 8 Sekunden in den ersten 30 Sekunden nach dem Einschalten halten (löscht Einstellungen und Benutzer) oder im Panel *Werksreset* nutzen |
+| Eine feste Adresse wird gebraucht, oder eine falsche wurde eingetragen | DHCP oder feste Adresse (Maske, Gateway, DNS) wählt man auf der Seite *Netzwerk* oder auf dem ersten Bildschirm, auf jeder Platine; es gilt nach einem Neustart, und eine falsche Adresse öffnet den Einrichtungs-Zugangspunkt nicht | Mit dem eigenen WLAN des Knotens verbinden (eingeschaltet lassen, Seite *WLAN*), `http://192.168.4.1/` öffnen und korrigieren; als letzten Ausweg BOOT halten (siehe Zeile darüber) |
 | Ein Update von GitHub wird abgelehnt | Die Version enthält keine Prüfsumme oder Signatur, sie passen nicht (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), hat kein Image für diese Platine (`e_no_asset_for_board`) oder gehört zu einem anderen Projekt (`e_wrong_firmware`) | Der Knoten blieb unverändert; erneut versuchen oder einen Administrator die Datei von Hand hochladen lassen |
 | Das Panel schaltet nicht scharf | Eine Zone steht auf `trouble` (der Wandler startet nicht oder 5 Runden ohne Messwert) | Behebe die Verdrahtung oder erzwinge das Scharfschalten (die Zone wird dann ausgeschlossen und vermerkt) |
 | Die PIN wird abgelehnt, auch wenn sie stimmt | Das Panel ist nach Fehlversuchen gesperrt (auch die richtige PIN wird abgelehnt) | Warte `lockout_s`; die Sperre überlebt einen Neustart |
@@ -595,7 +601,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
   },
   "fr": {
     "tagline": "Nœud et centrale d'alarme : les zones, l'armement, les temporisations, la sirène et le code PIN de l'alarme de la maison, avec le firmware du nœud et les règles testées sur un ordinateur (rien n'a tourné sur une carte)",
-    "honest": "Ce qui existe, c'est le **cœur de l'alarme** (ce qu'est une zone, comment une boucle câblée lue par l'ADC devient un état, les règles de la centrale : armement, temporisations, l'alarme, la sirène, le PIN avec verrouillage) et le **firmware du nœud** construit dessus (réglages, panneau web, messages avec le serveur, le pont de la radio Zigbee, un coordinateur Zigbee sur le réseau, relais, Bluetooth, mises à jour signées), qui se compile pour les deux cartes ; le cœur, les réglages, les messages et le panneau dans un vrai navigateur contre un nœud factice sont testés sur un ordinateur avec 496 974 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes de test. **Rien n'a tourné sur une carte ni sur une installation réelle, aucune zone n'a été câblée ni aucune sirène connectée, la conversation Zigbee du nœud avec un coordinateur (local ou sur le réseau) est écrite et testée contre un coordinateur factice mais n'a jamais tourné contre un vrai coordinateur ni un vrai capteur, et ce n'est pas un système d'alarme certifié.**",
+    "honest": "Ce qui existe, c'est le **cœur de l'alarme** (ce qu'est une zone, comment une boucle câblée lue par l'ADC devient un état, les règles de la centrale : armement, temporisations, l'alarme, la sirène, le PIN avec verrouillage) et le **firmware du nœud** construit dessus (réglages, panneau web, messages avec le serveur, le pont de la radio Zigbee, un coordinateur Zigbee sur le réseau, relais, Bluetooth, mises à jour signées), qui se compile pour les deux cartes ; le cœur, les réglages, les messages et le panneau dans un vrai navigateur contre un nœud factice sont testés sur un ordinateur dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes de test. **Rien n'a tourné sur une carte ni sur une installation réelle, aucune zone n'a été câblée ni aucune sirène connectée, la conversation Zigbee du nœud avec un coordinateur (local ou sur le réseau) est écrite et testée contre un coordinateur factice mais n'a jamais tourné contre un vrai coordinateur ni un vrai capteur, et ce n'est pas un système d'alarme certifié.**",
     "glance": [
       [
         "Rôle",
@@ -628,7 +634,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
     ],
     "status": {
       "software": "Le firmware compile dans le conteneur ESP-IDF 5.5.5 pour les deux cartes (Wi-Fi et Ethernet).",
-      "tests": "496 974 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes d'hôte réussissent (`ctest`) : les zones, les boucles câblées lues par le CAN, les règles d'armement, de temporisation, de sirène et de PIN, les réglages et les messages.",
+      "tests": "Toutes les vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes d'hôte réussissent (`ctest`) : les zones, les boucles câblées lues par le CAN, les règles d'armement, de temporisation, de sirène et de PIN, les réglages et les messages.",
       "protocols": "La conversation Zigbee du nœud lui-même avec un coordinateur, local ou sur le réseau, n'est testée que contre un coordinateur simulé ; elle n'a jamais rencontré un vrai coordinateur ni un vrai capteur.",
       "ui": "Le panneau web a été essayé dans un vrai navigateur contre un nœud simulé, pas sur une carte.",
       "hardware": "Aucune carte construite, aucune zone câblée et ni sirène ni coordinateur Zigbee connectés : rien n'a tourné sur une installation réelle.",
@@ -715,6 +721,7 @@ Ce n'est pas un système d'alarme certifié ([docs/SAFETY.md](docs/SAFETY.md)) :
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | La broche de retour, les millivolts sous lesquels le fil est en court-circuit et jusqu'auxquels la sirène est là (au-dessus le fil est coupé), le temps qu'une lecture doit tenir pour signaler ou lever un défaut (100-60000 ms) et si la ligne est aussi lue pendant que la sirène sonne |
 | `siren_loop.block_arming` | off | Refuser d'armer sans `force` tant que le câblage de la sirène est en défaut (comme avec une zone ouverte) ; le défaut est signalé dans tous les cas |
 | `server.persist_replay_floor` | off | Garder en flash (au plus toutes les 30 s) l'horodatage le plus haut d'un ordre signé accepté et le dernier numéro de séquence du flux de zones, pour qu'un redémarrage ne les oublie pas ; désactivé car cela écrit en flash |
+| `server.refuse_pause_armed` | on | Refuser une `pause` ou un `standby` ordonné par le serveur tant que la centrale est armée, en compte à rebours ou sonne (`busy_guarding`) ; le redémarrage reste accepté. Les réglages enregistrés avec `false` sont conservés ; pour le désactiver, décocher *Refuser la pause quand c'est armé* dans le panneau, enregistrer et redémarrer. Non essayé sur une carte |
 
 Les nouvelles sonneries après un silence sont limitées à 3 (`kMaxResounds`). Le relais de la sirène démarre ouvert à chaque redémarrage et ne retombe pas ouvert si le broker est perdu.""",
       "quickstart": r"""**Prérequis:** un compilateur C++17 pour les tests sur hôte ; le conteneur ESP-IDF 5.5.5 pour construire l'image ; une carte ESP32-S3 (Ethernet ou Wi-Fi) avec la carte de base.
@@ -747,6 +754,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
       "troubleshooting": r"""| Vous voyez | Parce que | Faites |
 |---|---|---|
 | Vous avez perdu le mot de passe ou le nœud ne rejoint plus le réseau | Un nœud en configuration sans adresse après 90 s ouvre son propre Wi-Fi `ARMOR-SETUP-xxxxxx` (ouvrez `http://192.168.4.1/`) | Pour recommencer, maintenez BOOT 8 secondes dans les 30 premières secondes après la mise sous tension (efface réglages et utilisateurs), ou utilisez *Réinitialisation d'usine* dans le panneau |
+| Il faut une adresse fixe, ou une mauvaise a été saisie | DHCP ou adresse fixe (masque, passerelle, DNS) se choisit dans la page *Réseau* ou sur le premier écran, sur toutes les cartes ; cela s'applique au redémarrage, et une mauvaise adresse n'ouvre pas le point d'accès de configuration | Rejoignez le réseau Wi-Fi propre du nœud (gardez-le activé, page *Wi-Fi*), ouvrez `http://192.168.4.1/` et corrigez-la ; en dernier recours, maintenez BOOT (voir la ligne ci-dessus) |
 | Une mise à jour depuis GitHub est refusée | La version n'a ni somme de contrôle ni signature, elles ne concordent pas (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), n'a pas d'image pour cette carte (`e_no_asset_for_board`) ou est d'un autre projet (`e_wrong_firmware`) | Le nœud n'a pas changé ; réessayez ou laissez un administrateur envoyer le fichier à la main |
 | La centrale n'arme pas | Une zone est en `trouble` (le convertisseur ne démarre pas ou 5 tours sans lecture) | Réparez le câblage, ou forcez l'armement (la zone est alors exclue et notée) |
 | Le PIN est refusé même quand il est bon | La centrale est bloquée après des échecs (même le bon PIN est refusé) | Attendez `lockout_s` ; le blocage survit à un redémarrage |
@@ -768,7 +776,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
   },
   "it": {
     "tagline": "Nodo e centrale d'allarme: le zone, l'inserimento, i ritardi, la sirena e il PIN dell'allarme di casa, con il firmware del nodo e le regole provate su un computer (nulla ha girato su una scheda)",
-    "honest": "Ciò che esiste è il **nucleo dell'allarme** (cos'è una zona, come un anello cablato letto dall'ADC diventa uno stato, le regole della centrale: inserimento, ritardi, l'allarme, la sirena, il PIN con blocco) e il **firmware del nodo** costruito su di esso (impostazioni, pannello web, messaggi con il server, il ponte della radio Zigbee, un coordinatore Zigbee in rete, relè, Bluetooth, aggiornamenti firmati), che si compila per entrambe le schede; il nucleo, le impostazioni, i messaggi e il pannello in un vero browser contro un nodo sostitutivo sono provati su un computer con 496.974 controlli in 18 programmi di test. **Nulla ha girato su una scheda né su un impianto reale, nessuna zona è stata cablata né sirena collegata, la conversazione Zigbee del nodo con un coordinatore (locale o in rete) è scritta e provata contro un coordinatore sostitutivo ma non ha mai girato contro un coordinatore o un sensore reali, e questo non è un sistema d'allarme certificato.**",
+    "honest": "Ciò che esiste è il **nucleo dell'allarme** (cos'è una zona, come un anello cablato letto dall'ADC diventa uno stato, le regole della centrale: inserimento, ritardi, l'allarme, la sirena, il PIN con blocco) e il **firmware del nodo** costruito su di esso (impostazioni, pannello web, messaggi con il server, il ponte della radio Zigbee, un coordinatore Zigbee in rete, relè, Bluetooth, aggiornamenti firmati), che si compila per entrambe le schede; il nucleo, le impostazioni, i messaggi e il pannello in un vero browser contro un nodo sostitutivo sono provati su un computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi di test. **Nulla ha girato su una scheda né su un impianto reale, nessuna zona è stata cablata né sirena collegata, la conversazione Zigbee del nodo con un coordinatore (locale o in rete) è scritta e provata contro un coordinatore sostitutivo ma non ha mai girato contro un coordinatore o un sensore reali, e questo non è un sistema d'allarme certificato.**",
     "glance": [
       [
         "Ruolo",
@@ -801,7 +809,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
     ],
     "status": {
       "software": "Il firmware compila nel contenitore ESP-IDF 5.5.5 per entrambe le schede (Wi-Fi ed Ethernet).",
-      "tests": "Superano 496.974 controlli in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi host (`ctest`): le zone, i circuiti cablati letti dall'ADC, le regole di inserimento, ritardi, sirena e PIN, le impostazioni e i messaggi.",
+      "tests": "Superano tutti i controlli in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi host (`ctest`): le zone, i circuiti cablati letti dall'ADC, le regole di inserimento, ritardi, sirena e PIN, le impostazioni e i messaggi.",
       "protocols": "La conversazione Zigbee del nodo stesso con un coordinatore, locale o in rete, è provata solo contro un coordinatore simulato; non ha mai incontrato un coordinatore o un sensore reali.",
       "ui": "Il pannello web è stato provato in un browser reale contro un nodo simulato, non su una scheda.",
       "hardware": "Nessuna scheda costruita, nessuna zona cablata e nessuna sirena o coordinatore Zigbee collegati: nulla ha funzionato su un impianto reale.",
@@ -888,6 +896,7 @@ Non è un sistema di allarme certificato ([docs/SAFETY.md](docs/SAFETY.md)): è 
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | Il pin di ritorno, i millivolt sotto i quali il filo è in cortocircuito e fino ai quali la sirena c'è (sopra il filo è tagliato), il tempo che una lettura deve durare per segnalare o togliere un guasto (100-60000 ms) e se la linea si legge anche mentre la sirena suona |
 | `siren_loop.block_arming` | off | Rifiutare l'armamento senza `force` finché il cablaggio della sirena è in guasto (come con una zona aperta); il guasto è segnalato comunque |
 | `server.persist_replay_floor` | off | Conservare in flash (al massimo ogni 30 s) il timestamp più alto di un comando firmato accettato e l'ultimo numero di sequenza del flusso delle zone, così che un riavvio non li dimentichi; spento perché scrive in flash |
+| `server.refuse_pause_armed` | on | Rifiutare una `pause` o uno `standby` ordinati dal server mentre la centrale è inserita, in conto alla rovescia o suona (`busy_guarding`); il riavvio è ancora accettato. Le impostazioni salvate con `false` restano; per spegnerlo, togliere la spunta a *Rifiutare la pausa se inserito* nel pannello, salvare e riavviare. Non provato su una scheda |
 
 I nuovi suoni dopo un silenzio sono limitati a 3 (`kMaxResounds`). Il relè della sirena parte aperto a ogni riavvio e non cade aperto se si perde il broker.""",
       "quickstart": r"""**Requisiti:** un compilatore C++17 per i test su host; il container ESP-IDF 5.5.5 per costruire l'immagine; una scheda ESP32-S3 (Ethernet o Wi-Fi) con la scheda base.
@@ -920,6 +929,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
       "troubleshooting": r"""| Vedi | Perché | Fai |
 |---|---|---|
 | Hai perso la password o il nodo non entra più in rete | Un nodo in configurazione senza indirizzo dopo 90 s apre un proprio Wi-Fi `ARMOR-SETUP-xxxxxx` (apri `http://192.168.4.1/`) | Per ricominciare tieni premuto BOOT per 8 secondi nei primi 30 secondi dopo l'accensione (cancella impostazioni e utenti), o usa *Ripristino di fabbrica* nel pannello |
+| Serve un indirizzo fisso, o ne è stato inserito uno sbagliato | DHCP o indirizzo fisso (maschera, gateway, DNS) si sceglie nella pagina *Rete* o nella prima schermata, su tutte le schede; si applica al riavvio, e un indirizzo sbagliato non apre il punto di accesso di configurazione | Collegati alla rete Wi-Fi propria del nodo (tienila accesa, pagina *Wi-Fi*), apri `http://192.168.4.1/` e correggilo; come ultima risorsa tieni premuto BOOT (vedi la riga sopra) |
 | Un aggiornamento da GitHub è rifiutato | La versione non ha checksum o firma, non corrispondono (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), non ha un'immagine per questa scheda (`e_no_asset_for_board`) o è di un altro progetto (`e_wrong_firmware`) | Il nodo non è cambiato; riprova o lascia che un amministratore carichi il file a mano |
 | La centrale non inserisce | Una zona è in `trouble` (il convertitore non parte o 5 giri senza lettura) | Correggi il cablaggio, o forza l'inserimento (la zona viene allora esclusa e annotata) |
 | Il PIN è rifiutato anche se è giusto | La centrale è bloccata dopo tentativi falliti (anche il PIN giusto è rifiutato) | Attendi `lockout_s`; il blocco sopravvive a un riavvio |
@@ -941,7 +951,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
   },
   "ja": {
     "tagline": "警報ノードと警報盤：住宅の警報の警戒区域、警戒セット、遅延、サイレン、PIN を、ノードのファームウェアとコンピューターでテストしたルールを含みます（基板では動作していません）",
-    "honest": "存在するのは**警報のコア**（警戒区域とは何か、ADC が読む配線ループがどう状態になるか、警報盤のルール：警戒、遅延、警報、サイレン、ロックアウト付き PIN）と、その上に作られた**ノードのファームウェア**（設定、Web パネル、サーバーとのメッセージ、Zigbee 無線のブリッジ、ネットワーク上の Zigbee コーディネーター、リレー、Bluetooth、署名付きアップデート）で、両方の基板向けにビルドできます。コア、設定、メッセージ、実際のブラウザーでの代替ノードに対するパネルは、{{fact:ctest_cpp:ARMOR-NODE-ALARM}} つのテストプログラムで 496,974 項目としてコンピューター上でテストされています。**基板上でも実際の設備でも何も動いたことはなく、警戒区域の配線もサイレンの接続もなく、ノード自身の Zigbee コーディネーター（ローカルまたはネットワーク上）との通信は書かれて代替コーディネーターに対してテストされていますが、実際のコーディネーターやセンサーに対して動いたことはなく、これは認証済みの警報システムではありません。**",
+    "honest": "存在するのは**警報のコア**（警戒区域とは何か、ADC が読む配線ループがどう状態になるか、警報盤のルール：警戒、遅延、警報、サイレン、ロックアウト付き PIN）と、その上に作られた**ノードのファームウェア**（設定、Web パネル、サーバーとのメッセージ、Zigbee 無線のブリッジ、ネットワーク上の Zigbee コーディネーター、リレー、Bluetooth、署名付きアップデート）で、両方の基板向けにビルドできます。コア、設定、メッセージ、実際のブラウザーでの代替ノードに対するパネルは、{{fact:ctest_cpp:ARMOR-NODE-ALARM}} つのテストプログラムで コンピューター上でテストされています。**基板上でも実際の設備でも何も動いたことはなく、警戒区域の配線もサイレンの接続もなく、ノード自身の Zigbee コーディネーター（ローカルまたはネットワーク上）との通信は書かれて代替コーディネーターに対してテストされていますが、実際のコーディネーターやセンサーに対して動いたことはなく、これは認証済みの警報システムではありません。**",
     "glance": [
       [
         "役割",
@@ -974,7 +984,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
     ],
     "status": {
       "software": "ファームウェアは ESP-IDF 5.5.5 コンテナで両方のボード（Wi-Fi とイーサネット）向けにビルドできます。",
-      "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} のホストプログラムで 496,974 件のチェックが通ります（`ctest`）：ゾーン、ADC で読む有線ループ、警戒・遅延・サイレン・PIN の規則、設定、メッセージ。",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} のホストプログラムで すべてのチェックが通ります（`ctest`）：ゾーン、ADC で読む有線ループ、警戒・遅延・サイレン・PIN の規則、設定、メッセージ。",
       "protocols": "ノード自身のコーディネーター（ローカルまたはネットワーク上）との Zigbee のやり取りは、模擬のコーディネーターに対してのみテストしています。本物のコーディネーターやセンサーとはまだ接続していません。",
       "ui": "Web パネルは実ブラウザーで模擬ノードに対して試しており、ボード上では試していません。",
       "hardware": "ボードは未製作で、ゾーンの配線もサイレンや Zigbee コーディネーターの接続もありません。実際の設備ではまだ何も動かしていません。",
@@ -1061,6 +1071,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | 戻りピン、配線が短絡と判定するミリボルト未満の値とサイレンありと判定する上限（それを超えると断線）、故障を報告・解除するために読み取りが続くべき時間（100〜60000 ms）、サイレンが鳴っている間も読むかどうか |
 | `siren_loop.block_arming` | off | サイレンの配線が故障している間は `force` なしの警戒開始を拒否します（開いたゾーンと同じ）。故障はどちらの場合も報告されます |
 | `server.persist_replay_floor` | off | 受理した署名付きコマンドの最大タイムスタンプとゾーンフィードの最後のシーケンス番号をフラッシュに保存します（最長 30 秒ごと）。再起動後も忘れませんが、フラッシュに書き込むため既定は無効です |
+| `server.refuse_pause_armed` | on | パネルが警戒中、カウントダウン中または鳴動中は、サーバーからの `pause` と `standby` を拒否します（`busy_guarding`）。再起動は引き続き受け付けます。`false` で保存された設定は維持されます。無効にするには、パネルで「警戒中の一時停止を拒否する」のチェックを外し、保存して再起動します。基板では未検証です |
 
 サイレン停止後の再鳴動は 3 回までです（`kMaxResounds`）。サイレンのリレーは再起動のたびに開いた状態で始まり、ブローカーを失っても開きません。""",
       "quickstart": r"""**必要なもの:** ホストテスト用の C++17 コンパイラ、イメージのビルド用の ESP-IDF 5.5.5 コンテナ、ベース基板付きの ESP32-S3 基板（Ethernet または Wi-Fi）。
@@ -1093,6 +1104,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
 |---|---|---|
 | パスワードを忘れた、またはノードがネットワークに参加しない | セットアップ中でアドレスがないノードは 90 秒後に独自の Wi-Fi `ARMOR-SETUP-xxxxxx` を開きます（`http://192.168.4.1/` を開く） | 最初からやり直すには、電源投入後 30 秒以内に BOOT を 8 秒押し続ける（設定とユーザーを消去）か、パネルの*工場出荷状態に戻す*を使います |
+| 固定アドレスが必要、または誤ったアドレスを入力した | DHCP か固定アドレス（マスク、ゲートウェイ、DNS）は、どの基板でも*ネットワーク*ページか最初の画面で選びます。再起動後に反映され、アドレスが誤っていてもセットアップ用アクセスポイントは開きません | ノード独自の Wi-Fi ネットワークに接続し（*Wi-Fi* ページで有効のままにしておく）、`http://192.168.4.1/` を開いて修正します。最後の手段は BOOT の長押しです（上の行を参照） |
 | GitHub からの更新が拒否される | リリースにチェックサムや署名がない、一致しない（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`）、この基板用のイメージがない（`e_no_asset_for_board`）、または別プロジェクトのもの（`e_wrong_firmware`） | ノードは変更されていません。再試行するか、管理者が手動でファイルをアップロード |
 | パネルがアームできない | ゾーンが `trouble`（コンバーターが起動しない、または 5 周期読み取りなし） | 配線を直すか、強制アームする（その場合ゾーンは除外され記録される） |
 | 正しい PIN でも拒否される | 失敗が続いてパネルがロック中（正しい PIN も拒否） | `lockout_s` だけ待つ（ロックは再起動後も続く） |
@@ -1114,7 +1126,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
   },
   "zh": {
     "tagline": "报警节点与报警主机：住宅报警的防区、布防、延时、警笛和 PIN，含节点固件和在电脑上测试过的规则（没有在电路板上运行过）",
-    "honest": "目前存在的是**报警核心**（什么是防区、ADC 读取的有线回路如何变成状态、主机的规则：布防、延时、报警、警笛、带锁定的 PIN）以及建立在其上的**节点固件**（设置、网页面板、与服务器的消息、Zigbee 无线电的桥接、网络上的 Zigbee 协调器、继电器、蓝牙、签名更新），可为两种板子构建；核心、设置、消息以及在真实浏览器中对照替身节点的面板，在计算机上用 {{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个测试程序中的 496,974 项检查进行测试。**没有任何东西在板上或真实安装中运行过，没有接过任何防区，也没有连接过警笛；节点自己与协调器（本地或网络上）的 Zigbee 对话已编写并对照替身协调器测试，但从未对照真实的协调器或传感器运行，而且这不是经过认证的报警系统。**",
+    "honest": "目前存在的是**报警核心**（什么是防区、ADC 读取的有线回路如何变成状态、主机的规则：布防、延时、报警、警笛、带锁定的 PIN）以及建立在其上的**节点固件**（设置、网页面板、与服务器的消息、Zigbee 无线电的桥接、网络上的 Zigbee 协调器、继电器、蓝牙、签名更新），可为两种板子构建；核心、设置、消息以及在真实浏览器中对照替身节点的面板，在计算机上用 {{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个测试程序进行测试。**没有任何东西在板上或真实安装中运行过，没有接过任何防区，也没有连接过警笛；节点自己与协调器（本地或网络上）的 Zigbee 对话已编写并对照替身协调器测试，但从未对照真实的协调器或传感器运行，而且这不是经过认证的报警系统。**",
     "glance": [
       [
         "角色",
@@ -1147,7 +1159,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
     ],
     "status": {
       "software": "固件可在 ESP-IDF 5.5.5 容器中为两块板（Wi-Fi 和以太网）构建。",
-      "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个主机程序中的 496,974 项检查通过（`ctest`）：防区、由 ADC 读取的有线回路、布防、延时、警笛和 PIN 规则、设置和消息。",
+      "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个主机程序中的所有检查通过（`ctest`）：防区、由 ADC 读取的有线回路、布防、延时、警笛和 PIN 规则、设置和消息。",
       "protocols": "节点自身与协调器（本地或网络上）的 Zigbee 通信只对照模拟协调器测试过；从未遇到过真实的协调器或传感器。",
       "ui": "网页面板已在真实浏览器中对模拟节点测试过，尚未在板子上测试。",
       "hardware": "尚未制作板子，没有接线的防区，也没有连接警笛或 Zigbee 协调器：还没有在真实的安装中运行过。",
@@ -1234,6 +1246,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | 回读引脚；低于多少毫伏为线路短路、不超过多少毫伏为警报器在位（高于则断线）；读数需持续多久才报告或解除故障（100–60000 毫秒）；警报器鸣响时是否也读取 |
 | `siren_loop.block_arming` | off | 在警报器接线故障期间，没有 `force` 就拒绝布防（如同有打开的防区）；无论如何都会报告故障 |
 | `server.persist_replay_floor` | off | 把已接受的签名命令的最大时间戳和区域信息流的最后序列号保存到闪存（最多每 30 秒一次），重启后不会忘记；因为会写闪存，默认关闭 |
+| `server.refuse_pause_armed` | on | 面板已布防、倒计时中或正在鸣响时，拒绝服务器下达的 `pause` 和 `standby`（`busy_guarding`）；仍接受重启。以 `false` 保存的设置保持不变；要关闭，请在面板中取消勾选“布防时拒绝暂停”，保存并重启。未在电路板上试验 |
 
 静音后的再次鸣响限制为 3 次（`kMaxResounds`）。警笛继电器每次重启时处于断开状态，代理丢失时也不会自动断开。""",
       "quickstart": r"""**要求:** 用于主机测试的 C++17 编译器；用于构建镜像的 ESP-IDF 5.5.5 容器；带底板的 ESP32-S3 电路板（以太网或 Wi-Fi）。
@@ -1266,6 +1279,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
 |---|---|---|
 | 忘记了密码，或节点不再加入网络 | 处于设置状态且 90 秒后仍无地址的节点会开启自己的 Wi-Fi `ARMOR-SETUP-xxxxxx`（打开 `http://192.168.4.1/`） | 要重新开始，请在上电后 30 秒内按住 BOOT 8 秒（会清除设置和用户），或使用面板中的*恢复出厂设置* |
+| 需要固定地址，或填错了地址 | 所有开发板都可在*网络*页面或首次设置画面选择 DHCP 或固定地址（掩码、网关、DNS）；重启后生效，地址填错不会开启设置接入点 | 连接节点自带的 Wi-Fi 网络（在 *Wi-Fi* 页面保持开启），打开 `http://192.168.4.1/` 修正；最后的办法是按住 BOOT（见上一行） |
 | 来自 GitHub 的更新被拒绝 | 发布版缺少校验和或签名，或二者不匹配（`e_no_checksum`、`e_no_signature`、`e_checksum_mismatch`、`e_bad_signature`），没有适用于此电路板的镜像（`e_no_asset_for_board`），或属于另一个项目（`e_wrong_firmware`） | 节点未发生任何变化；请重试，或由管理员手动上传文件 |
 | 面板无法布防 | 某个区域处于 `trouble`（转换器无法启动或连续 5 轮无读数） | 修复接线，或强制布防（该区域随后被排除并记录） |
 | 即使 PIN 正确也被拒绝 | 多次失败后面板被锁定（即使正确 PIN 也会被拒绝） | 等待 `lockout_s`；锁定在重启后仍然有效 |
@@ -1287,7 +1301,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
   },
   "pt": {
     "tagline": "Nó e central de alarme: as zonas, a armação, os atrasos, a sirene e o PIN do alarme da casa, com o firmware do nó e as regras testadas num computador (nada correu numa placa)",
-    "honest": "O que existe é o **núcleo do alarme** (o que é uma zona, como um laço com fios lido pelo ADC se torna um estado, as regras da central: armar, atrasos, o alarme, a sirene, o PIN com bloqueio) e o **firmware do nó** construído sobre ele (definições, painel web, mensagens com o servidor, a ponte do rádio Zigbee, um coordenador Zigbee na rede, relés, Bluetooth, atualizações assinadas), que compila para as duas placas; o núcleo, as definições, as mensagens e o painel num navegador real contra um nó de substituição são testados num computador com 496 974 verificações em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de teste. **Nada correu numa placa nem numa instalação real, nenhuma zona foi ligada com fios nem sirene ligada, a conversa Zigbee do próprio nó com um coordenador (local ou na rede) está escrita e testada contra um coordenador de substituição mas nunca correu contra um coordenador ou sensor reais, e isto não é um sistema de alarme certificado.**",
+    "honest": "O que existe é o **núcleo do alarme** (o que é uma zona, como um laço com fios lido pelo ADC se torna um estado, as regras da central: armar, atrasos, o alarme, a sirene, o PIN com bloqueio) e o **firmware do nó** construído sobre ele (definições, painel web, mensagens com o servidor, a ponte do rádio Zigbee, um coordenador Zigbee na rede, relés, Bluetooth, atualizações assinadas), que compila para as duas placas; o núcleo, as definições, as mensagens e o painel num navegador real contra um nó de substituição são testados num computador em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de teste. **Nada correu numa placa nem numa instalação real, nenhuma zona foi ligada com fios nem sirene ligada, a conversa Zigbee do próprio nó com um coordenador (local ou na rede) está escrita e testada contra um coordenador de substituição mas nunca correu contra um coordenador ou sensor reais, e isto não é um sistema de alarme certificado.**",
     "glance": [
       [
         "Função",
@@ -1320,7 +1334,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
     ],
     "status": {
       "software": "O firmware compila no contentor ESP-IDF 5.5.5 para as duas placas (Wi-Fi e Ethernet).",
-      "tests": "Passam 496.974 verificações em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de anfitrião (`ctest`): as zonas, os laços cablados lidos pelo ADC, as regras de armar, atrasos, sirene e PIN, as definições e as mensagens.",
+      "tests": "Passam todas as verificações em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de anfitrião (`ctest`): as zonas, os laços cablados lidos pelo ADC, as regras de armar, atrasos, sirene e PIN, as definições e as mensagens.",
       "protocols": "A conversa Zigbee do próprio nó com um coordenador, local ou na rede, só foi testada contra um coordenador simulado; nunca encontrou um coordenador ou um sensor reais.",
       "ui": "O painel web foi exercitado num navegador real contra um nó simulado, não numa placa.",
       "hardware": "Nenhuma placa construída, nenhuma zona cablada e nenhuma sirene ou coordenador Zigbee ligados: nada funcionou numa instalação real.",
@@ -1407,6 +1421,7 @@ Não é um sistema de alarme certificado ([docs/SAFETY.md](docs/SAFETY.md)): é 
 | `siren_loop.pin`, `short_below_mv`, `ok_below_mv`, `hold_ms`, `clear_ms`, `read_while_sounding` | -1, 300, 2000, 3000, 3000, off | O pino de retorno, os milivolts abaixo dos quais o fio está em curto-circuito e até aos quais a sirene está (acima o fio está cortado), o tempo que uma leitura tem de manter-se para comunicar ou retirar uma avaria (100-60000 ms) e se a linha também é lida enquanto a sirene soa |
 | `siren_loop.block_arming` | off | Recusar armar sem `force` enquanto a cablagem da sirene estiver em avaria (como com uma zona aberta); a avaria é comunicada em qualquer caso |
 | `server.persist_replay_floor` | off | Guardar na flash (no máximo a cada 30 s) o carimbo de tempo mais alto de um comando assinado aceite e o último número de sequência do fluxo de zonas, para que um reinício não os esqueça; desligado porque escreve na flash |
+| `server.refuse_pause_armed` | on | Recusar uma `pause` ou um `standby` ordenados pelo servidor com o painel armado, em contagem decrescente ou a tocar (`busy_guarding`); o reinício continua a ser aceite. As definições guardadas com `false` mantêm-se; para o desligar, desmarcar *Recusar a pausa quando armado* no painel, guardar e reiniciar. Não experimentado numa placa |
 
 Os novos toques depois de um silêncio estão limitados a 3 (`kMaxResounds`). O relé da sirene arranca aberto a cada reinício e não cai para aberto se o broker se perder.""",
       "quickstart": r"""**Requisitos:** um compilador C++17 para os testes de anfitrião; o contentor ESP-IDF 5.5.5 para compilar a imagem; uma placa ESP32-S3 (Ethernet ou Wi-Fi) com a placa base.
@@ -1439,6 +1454,7 @@ A maior parte das verificações são varrimentos exaustivos das regras da centr
       "troubleshooting": r"""| Vê | Porque | Faça |
 |---|---|---|
 | Perdeu a palavra-passe ou o nó já não se liga à rede | Um nó em configuração e sem endereço após 90 s abre o seu próprio Wi-Fi `ARMOR-SETUP-xxxxxx` (abra `http://192.168.4.1/`) | Para recomeçar mantenha BOOT 8 segundos nos primeiros 30 segundos após ligar (apaga definições e utilizadores), ou use *Reposição de fábrica* no painel |
+| É preciso um endereço fixo, ou foi escrito um errado | DHCP ou endereço fixo (máscara, porta de ligação, DNS) escolhe-se na página *Rede* ou no primeiro ecrã, em todas as placas; aplica-se após reiniciar, e um endereço errado não abre o ponto de acesso de configuração | Ligue-se à rede Wi-Fi própria do nó (mantenha-a ligada, página *Wi-Fi*), abra `http://192.168.4.1/` e corrija-o; em último recurso mantenha o botão BOOT (ver a linha acima) |
 | Uma atualização do GitHub é recusada | A versão não traz soma de verificação nem assinatura, não coincidem (`e_no_checksum`, `e_no_signature`, `e_checksum_mismatch`, `e_bad_signature`), não traz imagem para esta placa (`e_no_asset_for_board`) ou é de outro projeto (`e_wrong_firmware`) | O nó não mudou; tente de novo ou deixe um administrador enviar o ficheiro à mão |
 | A central não arma | Uma zona está em `trouble` (o conversor não arranca ou 5 rondas sem leitura) | Corrija a cablagem, ou force a armação (a zona fica então excluída e anotada) |
 | O PIN é recusado mesmo estando certo | A central está bloqueada após tentativas falhadas (até o PIN certo é recusado) | Espere `lockout_s`; o bloqueio sobrevive a um reinício |

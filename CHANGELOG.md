@@ -4,6 +4,50 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The number of tests is measured by the runners:** a weekly workflow collects the Python tests of every repository of the family (`tools/test_count_reader.py`), keeps the report as an artifact and proposes `data/test_counts.json`; `tools/doc_facts.py` (the `tests`, `unittest`, `kotlin_tests` and `tests_all` figures of the READMEs) follows that number, moved by the tests added or removed since, and the run fails when a README says another number.
+
+- **The catalogue and the signed registry list the newest releases:** Studio 0.8.3.8 and the solar touch screen 0.0.7, checked with the pinned key. The computed facts of the manifests and the READMEs of the family are up to date.
+
+- **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
+
+- **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
+
+- **The test counts of the server and Studio READMEs are current:** 1479 and 2045.
+
+- The source of the README of ARMOR-STUDIO names the Solar Designer in the eight languages.
+- The capability matrix and the interfaces table count the 1502 conformance vectors of the contract (they said 1498).
+
+## [0.8.2.6] - Catalogue of the second batch of versions
+
+- **The catalogue lists the second batch of versions of the day:** the contract, the server, Studio, the solar node and the solar screen.
+- **The signed registry of releases lists the new versions:** `data/releases.json` and its signature name the commit of every release published since the last registry (the solar screen 0.0.5, the node, the server, Studio, the contract and this repository), checked with the pinned key.
+
+## [0.8.2.5] - Catalogue of the releases of the night, solar screen described as running on its board
+
+- **The README of the solar touch screen says that it runs on the board:** the source of its eight READMEs (`tools/readme_src/repos/ARMOR_NODE_SOLAR_HMI.py`) now describes what is tried (the screens, the link to the server, the setup, the clock, the PIN, the update check), its known limits (the Wi-Fi radio) and what is not done, with the status lights of a `functional` screen with `bench` evidence.
+- **The catalogue, the computed facts and the test counts are current:** the project catalogue and `data/manifest_facts.json` follow the newest releases, and the README sources of the server and of Studio give the figures their test runs print.
+- **The solar touch screen is part of the Complete role:** `data/update-profiles.json` lists ARMOR-NODE-SOLAR-HMI in that profile only, and the line about it in the related projects says that its firmware compiles and has never run on a board.
+- **ARMOR-NODE-SOLAR-HMI in the architecture and the capability matrix:** the diagram, the table of concerns and two matrix rows (its firmware compiles and has never run on a board).
+- The README of the alarm node lists `server.refuse_pause_armed`, on by default: a pause or a standby is refused while the panel guards, and how to turn it off.
+
+## [0.8.2.4] - Refreshed catalogue and notes for the battery releases
+
+- **The shared tools read the output of processes as UTF-8:** `tools/status_lights.py`, `tools/sync_manifests.py` and `tools/universal_readme_check.py` are the current copies; on Windows a character outside the code page no longer breaks a check.
+- **The shared tools read the output of processes as UTF-8:** `tools/status_lights.py`, `tools/sync_manifests.py` and `tools/universal_readme_check.py` are the current copies; on Windows a character outside the code page no longer breaks a check.
+- The READMEs of the server, Studio and the solar node tell the diagnosis of an unreadable serial port and the module without a data sheet, with the current test and panel text figures.
+- The README of the solar node describes the probe of a silent serial port and its current test figures; the catalogue gives its version.
+- **The READMEs of Studio and the phone apps tell the new solar charts:** the small chart per cell of Studio and the folding history charts of the Android and iPhone apps, in the eight languages, with the current Studio test count.
+- **The test count of the Studio README source is the current one** (1933).
+
+## [0.8.2.3] - The solar screen node, the battery menu and the confirmed updater roles
+
+- **The shared project tool is the current one:** the copy follows the shared repository, which now knows the new solar panel node.
+
+- **The READMEs of the two phone apps say how a node panel on its own origin is opened** (a one-use ticket, with the proof of identity when the server asks).
+- **ARMOR-NODE-SOLAR-HMI joins the documentation of the family:** its README in the eight languages, its banner, its line in the related projects and in the project catalogue, and its clone in the nightly check.
+- **The machine roles of the updater are confirmed:** `data/update-profiles.json` no longer calls the components of the CM5, operator PC and development PC roles a proposal. The components are the same.
+- **The shared CI workflow pins the current setup-java action:** the line follows the template of the shared repository.
+
 - **README source of the solar node: the battery modules asked cell by cell are up to sixteen,** not eight, in the eight languages.
 - **The test count of this repository is current:** the READMEs are regenerated after the new tests of the shared validator.
 - **README source of the solar node:** a bullet, in the eight languages, for the catalogue of protocols (Modbus, DALY, JBD, JK, VE.Direct, PI41, PI34) and for what a silent or half-answering inverter port now does.

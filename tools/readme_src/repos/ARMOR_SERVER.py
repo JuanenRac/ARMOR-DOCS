@@ -1086,10 +1086,36 @@ NEW_BULLETS: dict[str, Any] = {
     'zh': ['**搁置过旧的读数:** 电气节点中自身读数已超过一分钟的通道(其电表不再应答,节点只是重复最后一次正常的数值)不再计入电网数字和图表,列在节点的 `stale_channels` 中,并计入 `totals.stale_readings`;选项 `electrical.set_aside_old_readings`(默认开启)可将其关闭。', '**节点的登录限制与对应开发板的镜像:** 管理员可以读取和修改节点每分钟放行的错误密码次数(`POST /api/v1/admin/nodes/settings`,面板登录信息只使用一次、绝不保存);文件名所示开发板与节点开发板不同的固件镜像会在发送任何内容之前被 `wrong_board` 拒绝。'],
     'pt': ['**Leituras antigas postas de parte:** um canal de um nó elétrico cuja própria leitura tem mais de um minuto (o seu contador deixou de responder e o nó repete os últimos números bons) fica fora do valor da rede e dos gráficos, é listado em `stale_channels` do nó e contado em `totals.stale_readings`; a opção `electrical.set_aside_old_readings` (ativa por predefinição) desativa-o.', '**O limite de início de sessão de um nó e a imagem certa para a placa certa:** um administrador lê e altera as palavras-passe erradas por minuto que um nó deixa passar (`POST /api/v1/admin/nodes/settings`, com o acesso ao painel usado uma vez e nunca guardado), e uma imagem de firmware cujo nome de ficheiro indica outra placa que não a do nó é recusada com `wrong_board` antes de ser enviado o que quer que seja.'],
 }
+HISTORY_BULLET = {
+    'en': '**Battery history and the console from outside:** the server records every battery module and its cells in daily files (a point a minute for the last day, five-minute averages for 30 days, never more than 32 MiB; `ARMOR_BATTERY_HISTORY_*`), and from outside the house the root console asks for a code of the second factor besides the password (`remote.console_second_factor`, on by default). Tried only in the automated tests so far.',
+    'es': '**Histórico de baterías y la consola desde fuera:** el servidor registra cada batería y sus celdas en ficheros diarios (un punto por minuto el último día, medias de cinco minutos durante 30 días, nunca más de 32 MiB; `ARMOR_BATTERY_HISTORY_*`), y desde fuera de casa la consola root pide un código del segundo factor además de la contraseña (`remote.console_second_factor`, activado por defecto). Hasta ahora solo probado en las pruebas automáticas.',
+    'de': '**Batterieverlauf und die Konsole von außen:** der Server zeichnet jedes Batteriemodul und seine Zellen in Tagesdateien auf (ein Punkt pro Minute für den letzten Tag, Fünf-Minuten-Mittel für 30 Tage, nie mehr als 32 MiB; `ARMOR_BATTERY_HISTORY_*`), und von außer Haus verlangt die Root-Konsole neben dem Passwort einen Code des zweiten Faktors (`remote.console_second_factor`, standardmäßig an). Bisher nur in den automatischen Tests erprobt.',
+    'fr': "**Historique des batteries et la console depuis l'extérieur :** le serveur enregistre chaque module de batterie et ses cellules dans des fichiers journaliers (un point par minute pour le dernier jour, des moyennes de cinq minutes pendant 30 jours, jamais plus de 32 Mio ; `ARMOR_BATTERY_HISTORY_*`), et hors de la maison la console root demande un code du second facteur en plus du mot de passe (`remote.console_second_factor`, activé par défaut). Essayé pour l'instant uniquement dans les tests automatiques.",
+    'it': "**Storico delle batterie e la console da fuori:** il server registra ogni modulo di batteria e le sue celle in file giornalieri (un punto al minuto per l'ultimo giorno, medie di cinque minuti per 30 giorni, mai più di 32 MiB; `ARMOR_BATTERY_HISTORY_*`), e da fuori casa la console root chiede un codice del secondo fattore oltre alla password (`remote.console_second_factor`, attivo di default). Finora provato solo nei test automatici.",
+    'ja': '**バッテリー履歴と外部からのコンソール：** サーバーは各バッテリーモジュールとセルを日ごとのファイルに記録します（直近1日は1分ごと、30日間は5分平均、最大32 MiB。`ARMOR_BATTERY_HISTORY_*`）。また家の外からは、root コンソールがパスワードに加えて二要素認証のコードを求めます（`remote.console_second_factor`、既定でオン）。これまで自動テストでのみ確認しています。',
+    'zh': '**电池历史与外部控制台：** 服务器按日文件记录每个电池模块及其单体（最近一天每分钟一个点，30 天内保留五分钟平均值，最多 32 MiB；`ARMOR_BATTERY_HISTORY_*`）；在房屋之外，root 控制台除密码外还要求第二因素验证码（`remote.console_second_factor`，默认开启）。目前仅在自动化测试中验证过。',
+    'pt': '**Histórico das baterias e a consola a partir do exterior:** o servidor regista cada módulo de bateria e as suas células em ficheiros diários (um ponto por minuto no último dia, médias de cinco minutos durante 30 dias, nunca mais de 32 MiB; `ARMOR_BATTERY_HISTORY_*`), e fora de casa a consola root pede um código do segundo fator além da palavra-passe (`remote.console_second_factor`, ligado por predefinição). Até agora só experimentado nos testes automáticos.',
+}
+for _lg in HISTORY_BULLET:
+    LEGACY[_lg]["bullets"] = list(LEGACY[_lg]["bullets"]) + [HISTORY_BULLET[_lg]]
+
 for _lg in NEW_BULLETS:
     LEGACY[_lg]["bullets"] = list(LEGACY[_lg]["bullets"]) + NEW_BULLETS[_lg]
 
-NT = "1389"
+PORT_PROBLEMS_BULLET = {
+    'en': '**An unreadable serial port of a solar node is told:** when the health report of the node says that a port hears bytes and reads nothing, the health of the node carries `port_problems` (port, cause, speed, pins, polarity, byte count and the last bytes) for 30 minutes after the node last said it. Tested with generated reports.',
+    'es': '**Se avisa de un puerto serie ilegible de un nodo solar:** cuando el informe de salud del nodo dice que un puerto oye bytes y no lee nada, la salud del nodo lleva `port_problems` (puerto, causa, velocidad, pines, polaridad, número de bytes y los últimos) durante 30 minutos desde la última vez que el nodo lo dijo. Probado con informes generados.',
+    'de': '**Ein unlesbarer serieller Port eines Solar-Knotens wird gemeldet:** Sagt der Zustandsbericht des Knotens, dass ein Port Bytes empfängt und nichts liest, enthält der Zustand des Knotens `port_problems` (Port, Ursache, Geschwindigkeit, Pins, Polarität, Anzahl und letzte Bytes), und zwar 30 Minuten lang nach der letzten Meldung. Mit erzeugten Berichten getestet.',
+    'fr': "**Un port série illisible d'un nœud solaire est signalé :** quand le rapport de santé du nœud dit qu'un port reçoit des octets sans rien lire, la santé du nœud porte `port_problems` (port, cause, vitesse, broches, polarité, nombre d'octets et les derniers) pendant 30 minutes après la dernière annonce du nœud. Testé avec des rapports générés.",
+    'it': "**Viene segnalata una porta seriale illeggibile di un nodo solare:** quando il rapporto di salute del nodo dice che una porta riceve byte e non legge nulla, la salute del nodo porta `port_problems` (porta, causa, velocità, pin, polarità, numero di byte e gli ultimi) per 30 minuti dall'ultima volta che il nodo l'ha detto. Provato con rapporti generati.",
+    'ja': '**ソーラーノードの読めないシリアルポートを通知：** ノードの稼働報告で、あるポートがバイトを受信するのに何も読めないと伝えられると、ノードの健全性に `port_problems`（ポート、原因、速度、ピン、極性、バイト数、最後のバイト列）が、最後の報告から 30 分間含まれます。生成した報告で試験しています。',
+    'zh': '**报告太阳能节点无法读取的串口：** 当节点的健康报告指出某个端口收到字节却读不出任何内容时，该节点的健康信息会带上 `port_problems`（端口、原因、速率、引脚、极性、字节数和最后几个字节），自节点最后一次报告起保留 30 分钟。用生成的报告测试过。',
+    'pt': '**É assinalada uma porta série ilegível de um nó solar:** quando o relatório de saúde do nó diz que uma porta recebe bytes e não lê nada, a saúde do nó leva `port_problems` (porta, causa, velocidade, pinos, polaridade, número de bytes e os últimos) durante 30 minutos depois da última vez que o nó o disse. Testado com relatórios gerados.',
+}
+for _lg in PORT_PROBLEMS_BULLET:
+    LEGACY[_lg]["bullets"] = list(LEGACY[_lg]["bullets"]) + [PORT_PROBLEMS_BULLET[_lg]]
+
+NT = "1491"
 FACTS["badges"] = [x for x in FACTS["badges"] if x[0] != "Tests"] + [["Tests", NT + "%20passing", "2ea44f"]]
 
 

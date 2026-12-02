@@ -6,6 +6,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
     python tools/doc_facts.py            # rewrite every marked figure of docs/*.md
     python tools/doc_facts.py --check    # fail when one is out of date (a figure whose source is not next to this repository is skipped, and said)
     python tools/doc_facts.py --list     # print every figure and its value
+    python tools/doc_facts.py --import-measured REPORT.json   # write data/test_counts.json from the report of tools/test_count_reader.py (run in GitHub Actions)
     python tools/doc_facts.py --stale    # the rows verified in a version older than the one the repository has now
     python tools/doc_facts.py --structure --fix  # write the real figure after the bar of every {{fact:NAME|LAST}} of the structure.json files next to this repository
     python tools/doc_facts.py --structure  # the figures typed in the docs/structure.json of the repositories (tests, test modules, JSON Schemas, conformance payloads) against the real ones (--check does it too)
@@ -24,6 +25,8 @@ The name says where the number comes from:
     studio_security_options  the options the security screen of ARMOR-STUDIO offers (the entries of OPTIONS in src/SecurityPanel.tsx)
     tests:ARMOR-X        the test functions (`def test_`) of the Python tests of a repository (the count `python -m unittest discover` prints); ARMOR-DEVOPS keeps them in scripts/test_*.py
     unittest:ARMOR-X     the same figure under the name of the runner
+                         (tests, unittest, kotlin_tests and tests_all follow the number MEASURED in GitHub Actions when data/test_counts.json has an exact one for the repository:
+                         measured + the tests added or removed since, see `--import-measured`; without a measure they are the scan above)
     swift_tests:ARMOR-X  the XCTest functions (`func test`) of the Swift package tests (`Tests/ArmorCoreTests/`), the ones `swift test` runs
     ctest_cpp:ARMOR-X    the host test programs a node registers with CTest (`add_test` in tests/CMakeLists.txt, each name once, without the Python checks)
     ctest_python:ARMOR-X the Python checks that file registers with CTest
@@ -216,8 +219,57 @@ def version(repository: str) -> str:
     return str(json.loads((_repo(repository) / "armor.project.json").read_text(encoding="utf-8"))["version"])
 
 
+MEASURED_FILE = ROOT / "data" / "test_counts.json"
+# the figures that count tests, and the kinds of suite of the report that make them up
+MEASURED_KINDS = {"tests": ("python",), "unittest": ("python",), "kotlin_tests": ("kotlin",), "tests_all": ("python", "kotlin")}
+
+
+def _measured_row(repository: str) -> dict | None:
+    try:
+        return json.loads(MEASURED_FILE.read_text(encoding="utf-8"))["repos"].get(repository)
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def _followed(base: str, repository: str, scan: int) -> int:
+    """The number measured in GitHub Actions, moved by what the scan of the committed tests says changed since (measured + scan now - scan then); the scan itself without an exact measure."""
+    row = _measured_row(repository)
+    kinds = MEASURED_KINDS[base]
+    then = (row or {}).get("fact_scan", {}).get(base)
+    if not row or then is None or any(kind not in row.get("exact_kinds", []) for kind in kinds):
+        return scan
+    return sum(row["kinds"][kind] for kind in kinds) + scan - then
+
+
 def value(name: str) -> str:
     """The value of the figure `name`; raises Unavailable when its source is not there and KeyError for a name that means nothing."""
+    base, _, argument = name.partition(":")
+    if base in MEASURED_KINDS and argument:
+        return str(_followed(base, argument, int(_scan_value(name))))
+    return _scan_value(name)
+
+
+def import_measured(report_path: str) -> int:
+    """Write data/test_counts.json: the exact counts of the report plus, for each repository, what the scan says now (the point the later changes are followed from)."""
+    report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+    repos = {}
+    for repository, row in sorted(report["repos"].items()):
+        if not row.get("exact_kinds"):
+            continue
+        scans = {}
+        for base in MEASURED_KINDS:
+            try:
+                scans[base] = int(_scan_value(f"{base}:{repository}"))
+            except (Unavailable, KeyError):
+                pass
+        repos[repository] = {"kinds": row["kinds"], "exact_kinds": row["exact_kinds"], "fact_scan": scans}
+    MEASURED_FILE.parent.mkdir(exist_ok=True)
+    MEASURED_FILE.write_text(json.dumps({"schema": 1, "measured_in": report.get("measured_in"), "repos": repos}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"TEST_COUNTS_IMPORTED repositories={len(repos)}")
+    return 0
+
+
+def _scan_value(name: str) -> str:
     base, _, argument = name.partition(":")
     if base == "vectors":
         return str(sum(vectors(part) for part in argument.split("+")) if argument else vectors())
@@ -438,6 +490,8 @@ def documents() -> list[Path]:
 
 def main(argv: list[str]) -> int:
     check = "--check" in argv
+    if "--import-measured" in argv:
+        return import_measured(argv[argv.index("--import-measured") + 1])
     if "--stale" in argv:
         for path in documents():
             for repo, then, now in verified(path.read_text(encoding="utf-8")):

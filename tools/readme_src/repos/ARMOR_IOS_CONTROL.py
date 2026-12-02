@@ -80,7 +80,7 @@ TEXT = {
       ],
       [
         "Languages",
-        "8 (1253 phrases per language, checked by `ios_lint.py`)",
+        "8 (1425 phrases per language, checked by `ios_lint.py`)",
       ],
       [
         "Runs on",
@@ -121,13 +121,13 @@ TEXT = {
 * **The detail of an alarm:** the same as the Android app: the button Details of an alarm opens a sheet with its severity, source, time and state and every fact it carries with its label in the language of the app (the table is the one of the contract, read in the core library); a fact the table does not know is shown as it comes.
 * **Cameras** through the server (the app never has a camera password): a grid where only the pictures on screen run, a full view with a pad to move the camera and a snapshot, and a stream asked for again with growing waits when it drops.
 * **Notices you choose:** silence everything or show it without sound; switch severities and kinds off (a critical alarm is never hidden, except by the switch that silences all); a sound file of your own for each severity and each kind, with a play button; and the voice that says the alarms (woman, man, age, style, speed, low-severity notices), with a test button. A camera with two lenses in one picture is shown as two windows. The notices show while the app is open too (a banner and the sound of the notice); what you chose about hiding or silencing a notice still comes first.
-* **The assistant:** written commands (the keyboard's microphone dictates), with a confirmation bound to you for arming and disarming, behind the lock.
+* **The assistant:** written commands (the keyboard's microphone dictates) and, only if you switch it on in the settings (off by default), a spoken order with its own button, with a confirmation bound to you for arming and disarming, behind the lock.
 * **Trust in the certificate:** the key of the installation's certificate is remembered the first time or paired with the QR of Studio; if it changes the connection is refused and you are told.
 * **Eight languages** (English, Spanish, German, French, Italian, Japanese, Chinese and Portuguese of Portugal), chosen in *More > Language* or following the phone, with a help for every screen.
 * **Set up a field node over Bluetooth, and its pairing code:** More > Set up a node finds the nodes that advertise, signs in with a user of the node or creates its administrator with the set-up code, and sets its name, Wi-Fi, address, broker and Bluetooth mode; afterwards it looks for the node again and says whether it joined the network or why it did not. It shows the QR code of a node (its name and the address of the server, no secret) and scans one with the camera. It follows the Android app; the rules are tested, the radio and the camera were not tried on an iPhone.
 * **The health of the nodes:** More > Node health (operators and administrators) shows what every node reports (uptime, why it restarted, memory, link, last error) and the warnings the server raised, the nodes that need a look first.
 * **Control of the nodes (administrators):** More > Node control restarts, pauses, resumes, puts on standby, identifies, asks a diagnostic from or switches maintenance on and off for one node or for all of them; the risky ones ask for the name of the node typed again, and each node's line shows how far it went. Nothing erases settings or credentials or turns a node off.
-* **The configurator of a node, inside the app:** More > Set up nodes opens the node's own web page (by its address on the home network, or through the server from anywhere), restricted to that node. Saving a file from the page (the export of the settings) is not ported yet.
+* **The configurator of a node, inside the app:** More > Set up nodes opens the node's own web page (by its address on the home network, or through the server from anywhere), restricted to that node. Saving a file from the page (the export of the settings) is not ported yet. When the server serves node panels from an origin of their own, the app asks it for a one-use ticket and opens the panel there, confirming your identity if the server asks for it.
 * **The devices that connect, and the radar plan:** *Alarms > Connections* lists the devices and apps the server has seen; *More > Radar* draws the site as Studio designed it, in 2D, with the people the radars follow (the 3D view of the Android app is not ported yet).
 * **Presence and a picture in the notice (both off until you choose):** a switch lets the phone tell the server only the word *home* or *away* when it crosses the circle of the reminder on leaving (the place never leaves the phone; the server needs its option "Presence by person" on); another adds the still picture of a camera that stopped answering to its notice, asked of your own server and never through a push service.
 * **Update the machine from the phone (administrators):** More > Update the machine shows whether the server and the helper allow it (off by default: nothing is offered while the switch is off), lists the programs that can be updated, previews the installed and the published versions with a single-use plan and a countdown, and applies it after you type the project name, with your proof of identity and the administrator's one-time code; the steps and the log of the job are followed live and every refusal of the server is said in plain words.""",
@@ -149,10 +149,10 @@ TEXT = {
 | The password sent in clear | Plain HTTP only for a private-network or loopback address (`NSAllowsLocalNetworking`); anything else needs https and the app refuses to send the password otherwise |
 | A camera password on the phone | The cameras pass through the server: the app has no camera password and no RTSP address |
 | A viewer changes something | The *viewer* role only looks: every button that changes something is off; the server checks it again |
-| The assistant arms or disarms by mistake | Written commands only (the keyboard's microphone dictates); arming and disarming need a confirmation bound to you, behind the lock of the phone |
+| The assistant arms or disarms by mistake | Written commands (the keyboard's microphone dictates), or a spoken order only if you switch it on (off by default); arming and disarming need a confirmation bound to you, behind the lock of the phone |
 
 Permission texts (Face ID, local network) exist in all eight languages. Nothing here has run on an iPhone: Face ID, the Keychain and the certificate rules are untested on a device. Read [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) and [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""It is a client: it calls 71 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
+      "interfaces": r"""It is a client: it calls 81 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
 
 | Part | What it sets |
 |---|---|
@@ -163,9 +163,10 @@ Permission texts (Face ID, local network) exist in all eight languages. Nothing 
 |---|---|---|
 | iOS | 16.0+ | Minimum version, set in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | To build the app / to run the tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | The version of the app, from `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | The version of the app, from `project.yml` |
 | `GoogleService-Info.plist` | for push | The installation's own file, never kept in the repository |
 | `pins_strict_chain` | on | Also require that the chain of the server leads to the very certificate kept when it was paired (signed link by link); a pairing made before it was kept still works, with a notice. A switch in the certificate pairing panel turns it off |
+| `scheme_memory` | on | Nothing is sent over plain http to a host that has answered over https; forgotten when the address is changed in the settings or the kept certificates are forgotten |
 
 In the app: the two addresses, *Remember me*, the lock of the phone and the language (the eight languages or following the phone) in *More > Language*.""",
       "quickstart": r"""**Requirements:** a Mac with Xcode 15+ and iOS 16+ to build the app; Swift 5.9+ (macOS or Linux) for the tests; Python 3.11 for the checks.
@@ -201,7 +202,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | The alarm policy and the alarm codes |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, batteries, electrical network and the client calls |
 
-The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 112 Swift files, 1253 phrases in 8 languages, 71 server paths. No test runs on a device.""",
+The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 120 Swift files, 1425 phrases in 8 languages, 81 server paths. No test runs on a device.""",
       "build": "The Xcode project is generated from `project.yml` with XcodeGen: choose a signing team, add the app icon to `App/Resources/Assets.xcassets/AppIcon.appiconset` and, for push, the installation's `GoogleService-Info.plist`. It has never been built in Xcode.",
       "troubleshooting": r"""| You see | Because | Do |
 |---|---|---|
@@ -239,7 +240,7 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
       ],
       [
         "Idiomas",
-        "8 (1253 frases por idioma, comprobadas por `ios_lint.py`)",
+        "8 (1425 frases por idioma, comprobadas por `ios_lint.py`)",
       ],
       [
         "Funciona en",
@@ -280,13 +281,13 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
 * **El detalle de una alarma:** igual que la app de Android: el botón Detalles de una alarma abre una hoja con su gravedad, origen, hora y estado y todos los hechos que trae con su etiqueta en el idioma de la app (la tabla es la del contrato, leída en la biblioteca del núcleo); un hecho que la tabla no conoce se muestra tal como llega.
 * **Cámaras** a través del servidor (la app nunca tiene la contraseña de la cámara): una cuadrícula donde solo corren las imágenes visibles, una vista completa con cruceta para mover la cámara y foto, y un flujo que se pide de nuevo con esperas crecientes si se corta.
 * **Avisos a tu medida:** silenciar todo o mostrarlo sin sonido; apagar gravedades y tipos (una alarma crítica nunca se oculta, salvo con el interruptor que silencia todo); un archivo de sonido propio para cada gravedad y cada tipo, con botón de reproducir; y la voz que dice las alarmas (mujer, hombre, edad, estilo, velocidad, avisos de gravedad baja), con botón de prueba. Una cámara con dos objetivos en una imagen se muestra como dos ventanas. Los avisos también se muestran con la app abierta (un banner y el sonido del aviso); lo que elegiste sobre ocultar o silenciar un aviso sigue mandando.
-* **El asistente:** órdenes escritas (el micrófono del teclado dicta), con una confirmación ligada a ti para armar y desarmar, detrás del bloqueo.
+* **El asistente:** órdenes escritas (el micrófono del teclado dicta) y, solo si lo activas en los ajustes (apagada por defecto), una orden hablada con su propio botón, con una confirmación ligada a ti para armar y desarmar, detrás del bloqueo.
 * **Confianza en el certificado:** la clave del certificado de la instalación se recuerda la primera vez o se empareja con el QR de Studio; si cambia, la conexión se rechaza y se te avisa.
 * **Ocho idiomas** (inglés, español, alemán, francés, italiano, japonés, chino y portugués de Portugal), a elegir en *Más > Idioma* o siguiendo al teléfono, con ayuda para cada pantalla.
 * **Configurar un nodo por Bluetooth y su código de emparejamiento:** Más > Configurar un nodo busca los nodos que se anuncian, entra con un usuario del nodo o crea su administrador con el código de configuración, y ajusta su nombre, Wi-Fi, dirección, broker y modo de Bluetooth; después vuelve a buscar el nodo y dice si se unió a la red o por qué no. Muestra el código QR de un nodo (su nombre y la dirección del servidor, sin secretos) y lee uno con la cámara. Sigue a la app de Android; las reglas están probadas, la radio y la cámara no se han probado en un iPhone.
 * **La salud de los nodos:** Más > Salud de los nodos (operadores y administradores) muestra lo que informa cada nodo (tiempo encendido, por qué se reinició, memoria, enlace, último error) y los avisos que levantó el servidor, con los nodos que conviene mirar primero.
 * **Control de nodos (administradores):** Más > Control de nodos reinicia, pausa, reanuda, pone en espera, identifica, pide un diagnóstico o activa y termina el mantenimiento de un nodo o de todos; las órdenes delicadas piden escribir otra vez el nombre del nodo, y la línea de cada nodo muestra hasta dónde llegó. Nada borra ajustes ni credenciales ni apaga un nodo.
-* **El configurador de un nodo, dentro de la app:** Más > Configurar nodos abre la página propia del nodo (por su dirección en la red de casa, o a través del servidor desde cualquier sitio), limitada a ese nodo. Guardar un archivo desde la página (la exportación de los ajustes) aún no está portado.
+* **El configurador de un nodo, dentro de la app:** Más > Configurar nodos abre la página propia del nodo (por su dirección en la red de casa, o a través del servidor desde cualquier sitio), limitada a ese nodo. Guardar un archivo desde la página (la exportación de los ajustes) aún no está portado. Cuando el servidor sirve los paneles de los nodos desde un origen propio, la app le pide un billete de un solo uso y abre el panel allí, confirmando tu identidad si el servidor lo pide.
 * **Los dispositivos que se conectan y el plano del radar:** *Alarmas > Conexiones* lista los dispositivos y apps que el servidor ha visto; *Más > Radar* dibuja el sitio como lo diseñó Studio, en 2D, con las personas que siguen los radares (la vista 3D de la app de Android aún no está portada).
 * **Presencia y foto en el aviso (ambos apagados hasta que los actives):** un interruptor deja que el móvil diga al servidor solo la palabra *en casa* o *fuera* al cruzar el círculo del recordatorio al salir (el lugar nunca sale del móvil; el servidor necesita activar su opción «Presencia por persona»); otro añade al aviso de una cámara que dejó de responder su foto, pedida a tu propio servidor y nunca a través de un servicio de push.
 * **Actualizar el equipo desde el móvil (administradores):** Más > Actualizar el equipo muestra si el servidor y el ayudante lo permiten (apagado por defecto: con el interruptor apagado no ofrece nada), lista los programas que se pueden actualizar, enseña una vista previa con la versión instalada y la publicada y un plan de un solo uso con cuenta atrás, y lo aplica tras teclear el nombre del proyecto, con tu prueba de identidad y el código de un solo uso del administrador; los pasos y el registro del trabajo se siguen en vivo y cada rechazo del servidor se dice con palabras claras.""",
@@ -308,10 +309,10 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
 | La contraseña enviada en claro | HTTP plano solo para una dirección de red privada o loopback (`NSAllowsLocalNetworking`); lo demás exige https y la app se niega a enviar la contraseña de otro modo |
 | Una contraseña de cámara en el teléfono | Las cámaras pasan por el servidor: la app no tiene contraseña de cámara ni dirección RTSP |
 | Un visor cambia algo | El rol *visor* solo mira: todos los botones que cambian algo están apagados; el servidor lo vuelve a comprobar |
-| El asistente arma o desarma por error | Solo órdenes escritas (el micrófono del teclado dicta); armar y desarmar exigen una confirmación atada a ti, tras el bloqueo del teléfono |
+| El asistente arma o desarma por error | Órdenes escritas (el micrófono del teclado dicta) u orden hablada solo si la activas (apagada por defecto); armar y desarmar exigen una confirmación atada a ti, tras el bloqueo del teléfono |
 
 Los textos de permisos (Face ID, red local) existen en los ocho idiomas. Nada de esto ha corrido en un iPhone: Face ID, el Keychain y las reglas de certificado no se han probado en un dispositivo. Lee [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) y [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""Es un cliente: llama a 71 rutas de ARMOR-SERVER (`tools/ios_lint.py` las cuenta y comprueba que el cliente Android también las llama) y corta el flujo MJPEG de las cámaras con su propio intérprete (`MjpegParser.swift`).
+      "interfaces": r"""Es un cliente: llama a 81 rutas de ARMOR-SERVER (`tools/ios_lint.py` las cuenta y comprueba que el cliente Android también las llama) y corta el flujo MJPEG de las cámaras con su propio intérprete (`MjpegParser.swift`).
 
 | Parte | Qué define |
 |---|---|
@@ -322,9 +323,10 @@ Los textos de permisos (Face ID, red local) existen en los ocho idiomas. Nada de
 |---|---|---|
 | iOS | 16.0+ | Versión mínima, definida en `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar la app / para ejecutar las pruebas |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | La versión de la app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La versión de la app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | El fichero propio de la instalación, nunca guardado en el repositorio |
 | `pins_strict_chain` | on | Exigir además que la cadena del servidor lleve al mismo certificado guardado al emparejar (firmado eslabón a eslabón); un emparejamiento anterior a guardarlo sigue valiendo, con un aviso. Un interruptor del panel de emparejamiento de certificados lo apaga |
+| `scheme_memory` | activado | A un equipo que ya respondió por https no se le envía nada por http sin cifrar; se olvida al cambiar la dirección en los ajustes u olvidar los certificados guardados |
 
 En la app: las dos direcciones, *Recordarme*, el bloqueo del teléfono y el idioma (los ocho o seguir al teléfono) en *Más > Idioma*.""",
       "quickstart": r"""**Requisitos:** un Mac con Xcode 15+ e iOS 16+ para compilar la app; Swift 5.9+ (macOS o Linux) para las pruebas; Python 3.11 para las comprobaciones.
@@ -360,7 +362,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La política de alarmas y los códigos de alarma |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterías, red eléctrica y las llamadas del cliente |
 
-Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 112 ficheros Swift, 1253 frases en 8 idiomas, 71 rutas del servidor. Ninguna prueba corre en un dispositivo.""",
+Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.""",
       "build": "El proyecto de Xcode se genera desde `project.yml` con XcodeGen: elige un equipo de firma, añade el icono de la app a `App/Resources/Assets.xcassets/AppIcon.appiconset` y, para push, el `GoogleService-Info.plist` de la instalación. Nunca se ha compilado en Xcode.",
       "troubleshooting": r"""| Ves | Porque | Haz |
 |---|---|---|
@@ -398,7 +400,7 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
       ],
       [
         "Sprachen",
-        "8 (1253 Sätze je Sprache, von `ios_lint.py` geprüft)",
+        "8 (1425 Sätze je Sprache, von `ios_lint.py` geprüft)",
       ],
       [
         "Läuft auf",
@@ -439,13 +441,13 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
 * **Das Detail eines Alarms:** wie in der Android-App: die Schaltfläche Details eines Alarms öffnet ein Blatt mit Schweregrad, Quelle, Uhrzeit und Zustand sowie allen Fakten mit ihrer Bezeichnung in der Sprache der App (die Tabelle ist die des Vertrags, gelesen in der Kernbibliothek); ein Fakt, den die Tabelle nicht kennt, wird so angezeigt, wie er kommt.
 * **Kameras** über den Server (die App hat nie das Kamerapasswort): ein Raster, in dem nur die sichtbaren Bilder laufen, eine Vollansicht mit Steuerkreuz zum Bewegen der Kamera und Foto, und ein Stream, der bei Abbruch mit wachsenden Wartezeiten neu angefordert wird.
 * **Meldungen nach Wahl:** alles stummschalten oder ohne Ton anzeigen; Dringlichkeiten und Arten abschalten (ein kritischer Alarm wird nie ausgeblendet, außer mit dem Schalter, der alles stumm schaltet); eine eigene Tondatei für jede Dringlichkeit und jede Art mit Wiedergabetaste; und die Stimme, die die Alarme spricht (Frau, Mann, Alter, Stil, Tempo, Meldungen niedriger Dringlichkeit) mit Testtaste. Eine Kamera mit zwei Objektiven in einem Bild erscheint als zwei Fenster. Die Meldungen erscheinen auch bei geöffneter App (ein Banner und der Ton der Meldung); was du zum Ausblenden oder Stummschalten einer Meldung gewählt hast, gilt weiterhin zuerst.
-* **Der Assistent:** geschriebene Befehle (das Mikrofon der Tastatur diktiert), mit einer an dich gebundenen Bestätigung für Scharf- und Unscharfschalten, hinter der Sperre.
+* **Der Assistent:** geschriebene Befehle (das Mikrofon der Tastatur diktiert) und, nur wenn du es in den Einstellungen einschaltest (standardmäßig aus), ein gesprochener Befehl mit eigener Taste, mit einer an dich gebundenen Bestätigung für Scharf- und Unscharfschalten, hinter der Sperre.
 * **Vertrauen in das Zertifikat:** Der Schlüssel des Zertifikats der Installation wird beim ersten Mal gemerkt oder mit dem QR-Code von Studio gekoppelt; ändert er sich, wird die Verbindung abgelehnt und du wirst informiert.
 * **Acht Sprachen** (Englisch, Spanisch, Deutsch, Französisch, Italienisch, Japanisch, Chinesisch und Portugiesisch aus Portugal), wählbar unter *Mehr > Sprache* oder dem Telefon folgend, mit einer Hilfe zu jedem Bildschirm.
 * **Einen Feldknoten über Bluetooth einrichten, und sein Kopplungscode:** Mehr > Einen Knoten einrichten findet die Knoten, die sich melden, meldet sich mit einem Benutzer des Knotens an oder legt seinen Administrator mit dem Einrichtungscode an und stellt Name, WLAN, Adresse, Broker und Bluetooth-Modus ein; danach sucht die App den Knoten erneut und sagt, ob er dem Netz beigetreten ist oder warum nicht. Sie zeigt den QR-Code eines Knotens (sein Name und die Serveradresse, kein Geheimnis) und liest einen mit der Kamera. Sie folgt der Android-App; die Regeln sind getestet, Funk und Kamera wurden nicht auf einem iPhone ausprobiert.
 * **Der Zustand der Knoten:** Mehr > Zustand der Knoten (Bediener und Administratoren) zeigt, was jeder Knoten meldet (Laufzeit, Grund des Neustarts, Speicher, Verbindung, letzter Fehler), und die Warnungen des Servers, die Knoten mit Handlungsbedarf zuerst.
 * **Steuerung der Knoten (Administratoren):** Mehr > Knotensteuerung startet neu, pausiert, setzt fort, schaltet in Bereitschaft, identifiziert, fordert eine Diagnose an oder schaltet die Wartung ein und aus, für einen Knoten oder alle; heikle Befehle verlangen, den Namen des Knotens erneut einzutippen, und die Zeile jedes Knotens zeigt, wie weit er gekommen ist. Nichts löscht Einstellungen oder Zugangsdaten oder schaltet einen Knoten aus.
-* **Der Konfigurator eines Knotens in der App:** Mehr > Knoten einrichten öffnet die eigene Webseite des Knotens (über seine Adresse im Heimnetz oder über den Server von überall), beschränkt auf diesen Knoten. Das Speichern einer Datei von der Seite (der Export der Einstellungen) ist noch nicht übernommen.
+* **Der Konfigurator eines Knotens in der App:** Mehr > Knoten einrichten öffnet die eigene Webseite des Knotens (über seine Adresse im Heimnetz oder über den Server von überall), beschränkt auf diesen Knoten. Das Speichern einer Datei von der Seite (der Export der Einstellungen) ist noch nicht übernommen. Liefert der Server die Knotenpanels von einem eigenen Ursprung aus, holt die App bei ihm ein Einmalticket und öffnet das Panel dort; verlangt der Server es, bestätigst du deine Identität.
 * **Die verbundenen Geräte und der Radarplan:** *Alarme > Verbindungen* listet die Geräte und Apps, die der Server gesehen hat; *Mehr > Radar* zeichnet den Standort, wie Studio ihn entworfen hat, in 2D mit den Personen, denen die Radare folgen (die 3D-Ansicht der Android-App ist noch nicht übernommen).
 * **Anwesenheit und ein Bild in der Meldung (beides aus, bis du es einschaltest):** Ein Schalter lässt das Telefon dem Server nur das Wort *zu Hause* oder *unterwegs* mitteilen, wenn es den Kreis der Erinnerung beim Verlassen überquert (der Ort verlässt das Telefon nie; der Server braucht seine Option „Anwesenheit pro Person“); ein weiterer fügt der Meldung einer Kamera, die nicht mehr antwortet, ihr Standbild hinzu, bei deinem eigenen Server angefragt und nie über einen Push-Dienst.
 * **Das Gerät vom Handy aus aktualisieren (Administratoren):** Mehr > Gerät aktualisieren zeigt, ob Server und Helfer es erlauben (standardmäßig aus: solange der Schalter aus ist, wird nichts angeboten), listet die aktualisierbaren Programme, zeigt eine Vorschau mit installierter und veröffentlichter Version samt einmaligem Plan mit Countdown und wendet ihn an, nachdem du den Projektnamen getippt hast, mit deinem Identitätsnachweis und dem Einmalcode des Administrators; die Schritte und das Protokoll des Auftrags werden live verfolgt, und jede Ablehnung des Servers wird in einfachen Worten gesagt.""",
@@ -467,10 +469,10 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
 | Das Passwort im Klartext gesendet | Klartext-HTTP nur für eine Adresse im privaten Netz oder Loopback (`NSAllowsLocalNetworking`); alles andere braucht https, sonst weigert sich die App, das Passwort zu senden |
 | Ein Kamerapasswort auf dem Telefon | Die Kameras laufen über den Server: Die App hat kein Kamerapasswort und keine RTSP-Adresse |
 | Ein Betrachter ändert etwas | Die Rolle *Betrachter* schaut nur: Jede Schaltfläche, die etwas ändert, ist aus; der Server prüft es erneut |
-| Der Assistent schaltet versehentlich scharf oder unscharf | Nur geschriebene Befehle (das Mikrofon der Tastatur diktiert); Scharf- und Unscharfschalten brauchen eine an dich gebundene Bestätigung, hinter der Telefonsperre |
+| Der Assistent schaltet versehentlich scharf oder unscharf | Geschriebene Befehle (das Mikrofon der Tastatur diktiert) oder ein gesprochener Befehl nur, wenn du ihn einschaltest (standardmäßig aus); Scharf- und Unscharfschalten brauchen eine an dich gebundene Bestätigung, hinter der Telefonsperre |
 
 Die Berechtigungstexte (Face ID, lokales Netzwerk) gibt es in allen acht Sprachen. Nichts davon lief auf einem iPhone: Face ID, der Keychain und die Zertifikatsregeln sind nicht auf einem Gerät getestet. Lies [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) und [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""Er ist ein Client: Er ruft 71 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
+      "interfaces": r"""Er ist ein Client: Er ruft 81 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
 
 | Teil | Was sie festlegt |
 |---|---|
@@ -481,9 +483,10 @@ Die Berechtigungstexte (Face ID, lokales Netzwerk) gibt es in allen acht Sprache
 |---|---|---|
 | iOS | 16.0+ | Mindestversion, in `project.yml` festgelegt |
 | Xcode / Swift | 15+ / 5.9+ | Zum Bauen der App / zum Ausführen der Tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | Die Version der App, aus `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | Die Version der App, aus `project.yml` |
 | `GoogleService-Info.plist` | für Push | Die eigene Datei der Installation, nie im Repository |
 | `pins_strict_chain` | on | Zusätzlich verlangen, dass die Kette des Servers zu dem beim Koppeln gespeicherten Zertifikat führt (Glied für Glied signiert); eine Kopplung vor dem Speichern gilt weiter, mit Hinweis. Ein Schalter im Kopplungsbereich der Zertifikate schaltet es ab |
+| `scheme_memory` | ein | An einen Rechner, der über https geantwortet hat, geht nichts über unverschlüsseltes http; vergessen, wenn die Adresse in den Einstellungen geändert oder die gespeicherten Zertifikate vergessen werden |
 
 In der App: die zwei Adressen, *Angemeldet bleiben*, die Telefonsperre und die Sprache (die acht Sprachen oder dem Telefon folgen) unter *Mehr > Sprache*.""",
       "quickstart": r"""**Voraussetzungen:** ein Mac mit Xcode 15+ und iOS 16+ zum Bauen der App; Swift 5.9+ (macOS oder Linux) für die Tests; Python 3.11 für die Prüfungen.
@@ -519,7 +522,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | Die Alarmrichtlinie und die Alarmcodes |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, Batterien, Stromnetz und die Aufrufe des Clients |
 
-Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten Servers. `tools/ios_lint.py` besteht ohne Mac: 112 Swift-Dateien, 1253 Sätze in 8 Sprachen, 71 Serverpfade. Kein Test läuft auf einem Gerät.""",
+Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten Servers. `tools/ios_lint.py` besteht ohne Mac: 120 Swift-Dateien, 1425 Sätze in 8 Sprachen, 81 Serverpfade. Kein Test läuft auf einem Gerät.""",
       "build": "Das Xcode-Projekt wird aus `project.yml` mit XcodeGen erzeugt: Wähle ein Signing-Team, füge das App-Symbol zu `App/Resources/Assets.xcassets/AppIcon.appiconset` hinzu und für Push die `GoogleService-Info.plist` der Installation. Es wurde nie in Xcode gebaut.",
       "troubleshooting": r"""| Du siehst | Weil | Tu das |
 |---|---|---|
@@ -557,7 +560,7 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
       ],
       [
         "Langues",
-        "8 (1253 phrases par langue, vérifiées par `ios_lint.py`)",
+        "8 (1425 phrases par langue, vérifiées par `ios_lint.py`)",
       ],
       [
         "Fonctionne sur",
@@ -598,13 +601,13 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
 * **Le détail d'une alarme :** comme l'app Android : le bouton Détails d'une alarme ouvre une feuille avec sa gravité, sa source, son heure et son état, et tous les faits qu'elle porte avec leur libellé dans la langue de l'app (la table est celle du contrat, lue dans la bibliothèque cœur) ; un fait que la table ne connaît pas est montré tel qu'il arrive.
 * **Caméras** via le serveur (l'app n'a jamais le mot de passe de la caméra) : une grille où seules les images à l'écran tournent, une vue complète avec une croix pour déplacer la caméra et une photo, et un flux redemandé avec des attentes croissantes s'il se coupe.
 * **Des avis à ta mesure :** tout mettre en sourdine ou l'afficher sans son ; désactiver des gravités et des types (une alarme critique n'est jamais masquée, sauf par l'interrupteur qui coupe tout) ; un fichier de son à toi pour chaque gravité et chaque type, avec un bouton de lecture ; et la voix qui dit les alarmes (femme, homme, âge, style, vitesse, avis de faible gravité), avec un bouton d'essai. Une caméra à deux objectifs dans une même image apparaît comme deux fenêtres. Les notices s'affichent aussi quand l'app est ouverte (une bannière et le son de la notice) ; ce que tu as choisi pour masquer ou couper une notice passe toujours en premier.
-* **L'assistant :** commandes écrites (le micro du clavier dicte), avec une confirmation liée à toi pour armer et désarmer, derrière le verrou.
+* **L'assistant :** commandes écrites (le micro du clavier dicte) et, seulement si tu l'actives dans les réglages (désactivée par défaut), un ordre parlé avec son propre bouton, avec une confirmation liée à toi pour armer et désarmer, derrière le verrou.
 * **Confiance dans le certificat :** la clé du certificat de l'installation est retenue la première fois ou appairée avec le QR de Studio ; si elle change, la connexion est refusée et tu es prévenu.
 * **Huit langues** (anglais, espagnol, allemand, français, italien, japonais, chinois et portugais du Portugal), choisies dans *Plus > Langue* ou suivant le téléphone, avec une aide pour chaque écran.
 * **Configurer un nœud de terrain par Bluetooth, et son code d'appairage :** Plus > Configurer un nœud trouve les nœuds qui s'annoncent, se connecte avec un utilisateur du nœud ou crée son administrateur avec le code de configuration, et règle son nom, son Wi-Fi, son adresse, son broker et son mode Bluetooth ; ensuite il cherche de nouveau le nœud et dit s'il a rejoint le réseau ou pourquoi il ne l'a pas fait. Il affiche le code QR d'un nœud (son nom et l'adresse du serveur, sans secret) et en lit un avec la caméra. Il suit l'app Android ; les règles sont testées, la radio et la caméra n'ont pas été essayées sur un iPhone.
 * **La santé des nœuds :** Plus > Santé des nœuds (opérateurs et administrateurs) montre ce que chaque nœud rapporte (durée de marche, cause du redémarrage, mémoire, liaison, dernière erreur) et les avertissements levés par le serveur, les nœuds à regarder en premier.
 * **Contrôle des nœuds (administrateurs) :** Plus > Contrôle des nœuds redémarre, met en pause, reprend, met en veille, identifie, demande un diagnostic ou active et termine la maintenance d'un nœud ou de tous ; les ordres délicats demandent de retaper le nom du nœud, et la ligne de chaque nœud montre jusqu'où il est allé. Rien n'efface les réglages ou les identifiants ni n'éteint un nœud.
-* **Le configurateur d'un nœud, dans l'app :** Plus > Configurer les nœuds ouvre la page propre du nœud (par son adresse sur le réseau de la maison, ou par le serveur depuis n'importe où), limitée à ce nœud. Enregistrer un fichier depuis la page (l'export des réglages) n'est pas encore porté.
+* **Le configurateur d'un nœud, dans l'app :** Plus > Configurer les nœuds ouvre la page propre du nœud (par son adresse sur le réseau de la maison, ou par le serveur depuis n'importe où), limitée à ce nœud. Enregistrer un fichier depuis la page (l'export des réglages) n'est pas encore porté. Quand le serveur sert les panneaux des nœuds depuis une origine à part, l'application lui demande un ticket à usage unique et y ouvre le panneau, en confirmant ton identité si le serveur l'exige.
 * **Les appareils qui se connectent et le plan du radar :** *Alarmes > Connexions* liste les appareils et apps vus par le serveur ; *Plus > Radar* dessine le site tel que Studio l'a conçu, en 2D, avec les personnes suivies par les radars (la vue 3D de l'app Android n'est pas encore portée).
 * **Présence et une photo dans l'avis (les deux désactivés jusqu'à ton choix) :** un interrupteur laisse le téléphone dire au serveur seulement le mot *à la maison* ou *absent* quand il franchit le cercle du rappel à la sortie (le lieu ne quitte jamais le téléphone ; le serveur doit avoir activé son option « Présence par personne ») ; un autre ajoute à l'avis d'une caméra qui ne répond plus sa photo, demandée à ton propre serveur et jamais via un service de push.
 * **Mettre à jour la machine depuis le téléphone (administrateurs) :** Plus > Mettre à jour la machine montre si le serveur et l'assistant l'autorisent (désactivé par défaut : l'interrupteur éteint, rien n'est proposé), liste les programmes qui peuvent être mis à jour, présente un aperçu avec la version installée et la version publiée et un plan à usage unique avec compte à rebours, et l'applique une fois le nom du projet tapé, avec ta preuve d'identité et le code à usage unique de l'administrateur ; les étapes et le journal du travail se suivent en direct et chaque refus du serveur est dit en mots simples.""",
@@ -626,10 +629,10 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
 | Le mot de passe envoyé en clair | HTTP en clair seulement pour une adresse de réseau privé ou loopback (`NSAllowsLocalNetworking`) ; tout le reste exige https, sinon l'app refuse d'envoyer le mot de passe |
 | Un mot de passe de caméra sur le téléphone | Les caméras passent par le serveur : l'app n'a ni mot de passe de caméra ni adresse RTSP |
 | Un lecteur change quelque chose | Le rôle *lecteur* ne fait que regarder : tout bouton qui change quelque chose est désactivé ; le serveur revérifie |
-| L'assistant arme ou désarme par erreur | Seulement des ordres écrits (le micro du clavier dicte) ; armer et désarmer exigent une confirmation liée à toi, derrière le verrouillage du téléphone |
+| L'assistant arme ou désarme par erreur | Des ordres écrits (le micro du clavier dicte), ou un ordre parlé seulement si tu l'actives (désactivé par défaut) ; armer et désarmer exigent une confirmation liée à toi, derrière le verrouillage du téléphone |
 
 Les textes d'autorisation (Face ID, réseau local) existent dans les huit langues. Rien de tout cela n'a tourné sur un iPhone : Face ID, le Keychain et les règles de certificat ne sont pas testés sur un appareil. Lis [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) et [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""C'est un client : il appelle 71 chemins d'ARMOR-SERVER (`tools/ios_lint.py` les compte et vérifie que le client Android les appelle aussi) et découpe le flux MJPEG des caméras avec son propre analyseur (`MjpegParser.swift`).
+      "interfaces": r"""C'est un client : il appelle 81 chemins d'ARMOR-SERVER (`tools/ios_lint.py` les compte et vérifie que le client Android les appelle aussi) et découpe le flux MJPEG des caméras avec son propre analyseur (`MjpegParser.swift`).
 
 | Partie | Ce qu'elle règle |
 |---|---|
@@ -640,9 +643,10 @@ Les textes d'autorisation (Face ID, réseau local) existent dans les huit langue
 |---|---|---|
 | iOS | 16.0+ | Version minimale, définie dans `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Pour compiler l'app / pour lancer les tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | La version de l'app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La version de l'app, de `project.yml` |
 | `GoogleService-Info.plist` | pour le push | Le fichier propre à l'installation, jamais gardé dans le dépôt |
 | `pins_strict_chain` | on | Exiger aussi que la chaîne du serveur mène au certificat gardé lors de l'appairage (signée maillon par maillon) ; un appairage antérieur reste valable, avec un avis. Un interrupteur du panneau d'appairage des certificats le désactive |
+| `scheme_memory` | activé | Rien n'est envoyé en http non chiffré à un hôte qui a répondu en https ; oublié quand l'adresse change dans les réglages ou que les certificats gardés sont oubliés |
 
 Dans l'app : les deux adresses, *Se souvenir de moi*, le verrouillage du téléphone et la langue (les huit langues ou suivre le téléphone) dans *Plus > Langue*.""",
       "quickstart": r"""**Prérequis:** un Mac avec Xcode 15+ et iOS 16+ pour compiler l'app ; Swift 5.9+ (macOS ou Linux) pour les tests ; Python 3.11 pour les contrôles.
@@ -678,7 +682,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politique d'alarme et les codes d'alarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solaire, batteries, réseau électrique et appels du client |
 
-Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 112 fichiers Swift, 1253 phrases en 8 langues, 71 chemins du serveur. Aucun test ne tourne sur un appareil.""",
+Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 120 fichiers Swift, 1425 phrases en 8 langues, 81 chemins du serveur. Aucun test ne tourne sur un appareil.""",
       "build": "Le projet Xcode est généré depuis `project.yml` avec XcodeGen : choisis une équipe de signature, ajoute l'icône de l'app à `App/Resources/Assets.xcassets/AppIcon.appiconset` et, pour le push, le `GoogleService-Info.plist` de l'installation. Il n'a jamais été compilé dans Xcode.",
       "troubleshooting": r"""| Tu vois | Parce que | Fais |
 |---|---|---|
@@ -716,7 +720,7 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
       ],
       [
         "Lingue",
-        "8 (1253 frasi per lingua, verificate da `ios_lint.py`)",
+        "8 (1425 frasi per lingua, verificate da `ios_lint.py`)",
       ],
       [
         "Gira su",
@@ -757,13 +761,13 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
 * **Il dettaglio di un allarme:** come l'app Android: il pulsante Dettagli di un allarme apre un foglio con gravità, origine, ora e stato e tutti i fatti che porta con la loro etichetta nella lingua dell'app (la tabella è quella del contratto, letta nella libreria di base); un fatto che la tabella non conosce viene mostrato così com'è.
 * **Telecamere** tramite il server (l'app non ha mai la password della telecamera): una griglia in cui girano solo le immagini visibili, una vista completa con croce direzionale per muovere la telecamera e foto, e un flusso richiesto di nuovo con attese crescenti se si interrompe.
 * **Avvisi a tua scelta:** silenziare tutto o mostrarlo senza suono; disattivare gravità e tipi (un allarme critico non viene mai nascosto, salvo con l'interruttore che silenzia tutto); un file audio tuo per ogni gravità e ogni tipo, con pulsante di riproduzione; e la voce che dice gli allarmi (donna, uomo, età, stile, velocità, avvisi di bassa gravità), con pulsante di prova. Una telecamera con due obiettivi in un'unica immagine appare come due finestre. Gli avvisi compaiono anche con l'app aperta (un banner e il suono dell'avviso); quanto hai scelto per nascondere o silenziare un avviso viene comunque prima.
-* **L'assistente:** comandi scritti (il microfono della tastiera detta), con una conferma legata a te per armare e disarmare, dietro il blocco.
+* **L'assistente:** comandi scritti (il microfono della tastiera detta) e, solo se lo attivi nelle impostazioni (spento per impostazione predefinita), un comando vocale con un suo pulsante, con una conferma legata a te per armare e disarmare, dietro il blocco.
 * **Fiducia nel certificato:** la chiave del certificato dell'installazione viene ricordata la prima volta o associata con il QR di Studio; se cambia, la connessione viene rifiutata e ti viene detto.
 * **Otto lingue** (inglese, spagnolo, tedesco, francese, italiano, giapponese, cinese e portoghese del Portogallo), scelte in *Altro > Lingua* o seguendo il telefono, con un aiuto per ogni schermata.
 * **Configurare un nodo di campo via Bluetooth e il suo codice di abbinamento:** Altro > Configura un nodo trova i nodi che si annunciano, accede con un utente del nodo o crea il suo amministratore con il codice di configurazione e imposta nome, Wi-Fi, indirizzo, broker e modalità Bluetooth; poi cerca di nuovo il nodo e dice se è entrato nella rete o perché no. Mostra il codice QR di un nodo (il suo nome e l'indirizzo del server, senza segreti) e ne legge uno con la fotocamera. Segue l'app Android; le regole sono testate, la radio e la fotocamera non sono state provate su un iPhone.
 * **La salute dei nodi:** Altro > Salute dei nodi (operatori e amministratori) mostra ciò che ogni nodo riferisce (tempo di attività, motivo del riavvio, memoria, collegamento, ultimo errore) e gli avvisi sollevati dal server, con i nodi da guardare per primi.
 * **Controllo dei nodi (amministratori):** Altro > Controllo dei nodi riavvia, mette in pausa, riprende, mette in attesa, identifica, chiede una diagnosi o attiva e termina la manutenzione di un nodo o di tutti; gli ordini delicati chiedono di riscrivere il nome del nodo, e la riga di ogni nodo mostra fin dove è arrivato. Nulla cancella impostazioni o credenziali né spegne un nodo.
-* **Il configuratore di un nodo, nell'app:** Altro > Configura i nodi apre la pagina propria del nodo (dal suo indirizzo nella rete di casa, o tramite il server da qualsiasi posto), limitata a quel nodo. Salvare un file dalla pagina (l'esportazione delle impostazioni) non è ancora portato.
+* **Il configuratore di un nodo, nell'app:** Altro > Configura i nodi apre la pagina propria del nodo (dal suo indirizzo nella rete di casa, o tramite il server da qualsiasi posto), limitata a quel nodo. Salvare un file dalla pagina (l'esportazione delle impostazioni) non è ancora portato. Quando il server serve i pannelli dei nodi da un'origine propria, l'app gli chiede un biglietto monouso e apre il pannello lì, confermando la tua identità se il server lo richiede.
 * **I dispositivi che si collegano e la mappa del radar:** *Allarmi > Connessioni* elenca i dispositivi e le app visti dal server; *Altro > Radar* disegna il sito come l'ha progettato Studio, in 2D, con le persone seguite dai radar (la vista 3D dell'app Android non è ancora portata).
 * **Presenza e una foto nell'avviso (entrambe spente finché non le scegli):** un interruttore lascia che il telefono dica al server solo la parola *in casa* o *fuori* quando attraversa il cerchio del promemoria all'uscita (il luogo non lascia mai il telefono; il server deve avere attiva l'opzione «Presenza per persona»); un altro aggiunge all'avviso di una telecamera che non risponde più la sua foto, richiesta al tuo server e mai tramite un servizio push.
 * **Aggiornare la macchina dal telefono (amministratori):** Altro > Aggiorna la macchina mostra se il server e l'assistente lo consentono (disattivato per impostazione predefinita: con l'interruttore spento non offre nulla), elenca i programmi aggiornabili, mostra un'anteprima con la versione installata e quella pubblicata e un piano monouso con conto alla rovescia, e lo applica dopo aver digitato il nome del progetto, con la tua prova d'identità e il codice monouso dell'amministratore; i passaggi e il registro del lavoro si seguono dal vivo e ogni rifiuto del server è detto in parole semplici.""",
@@ -785,10 +789,10 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
 | La password inviata in chiaro | HTTP in chiaro solo per un indirizzo di rete privata o loopback (`NSAllowsLocalNetworking`); tutto il resto richiede https, altrimenti l'app rifiuta di inviare la password |
 | Una password di telecamera sul telefono | Le telecamere passano dal server: l'app non ha password di telecamera né indirizzo RTSP |
 | Un visualizzatore cambia qualcosa | Il ruolo *visualizzatore* guarda soltanto: ogni pulsante che cambia qualcosa è spento; il server lo ricontrolla |
-| L'assistente inserisce o disinserisce per errore | Solo comandi scritti (il microfono della tastiera detta); inserire e disinserire richiedono una conferma legata a te, dietro il blocco del telefono |
+| L'assistente inserisce o disinserisce per errore | Comandi scritti (il microfono della tastiera detta), o un comando vocale solo se lo attivi (spento per impostazione predefinita); inserire e disinserire richiedono una conferma legata a te, dietro il blocco del telefono |
 
 I testi dei permessi (Face ID, rete locale) esistono in tutte e otto le lingue. Nulla di tutto ciò è girato su un iPhone: Face ID, il Keychain e le regole del certificato non sono testati su un dispositivo. Leggi [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) e [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""È un client: chiama 71 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
+      "interfaces": r"""È un client: chiama 81 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
 
 | Parte | Cosa imposta |
 |---|---|
@@ -799,9 +803,10 @@ I testi dei permessi (Face ID, rete locale) esistono in tutte e otto le lingue. 
 |---|---|---|
 | iOS | 16.0+ | Versione minima, definita in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Per compilare l'app / per eseguire i test |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | La versione dell'app, da `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La versione dell'app, da `project.yml` |
 | `GoogleService-Info.plist` | per il push | Il file proprio dell'installazione, mai conservato nel repository |
 | `pins_strict_chain` | on | Richiedere anche che la catena del server porti allo stesso certificato conservato all'abbinamento (firmato anello per anello); un abbinamento precedente resta valido, con un avviso. Un interruttore nel pannello di abbinamento dei certificati lo spegne |
+| `scheme_memory` | attivo | A un host che ha risposto in https non si invia nulla in http non cifrato; si dimentica quando si cambia l'indirizzo nelle impostazioni o si dimenticano i certificati salvati |
 
 Nell'app: i due indirizzi, *Ricordami*, il blocco del telefono e la lingua (le otto lingue o seguire il telefono) in *Altro > Lingua*.""",
       "quickstart": r"""**Requisiti:** un Mac con Xcode 15+ e iOS 16+ per compilare l'app; Swift 5.9+ (macOS o Linux) per i test; Python 3.11 per le verifiche.
@@ -837,7 +842,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politica degli allarmi e i codici di allarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solare, batterie, rete elettrica e chiamate del client |
 
-I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 112 file Swift, 1253 frasi in 8 lingue, 71 percorsi del server. Nessun test gira su un dispositivo.""",
+I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 120 file Swift, 1425 frasi in 8 lingue, 81 percorsi del server. Nessun test gira su un dispositivo.""",
       "build": "Il progetto Xcode si genera da `project.yml` con XcodeGen: scegli un team di firma, aggiungi l'icona dell'app a `App/Resources/Assets.xcassets/AppIcon.appiconset` e, per il push, il `GoogleService-Info.plist` dell'installazione. Non è mai stato compilato in Xcode.",
       "troubleshooting": r"""| Vedi | Perché | Fai |
 |---|---|---|
@@ -875,7 +880,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
       ],
       [
         "言語",
-        "8（言語ごとに 1253 フレーズ、`ios_lint.py` が検査）",
+        "8（言語ごとに 1425 フレーズ、`ios_lint.py` が検査）",
       ],
       [
         "動作環境",
@@ -916,13 +921,13 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 * **アラームの詳細：** Android アプリと同じく、アラームの「詳細」ボタンで重大度、発生元、時刻、状態と、そのアラームが持つすべての事実がアプリの言語のラベル付きでシートに開きます（表は契約のもので、コアライブラリで読み込みます）。表に無い事実は届いたまま表示されます。
 * **カメラ**はサーバー経由（アプリがカメラのパスワードを持つことはありません）：画面に見えている映像だけが動くグリッド、カメラを動かす十字キーと写真付きのフルビュー、途切れたときに待ち時間を延ばしながら再取得するストリーム。
 * **通知を自分で選べます：** すべてを消音するか、音なしで表示します。重大度や種類ごとにオフにできます（重大なアラームは、すべてを消音するスイッチを除き、隠されません）。重大度ごと・種類ごとに自分の音声ファイルを選べ、再生ボタンで聞けます。アラームを読み上げる声（女性、男性、年齢、スタイル、速度、重大度の低い通知）も選べ、試し再生ボタンがあります。1枚の映像に2つのレンズがあるカメラは2つのウィンドウで表示されます。 通知はアプリを開いている間も表示されます（バナーと通知の音）。通知を隠す・消すために選んだ設定が引き続き優先されます。
-* **アシスタント：** 文字コマンド（キーボードのマイクで音声入力可）。警戒と解除にはご本人に結び付いた確認が必要で、ロックの内側にあります。
+* **アシスタント：** 文字コマンド（キーボードのマイクで音声入力可）と、設定で有効にした場合のみ（初期設定ではオフ）専用ボタンで話す音声コマンド。警戒と解除にはご本人に結び付いた確認が必要で、ロックの内側にあります。
 * **証明書の信頼：** インストールの証明書の鍵を初回に記憶するか、Studio の QR コードでペアリングします。変更されると接続を拒否して通知します。
 * **8 言語**（英語、スペイン語、ドイツ語、フランス語、イタリア語、日本語、中国語、ポルトガル（ポルトガル）語）を*その他 > 言語*で選択、または iPhone に従い、各画面にヘルプがあります。
 * **フィールドノードの Bluetooth 設定とペアリングコード：** 「その他 > ノードを設定」は、広告しているノードを見つけ、ノードのユーザーでサインインするか設定コードで管理者を作成し、名前・Wi-Fi・アドレス・ブローカー・Bluetooth モードを設定します。その後ノードを再び探し、ネットワークに参加したか、できなかった理由を伝えます。ノードの QR コード（名前とサーバーのアドレスのみ、秘密情報なし）を表示し、カメラで読み取ります。Android アプリに準拠しています。ルールはテスト済みですが、無線とカメラは iPhone で試していません。
 * **ノードの状態：** 「その他 > ノードの状態」（オペレーターと管理者）は、各ノードの報告（稼働時間、再起動の理由、メモリ、通信、最後のエラー）とサーバーが出した警告を、確認が必要なノードを先頭に表示します。
 * **ノードの制御（管理者）：** 「その他 > ノード制御」は、1 つまたはすべてのノードの再起動、一時停止、再開、待機、識別、診断の要求、メンテナンスの開始と終了を行います。注意が必要な操作ではノード名の再入力が必要で、各ノードの行にどこまで進んだかが表示されます。設定や認証情報を消したり、ノードの電源を切ったりする操作はありません。
-* **アプリ内のノード設定画面：** 「その他 > ノードを設定」は、ノード自身の Web ページ（ホームネットワーク上のアドレス、またはサーバー経由でどこからでも）を、そのノードに限定して開きます。ページからのファイル保存（設定のエクスポート）はまだ移植していません。
+* **アプリ内のノード設定画面：** 「その他 > ノードを設定」は、ノード自身の Web ページ（ホームネットワーク上のアドレス、またはサーバー経由でどこからでも）を、そのノードに限定して開きます。ページからのファイル保存（設定のエクスポート）はまだ移植していません。サーバーがノードのパネルを専用のオリジンから配信する場合、アプリは使い捨てのチケットを取得してそこでパネルを開き、サーバーが求めれば本人確認を行います。
 * **接続する端末とレーダーの平面図：** 「アラーム > 接続」はサーバーが見た端末とアプリを一覧し、「その他 > レーダー」は Studio で設計したサイトを 2D で描き、レーダーが追跡している人を表示します（Android アプリの 3D 表示はまだ移植していません）。
 * **在宅状況と通知の写真（選ぶまでどちらもオフ）：** スイッチをオンにすると、外出時のリマインダーの円をまたぐときに、スマートフォンがサーバーへ「在宅」か「外出」という言葉だけを伝えます（場所がスマートフォンの外へ出ることはなく、サーバー側で「人ごとの在宅状況」オプションをオンにする必要があります）。別のスイッチは応答しなくなったカメラの通知に静止画を付け、写真はプッシュサービスを経由せず自分のサーバーに要求します。
 * **スマートフォンから本体を更新（管理者）:** その他 > 本体を更新 は、サーバーとヘルパーが許可しているかを表示します（既定ではオフ。スイッチがオフの間は何も提示しません）。更新できるプログラムを一覧し、インストール済みと公開済みのバージョンを 1 回限りのプランとカウントダウン付きでプレビューし、プロジェクト名を入力したうえで、本人確認と管理者のワンタイムコードとともに実行します。ジョブの手順とログはリアルタイムで追え、サーバーの拒否理由はすべて分かりやすい言葉で表示されます。""",
@@ -944,10 +949,10 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 | 平文で送られるパスワード | 平文 HTTP はプライベートネットワークまたはループバックのアドレスのみ（`NSAllowsLocalNetworking`）。それ以外は https が必要で、そうでなければアプリはパスワードを送りません |
 | 電話上のカメラのパスワード | カメラはサーバー経由で、アプリにはカメラのパスワードも RTSP アドレスもありません |
 | 閲覧者が何かを変更する | *閲覧者* ロールは見るだけで、何かを変えるボタンはすべて無効です。サーバーも再確認します |
-| アシスタントが誤ってアーム・ディスアームする | 入力したコマンドのみ（音声入力はキーボードのマイク）。アームとディスアームには、あなたに結び付いた確認が必要で、電話のロックの内側で行います |
+| アシスタントが誤ってアーム・ディスアームする | 入力したコマンド（音声入力はキーボードのマイク）、または有効にした場合のみ音声コマンド（初期設定ではオフ）。アームとディスアームには、あなたに結び付いた確認が必要で、電話のロックの内側で行います |
 
 権限のテキスト（Face ID、ローカルネットワーク）は 8 言語すべてにあります。ここにあるものは iPhone では一度も動いていません。Face ID、キーチェーン、証明書ルールは実機で未検証です。[docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) と [SECURITY.md](SECURITY.md) を参照してください。""",
-      "interfaces": r"""これはクライアントです。ARMOR-SERVER の 71 のパスを呼び出し（`tools/ios_lint.py` が数え、Android クライアントも呼ぶことを検査）、カメラの MJPEG ストリームを独自のパーサー（`MjpegParser.swift`）で切り出します。
+      "interfaces": r"""これはクライアントです。ARMOR-SERVER の 81 のパスを呼び出し（`tools/ios_lint.py` が数え、Android クライアントも呼ぶことを検査）、カメラの MJPEG ストリームを独自のパーサー（`MjpegParser.swift`）で切り出します。
 
 | 部分 | 設定内容 |
 |---|---|
@@ -958,9 +963,10 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 |---|---|---|
 | iOS | 16.0+ | 最低バージョン（`project.yml` で設定） |
 | Xcode / Swift | 15+ / 5.9+ | アプリのビルド／テスト実行用 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | アプリのバージョン（`project.yml` より） |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | アプリのバージョン（`project.yml` より） |
 | `GoogleService-Info.plist` | プッシュ用 | 設置環境ごとのファイル。リポジトリには置きません |
 | `pins_strict_chain` | on | サーバーのチェーンが、ペアリング時に保存した証明書そのものに（リンクごとの署名で）つながることも要求します。保存前のペアリングは通知付きで引き続き有効です。証明書ペアリングのパネルのスイッチでオフにできます |
+| `scheme_memory` | オン | https で応答したホストには暗号化されていない http で何も送りません。設定でアドレスを変更するか保存した証明書を消去すると忘れます |
 
 アプリ内：2 つのアドレス、*ログイン状態を保持*、電話のロック、言語（8 言語または電話に従う）は *その他 > 言語* にあります。""",
       "quickstart": r"""**必要なもの:** アプリのビルドには Xcode 15+ と iOS 16+ の Mac、テストには Swift 5.9+（macOS または Linux）、検査には Python 3.11。
@@ -996,7 +1002,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | アラームポリシーとアラームコード |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太陽光、バッテリー、電力網、クライアントの呼び出し |
 
-{{fact:swift_tests:ARMOR-IOS-CONTROL}} 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 112、8 言語の 1253 フレーズ、サーバーパス 71。実機で動くテストはありません。""",
+{{fact:swift_tests:ARMOR-IOS-CONTROL}} 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1425 フレーズ、サーバーパス 81。実機で動くテストはありません。""",
       "build": "Xcode プロジェクトは XcodeGen で `project.yml` から生成します。署名チームを選び、アプリのアイコンを `App/Resources/Assets.xcassets/AppIcon.appiconset` に、プッシュ用に設置環境の `GoogleService-Info.plist` を追加してください。Xcode でビルドしたことはありません。",
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
 |---|---|---|
@@ -1034,7 +1040,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "语言",
-        "8（每种语言 1253 条短语，由 `ios_lint.py` 检查）",
+        "8（每种语言 1425 条短语，由 `ios_lint.py` 检查）",
       ],
       [
         "运行位置",
@@ -1075,13 +1081,13 @@ python -I tools/armor_ci_validate.py
 * **报警详情：** 与 Android 应用相同：报警的“详情”按钮会打开一张表单，显示严重程度、来源、时间、状态以及它携带的全部事实，标签使用应用的语言（表为契约所有，由核心库读取）；表中没有的事实按原样显示。
 * **摄像头**通过服务器查看（应用永远没有摄像头密码）：只有屏幕上可见的画面才会播放的网格、带方向键用于移动摄像头的全屏视图以及拍照，画面中断时以逐渐增长的等待时间重新请求。
 * **按你的意愿设置通知：** 可全部静音，或无声显示；可按严重级别和类型关闭（严重警报绝不会被隐藏，除非使用“全部静音”开关）；可为每个严重级别和每种类型选择自己的声音文件，并带有播放按钮；还可设置朗读警报的声音（女声、男声、年龄、风格、语速、低严重级别通知），并带有试听按钮。一个画面中含两个镜头的摄像头会显示为两个窗口。 应用打开时也会显示通知（横幅和通知声音）；你对隐藏或静音某类通知所做的选择仍然优先。
-* **助手：** 文字指令（键盘麦克风可听写），布防和撤防需要与您绑定的确认，并位于手机锁之后。
+* **助手：** 文字指令（键盘麦克风可听写），以及仅在设置中开启后（默认关闭）才可用的带专用按钮的语音指令，布防和撤防需要与您绑定的确认，并位于手机锁之后。
 * **证书信任：** 首次连接时记住安装证书的密钥，或通过 Studio 的二维码配对；如果发生变化，连接会被拒绝并通知您。
 * **八种语言**（英语、西班牙语、德语、法语、意大利语、日语、中文和葡萄牙（葡萄牙）语），可在*更多 > 语言*中选择或跟随手机，每个界面都有帮助。
 * **通过蓝牙配置现场节点及其配对码：** “更多 > 设置节点”会找到正在广播的节点，用节点的用户登录或用设置码创建其管理员，并设置名称、Wi-Fi、地址、代理和蓝牙模式；之后再次查找该节点，并说明它是否已加入网络或未加入的原因。它显示节点的二维码（仅含名称和服务器地址，不含任何机密），并用摄像头扫描二维码。与 Android 应用保持一致；规则已测试，无线电和摄像头尚未在 iPhone 上试过。
 * **节点健康状况：** “更多 > 节点健康状况”（操作员和管理员）显示每个节点的报告（运行时间、重启原因、内存、链路、最近错误）以及服务器发出的警告，需要查看的节点排在最前。
 * **节点控制（管理员）：** “更多 > 节点控制”可对一个或所有节点执行重启、暂停、恢复、待机、识别、请求诊断以及开启和结束维护；风险较高的操作需要再次输入节点名称，每个节点的一行显示进行到了哪一步。任何操作都不会清除设置或凭据，也不会关闭节点。
-* **应用内的节点配置器：** “更多 > 设置节点”打开节点自己的网页（通过其在家庭网络中的地址，或通过服务器从任何地方），并限制在该节点内。从网页保存文件（导出设置）尚未移植。
+* **应用内的节点配置器：** “更多 > 设置节点”打开节点自己的网页（通过其在家庭网络中的地址，或通过服务器从任何地方），并限制在该节点内。从网页保存文件（导出设置）尚未移植。当服务器从独立的源提供节点面板时，应用会向它申请一次性票据并在那里打开面板，服务器要求时需确认身份。
 * **已连接的设备和雷达平面图：** “警报 > 连接”列出服务器见过的设备和应用；“更多 > 雷达”以 2D 绘制 Studio 设计的站点，并显示雷达跟踪的人员（Android 应用的 3D 视图尚未移植）。
 * **在家状态和通知中的照片（选择之前两者都关闭）：** 一个开关让手机在越过离家提醒的圆圈时，只向服务器报告“在家”或“外出”这个词（位置绝不会离开手机；服务器需要打开其“按人员的在家状态”选项）；另一个开关为停止响应的摄像头的通知附上静态照片，向您自己的服务器索取，绝不经过推送服务。
 * **从手机更新设备（管理员）：** 更多 > 更新设备 会显示服务器和助手是否允许（默认关闭：开关关闭时不提供任何操作），列出可更新的程序，用一次性计划和倒计时预览已安装版本与已发布版本，并在你输入项目名称后，连同身份验证和管理员的一次性代码执行；任务的步骤和日志实时跟踪，服务器的每一次拒绝都会用通俗的话说明。""",
@@ -1103,10 +1109,10 @@ python -I tools/armor_ci_validate.py
 | 以明文发送的密码 | 仅对私有网络或回环地址使用明文 HTTP（`NSAllowsLocalNetworking`）；其他情况需要 https，否则应用拒绝发送密码 |
 | 手机上的摄像头密码 | 摄像头经服务器转发：应用没有摄像头密码，也没有 RTSP 地址 |
 | 查看者修改了内容 | *查看者*角色只能查看：所有会修改内容的按钮都被禁用；服务器会再次检查 |
-| 助手误操作布防或撤防 | 仅限文字命令（键盘麦克风负责听写）；布防和撤防需要与你绑定的确认，并位于手机锁之后 |
+| 助手误操作布防或撤防 | 文字命令（键盘麦克风负责听写），或仅在开启后（默认关闭）才可用的语音命令；布防和撤防需要与你绑定的确认，并位于手机锁之后 |
 
 权限文字（Face ID、本地网络）有全部八种语言。这里的一切都没有在 iPhone 上运行过：Face ID、钥匙串和证书规则都没有在真机上测试。请阅读 [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) 和 [SECURITY.md](SECURITY.md)。""",
-      "interfaces": r"""它是客户端：调用 ARMOR-SERVER 的 71 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
+      "interfaces": r"""它是客户端：调用 ARMOR-SERVER 的 81 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
 
 | 部分 | 作用 |
 |---|---|
@@ -1117,9 +1123,10 @@ python -I tools/armor_ci_validate.py
 |---|---|---|
 | iOS | 16.0+ | 最低版本，在 `project.yml` 中设置 |
 | Xcode / Swift | 15+ / 5.9+ | 用于构建应用／运行测试 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | 应用版本，来自 `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | 应用版本，来自 `project.yml` |
 | `GoogleService-Info.plist` | 用于推送 | 安装环境自己的文件，绝不保存在仓库中 |
 | `pins_strict_chain` | on | 还要求服务器证书链指向配对时保存的那张证书（逐级签名）；保存之前完成的配对仍然有效，并给出提示。可通过证书配对面板中的开关关闭 |
+| `scheme_memory` | 开启 | 不向已通过 https 应答过的主机发送任何未加密的 http 内容；在设置中更改地址或清除已保存的证书时忘记 |
 
 应用内：两个地址、*记住我*、手机锁和语言（八种语言或跟随手机）位于*更多 > 语言*。""",
       "quickstart": r"""**要求:** 构建应用需要装有 Xcode 15+ 和 iOS 16+ 的 Mac；测试需要 Swift 5.9+（macOS 或 Linux）；检查需要 Python 3.11。
@@ -1155,7 +1162,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | 报警策略和报警代码 |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太阳能、电池、电网和客户端调用 |
 
-这 {{fact:swift_tests:ARMOR-IOS-CONTROL}} 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：112 个 Swift 文件、8 种语言的 1253 条短语、71 条服务器路径。没有任何测试在真机上运行。""",
+这 {{fact:swift_tests:ARMOR-IOS-CONTROL}} 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1425 条短语、81 条服务器路径。没有任何测试在真机上运行。""",
       "build": "Xcode 项目由 XcodeGen 根据 `project.yml` 生成：选择签名团队，把应用图标加入 `App/Resources/Assets.xcassets/AppIcon.appiconset`，推送还需加入安装环境的 `GoogleService-Info.plist`。从未在 Xcode 中构建过。",
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
 |---|---|---|
@@ -1193,7 +1200,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Línguas",
-        "8 (1253 frases por língua, verificadas pelo `ios_lint.py`)",
+        "8 (1425 frases por língua, verificadas pelo `ios_lint.py`)",
       ],
       [
         "Funciona em",
@@ -1234,13 +1241,13 @@ python -I tools/armor_ci_validate.py
 * **O detalhe de um alarme:** tal como na app Android: o botão Detalhes de um alarme abre uma folha com a gravidade, a origem, a hora e o estado e todos os factos que traz com a sua etiqueta na língua da app (a tabela é a do contrato, lida na biblioteca do núcleo); um facto que a tabela não conhece é mostrado tal como chega.
 * **Câmaras** através do servidor (a app nunca tem a palavra-passe da câmara): uma grelha onde só correm as imagens visíveis, uma vista completa com cruzeta para mover a câmara e foto, e um fluxo pedido de novo com esperas crescentes se se cortar.
 * **Avisos à tua medida:** silenciar tudo ou mostrá-lo sem som; desligar gravidades e tipos (um alarme crítico nunca é escondido, a não ser com o interruptor que silencia tudo); um ficheiro de som teu para cada gravidade e cada tipo, com botão de reprodução; e a voz que diz os alarmes (mulher, homem, idade, estilo, velocidade, avisos de baixa gravidade), com botão de teste. Uma câmara com duas lentes numa só imagem aparece como duas janelas. Os avisos também aparecem com a app aberta (um banner e o som do aviso); o que escolheu sobre ocultar ou silenciar um aviso continua a ter prioridade.
-* **O assistente:** ordens escritas (o microfone do teclado dita), com uma confirmação ligada a ti para armar e desarmar, atrás do bloqueio.
+* **O assistente:** ordens escritas (o microfone do teclado dita) e, só se a ativar nas definições (desligada por predefinição), uma ordem falada com o seu próprio botão, com uma confirmação ligada a ti para armar e desarmar, atrás do bloqueio.
 * **Confiança no certificado:** a chave do certificado da instalação é memorizada na primeira vez ou emparelhada com o QR do Studio; se mudar, a ligação é recusada e é avisado.
 * **Oito idiomas** (inglês, espanhol, alemão, francês, italiano, japonês, chinês e português de Portugal), a escolher em *Mais > Idioma* ou a seguir o telemóvel, com ajuda para cada ecrã.
 * **Configurar um nó de campo por Bluetooth e o seu código de emparelhamento:** Mais > Configurar um nó encontra os nós que se anunciam, entra com um utilizador do nó ou cria o seu administrador com o código de configuração, e define o nome, o Wi-Fi, o endereço, o broker e o modo Bluetooth; depois volta a procurar o nó e diz se entrou na rede ou porque não entrou. Mostra o código QR de um nó (o nome e o endereço do servidor, sem segredos) e lê um com a câmara. Segue a app Android; as regras estão testadas, o rádio e a câmara não foram experimentados num iPhone.
 * **A saúde dos nós:** Mais > Saúde dos nós (operadores e administradores) mostra o que cada nó comunica (tempo ligado, porque reiniciou, memória, ligação, último erro) e os avisos levantados pelo servidor, com os nós a ver primeiro.
 * **Controlo dos nós (administradores):** Mais > Controlo dos nós reinicia, pausa, retoma, põe em espera, identifica, pede um diagnóstico ou liga e termina a manutenção de um nó ou de todos; as ordens delicadas pedem para voltar a escrever o nome do nó, e a linha de cada nó mostra até onde chegou. Nada apaga definições ou credenciais nem desliga um nó.
-* **O configurador de um nó, dentro da app:** Mais > Configurar nós abre a página própria do nó (pelo seu endereço na rede de casa, ou através do servidor a partir de qualquer lado), limitada a esse nó. Guardar um ficheiro a partir da página (a exportação das definições) ainda não foi portado.
+* **O configurador de um nó, dentro da app:** Mais > Configurar nós abre a página própria do nó (pelo seu endereço na rede de casa, ou através do servidor a partir de qualquer lado), limitada a esse nó. Guardar um ficheiro a partir da página (a exportação das definições) ainda não foi portado. Quando o servidor serve os painéis dos nós a partir de uma origem própria, a app pede-lhe um bilhete de utilização única e abre o painel aí, confirmando a identidade se o servidor o exigir.
 * **Os dispositivos que se ligam e o plano do radar:** *Alarmes > Ligações* lista os dispositivos e apps que o servidor viu; *Mais > Radar* desenha o local como o Studio o desenhou, em 2D, com as pessoas que os radares seguem (a vista 3D da app Android ainda não foi portada).
 * **Presença e uma fotografia no aviso (ambas desligadas até escolheres):** um interruptor deixa o telemóvel dizer ao servidor apenas a palavra *em casa* ou *fora* ao atravessar o círculo do lembrete ao sair (o local nunca sai do telemóvel; o servidor precisa de ter ligada a sua opção «Presença por pessoa»); outra junta ao aviso de uma câmara que deixou de responder a sua fotografia, pedida ao seu próprio servidor e nunca através de um serviço de push.
 * **Atualizar o equipamento a partir do telemóvel (administradores):** Mais > Atualizar o equipamento mostra se o servidor e o ajudante o permitem (desligado por predefinição: com o interruptor desligado não oferece nada), lista os programas que se podem atualizar, mostra uma pré-visualização com a versão instalada e a publicada e um plano de uso único com contagem decrescente, e aplica-o depois de escrever o nome do projeto, com a sua prova de identidade e o código de uso único do administrador; os passos e o registo do trabalho acompanham-se em direto e cada recusa do servidor é dita em palavras simples.""",
@@ -1262,10 +1269,10 @@ python -I tools/armor_ci_validate.py
 | A palavra-passe enviada em claro | HTTP simples só para um endereço de rede privada ou loopback (`NSAllowsLocalNetworking`); tudo o resto exige https, senão a app recusa enviar a palavra-passe |
 | Uma palavra-passe de câmara no telemóvel | As câmaras passam pelo servidor: a app não tem palavra-passe de câmara nem endereço RTSP |
 | Um visualizador altera algo | O papel *visualizador* só vê: todos os botões que alteram algo estão desligados; o servidor volta a verificar |
-| O assistente arma ou desarma por engano | Só ordens escritas (o microfone do teclado dita); armar e desarmar exigem uma confirmação ligada a si, atrás do bloqueio do telemóvel |
+| O assistente arma ou desarma por engano | Ordens escritas (o microfone do teclado dita) ou ordem falada só se a ativar (desligada por predefinição); armar e desarmar exigem uma confirmação ligada a si, atrás do bloqueio do telemóvel |
 
 Os textos de permissões (Face ID, rede local) existem nas oito línguas. Nada disto correu num iPhone: o Face ID, o Keychain e as regras de certificado não foram testados num dispositivo. Leia [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) e [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""É um cliente: chama 71 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
+      "interfaces": r"""É um cliente: chama 81 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
 
 | Parte | O que define |
 |---|---|
@@ -1276,9 +1283,10 @@ Os textos de permissões (Face ID, rede local) existem nas oito línguas. Nada d
 |---|---|---|
 | iOS | 16.0+ | Versão mínima, definida em `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar a app / para executar os testes |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | A versão da app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | A versão da app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | O ficheiro próprio da instalação, nunca guardado no repositório |
 | `pins_strict_chain` | on | Exigir também que a cadeia do servidor leve ao mesmo certificado guardado no emparelhamento (assinado elo a elo); um emparelhamento anterior continua válido, com um aviso. Um interruptor do painel de emparelhamento de certificados desliga-o |
+| `scheme_memory` | ligado | Nada é enviado por http sem cifra a um anfitrião que já respondeu por https; esquecido quando o endereço muda nas definições ou os certificados guardados são esquecidos |
 
 Na app: os dois endereços, *Lembrar-me*, o bloqueio do telemóvel e a língua (as oito ou seguir o telemóvel) em *Mais > Língua*.""",
       "quickstart": r"""**Requisitos:** um Mac com Xcode 15+ e iOS 16+ para compilar a app; Swift 5.9+ (macOS ou Linux) para os testes; Python 3.11 para as verificações.
@@ -1314,7 +1322,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | A política de alarmes e os códigos de alarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterias, rede elétrica e as chamadas do cliente |
 
-Os {{fact:swift_tests:ARMOR-IOS-CONTROL}} testes usam dados de um servidor real. O `tools/ios_lint.py` passa sem Mac: 112 ficheiros Swift, 1253 frases em 8 línguas, 71 caminhos do servidor. Nenhum teste corre num dispositivo.""",
+Os {{fact:swift_tests:ARMOR-IOS-CONTROL}} testes usam dados de um servidor real. O `tools/ios_lint.py` passa sem Mac: 120 ficheiros Swift, 1425 frases em 8 línguas, 81 caminhos do servidor. Nenhum teste corre num dispositivo.""",
       "build": "O projeto Xcode gera-se a partir de `project.yml` com o XcodeGen: escolhe uma equipa de assinatura, junta o ícone da app a `App/Resources/Assets.xcassets/AppIcon.appiconset` e, para push, o `GoogleService-Info.plist` da instalação. Nunca foi compilado no Xcode.",
       "troubleshooting": r"""| Vê | Porque | Faça |
 |---|---|---|
@@ -1404,4 +1412,18 @@ WATCH_BULLET = {
     "pt": "**Os alarmes num Apple Watch, desligados por defeito:** um interruptor nas definições da voz dos alarmes envia os avisos que verias (só o título e o texto, nunca um que tenhas escolhido ocultar) para um relógio emparelhado que corre a app do Apple Watch do ARMOR-WATCH, o qual pode confirmar um alarme com um toque; o telemóvel só age sobre essa confirmação para um alerta que acabou de enviar, uma vez e com a sua própria sessão. As mensagens são as do contrato do ARMOR-WATCH, as mesmas que a app Android envia a um relógio Wear OS, e são testadas num Mac na CI; a app do Apple Watch segue dentro desta app (o projeto do Xcode incorpora-a e a CI compila as duas para o simulador) e nada correu com um relógio real.",
 }
 for _lg, _bullet in WATCH_BULLET.items():
+    _text[_lg]["body"]["overview"] = _text[_lg]["body"]["overview"].rstrip("\n") + "\n* " + _bullet
+
+# the solar charts of the history the server keeps, in the eight languages
+SOLAR_CHARTS_BULLET = {
+    'en': '**Solar charts that fold away:** the Solar screen draws the history ARMOR-SERVER keeps of the whole bank, each pack, each battery and its cells, and each inverter, from 1 hour to 30 days, in sections the phone remembers. Built and tested by the CI only; not run on an iPhone.',
+    'es': '**Gráficas solares que se pliegan:** la pantalla Solar dibuja el histórico que guarda ARMOR-SERVER del banco completo, de cada pack, de cada batería y sus celdas y de cada inversor, de 1 hora a 30 días, en secciones que el teléfono recuerda. Compilado y probado solo por la integración continua; no se ha ejecutado en un iPhone.',
+    'de': '**Solardiagramme zum Einklappen:** Der Solar-Bildschirm zeichnet den Verlauf, den ARMOR-SERVER für die ganze Batteriebank, jeden Stack, jede Batterie mit ihren Zellen und jeden Wechselrichter speichert, von 1 Stunde bis 30 Tage, in Abschnitten, die sich das Telefon merkt. Nur von der CI gebaut und getestet; nicht auf einem iPhone gelaufen.',
+    'fr': "**Des graphiques solaires repliables :** l'écran Solaire dessine l'historique qu'ARMOR-SERVER conserve du parc complet, de chaque pack, de chaque batterie et de ses cellules et de chaque onduleur, de 1 heure à 30 jours, en sections que le téléphone mémorise. Compilé et testé uniquement par l'intégration continue ; jamais lancé sur un iPhone.",
+    'it': "**Grafici solari richiudibili:** la schermata Solare disegna lo storico che ARMOR-SERVER conserva dell'intero banco, di ogni pacco, di ogni batteria con le sue celle e di ogni inverter, da 1 ora a 30 giorni, in sezioni che il telefono ricorda. Compilato e provato solo dalla CI; non eseguito su un iPhone.",
+    'ja': '**折りたためる太陽光グラフ：** ソーラー画面は、ARMOR-SERVERが保存するバンク全体、各スタック、各バッテリーとそのセル、各インバーターの履歴を1時間から30日まで描きます。各セクションの開閉は端末が記憶します。CIでのビルドとテストのみで、iPhoneでは実行していません。',
+    'zh': '**可折叠的光伏图表：** 光伏页面按 1 小时到 30 天绘制 ARMOR-SERVER 保存的整个电池组、每个电池包、每块电池及其单体和每台逆变器的历史记录，各区域的展开状态由手机记住。仅经 CI 构建和测试，尚未在 iPhone 上运行。',
+    'pt': '**Gráficos solares que se recolhem:** o ecrã Solar desenha o histórico que o ARMOR-SERVER guarda do banco completo, de cada pack, de cada bateria e das suas células e de cada inversor, de 1 hora a 30 dias, em secções que o telemóvel memoriza. Compilado e testado apenas pela CI; não foi executado num iPhone.',
+}
+for _lg, _bullet in SOLAR_CHARTS_BULLET.items():
     _text[_lg]["body"]["overview"] = _text[_lg]["body"]["overview"].rstrip("\n") + "\n* " + _bullet
