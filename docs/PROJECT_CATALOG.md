@@ -23,7 +23,7 @@
 | ARMOR-DEVOPS | 0.8.0.0 | Repeatable deployment and operations | Established |
 | ARMOR-SIMULATOR | 0.4.1 | Offline telemetry and environment simulator | Established |
 | ARMOR-UPDATER | 0.2.6 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
-| ARMOR-DOCS | 0.8.2.6 | System architecture and operator documentation | Established |
+| ARMOR-DOCS | 0.8.2.7 | System architecture and operator documentation | Established |
 <!-- catalog:end -->
 
 ## Dependency direction
