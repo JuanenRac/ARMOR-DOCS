@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The capability matrix and the interfaces table count the 1507 conformance vectors of the contract (they said 1502).
 - **The README of the solar touch screen tells about its checker of batteries and inverters:** the "What it does" text and the next steps of ARMOR-NODE-SOLAR-HMI, in the eight languages, say that the screen can read a battery or an inverter and judge it (read only, off until a warning is read), over the RS485 of the board and, with an adapter board, RS232, a TTL UART and CAN, and that it has been tried only against simulated units.
 
 - **The README of the iOS app tells how to get an unsigned build:** a short note in the eight languages in its Quick start about the manual *iOS unsigned build* workflow and how to sign the IPA with an own Apple ID in AltStore or Sideloadly.
