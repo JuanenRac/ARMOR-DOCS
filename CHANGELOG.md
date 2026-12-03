@@ -4,20 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.2.7] - Catalogue and registry refresh, README notes, measured test counts and contract figures
+
+- The capability matrix and the interfaces table count the 1507 conformance vectors of the contract (they said 1502).
 - **The README of the solar touch screen tells about its checker of batteries and inverters:** the "What it does" text and the next steps of ARMOR-NODE-SOLAR-HMI, in the eight languages, say that the screen can read a battery or an inverter and judge it (read only, off until a warning is read), over the RS485 of the board and, with an adapter board, RS232, a TTL UART and CAN, and that it has been tried only against simulated units.
-
 - **The README of the iOS app tells how to get an unsigned build:** a short note in the eight languages in its Quick start about the manual *iOS unsigned build* workflow and how to sign the IPA with an own Apple ID in AltStore or Sideloadly.
-
 - **The number of tests is measured by the runners:** a weekly workflow collects the Python tests of every repository of the family (`tools/test_count_reader.py`), keeps the report as an artifact and proposes `data/test_counts.json`; `tools/doc_facts.py` (the `tests`, `unittest`, `kotlin_tests` and `tests_all` figures of the READMEs) follows that number, moved by the tests added or removed since, and the run fails when a README says another number.
-
 - **The catalogue and the signed registry list the newest releases:** Studio 0.8.3.8 and the solar touch screen 0.0.7, checked with the pinned key. The computed facts of the manifests and the READMEs of the family are up to date.
-
 - **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
-
 - **The catalogue and the signed registry list the newest releases:** the solar node, the panel node, the radar node and this repository, checked with the pinned key.
-
 - **The test counts of the server and Studio READMEs are current:** 1479 and 2045.
-
 - The source of the README of ARMOR-STUDIO names the Solar Designer in the eight languages.
 - The capability matrix and the interfaces table count the 1502 conformance vectors of the contract (they said 1498).
 
