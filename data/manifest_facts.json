@@ -11,7 +11,7 @@
     "app/build.gradle.kts": "0.8.1.4"
    },
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-COMMON": {
    "changelog_head": "0.8.2.3",
@@ -24,7 +24,7 @@
     "pyproject.toml": "0.8.2.3"
    },
    "tests_present": true,
-   "unreleased_entries": 6
+   "unreleased_entries": 7
   },
   "ARMOR-DEVOPS": {
    "changelog_head": "0.8.0.0",
@@ -46,7 +46,7 @@
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 3
   },
   "ARMOR-HARDWARE": {
    "changelog_head": "0.3.1",
@@ -93,7 +93,7 @@
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-NODE-ELECTRICAL": {
    "changelog_head": "0.6.5",
@@ -104,7 +104,7 @@
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 3
   },
   "ARMOR-NODE-HMI": {
    "changelog_head": "0.5.6",
@@ -115,7 +115,7 @@
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 6
   },
   "ARMOR-NODE-RADAR": {
    "changelog_head": "0.8.1.9",
@@ -126,7 +126,7 @@
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-NODE-SOLAR": {
    "changelog_head": "0.8.0.5",
@@ -137,7 +137,7 @@
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 4
   },
   "ARMOR-NODE-SOLAR-HMI": {
    "changelog_head": "0.1.1",
@@ -148,7 +148,7 @@
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 0
+   "unreleased_entries": 5
   },
   "ARMOR-SERVER": {
    "changelog_head": "0.8.3.9",
@@ -192,17 +192,17 @@
    "unreleased_entries": 4
   },
   "ARMOR-STUDIO": {
-   "changelog_head": "0.8.3.9",
+   "changelog_head": "0.8.4.0",
    "ci_simulation": true,
    "evidence": "field",
    "hardware_bound": true,
-   "manifest_version": "0.8.3.9",
+   "manifest_version": "0.8.4.0",
    "maturity": "established",
    "native": {
-    "package.json": "0.8.3.9"
+    "package.json": "0.8.4.0"
    },
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 0
   },
   "ARMOR-UPDATER": {
    "changelog_head": "0.2.6",

@@ -83,8 +83,8 @@
     },
     {
       "project": "ARMOR-STUDIO",
-      "version": "0.8.3.9",
-      "commit": "9e307b32d949bed32f81d9a40cc0e7843aff620e"
+      "version": "0.8.4.0",
+      "commit": "c6bfd3c917947449bd16b4fc47bb0b661af23405"
     },
     {
       "project": "ARMOR-UPDATER",
