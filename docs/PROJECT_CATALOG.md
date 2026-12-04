@@ -9,7 +9,7 @@
 | ARMOR-NODE-ELECTRICAL | 0.6.4 | Electrical node: reads the voltages, currents, power and energy of the house's AC and DC network, and holds the rules for switching it | Functional |
 | ARMOR-NODE-ALARM | 0.6.3 | Alarm node and panel: the zones, the arming, the delays, the siren and the PIN of the house's alarm, with the server or without it | Functional |
 | ARMOR-NODE-HMI | 0.5.5 | Touch panel: shows the state of the system on a wall screen, arms, disarms and acknowledges from there, and is where the voice assistant will live | Functional |
-| ARMOR-NODE-SOLAR-HMI | 0.0.9 | Solar touch screen: shows the batteries and the inverters of the installation from ARMOR-SERVER on a 7-inch wall screen | Functional |
+| ARMOR-NODE-SOLAR-HMI | 0.1.0 | Solar touch screen: shows the batteries and the inverters of the installation from ARMOR-SERVER on a 7-inch wall screen | Functional |
 | ARMOR-NETWORK | 0.2.0 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
 | ARMOR-SERVER | 0.8.3.7 | Central event coordinator and web API | Established |
 | ARMOR-STUDIO | 0.8.3.9 | Web administration and calibration console | Established |
