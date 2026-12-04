@@ -101,11 +101,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 455,
-        "unittest": 455
+        "tests": 457,
+        "unittest": 457
       },
       "kinds": {
-        "python": 455
+        "python": 457
       }
     },
     "ARMOR-UPDATER": {
