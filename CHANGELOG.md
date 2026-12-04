@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The READMEs and the documents say what has run on real hardware:** the radar node, the solar node (Pylontech batteries, Wi-Fi, MQTT and web panel) and the solar touch screen (boot, server data, charts and web access). Inverters, writes, updates over the network on the solar boards and the other nodes remain not tried.
 - **The catalogue and the signed registry list the newest releases:** the alarm node 0.6.4 and the radar node 0.8.1.9, checked with the pinned key. The computed facts of the manifests are up to date.
 
 ## [0.8.2.7] - Catalogue and registry refresh, README notes, measured test counts and contract figures

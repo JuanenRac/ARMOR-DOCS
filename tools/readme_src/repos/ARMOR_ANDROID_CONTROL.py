@@ -68,7 +68,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Mobile operator client for ARMOR-SERVER: alarms, cameras, radar, energy, the network and the set-up of the nodes, in eight languages",
-    "honest": "The endpoint-safety, alarm-decision, alarm-watcher, translation and read-only-role rules are covered by {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} unit tests and the app builds (`gradlew testDebugUnitTest assembleDebug`). It runs on a real phone against the CM5 test bench: sign-in, the camera monitor, arming and alarms, the radar, the set-up of a node over Bluetooth and the updates from GitHub are in use. What is **not** proven yet: the solar, electrical and alarm-panel screens with real equipment (only a radar node exists), push through Firebase (it is in the app and needs a Firebase project of its own; it has not been tried on a phone yet) and the background alarm watch under the battery rules of every phone maker.",
+    "honest": "The endpoint-safety, alarm-decision, alarm-watcher, translation and read-only-role rules are covered by {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} unit tests and the app builds (`gradlew testDebugUnitTest assembleDebug`). It runs on a real phone against the CM5 test bench: sign-in, the camera monitor, arming and alarms, the radar, the set-up of a node over Bluetooth and the updates from GitHub are in use. What is **not** proven yet: the solar, electrical and alarm-panel screens with real equipment, push through Firebase (it is in the app and needs a Firebase project of its own; it has not been tried on a phone yet) and the background alarm watch under the battery rules of every phone maker.",
     "glance": [
       [
         "Role",
@@ -225,7 +225,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("en", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Known limits today**
 
-* The solar, electrical and alarm-panel screens have not met real equipment (only a radar node exists).
+* The solar, electrical and alarm-panel screens have not met real equipment.
 * The Bluetooth set-up of a node has not been confirmed against a real node, and push through Firebase has not been tried on a phone.
 * The background alarm watch under the battery rules of every phone maker is not proven.
 * No independent security review.
@@ -238,7 +238,7 @@ python -I tools/armor_ci_validate.py
   },
   "es": {
     "tagline": "Cliente móvil de operador para ARMOR-SERVER: alarmas, cámaras, radar, energía, la red y la configuración de los nodos, en ocho idiomas",
-    "honest": "Las reglas de seguridad de la dirección, de decisión de alarmas, del vigilante de alarmas, de traducción y del rol de solo lectura están cubiertas por {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} tests unitarios y la app compila (`gradlew testDebugUnitTest assembleDebug`). Funciona en un móvil real contra el banco de pruebas de la CM5: el acceso, el monitor de cámaras, el armado y las alarmas, el radar, la configuración de un nodo por Bluetooth y las actualizaciones desde GitHub están en uso. Lo que **todavía no** está probado: las pantallas solar, eléctrica y de centrales de alarma con equipos reales (solo existe un nodo radar), el push por Firebase (está en la app y necesita un proyecto Firebase propio; aún no se ha probado en un móvil) y la vigilancia de alarmas en segundo plano bajo las reglas de batería de cada fabricante.",
+    "honest": "Las reglas de seguridad de la dirección, de decisión de alarmas, del vigilante de alarmas, de traducción y del rol de solo lectura están cubiertas por {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} tests unitarios y la app compila (`gradlew testDebugUnitTest assembleDebug`). Funciona en un móvil real contra el banco de pruebas de la CM5: el acceso, el monitor de cámaras, el armado y las alarmas, el radar, la configuración de un nodo por Bluetooth y las actualizaciones desde GitHub están en uso. Lo que **todavía no** está probado: las pantallas solar, eléctrica y de centrales de alarma con equipos reales, el push por Firebase (está en la app y necesita un proyecto Firebase propio; aún no se ha probado en un móvil) y la vigilancia de alarmas en segundo plano bajo las reglas de batería de cada fabricante.",
     "glance": [
       [
         "Función",
@@ -395,7 +395,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("es", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Límites conocidos hoy**
 
-* Las pantallas de solar, eléctrico y panel de alarma no han conocido equipo real (solo existe un nodo radar).
+* Las pantallas de solar, eléctrico y panel de alarma no han conocido equipo real.
 * La configuración Bluetooth de un nodo no se ha confirmado con un nodo real, y el push de Firebase no se ha probado en un móvil.
 * La vigilancia de alarmas en segundo plano bajo las reglas de batería de cada fabricante no está probada.
 * No hay revisión de seguridad independiente.
@@ -408,7 +408,7 @@ python -I tools/armor_ci_validate.py
   },
   "de": {
     "tagline": "Mobiler Bediener-Client für ARMOR-SERVER: Alarme, Kameras, Radar, Energie, das Netzwerk und die Einrichtung der Knoten, in acht Sprachen",
-    "honest": "Die Regeln für Adresssicherheit, Alarmentscheidung, Alarmwächter, Übersetzung und die Nur-Lese-Rolle sind von {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} Unit-Tests abgedeckt, und die App baut (`gradlew testDebugUnitTest assembleDebug`). Sie läuft auf einem echten Telefon gegen den CM5-Testaufbau: Anmeldung, Kameramonitor, Scharfschalten und Alarme, Radar, die Einrichtung eines Knotens per Bluetooth und die Updates von GitHub sind im Einsatz. **Noch nicht** bewiesen: die Solar-, Elektro- und Alarmzentralen-Bildschirme mit echten Geräten (es gibt nur einen Radarknoten), Push über Firebase (es ist in der App und braucht ein eigenes Firebase-Projekt; es wurde noch nicht auf einem Handy erprobt) und die Alarmüberwachung im Hintergrund unter den Akkuregeln jedes Herstellers.",
+    "honest": "Die Regeln für Adresssicherheit, Alarmentscheidung, Alarmwächter, Übersetzung und die Nur-Lese-Rolle sind von {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} Unit-Tests abgedeckt, und die App baut (`gradlew testDebugUnitTest assembleDebug`). Sie läuft auf einem echten Telefon gegen den CM5-Testaufbau: Anmeldung, Kameramonitor, Scharfschalten und Alarme, Radar, die Einrichtung eines Knotens per Bluetooth und die Updates von GitHub sind im Einsatz. **Noch nicht** bewiesen: die Solar-, Elektro- und Alarmzentralen-Bildschirme mit echten Geräten, Push über Firebase (es ist in der App und braucht ein eigenes Firebase-Projekt; es wurde noch nicht auf einem Handy erprobt) und die Alarmüberwachung im Hintergrund unter den Akkuregeln jedes Herstellers.",
     "glance": [
       [
         "Rolle",
@@ -565,7 +565,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("de", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Bekannte Grenzen heute**
 
-* Die Bildschirme für Solar, Elektro und Alarmzentrale kennen keine echte Ausrüstung (es gibt nur einen Radarknoten).
+* Die Bildschirme für Solar, Elektro und Alarmzentrale kennen keine echte Ausrüstung.
 * Die Bluetooth-Einrichtung eines Knotens wurde nicht an einem echten Knoten bestätigt, und Push über Firebase wurde auf einem Telefon nicht erprobt.
 * Die Alarmüberwachung im Hintergrund unter den Akkuregeln jedes Herstellers ist nicht erwiesen.
 * Keine unabhängige Sicherheitsprüfung.
@@ -578,7 +578,7 @@ python -I tools/armor_ci_validate.py
   },
   "fr": {
     "tagline": "Client mobile d'opérateur pour ARMOR-SERVER : alarmes, caméras, radar, énergie, réseau et configuration des nœuds, en huit langues",
-    "honest": "Les règles de sécurité de l'adresse, de décision d'alarme, de veilleur d'alarmes, de traduction et de rôle en lecture seule sont couvertes par {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} tests unitaires et l'application se compile (`gradlew testDebugUnitTest assembleDebug`). Elle fonctionne sur un vrai téléphone contre le banc de test CM5 : la connexion, le moniteur de caméras, l'armement et les alarmes, le radar, la configuration d'un nœud en Bluetooth et les mises à jour depuis GitHub sont utilisés. Ce qui n'est **pas** encore prouvé : les écrans solaire, électrique et centrales d'alarme avec du vrai matériel (seul un nœud radar existe), le push via Firebase (il est dans l'application et demande un projet Firebase propre ; il n'a pas encore été essayé sur un téléphone) et la veille d'alarmes en arrière-plan sous les règles de batterie de chaque fabricant.",
+    "honest": "Les règles de sécurité de l'adresse, de décision d'alarme, de veilleur d'alarmes, de traduction et de rôle en lecture seule sont couvertes par {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} tests unitaires et l'application se compile (`gradlew testDebugUnitTest assembleDebug`). Elle fonctionne sur un vrai téléphone contre le banc de test CM5 : la connexion, le moniteur de caméras, l'armement et les alarmes, le radar, la configuration d'un nœud en Bluetooth et les mises à jour depuis GitHub sont utilisés. Ce qui n'est **pas** encore prouvé : les écrans solaire, électrique et centrales d'alarme avec du vrai matériel, le push via Firebase (il est dans l'application et demande un projet Firebase propre ; il n'a pas encore été essayé sur un téléphone) et la veille d'alarmes en arrière-plan sous les règles de batterie de chaque fabricant.",
     "glance": [
       [
         "Rôle",
@@ -735,7 +735,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("fr", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Limites connues aujourd'hui**
 
-* Les écrans solaire, électrique et centrale d'alarme n'ont pas connu de vrai matériel (seul un nœud radar existe).
+* Les écrans solaire, électrique et centrale d'alarme n'ont pas connu de vrai matériel.
 * La configuration Bluetooth d'un nœud n'a pas été confirmée avec un vrai nœud, et le push via Firebase n'a pas été essayé sur un téléphone.
 * La surveillance des alarmes en arrière-plan sous les règles de batterie de chaque fabricant n'est pas prouvée.
 * Pas de revue de sécurité indépendante.
@@ -748,7 +748,7 @@ python -I tools/armor_ci_validate.py
   },
   "it": {
     "tagline": "Client mobile da operatore per ARMOR-SERVER: allarmi, telecamere, radar, energia, la rete e la configurazione dei nodi, in otto lingue",
-    "honest": "Le regole di sicurezza dell'indirizzo, di decisione degli allarmi, del guardiano degli allarmi, di traduzione e del ruolo di sola lettura sono coperte da {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} test unitari e l'app si compila (`gradlew testDebugUnitTest assembleDebug`). Funziona su un vero telefono contro il banco di prova CM5: l'accesso, il monitor delle telecamere, l'inserimento e gli allarmi, il radar, la configurazione di un nodo via Bluetooth e gli aggiornamenti da GitHub sono in uso. Ciò che **non** è ancora provato: le schermate solare, elettrica e delle centrali d'allarme con apparecchi reali (esiste solo un nodo radar), il push tramite Firebase (è nell'app e richiede un progetto Firebase proprio; non è ancora stato provato su un telefono) e la sorveglianza degli allarmi in background sotto le regole di batteria di ogni produttore.",
+    "honest": "Le regole di sicurezza dell'indirizzo, di decisione degli allarmi, del guardiano degli allarmi, di traduzione e del ruolo di sola lettura sono coperte da {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} test unitari e l'app si compila (`gradlew testDebugUnitTest assembleDebug`). Funziona su un vero telefono contro il banco di prova CM5: l'accesso, il monitor delle telecamere, l'inserimento e gli allarmi, il radar, la configurazione di un nodo via Bluetooth e gli aggiornamenti da GitHub sono in uso. Ciò che **non** è ancora provato: le schermate solare, elettrica e delle centrali d'allarme con apparecchi reali, il push tramite Firebase (è nell'app e richiede un progetto Firebase proprio; non è ancora stato provato su un telefono) e la sorveglianza degli allarmi in background sotto le regole di batteria di ogni produttore.",
     "glance": [
       [
         "Ruolo",
@@ -905,7 +905,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("it", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Limiti noti oggi**
 
-* Le schermate di solare, elettrico e centrale di allarme non hanno incontrato apparecchiature reali (esiste solo un nodo radar).
+* Le schermate di solare, elettrico e centrale di allarme non hanno incontrato apparecchiature reali.
 * La configurazione Bluetooth di un nodo non è stata confermata con un nodo reale, e il push via Firebase non è stato provato su un telefono.
 * La sorveglianza degli allarmi in background con le regole di batteria di ogni produttore non è dimostrata.
 * Nessuna revisione di sicurezza indipendente.
@@ -918,7 +918,7 @@ python -I tools/armor_ci_validate.py
   },
   "ja": {
     "tagline": "ARMOR-SERVER のモバイルオペレータークライアント：警報、カメラ、レーダー、エネルギー、ネットワーク、ノードの設定。8 言語対応",
-    "honest": "アドレスの安全性、警報の判断、警報ウォッチャー、翻訳、読み取り専用ロールのルールは {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} 件のユニットテストでカバーされ、アプリはビルドできます（`gradlew testDebugUnitTest assembleDebug`）。実際のスマートフォンで CM5 テストベンチに対して動作し、サインイン、カメラモニター、警戒と警報、レーダー、Bluetooth でのノード設定、GitHub からのアップデートが使われています。**まだ**証明されていないもの：実機でのソーラー・電気・警報盤の画面（存在するのはレーダーノードのみ）、Firebase 経由のプッシュ（アプリには入っており、独自の Firebase プロジェクトが必要です。実機ではまだ試していません）、各メーカーのバッテリー規則下でのバックグラウンド警報監視。",
+    "honest": "アドレスの安全性、警報の判断、警報ウォッチャー、翻訳、読み取り専用ロールのルールは {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} 件のユニットテストでカバーされ、アプリはビルドできます（`gradlew testDebugUnitTest assembleDebug`）。実際のスマートフォンで CM5 テストベンチに対して動作し、サインイン、カメラモニター、警戒と警報、レーダー、Bluetooth でのノード設定、GitHub からのアップデートが使われています。**まだ**証明されていないもの：実機でのソーラー・電気・警報盤の画面、Firebase 経由のプッシュ（アプリには入っており、独自の Firebase プロジェクトが必要です。実機ではまだ試していません）、各メーカーのバッテリー規則下でのバックグラウンド警報監視。",
     "glance": [
       [
         "役割",
@@ -1088,7 +1088,7 @@ python -I tools/armor_ci_validate.py
   },
   "zh": {
     "tagline": "ARMOR-SERVER 的移动操作端：报警、摄像头、雷达、能源、网络和节点设置，支持八种语言",
-    "honest": "地址安全、报警决策、报警监视器、翻译和只读角色的规则由 {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} 个单元测试覆盖，应用可以构建（`gradlew testDebugUnitTest assembleDebug`）。它在真实手机上对照 CM5 测试台运行：登录、摄像头监视器、布防和报警、雷达、通过蓝牙设置节点以及从 GitHub 更新都在使用中。**尚未**证明的是：使用真实设备的太阳能、电气和报警主机界面（目前只有雷达节点）、通过 Firebase 的推送（应用中已包含，需要自己的 Firebase 项目；尚未在手机上试过），以及在各手机厂商电池规则下的后台报警监视。",
+    "honest": "地址安全、报警决策、报警监视器、翻译和只读角色的规则由 {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} 个单元测试覆盖，应用可以构建（`gradlew testDebugUnitTest assembleDebug`）。它在真实手机上对照 CM5 测试台运行：登录、摄像头监视器、布防和报警、雷达、通过蓝牙设置节点以及从 GitHub 更新都在使用中。**尚未**证明的是：使用真实设备的太阳能、电气和报警主机界面、通过 Firebase 的推送（应用中已包含，需要自己的 Firebase 项目；尚未在手机上试过），以及在各手机厂商电池规则下的后台报警监视。",
     "glance": [
       [
         "角色",
@@ -1245,7 +1245,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("zh", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**目前已知的限制**
 
-* 太阳能、电气和报警面板的界面尚未接触过真实设备（目前只有一个雷达节点）。
+* 太阳能、电气和报警面板的界面尚未接触过真实设备。
 * 节点的蓝牙设置尚未在真实节点上确认，Firebase 推送也未在手机上试过。
 * 在各手机厂商的电池策略下，后台报警监视尚未得到验证。
 * 没有独立的安全审查。
@@ -1258,7 +1258,7 @@ python -I tools/armor_ci_validate.py
   },
   "pt": {
     "tagline": "Cliente móvel de operador para o ARMOR-SERVER: alarmes, câmaras, radar, energia, a rede e a configuração dos nós, em oito idiomas",
-    "honest": "As regras de segurança do endereço, de decisão de alarmes, do vigia de alarmes, de tradução e do papel só de leitura estão cobertas por {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} testes unitários e a aplicação compila (`gradlew testDebugUnitTest assembleDebug`). Funciona num telemóvel real contra a bancada de testes do CM5: o acesso, o monitor de câmaras, o armar e os alarmes, o radar, a configuração de um nó por Bluetooth e as atualizações a partir do GitHub estão em uso. O que **ainda não** está provado: os ecrãs solar, elétrico e de centrais de alarme com equipamentos reais (só existe um nó radar), o push por Firebase (está na aplicação e precisa de um projeto Firebase próprio; ainda não foi experimentado num telemóvel) e a vigilância de alarmes em segundo plano sob as regras de bateria de cada fabricante.",
+    "honest": "As regras de segurança do endereço, de decisão de alarmes, do vigia de alarmes, de tradução e do papel só de leitura estão cobertas por {{fact:kotlin_tests:ARMOR-ANDROID-CONTROL}} testes unitários e a aplicação compila (`gradlew testDebugUnitTest assembleDebug`). Funciona num telemóvel real contra a bancada de testes do CM5: o acesso, o monitor de câmaras, o armar e os alarmes, o radar, a configuração de um nó por Bluetooth e as atualizações a partir do GitHub estão em uso. O que **ainda não** está provado: os ecrãs solar, elétrico e de centrais de alarme com equipamentos reais, o push por Firebase (está na aplicação e precisa de um projeto Firebase próprio; ainda não foi experimentado num telemóvel) e a vigilância de alarmes em segundo plano sob as regras de bateria de cada fabricante.",
     "glance": [
       [
         "Função",
@@ -1415,7 +1415,7 @@ python -I tools/armor_ci_validate.py
       "structure": structure("pt", "ARMOR-ANDROID-CONTROL"),
       "roadmap": r"""**Limites conhecidos hoje**
 
-* Os ecrãs de solar, elétrico e painel de alarme não conheceram equipamento real (só existe um nó radar).
+* Os ecrãs de solar, elétrico e painel de alarme não conheceram equipamento real.
 * A configuração Bluetooth de um nó não foi confirmada com um nó real, e o push via Firebase não foi experimentado num telemóvel.
 * A vigilância de alarmes em segundo plano sob as regras de bateria de cada fabricante não está provada.
 * Sem revisão de segurança independente.

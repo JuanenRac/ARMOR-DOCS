@@ -9,7 +9,7 @@ flowchart LR
     AN["Alarm nodes<br/>zones, siren, PIN"]
     NN["Network node<br/>devices, internet"]
     HM["Touch panel (ARMOR-NODE-HMI)<br/>wall screen, voice"]
-    SH["Solar touch screen (ARMOR-NODE-SOLAR-HMI)<br/>never run on a board"]
+    SH["Solar touch screen (ARMOR-NODE-SOLAR-HMI)<br/>wall screen of the solar plant"]
     C["IP cameras (PTZ, RTSP)"]
   end
   subgraph core["VLAN 20 - core"]
@@ -107,7 +107,7 @@ configurable silence.
 | Visual and voice decisions | ARMOR-SERVER-AI, ARMOR-VOICE-AI |
 | Operator consoles | ARMOR-STUDIO, ARMOR-ANDROID-CONTROL |
 | The touch panel on the wall (state, arming, the voice assistant) | ARMOR-NODE-HMI |
-| The wall screen of the batteries and inverters (its firmware compiles; never run on a board, no link to the server yet) | ARMOR-NODE-SOLAR-HMI |
+| The wall screen of the batteries and inverters (runs on its board and reads the server; updates over the network not tried) | ARMOR-NODE-SOLAR-HMI |
 | Enclosures and electronics | ARMOR-HARDWARE |
 | Deployment | ARMOR-DEVOPS |
 | Ecosystem-wide CI baseline and cross-machine install/update | ARMOR-COMMON, ARMOR-UPDATER |

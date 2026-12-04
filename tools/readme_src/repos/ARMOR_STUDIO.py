@@ -26,7 +26,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                   "arithmetic of the solar charts, the geometry and checks of the designers, the alarm announcer, the assistant's dictionary, every menu rendered in the "
                   'eight languages, the static host) and by browser tests. It runs in daily use against the CM5 test bench with the real server, real IP cameras and a '
                   'radar node on its board; the pictures of the Help are made with example data. What has **not** been proven is live video and PTZ against every '
-                  'possible camera, the solar, electrical, alarm-panel and touch-panel menus with real equipment (only the radar node exists) and a formal accessibility '
+                  'possible camera, the solar, electrical, alarm-panel and touch-panel menus with real equipment and a formal accessibility '
                   'or usability review. While the server cannot be reached Studio shows demonstration data and says so in the top bar.',
         'bullets': ['**Overview and system:** the state of the perimeter, a tile for every part (alarm panels, radar, cameras, devices, energy, network, server), a live '
                     'map of the design with every device and alarm, and what needs attention, all on one screen with no scrolling; a system page and an audit trail for '
@@ -149,7 +149,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                   'asistente, cada menú dibujado en los ocho idiomas, el servidor estático) y por pruebas en navegador. Funciona en uso diario contra el banco de '
                   'pruebas de la CM5 con el servidor real, cámaras IP reales y un nodo radar en su placa; las imágenes de la Ayuda se hacen con datos de ejemplo. Lo que '
                   '**no** se ha probado es el vídeo en directo y el PTZ con todas las cámaras posibles, los menús solar, eléctrico, de centrales de alarma y de panel '
-                  'táctil con equipos reales (solo existe el nodo radar) y una revisión formal de accesibilidad o usabilidad. Mientras no se alcanza el servidor, Studio '
+                  'táctil con equipos reales y una revisión formal de accesibilidad o usabilidad. Mientras no se alcanza el servidor, Studio '
                   'muestra datos de demostración y lo dice en la barra superior.',
         'bullets': ['**Resumen y sistema:** el estado del perímetro, una tarjeta por cada parte (centrales de alarma, radar, cámaras, dispositivos, energía, red, '
                     'servidor), un mapa vivo del diseño con cada dispositivo y alarma, y lo que necesita atención, todo en una pantalla sin desplazamiento; una página '
@@ -273,7 +273,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                   'chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il fonctionne en usage quotidien contre le banc de test '
                   "CM5 avec le vrai serveur, de vraies caméras IP et un nœud radar sur sa carte ; les images de l'Aide sont faites avec des données d'exemple. Ce qui "
                   "n'a **pas** été prouvé : la vidéo en direct et le PTZ avec toutes les caméras possibles, les menus solaire, électrique, centrales d'alarme et panneau "
-                  "tactile avec du vrai matériel (seul le nœud radar existe) et une revue formelle d'accessibilité ou d'utilisabilité. Tant que le serveur est "
+                  "tactile avec du vrai matériel et une revue formelle d'accessibilité ou d'utilisabilité. Tant que le serveur est "
                   'injoignable, Studio affiche des données de démonstration et le dit dans la barre supérieure.',
         'bullets': ["**Aperçu et système :** l'état du périmètre, une tuile par partie (centrales d'alarme, radar, caméras, appareils, énergie, réseau, serveur), une "
                     'carte vivante du plan avec chaque appareil et alarme, et ce qui demande attention, le tout sur un seul écran sans défilement ; une page système et '
@@ -527,7 +527,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                   'zusammenführen, die Arithmetik der Solardiagramme, Geometrie und Prüfungen der Entwurfswerkzeuge, der Alarmansager, das Wörterbuch des Assistenten, '
                   'jedes Menü in den acht Sprachen, der statische Host) sowie durch Browsertests. Es läuft im täglichen Einsatz am CM5-Testaufbau mit dem echten Server, '
                   'echten IP-Kameras und einem Radarknoten auf seiner Platine; die Bilder der Hilfe entstehen mit Beispieldaten. **Nicht** bewiesen sind Livevideo und '
-                  'PTZ mit allen möglichen Kameras, die Menüs für Solar, Elektro, Alarmzentralen und Touchpanel mit echten Geräten (es gibt nur den Radarknoten) sowie '
+                  'PTZ mit allen möglichen Kameras, die Menüs für Solar, Elektro, Alarmzentralen und Touchpanel mit echten Geräten sowie '
                   'eine formale Prüfung auf Barrierefreiheit oder Bedienbarkeit. Solange der Server nicht erreichbar ist, zeigt Studio Demodaten und sagt das in der '
                   'oberen Leiste.',
         'bullets': ['**Überblick und System:** der Zustand des Perimeters, eine Kachel für jeden Teil (Alarmzentralen, Radar, Kameras, Geräte, Energie, Netzwerk, '
@@ -650,7 +650,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                    'docs': '八种语言、应用内帮助和引导导览、安全说明以及更新日志均为最新。'},
         'honest': 'Studio 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 通信，由 990 '
                   '个单元测试覆盖（设置解析、摄像头合并、太阳能图表的算术、设计器的几何与检查、报警播报器、助手的词典、八种语言的每个菜单、静态主机），并有浏览器测试。它在 CM5 测试台上日常运行，配有真实的服务器、真实的 IP '
-                  '摄像头和板上的雷达节点；帮助中的图片使用示例数据制作。**尚未**证明的是：所有可能摄像头的实时视频和 PTZ、使用真实设备的太阳能、电气、报警主机和触摸屏菜单（目前只有雷达节点），以及正式的无障碍或可用性评审。当无法连接服务器时，Studio 会显示演示数据，并在顶部栏说明。',
+                  '摄像头和板上的雷达节点；帮助中的图片使用示例数据制作。**尚未**证明的是：所有可能摄像头的实时视频和 PTZ、使用真实设备的太阳能、电气、报警主机和触摸屏菜单，以及正式的无障碍或可用性评审。当无法连接服务器时，Studio 会显示演示数据，并在顶部栏说明。',
         'bullets': ['**概览与系统：**周界状态、每个部分一块卡片（报警主机、雷达、摄像头、设备、能源、网络、服务器）、带有每个设备和报警的设计实时地图，以及需要关注的事项，全部在一个无需滚动的屏幕上；管理员还有系统页面和审计记录。',
                     '**摄像头监视器：**1、2、4、6、8、9、12 或 16 个适应画框的画面（16:9，整个矩阵可见，不裁剪）、带有限定范围云台面板的放大视图、快照和 MP4 录像；**录像库**可筛选、预览、播放、保护和删除证据，并下载**保管证明**。',
                     '**报警：**现在需要有人处理的事项，可确认并有已关闭记录；**布防前检查**和撤防 PIN；报警绘制在实时地图上；每种严重级别都有声音，朗读语音有自己的风格（中性、动作英雄、黑暗君主、戏剧化），并会说出有设备连接；弹窗、帮助旁的静音按钮，以及可选的跳转到相应菜单。',
@@ -711,7 +711,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'honest': 'Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、990 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 '
                   '言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP '
                   'カメラ、基板上のレーダーノードと組み合わせて日常的に動作しており、ヘルプの画像は例示データで作られています。**まだ**証明されていないもの：あらゆるカメラでのライブ映像と '
-                  'PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー（存在するのはレーダーノードのみ）、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。',
+                  'PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。',
         'bullets': ['**概要とシステム：**境界の状態、各部分のタイル（警報盤、レーダー、カメラ、デバイス、エネルギー、ネットワーク、サーバー）、すべてのデバイスと警報を載せた設計のライブマップ、注意が必要なもの。すべてスクロールなしの 1 画面で、管理者にはシステムページと監査記録があります。',
                     '**カメラモニター：**枠に収まる 1、2、4、6、8、9、12、16 タイル（16:9、マトリクス全体が見え、切り取りなし）、範囲を限った PTZ パッド付きの拡大表示、スナップショットと MP4 '
                     '録画。**録画ライブラリ**で証拠のフィルター、プレビュー、再生、保護、削除、**保管証明**のダウンロードができます。',
@@ -1191,14 +1191,14 @@ TROUBLE = [
 ]
 
 ROADMAP = P(
-    "**Known limits today**\n\n* Live video and PTZ are not proven against every possible camera.\n* The solar, electrical, alarm-panel and touch-panel menus wait for real nodes: only the radar node exists.\n* There has been no formal accessibility or usability review, and the pictures of the Help are made with example data.\n* No independent security review.\n\n**Next**\n\n* Try the menus of the other nodes with their boards.\n* Review accessibility and usability.",
-    "**Límites conocidos hoy**\n\n* El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles.\n* Los menús de solar, eléctrico, panel de alarma y panel táctil esperan nodos reales: solo existe el nodo radar.\n* No ha habido revisión formal de accesibilidad ni de usabilidad, y las imágenes de la Ayuda usan datos de ejemplo.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar los menús de los demás nodos con sus placas.\n* Revisar accesibilidad y usabilidad.",
-    "**Bekannte Grenzen heute**\n\n* Live-Video und PTZ sind nicht mit allen möglichen Kameras erprobt.\n* Die Menüs für Solar, Elektro, Alarmpanel und Touchpanel warten auf echte Knoten: Es gibt nur den Radar-Knoten.\n* Es gab keine formale Prüfung von Barrierefreiheit oder Bedienbarkeit, und die Bilder der Hilfe nutzen Beispieldaten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Menüs der anderen Knoten mit ihren Platinen ausprobieren.\n* Barrierefreiheit und Bedienbarkeit prüfen.",
-    "**Limites connues aujourd'hui**\n\n* La vidéo en direct et le PTZ ne sont pas éprouvés avec toutes les caméras possibles.\n* Les menus solaire, électrique, tableau d'alarme et écran tactile attendent de vrais nœuds : seul le nœud radar existe.\n* Il n'y a pas eu de revue formelle d'accessibilité ni d'ergonomie, et les images de l'Aide utilisent des données d'exemple.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer les menus des autres nœuds avec leurs cartes.\n* Revoir l'accessibilité et l'ergonomie.",
-    "**Limiti noti oggi**\n\n* Il video dal vivo e il PTZ non sono provati con tutte le telecamere possibili.\n* I menu solare, elettrico, pannello allarme e pannello touch attendono nodi reali: esiste solo il nodo radar.\n* Non c'è stata una revisione formale di accessibilità o usabilità, e le immagini della Guida usano dati di esempio.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare i menu degli altri nodi con le loro schede.\n* Rivedere accessibilità e usabilità.",
-    "**現時点の既知の制限**\n\n* ライブ映像と PTZ は、考えられるすべてのカメラで確認されたわけではありません。\n* ソーラー、電気、アラームパネル、タッチパネルのメニューは実際のノードを待っています。実機があるのはレーダーノードだけです。\n* アクセシビリティとユーザビリティの正式なレビューはなく、ヘルプの画像はサンプルデータで作られています。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 他のノードのメニューを各基板で試す。\n* アクセシビリティとユーザビリティを見直す。",
-    "**当前已知限制**\n\n* 实时视频和 PTZ 尚未在所有可能的摄像头上验证。\n* 太阳能、电气、报警面板和触摸面板的菜单在等待真实节点：目前只有雷达节点。\n* 没有做过正式的无障碍或可用性评审，帮助中的图片使用示例数据。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用其他节点的开发板试用它们的菜单。\n* 评审无障碍与可用性。",
-    "**Limites conhecidos hoje**\n\n* O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis.\n* Os menus solar, elétrico, de painel de alarme e de painel tátil esperam nós reais: só existe o nó de radar.\n* Não houve revisão formal de acessibilidade nem de usabilidade, e as imagens da Ajuda usam dados de exemplo.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar os menus dos outros nós com as suas placas.\n* Rever acessibilidade e usabilidade.")
+    "**Known limits today**\n\n* Live video and PTZ are not proven against every possible camera.\n* The solar, electrical, alarm-panel and touch-panel menus have not been proven with real equipment.\n* There has been no formal accessibility or usability review, and the pictures of the Help are made with example data.\n* No independent security review.\n\n**Next**\n\n* Try the menus of the other nodes with their boards.\n* Review accessibility and usability.",
+    "**Límites conocidos hoy**\n\n* El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles.\n* Los menús de solar, eléctrico, panel de alarma y panel táctil no se han probado con equipos reales.\n* No ha habido revisión formal de accesibilidad ni de usabilidad, y las imágenes de la Ayuda usan datos de ejemplo.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar los menús de los demás nodos con sus placas.\n* Revisar accesibilidad y usabilidad.",
+    "**Bekannte Grenzen heute**\n\n* Live-Video und PTZ sind nicht mit allen möglichen Kameras erprobt.\n* Die Menüs für Solar, Elektro, Alarmpanel und Touchpanel sind nicht mit echten Geräten nachgewiesen.\n* Es gab keine formale Prüfung von Barrierefreiheit oder Bedienbarkeit, und die Bilder der Hilfe nutzen Beispieldaten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Menüs der anderen Knoten mit ihren Platinen ausprobieren.\n* Barrierefreiheit und Bedienbarkeit prüfen.",
+    "**Limites connues aujourd'hui**\n\n* La vidéo en direct et le PTZ ne sont pas éprouvés avec toutes les caméras possibles.\n* Les menus solaire, électrique, tableau d'alarme et écran tactile ne sont pas éprouvés avec du vrai matériel.\n* Il n'y a pas eu de revue formelle d'accessibilité ni d'ergonomie, et les images de l'Aide utilisent des données d'exemple.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer les menus des autres nœuds avec leurs cartes.\n* Revoir l'accessibilité et l'ergonomie.",
+    "**Limiti noti oggi**\n\n* Il video dal vivo e il PTZ non sono provati con tutte le telecamere possibili.\n* I menu solare, elettrico, pannello allarme e pannello touch non sono provati con apparecchi reali.\n* Non c'è stata una revisione formale di accessibilità o usabilità, e le immagini della Guida usano dati di esempio.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare i menu degli altri nodi con le loro schede.\n* Rivedere accessibilità e usabilità.",
+    "**現時点の既知の制限**\n\n* ライブ映像と PTZ は、考えられるすべてのカメラで確認されたわけではありません。\n* ソーラー、電気、アラームパネル、タッチパネルのメニューは実機では未確認です。\n* アクセシビリティとユーザビリティの正式なレビューはなく、ヘルプの画像はサンプルデータで作られています。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 他のノードのメニューを各基板で試す。\n* アクセシビリティとユーザビリティを見直す。",
+    "**当前已知限制**\n\n* 实时视频和 PTZ 尚未在所有可能的摄像头上验证。\n* 太阳能、电气、报警面板和触摸面板的菜单尚未用真实设备验证。\n* 没有做过正式的无障碍或可用性评审，帮助中的图片使用示例数据。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用其他节点的开发板试用它们的菜单。\n* 评审无障碍与可用性。",
+    "**Limites conhecidos hoje**\n\n* O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis.\n* Os menus solar, elétrico, de painel de alarme e de painel tátil não estão provados com equipamento real.\n* Não houve revisão formal de acessibilidade nem de usabilidade, e as imagens da Ajuda usam dados de exemplo.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar os menus dos outros nós com as suas placas.\n* Rever acessibilidade e usabilidade.")
 
 DOCS = [
     P("[Design aids](docs/DESIGN_AIDS.md): the alarm templates and the coverage check of the site plan",
