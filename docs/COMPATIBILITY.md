@@ -16,7 +16,7 @@ This table is a photograph of the train, not of today: the versions are those of
 | ARMOR-NODE-HMI | 0.5.4 | 0.8.1.6 (behind) |
 | ARMOR-NODE-SOLAR-HMI | 0.0.8 | 0.8.1.6 (behind) |
 | ARMOR-NETWORK | 0.2.0 | 0.8.1.6 (behind) |
-| ARMOR-SERVER | 0.8.3.7 | 0.8.1.6 (behind) |
+| ARMOR-SERVER | 0.8.3.8 | 0.8.1.6 (behind) |
 | ARMOR-STUDIO | 0.8.3.8 | 0.8.1.6 (behind) |
 | ARMOR-ANDROID-CONTROL | 0.8.1.3 | 0.8.1.6 (behind) |
 | ARMOR-IOS-CONTROL | 0.1.0 | 0.8.1.6 (behind) |
