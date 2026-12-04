@@ -21,11 +21,11 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
         'status': {'software': 'The schemas, the Python validator, the generated TypeScript and Kotlin types, the OpenAPI file of the server and the firmware base '
                                'shared by the five nodes are in place.',
                    'tests': '{{fact:tests:ARMOR-COMMON}} tests and {{fact:vectors}} conformance vectors pass; the JSON, Bluetooth and Improv parsers of the firmware are also fuzzed with libFuzzer.',
-                   'protocols': "Only the radar node's messages are used every day with a real board and the server; those of the other nodes are checked against "
+                   'protocols': "The radar node's messages are used every day with a real board and the server, and the solar node has been tried on a board; those of the other nodes are checked against "
                                 'stand-ins.',
                    'integration': 'The firmware base is checked to be identical in every node; the Kotlin types are generated but not yet used by the Android app, which '
                                   'keeps its own parsing.',
-                   'hardware': 'Only the radar node has run this shared firmware on a board; the other four nodes have not.',
+                   'hardware': 'The radar and solar nodes have run this shared firmware on a board; the other three nodes have not.',
                    'security': 'The firmware signature check and the derivation of the Bluetooth PIN are tested on the host; there has been no independent review.',
                    'docs': 'Eight languages, the OpenAPI file, the conformance guide and the changelog are up to date.'},
         'honest': 'The schemas (telemetry, health, command, node information, solar inverter and battery, electrical, alarm with its command and result, and network), '
@@ -68,7 +68,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 'command | result`, `armor/alarm/{node_id}/state | command | result` and `armor/network/{node_id}/state`. See the [contracts guide](docs/CONTRACTS.md). '
                 'The shared launcher creates an ignored `.env` on the first ARMOR-SERVER run with random secrets and a random administrator password; nothing is printed '
                 'or committed.',
-        'hardware': 'Only the radar node has run on a board: its messages are the ones the CM5 server, Studio and the Android app speak every day; the messages of the '
+        'hardware': 'The radar and solar nodes have run on a board; the messages of the radar are the ones the CM5 server, Studio and the Android app speak every day; the messages of the '
                     'other nodes are checked against stand-ins',
         'fit': 'ARMOR-COMMON is what keeps the family speaking the same language. Every message between a node and '
                "[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) is defined here once, with the vectors that every implementation must pass; the server's HTTP "
@@ -85,7 +85,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                                 'simulaciones.',
                    'integration': 'Se comprueba que la base de firmware sea idéntica en cada nodo; los tipos de Kotlin están generados pero la app de Android aún no los '
                                   'usa, porque conserva su propio análisis.',
-                   'hardware': 'Solo el nodo radar ha ejecutado este firmware compartido en una placa; los otros cuatro nodos no.',
+                   'hardware': 'Los nodos radar y solar han ejecutado este firmware compartido en una placa; los otros tres nodos no.',
                    'security': 'La comprobación de la firma del firmware y la derivación del PIN Bluetooth están probadas en el host; no ha habido una revisión '
                                'independiente.',
                    'docs': 'Ocho idiomas, el archivo OpenAPI, la guía de conformidad y el historial de cambios están al día.'},
@@ -132,7 +132,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 '| command | result`, `armor/alarm/{node_id}/state | command | result` y `armor/network/{node_id}/state`. Véase la [guía de '
                 'contratos](docs/CONTRACTS.md). El lanzador compartido crea un `.env` ignorado en la primera ejecución de ARMOR-SERVER con secretos aleatorios y una '
                 'contraseña de administrador aleatoria; no se imprime ni se sube nada.',
-        'hardware': 'Solo el nodo radar ha funcionado en una placa: sus mensajes son los que hablan cada día el servidor de la CM5, Studio y la app Android; los '
+        'hardware': 'Los nodos radar y solar han funcionado en una placa; los mensajes del radar son los que hablan cada día el servidor de la CM5, Studio y la app Android; los '
                     'mensajes de los demás nodos se comprueban contra sustitutos',
         'fit': 'ARMOR-COMMON es lo que mantiene a la familia hablando el mismo idioma. Cada mensaje entre un nodo y '
                '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) se define aquí una vez, con los vectores que toda implementación debe pasar; aquí vive también '
@@ -150,7 +150,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                                 'rapport à des simulations.',
                    'integration': "On vérifie que la base de firmware est identique dans chaque nœud ; les types Kotlin sont générés mais l'application Android ne les "
                                   'utilise pas encore, elle garde son propre analyseur.',
-                   'hardware': "Seul le nœud radar a exécuté ce firmware partagé sur une carte ; les quatre autres nœuds ne l'ont pas fait.",
+                   'hardware': "Les nœuds radar et solaire ont exécuté ce firmware partagé sur une carte ; les trois autres nœuds ne l'ont pas fait.",
                    'security': "La vérification de la signature du firmware et la dérivation du PIN Bluetooth sont testées sur l'hôte ; il n'y a pas eu de revue "
                                'indépendante.',
                    'docs': 'Huit langues, le fichier OpenAPI, le guide de conformité et le journal des modifications sont à jour.'},
@@ -197,7 +197,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 '`armor/electrical/{node_id}/state | command | result`, `armor/alarm/{node_id}/state | command | result` et `armor/network/{node_id}/state`. Voir le '
                 "[guide des contrats](docs/CONTRACTS.md). Le lanceur partagé crée un `.env` ignoré au premier lancement d'ARMOR-SERVER avec des secrets aléatoires et un "
                 "mot de passe administrateur aléatoire ; rien n'est affiché ni versionné.",
-        'hardware': "Seul le nœud radar a tourné sur une carte : ses messages sont ceux que parlent chaque jour le serveur CM5, Studio et l'application Android ; les "
+        'hardware': "Les nœuds radar et solaire ont tourné sur une carte ; les messages du radar sont ceux que parlent chaque jour le serveur CM5, Studio et l'application Android ; les "
                     'messages des autres nœuds sont vérifiés contre des substituts',
         'fit': 'ARMOR-COMMON est ce qui garde la famille dans la même langue. Chaque message entre un nœud et [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                'est défini ici une fois, avec les vecteurs que toute implémentation doit passer ; le contrat HTTP du serveur vit aussi ici ; et le firmware que '
@@ -215,7 +215,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                                 'simulazioni.',
                    'integration': "Si verifica che la base firmware sia identica in ogni nodo; i tipi Kotlin sono generati ma l'app Android non li usa ancora, perché "
                                   'mantiene il proprio parsing.',
-                   'hardware': 'Solo il nodo radar ha eseguito questo firmware condiviso su una scheda; gli altri quattro nodi no.',
+                   'hardware': 'I nodi radar e solare hanno eseguito questo firmware condiviso su una scheda; gli altri tre nodi no.',
                    'security': "Il controllo della firma del firmware e la derivazione del PIN Bluetooth sono testati sull'host; non c'è stata una revisione "
                                'indipendente.',
                    'docs': 'Otto lingue, il file OpenAPI, la guida di conformità e il registro delle modifiche sono aggiornati.'},
@@ -262,7 +262,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 '| command | result`, `armor/alarm/{node_id}/state | command | result` e `armor/network/{node_id}/state`. Vedi la [guida ai '
                 'contratti](docs/CONTRACTS.md). Il lanciatore condiviso crea un `.env` ignorato al primo avvio di ARMOR-SERVER con segreti casuali e una password di '
                 'amministratore casuale; nulla è stampato né committato.',
-        'hardware': "Solo il nodo radar ha girato su una scheda: i suoi messaggi sono quelli che parlano ogni giorno il server CM5, Studio e l'app Android; i messaggi "
+        'hardware': "I nodi radar e solare hanno girato su una scheda; i messaggi del radar sono quelli che parlano ogni giorno il server CM5, Studio e l'app Android; i messaggi "
                     'degli altri nodi sono controllati contro sostituti',
         'fit': 'ARMOR-COMMON è ciò che tiene la famiglia nella stessa lingua. Ogni messaggio fra un nodo e [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) è '
                'definito qui una volta, con i vettori che ogni implementazione deve superare; qui vive anche il contratto HTTP del server; e il firmware che i cinque '
@@ -280,7 +280,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                                 'gegen Nachbildungen geprüft.',
                    'integration': 'Es wird geprüft, dass die Firmware-Basis in jedem Knoten identisch ist; die Kotlin-Typen sind erzeugt, werden von der Android-App '
                                   'aber noch nicht genutzt, sie behält ihr eigenes Parsing.',
-                   'hardware': 'Nur der Radar-Knoten hat diese gemeinsame Firmware auf einer Platine ausgeführt; die anderen vier Knoten nicht.',
+                   'hardware': 'Der Radar- und der Solarknoten haben diese gemeinsame Firmware auf einer Platine ausgeführt; die anderen drei Knoten nicht.',
                    'security': 'Die Prüfung der Firmware-Signatur und die Ableitung der Bluetooth-PIN sind auf dem Host getestet; es gab keine unabhängige Prüfung.',
                    'docs': 'Acht Sprachen, die OpenAPI-Datei, der Konformitätsleitfaden und das Änderungsprotokoll sind aktuell.'},
         'honest': 'Die Schemas (Telemetrie, Zustand, Befehl, Knoteninformation, Solar-Wechselrichter und -Batterie, Elektro, Alarm mit Befehl und Ergebnis sowie '
@@ -326,7 +326,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 'command | result`, `armor/alarm/{node_id}/state | command | result` und `armor/network/{node_id}/state`. Siehe den '
                 '[Vertragsleitfaden](docs/CONTRACTS.md). Der gemeinsame Starter legt beim ersten Start von ARMOR-SERVER eine ignorierte `.env` mit zufälligen '
                 'Geheimnissen und einem zufälligen Administratorpasswort an; nichts wird ausgegeben oder eingecheckt.',
-        'hardware': 'Nur der Radarknoten hat auf einer Platine gelaufen: Seine Nachrichten sind die, die der CM5-Server, Studio und die Android-App täglich sprechen; '
+        'hardware': 'Der Radar- und der Solarknoten sind auf einer Platine gelaufen; die Nachrichten des Radars sind die, die der CM5-Server, Studio und die Android-App täglich sprechen; '
                     'die Nachrichten der anderen Knoten werden gegen Ersatz geprüft',
         'fit': 'ARMOR-COMMON sorgt dafür, dass die Familie dieselbe Sprache spricht. Jede Nachricht zwischen einem Knoten und '
                '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ist hier einmal definiert, mit den Vektoren, die jede Implementierung bestehen muss; hier lebt '
@@ -338,9 +338,9 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
  'zh': {'tagline': '消息契约、验证、各节点共用的固件基础和共享的项目启动器',
         'status': {'software': '模式、Python 验证器、生成的 TypeScript 和 Kotlin 类型、服务器的 OpenAPI 文件以及五个节点共用的固件基础均已就绪。',
                    'tests': '{{fact:tests:ARMOR-COMMON}} 项测试和 {{fact:vectors}} 个一致性向量通过；固件的 JSON、蓝牙和 Improv 解析器还用 libFuzzer 做了模糊测试。',
-                   'protocols': '只有雷达节点的消息每天在真实板子和服务器上使用；其他节点的消息是对照模拟检查的。',
+                   'protocols': '雷达节点的消息每天在真实板子和服务器上使用，太阳能节点也已在板子上试过；其他节点的消息是对照模拟检查的。',
                    'integration': '会检查固件基础在每个节点中完全相同；Kotlin 类型已生成，但 Android 应用尚未使用，它仍保留自己的解析。',
-                   'hardware': '只有雷达节点在板子上运行过这套共用固件；其他四个节点没有。',
+                   'hardware': '雷达和太阳能节点在板子上运行过这套共用固件；其他三个节点没有。',
                    'security': '固件签名检查和蓝牙 PIN 的推导已在主机上测试；没有经过独立审查。',
                    'docs': '八种语言、OpenAPI 文件、一致性指南和更新日志均为最新。'},
         'honest': '各模式（遥测、健康、命令、节点信息、太阳能逆变器和电池、电气、带命令和结果的报警、网络）、Python 验证器、{{fact:vectors}} 个一致性向量、生成的 TypeScript 和 Kotlin 类型、服务器的 OpenAPI 文件（{{fact:openapi_paths}} '
@@ -365,7 +365,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
         'note': '代理主题：`armor/node/{node_id}/telemetry | health | command | info`、`armor/solar/{node_id}/{device}/state`、`armor/electrical/{node_id}/state | command | '
                 'result`、`armor/alarm/{node_id}/state | command | result` 和 `armor/network/{node_id}/state`。参见[契约指南](docs/CONTRACTS.md)。共享启动器在 ARMOR-SERVER 首次运行时创建被忽略的 '
                 '`.env`，其中有随机密钥和随机管理员密码；不会打印或提交任何内容。',
-        'hardware': '只有雷达节点在电路板上运行过：它的消息就是 CM5 服务器、Studio 和 Android 应用每天使用的消息；其他节点的消息对照替身检查',
+        'hardware': '雷达和太阳能节点在电路板上运行过；雷达的消息就是 CM5 服务器、Studio 和 Android 应用每天使用的消息；其他节点的消息对照替身检查',
         'fit': 'ARMOR-COMMON 让整个家族说同一种语言。节点与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 之间的每条消息都在这里只定义一次，并带有每个实现都必须通过的向量；服务器的 HTTP '
                '契约也在这里；五个节点共用的固件（[ARMOR-NODE-RADAR](https://github.com/JuanenRac/ARMOR-NODE-RADAR)、[ARMOR-NODE-SOLAR](https://github.com/JuanenRac/ARMOR-NODE-SOLAR)、[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)、[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)、[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)）只保存一份，由工具复制进去。它不保存任何密钥，也不在生产中运行任何东西。',
         'requirements': ['Python 3.11+']},
@@ -374,7 +374,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                    'tests': '{{fact:tests:ARMOR-COMMON}} 件のテストと {{fact:vectors}} 件の適合ベクターが通ります。ファームウェアの JSON、Bluetooth、Improv のパーサーは libFuzzer でファジングも行っています。',
                    'protocols': '毎日、実機のボードとサーバーで使われているのはレーダーノードのメッセージだけです。他のノードのメッセージは模擬に対して検証しています。',
                    'integration': 'ファームウェアの基盤が全ノードで同一であることを確認しています。Kotlin の型は生成済みですが、Android アプリは独自の解析を使っていて、まだ使っていません。',
-                   'hardware': 'この共有ファームウェアをボード上で動かしたのはレーダーノードだけで、他の 4 つのノードはまだです。',
+                   'hardware': 'この共有ファームウェアをボード上で動かしたのはレーダーノードとソーラーノードで、他の 3 つのノードはまだです。',
                    'security': 'ファームウェア署名の確認と Bluetooth の PIN の導出はホストでテスト済みです。独立したレビューはまだありません。',
                    'docs': '8 言語、OpenAPI ファイル、適合ガイド、変更履歴は最新です。'},
         'honest': 'スキーマ（テレメトリ、状態、コマンド、ノード情報、ソーラーのインバーターとバッテリー、電気、コマンドと結果を含む警報、ネットワーク）、Python の検証器、{{fact:vectors}} 個の適合ベクトル、生成された TypeScript と Kotlin の型、サーバーの OpenAPI ファイル（{{fact:openapi_paths}} '
@@ -405,7 +405,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
         'note': 'ブローカーのトピック：`armor/node/{node_id}/telemetry | health | command | info`、`armor/solar/{node_id}/{device}/state`、`armor/electrical/{node_id}/state | '
                 'command | result`、`armor/alarm/{node_id}/state | command | result`、`armor/network/{node_id}/state`。[コントラクトガイド](docs/CONTRACTS.md)を参照してください。共通ランチャーは '
                 'ARMOR-SERVER の初回実行時に、ランダムな秘密とランダムな管理者パスワードを持つ無視対象の `.env` を作成し、何も表示もコミットもしません。',
-        'hardware': '基板上で動いたのはレーダーノードだけです。そのメッセージは CM5 サーバー、Studio、Android アプリが毎日話しているもので、他のノードのメッセージは代替に対して検査されます',
+        'hardware': '基板上で動いたのはレーダーノードとソーラーノードです。レーダーのメッセージは CM5 サーバー、Studio、Android アプリが毎日話しているもので、他のノードのメッセージは代替に対して検査されます',
         'fit': 'ARMOR-COMMON はファミリーに同じ言葉を話させるものです。ノードと [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) の間のすべてのメッセージはここで 1 '
                '度だけ定義され、すべての実装が通らなければならないベクトルが付きます。サーバーの HTTP コントラクトもここにあり、5 '
                'つのノード（[ARMOR-NODE-RADAR](https://github.com/JuanenRac/ARMOR-NODE-RADAR)、[ARMOR-NODE-SOLAR](https://github.com/JuanenRac/ARMOR-NODE-SOLAR)、[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)、[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)、[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)）が共有するファームウェアは '
@@ -420,7 +420,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                                 'simulações.',
                    'integration': 'Verifica-se que a base de firmware é idêntica em cada nó; os tipos de Kotlin estão gerados, mas a app Android ainda não os usa, '
                                   'porque mantém a sua própria análise.',
-                   'hardware': 'Só o nó radar executou este firmware partilhado numa placa; os outros quatro nós não.',
+                   'hardware': 'Os nós radar e solar executaram este firmware partilhado numa placa; os outros três nós não.',
                    'security': 'A verificação da assinatura do firmware e a derivação do PIN Bluetooth estão testadas no anfitrião; não houve revisão independente.',
                    'docs': 'Oito idiomas, o ficheiro OpenAPI, o guia de conformidade e o registo de alterações estão atualizados.'},
         'honest': 'Os esquemas (telemetria, saúde, comando, informação do nó, inversor e bateria solares, elétrico, alarme com o seu comando e resultado, e rede), o '
@@ -465,7 +465,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Message contracts, validation, the 
                 '`armor/electrical/{node_id}/state | command | result`, `armor/alarm/{node_id}/state | command | result` e `armor/network/{node_id}/state`. Veja o [guia '
                 'de contratos](docs/CONTRACTS.md). O lançador partilhado cria um `.env` ignorado na primeira execução do ARMOR-SERVER com segredos aleatórios e uma '
                 'palavra-passe de administrador aleatória; nada é impresso nem enviado.',
-        'hardware': 'Só o nó radar funcionou numa placa: as suas mensagens são as que o servidor do CM5, o Studio e a aplicação Android falam todos os dias; as '
+        'hardware': 'Os nós radar e solar funcionaram numa placa; as mensagens do radar são as que o servidor do CM5, o Studio e a aplicação Android falam todos os dias; as '
                     'mensagens dos outros nós são verificadas contra substitutos',
         'fit': 'O ARMOR-COMMON é o que mantém a família a falar a mesma língua. Cada mensagem entre um nó e o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                'é definida aqui uma vez, com os vetores que toda a implementação tem de passar; aqui vive também o contrato HTTP do servidor; e o firmware que os cinco '
@@ -509,9 +509,9 @@ GLANCE = [
     (GL["runs"], P("Any computer (library and tools); the firmware base runs inside the five nodes", "Cualquier ordenador (biblioteca y herramientas); la base de firmware funciona dentro de los cinco nodos", "Jeder Computer (Bibliothek und Werkzeuge); die Firmware-Basis läuft in den fünf Knoten",
                    "Tout ordinateur (bibliothèque et outils) ; la base de firmware tourne dans les cinq nœuds", "Qualsiasi computer (libreria e strumenti); la base firmware gira dentro i cinque nodi", "任意のコンピューター（ライブラリとツール）。ファームウェア基盤は 5 つのノード内で動作",
                    "任意计算机（库和工具）；固件基础运行在五个节点内", "Qualquer computador (biblioteca e ferramentas); a base de firmware corre dentro dos cinco nós")),
-    (GL["hardware"], P("Only the radar node has run the shared firmware on a board; the other four have not", "Solo el nodo radar ha ejecutado el firmware compartido en una placa; los otros cuatro no", "Nur der Radar-Knoten hat die gemeinsame Firmware auf einer Platine ausgeführt; die anderen vier nicht",
-                       "Seul le nœud radar a exécuté le firmware partagé sur une carte ; les quatre autres non", "Solo il nodo radar ha eseguito il firmware condiviso su una scheda; gli altri quattro no", "共通ファームウェアを実機で動かしたのはレーダーノードのみで、他の 4 つは未実施",
-                       "只有雷达节点在开发板上运行过共用固件；其他四个没有", "Só o nó de radar executou o firmware partilhado numa placa; os outros quatro não")),
+    (GL["hardware"], P("The radar and solar nodes have run the shared firmware on a board; the other three have not", "Los nodos radar y solar han ejecutado el firmware compartido en una placa; los otros tres no", "Der Radar- und der Solarknoten haben die gemeinsame Firmware auf einer Platine ausgeführt; die anderen drei nicht",
+                       "Les nœuds radar et solaire ont exécuté le firmware partagé sur une carte ; les trois autres non", "I nodi radar e solare hanno eseguito il firmware condiviso su una scheda; gli altri tre no", "共通ファームウェアを実機で動かしたのはレーダーノードとソーラーノードで、他の 3 つは未実施",
+                       "雷达和太阳能节点在开发板上运行过共用固件；其他三个没有", "Os nós de radar e solar executaram o firmware partilhado numa placa; os outros três não")),
     (GL["license"], LICENSE_VALUE),
 ]
 
@@ -698,14 +698,14 @@ TROUBLE = [
 ]
 
 ROADMAP = P(
-    "**Known limits today**\n\n* The Kotlin types are generated but **not yet used** by ARMOR-ANDROID-CONTROL, which keeps its own parsing.\n* The `set_thresholds` command carries a single `sensitivity` field: the real radar parameters are not defined until the firmware exists.\n* Only the radar node has run the shared firmware on a board; the other four nodes have not.\n* No independent security review.\n\n**Next**\n\n* Let the Android app use the generated Kotlin types.\n* Define the real radar parameters of `set_thresholds`.\n* Run the shared firmware on the boards of the other four nodes.",
-    "**Límites conocidos hoy**\n\n* Los tipos Kotlin se generan pero **aún no se usan** en ARMOR-ANDROID-CONTROL, que mantiene su propio análisis.\n* La orden `set_thresholds` lleva un único campo `sensitivity`: los parámetros reales del radar no se definen hasta que exista el firmware.\n* Solo el nodo radar ha ejecutado el firmware compartido en una placa; los otros cuatro no.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Que la aplicación Android use los tipos Kotlin generados.\n* Definir los parámetros reales del radar de `set_thresholds`.\n* Ejecutar el firmware compartido en las placas de los otros cuatro nodos.",
-    "**Bekannte Grenzen heute**\n\n* Die Kotlin-Typen werden erzeugt, aber von ARMOR-ANDROID-CONTROL **noch nicht genutzt**; die App behält ihr eigenes Parsing.\n* Der Befehl `set_thresholds` hat nur ein Feld `sensitivity`: Die echten Radar-Parameter werden erst definiert, wenn die Firmware existiert.\n* Nur der Radar-Knoten hat die gemeinsame Firmware auf einer Platine ausgeführt; die anderen vier nicht.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Android-App soll die erzeugten Kotlin-Typen nutzen.\n* Die echten Radar-Parameter von `set_thresholds` festlegen.\n* Die gemeinsame Firmware auf den Platinen der anderen vier Knoten ausführen.",
-    "**Limites connues aujourd'hui**\n\n* Les types Kotlin sont générés mais **pas encore utilisés** par ARMOR-ANDROID-CONTROL, qui garde sa propre analyse.\n* La commande `set_thresholds` n'a qu'un champ `sensitivity` : les vrais paramètres du radar ne sont définis qu'une fois le firmware existant.\n* Seul le nœud radar a exécuté le firmware partagé sur une carte ; les quatre autres non.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Que l'application Android utilise les types Kotlin générés.\n* Définir les vrais paramètres radar de `set_thresholds`.\n* Exécuter le firmware partagé sur les cartes des quatre autres nœuds.",
-    "**Limiti noti oggi**\n\n* I tipi Kotlin sono generati ma **non ancora usati** da ARMOR-ANDROID-CONTROL, che mantiene il proprio parsing.\n* Il comando `set_thresholds` ha un solo campo `sensitivity`: i veri parametri del radar non sono definiti finché non esiste il firmware.\n* Solo il nodo radar ha eseguito il firmware condiviso su una scheda; gli altri quattro no.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Far usare all'app Android i tipi Kotlin generati.\n* Definire i veri parametri radar di `set_thresholds`.\n* Eseguire il firmware condiviso sulle schede degli altri quattro nodi.",
-    "**現時点の既知の制限**\n\n* Kotlin の型は生成されますが、ARMOR-ANDROID-CONTROL は**まだ使っておらず**、独自の解析を持っています。\n* `set_thresholds` コマンドのフィールドは `sensitivity` 1 つだけです。実際のレーダーパラメータはファームウェアができるまで定義されません。\n* 共通ファームウェアを実機で動かしたのはレーダーノードのみで、他の 4 つは未実施です。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* Android アプリで生成された Kotlin の型を使う。\n* `set_thresholds` の実際のレーダーパラメータを定義する。\n* 他の 4 ノードの基板で共通ファームウェアを動かす。",
-    "**当前已知限制**\n\n* Kotlin 类型已生成，但 ARMOR-ANDROID-CONTROL **尚未使用**，它仍保留自己的解析。\n* `set_thresholds` 命令只有一个 `sensitivity` 字段：真实的雷达参数要等固件存在后才会定义。\n* 只有雷达节点在开发板上运行过共用固件；其他四个没有。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 让 Android 应用使用生成的 Kotlin 类型。\n* 定义 `set_thresholds` 的真实雷达参数。\n* 在其他四个节点的开发板上运行共用固件。",
-    "**Limites conhecidos hoje**\n\n* Os tipos Kotlin são gerados mas **ainda não são usados** pelo ARMOR-ANDROID-CONTROL, que mantém a sua própria análise.\n* A ordem `set_thresholds` tem um único campo `sensitivity`: os parâmetros reais do radar só se definem quando o firmware existir.\n* Só o nó de radar executou o firmware partilhado numa placa; os outros quatro não.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Fazer a aplicação Android usar os tipos Kotlin gerados.\n* Definir os parâmetros reais do radar de `set_thresholds`.\n* Executar o firmware partilhado nas placas dos outros quatro nós.")
+    "**Known limits today**\n\n* The Kotlin types are generated but **not yet used** by ARMOR-ANDROID-CONTROL, which keeps its own parsing.\n* The `set_thresholds` command carries a single `sensitivity` field: the real radar parameters are not defined until the firmware exists.\n* The radar and solar nodes have run the shared firmware on a board; the other three nodes have not.\n* No independent security review.\n\n**Next**\n\n* Let the Android app use the generated Kotlin types.\n* Define the real radar parameters of `set_thresholds`.\n* Run the shared firmware on the boards of the other four nodes.",
+    "**Límites conocidos hoy**\n\n* Los tipos Kotlin se generan pero **aún no se usan** en ARMOR-ANDROID-CONTROL, que mantiene su propio análisis.\n* La orden `set_thresholds` lleva un único campo `sensitivity`: los parámetros reales del radar no se definen hasta que exista el firmware.\n* Los nodos radar y solar han ejecutado el firmware compartido en una placa; los otros tres no.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Que la aplicación Android use los tipos Kotlin generados.\n* Definir los parámetros reales del radar de `set_thresholds`.\n* Ejecutar el firmware compartido en las placas de los otros cuatro nodos.",
+    "**Bekannte Grenzen heute**\n\n* Die Kotlin-Typen werden erzeugt, aber von ARMOR-ANDROID-CONTROL **noch nicht genutzt**; die App behält ihr eigenes Parsing.\n* Der Befehl `set_thresholds` hat nur ein Feld `sensitivity`: Die echten Radar-Parameter werden erst definiert, wenn die Firmware existiert.\n* Der Radar- und der Solarknoten haben die gemeinsame Firmware auf einer Platine ausgeführt; die anderen drei nicht.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Android-App soll die erzeugten Kotlin-Typen nutzen.\n* Die echten Radar-Parameter von `set_thresholds` festlegen.\n* Die gemeinsame Firmware auf den Platinen der anderen vier Knoten ausführen.",
+    "**Limites connues aujourd'hui**\n\n* Les types Kotlin sont générés mais **pas encore utilisés** par ARMOR-ANDROID-CONTROL, qui garde sa propre analyse.\n* La commande `set_thresholds` n'a qu'un champ `sensitivity` : les vrais paramètres du radar ne sont définis qu'une fois le firmware existant.\n* Les nœuds radar et solaire ont exécuté le firmware partagé sur une carte ; les trois autres non.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Que l'application Android utilise les types Kotlin générés.\n* Définir les vrais paramètres radar de `set_thresholds`.\n* Exécuter le firmware partagé sur les cartes des quatre autres nœuds.",
+    "**Limiti noti oggi**\n\n* I tipi Kotlin sono generati ma **non ancora usati** da ARMOR-ANDROID-CONTROL, che mantiene il proprio parsing.\n* Il comando `set_thresholds` ha un solo campo `sensitivity`: i veri parametri del radar non sono definiti finché non esiste il firmware.\n* I nodi radar e solare hanno eseguito il firmware condiviso su una scheda; gli altri tre no.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Far usare all'app Android i tipi Kotlin generati.\n* Definire i veri parametri radar di `set_thresholds`.\n* Eseguire il firmware condiviso sulle schede degli altri quattro nodi.",
+    "**現時点の既知の制限**\n\n* Kotlin の型は生成されますが、ARMOR-ANDROID-CONTROL は**まだ使っておらず**、独自の解析を持っています。\n* `set_thresholds` コマンドのフィールドは `sensitivity` 1 つだけです。実際のレーダーパラメータはファームウェアができるまで定義されません。\n* 共通ファームウェアを実機で動かしたのはレーダーノードとソーラーノードで、他の 3 つは未実施です。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* Android アプリで生成された Kotlin の型を使う。\n* `set_thresholds` の実際のレーダーパラメータを定義する。\n* 他の 4 ノードの基板で共通ファームウェアを動かす。",
+    "**当前已知限制**\n\n* Kotlin 类型已生成，但 ARMOR-ANDROID-CONTROL **尚未使用**，它仍保留自己的解析。\n* `set_thresholds` 命令只有一个 `sensitivity` 字段：真实的雷达参数要等固件存在后才会定义。\n* 雷达和太阳能节点在开发板上运行过共用固件；其他三个没有。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 让 Android 应用使用生成的 Kotlin 类型。\n* 定义 `set_thresholds` 的真实雷达参数。\n* 在其他四个节点的开发板上运行共用固件。",
+    "**Limites conhecidos hoje**\n\n* Os tipos Kotlin são gerados mas **ainda não são usados** pelo ARMOR-ANDROID-CONTROL, que mantém a sua própria análise.\n* A ordem `set_thresholds` tem um único campo `sensitivity`: os parâmetros reais do radar só se definem quando o firmware existir.\n* Os nós de radar e solar executaram o firmware partilhado numa placa; os outros três não.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Fazer a aplicação Android usar os tipos Kotlin gerados.\n* Definir os parâmetros reais do radar de `set_thresholds`.\n* Executar o firmware partilhado nas placas dos outros quatro nós.")
 
 DOCS = [
     P("[Contracts](docs/CONTRACTS.md): every message, topic and the way to change a contract", "[Contratos](docs/CONTRACTS.md): cada mensaje, topic y cómo cambiar un contrato", "[Verträge](docs/CONTRACTS.md): jede Nachricht, jedes Topic und wie man einen Vertrag ändert",
