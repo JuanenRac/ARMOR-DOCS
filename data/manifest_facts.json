@@ -5,7 +5,6 @@
    "ci_simulation": true,
    "evidence": "field",
    "hardware_bound": true,
-   "latest_release": "v0.8.1.4",
    "manifest_version": "0.8.1.4",
    "maturity": "established",
    "native": {
@@ -19,45 +18,41 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.8.2.3",
    "manifest_version": "0.8.2.3",
    "maturity": "established",
    "native": {
     "pyproject.toml": "0.8.2.3"
    },
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 6
   },
   "ARMOR-DEVOPS": {
    "changelog_head": "0.8.0.0",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.8.0.0",
    "manifest_version": "0.8.0.0",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 5
   },
   "ARMOR-DOCS": {
    "changelog_head": "0.8.2.7",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.8.2.7",
    "manifest_version": "0.8.2.7",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 0
+   "unreleased_entries": 2
   },
   "ARMOR-HARDWARE": {
    "changelog_head": "0.3.1",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.3.1",
    "manifest_version": "0.3.1",
    "maturity": "functional",
    "native": {},
@@ -69,7 +64,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.1.1",
    "manifest_version": "0.1.1",
    "maturity": "scaffolding",
    "native": {},
@@ -81,7 +75,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.2.0",
    "manifest_version": "0.2.0",
    "maturity": "established",
    "native": {
@@ -96,93 +89,85 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.6.4",
    "manifest_version": "0.6.4",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 0
+   "unreleased_entries": 1
   },
   "ARMOR-NODE-ELECTRICAL": {
    "changelog_head": "0.6.5",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.6.5",
    "manifest_version": "0.6.5",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-NODE-HMI": {
    "changelog_head": "0.5.6",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.5.6",
    "manifest_version": "0.5.6",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 3
   },
   "ARMOR-NODE-RADAR": {
    "changelog_head": "0.8.1.9",
    "ci_simulation": true,
    "evidence": "field",
    "hardware_bound": true,
-   "latest_release": "v0.8.1.9",
    "manifest_version": "0.8.1.9",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 0
+   "unreleased_entries": 1
   },
   "ARMOR-NODE-SOLAR": {
    "changelog_head": "0.8.0.5",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.0.5",
    "manifest_version": "0.8.0.5",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 3
   },
   "ARMOR-NODE-SOLAR-HMI": {
-   "changelog_head": "0.1.0",
+   "changelog_head": "0.1.1",
    "ci_simulation": true,
    "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.1.0",
-   "manifest_version": "0.1.0",
+   "manifest_version": "0.1.1",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 0
   },
   "ARMOR-SERVER": {
-   "changelog_head": "0.8.3.7",
+   "changelog_head": "0.8.3.9",
    "ci_simulation": true,
    "evidence": "field",
    "hardware_bound": true,
-   "latest_release": "v0.8.3.7",
-   "manifest_version": "0.8.3.7",
+   "manifest_version": "0.8.3.9",
    "maturity": "established",
    "native": {
-    "package.json": "0.8.3.7"
+    "package.json": "0.8.3.9"
    },
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 0
   },
   "ARMOR-SERVER-AI": {
    "changelog_head": "0.3.6",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.3.6",
    "manifest_version": "0.3.6",
    "maturity": "established",
    "native": {
@@ -197,7 +182,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.4.1",
    "manifest_version": "0.4.1",
    "maturity": "established",
    "native": {
@@ -212,21 +196,19 @@
    "ci_simulation": true,
    "evidence": "field",
    "hardware_bound": true,
-   "latest_release": "v0.8.3.9",
    "manifest_version": "0.8.3.9",
    "maturity": "established",
    "native": {
     "package.json": "0.8.3.9"
    },
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-UPDATER": {
    "changelog_head": "0.2.6",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.2.6",
    "manifest_version": "0.2.6",
    "maturity": "established",
    "native": {
@@ -241,7 +223,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.2.0",
    "manifest_version": "0.2.0",
    "maturity": "functional",
    "native": {
@@ -256,7 +237,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.3.9",
    "manifest_version": "0.3.9",
    "maturity": "established",
    "native": {
@@ -271,7 +251,6 @@
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.0.4",
    "manifest_version": "0.0.4",
    "maturity": "scaffolding",
    "native": {},
