@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The catalogue and the signed registry list the newest releases:** the alarm node 0.6.4 and the radar node 0.8.1.9, checked with the pinned key. The computed facts of the manifests are up to date.
+
 ## [0.8.2.7] - Catalogue and registry refresh, README notes, measured test counts and contract figures
 
 - The capability matrix and the interfaces table count the 1507 conformance vectors of the contract (they said 1502).
