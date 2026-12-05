@@ -63,8 +63,8 @@
     },
     {
       "project": "ARMOR-NODE-SOLAR-HMI",
-      "version": "0.1.2",
-      "commit": "23e8292b5a825ede581591340808450a44413cc9"
+      "version": "0.1.3",
+      "commit": "c6d301167d6d79fadeb31dea12625688e940f561"
     },
     {
       "project": "ARMOR-SERVER",

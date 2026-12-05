@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The catalogue and the signed registry list the new release of the solar screen:** version 0.1.3, checked with the pinned key.
+
 - **The catalogue and the signed registry list the newest releases:** the shared base, DevOps, the server, Studio, the panel node and the solar node, checked with the pinned key.
 
 - **The catalogue, the signed registry, the computed facts and the compatibility page list the newest releases:** the web console 0.8.4.0.
