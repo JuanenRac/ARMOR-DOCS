@@ -8,13 +8,13 @@
     },
     {
       "project": "ARMOR-COMMON",
-      "version": "0.8.2.3",
-      "commit": "527113a7ecc0f3a9213a64d75ed743a114027845"
+      "version": "0.8.2.4",
+      "commit": "d2676d40ae725363f80b93503afce6c23da833ba"
     },
     {
       "project": "ARMOR-DEVOPS",
-      "version": "0.8.0.0",
-      "commit": "0830a30b6669be94c81b22fbe06b0c6dce525bca"
+      "version": "0.8.0.1",
+      "commit": "f678432ce5e8ae1ed6fbe6426e47233bd296dd82"
     },
     {
       "project": "ARMOR-DOCS",
@@ -48,8 +48,8 @@
     },
     {
       "project": "ARMOR-NODE-HMI",
-      "version": "0.5.6",
-      "commit": "9adb1e854fd2626e3d47d60add80b5c4846b6305"
+      "version": "0.5.7",
+      "commit": "57d565e0d7de86852d7be1c100bcde4b22da48ba"
     },
     {
       "project": "ARMOR-NODE-RADAR",
@@ -58,18 +58,18 @@
     },
     {
       "project": "ARMOR-NODE-SOLAR",
-      "version": "0.8.0.5",
-      "commit": "da0ab1a0bcc00548314806712c85b3c00035b2c0"
+      "version": "0.8.0.7",
+      "commit": "38637788e7438692fb5365f78f432aa0ca6268e4"
     },
     {
       "project": "ARMOR-NODE-SOLAR-HMI",
-      "version": "0.1.1",
-      "commit": "27a79a3634758b357dc6b91f0f07229dd4ff015f"
+      "version": "0.1.2",
+      "commit": "23e8292b5a825ede581591340808450a44413cc9"
     },
     {
       "project": "ARMOR-SERVER",
-      "version": "0.8.3.9",
-      "commit": "643fac986851f00171a02e15481c5924ec6fc149"
+      "version": "0.8.4.0",
+      "commit": "84a9ea33fa86c18057bcaffec886902a70161e76"
     },
     {
       "project": "ARMOR-SERVER-AI",
@@ -83,8 +83,8 @@
     },
     {
       "project": "ARMOR-STUDIO",
-      "version": "0.8.4.0",
-      "commit": "c6bfd3c917947449bd16b4fc47bb0b661af23405"
+      "version": "0.8.4.1",
+      "commit": "4f015133b3cac05cb06b5e18e15cdd647c88814c"
     },
     {
       "project": "ARMOR-UPDATER",
