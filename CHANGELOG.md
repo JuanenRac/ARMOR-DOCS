@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The figures of the matrix and the interfaces follow the contract:** 1540 conformance vectors of ARMOR-COMMON (the new optional fields of the solar messages).
+
 - **The README source of the iOS app tells how to hide the text of the notices:** a switch, off until chosen, makes a notice say only that there is a new one; the text and the picture are seen on opening the app. In the eight languages.
 
 - **The catalogue and the signed registry list the new release of the solar screen:** version 0.1.3, checked with the pinned key.
