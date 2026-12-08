@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the iOS app tells how to hide the text of the notices:** a switch, off until chosen, makes a notice say only that there is a new one; the text and the picture are seen on opening the app. In the eight languages.
+
 - **The catalogue and the signed registry list the new release of the solar screen:** version 0.1.3, checked with the pinned key.
 
 - **The catalogue and the signed registry list the newest releases:** the shared base, DevOps, the server, Studio, the panel node and the solar node, checked with the pinned key.
