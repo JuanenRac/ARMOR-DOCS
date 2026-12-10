@@ -34,6 +34,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'so Studio never needs root.',
                     '**Packages of each release:** `scripts/package_component.py` builds the package of a component (Studio, server, network, observation service, voice '
                     'gateway, DevOps), writes its SHA-256 next to it and publishes it as a GitHub release.',
+                    '**Updating without GitHub:** `scripts/update_bundle.py` makes one signed file with the new versions; an administrator uploads it in Studio, sees what changes and presses Install. Nothing unsigned is taken, and if a service is not well afterwards every program goes back by itself. Off by default ([guide](docs/UPDATE_FROM_A_FILE.md)).',
                     '**Compose topology:** a non-anonymous Mosquitto broker with one identity per node and an ACL (including the alarm nodes and the Zigbee zones the '
                     'server tells them), the server, and Studio behind an nginx that proxies `/api/`; only Studio is published, on loopback. Hardened containers, pinned '
                     'images, an internal core network and named volumes for state.',
@@ -99,6 +100,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'cuentas del broker, de modo que Studio nunca necesita root.',
                     '**Paquetes de cada versión:** `scripts/package_component.py` construye el paquete de un componente (Studio, servidor, red, servicio de observación, '
                     'pasarela de voz, DevOps), escribe su SHA-256 al lado y lo publica como versión de GitHub.',
+                    '**Actualizar sin GitHub:** `scripts/update_bundle.py` crea un fichero firmado con las versiones nuevas; un administrador lo sube en Studio, ve qué cambia y pulsa Instalar. No se acepta nada sin firma, y si algún servicio no queda sano todos los programas vuelven solos. Apagado de serie ([guía](docs/UPDATE_FROM_A_FILE_spa.md)).',
                     '**Topología Compose:** un broker Mosquitto no anónimo con una identidad por nodo y una ACL (incluidos los nodos de alarma y las zonas Zigbee que '
                     'les dice el servidor), el servidor y Studio tras un nginx que hace de proxy de `/api/`; solo Studio se publica, en loopback. Contenedores '
                     'endurecidos, imágenes fijadas, una red interna del núcleo y volúmenes con nombre para el estado.',
@@ -167,6 +169,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     "de comptes du broker, si bien que Studio n'a jamais besoin de root.",
                     "**Paquets de chaque version :** `scripts/package_component.py` construit le paquet d'un composant (Studio, serveur, réseau, service d'observation, "
                     'passerelle vocale, DevOps), écrit son SHA-256 à côté et le publie comme version GitHub.',
+                    "**Mettre à jour sans GitHub :** `scripts/update_bundle.py` crée un fichier signé avec les nouvelles versions ; un administrateur l'envoie dans Studio, voit ce qui change et appuie sur Installer. Rien de non signé n'est accepté, et si un service ne reste pas sain tous les programmes reviennent d'eux-mêmes. Désactivé par défaut ([guide](docs/UPDATE_FROM_A_FILE_fra.md)).",
                     "**Topologie Compose :** un broker Mosquitto non anonyme avec une identité par nœud et une ACL (y compris les nœuds d'alarme et les zones Zigbee que "
                     'leur dit le serveur), le serveur et Studio derrière un nginx qui fait proxy de `/api/` ; seul Studio est publié, sur la boucle locale. Conteneurs '
                     "durcis, images épinglées, un réseau interne du cœur et des volumes nommés pour l'état.",
@@ -237,6 +240,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'account del broker, così Studio non ha mai bisogno di root.',
                     '**Pacchetti di ogni versione:** `scripts/package_component.py` costruisce il pacchetto di un componente (Studio, server, rete, servizio di '
                     'osservazione, gateway vocale, DevOps), scrive il suo SHA-256 accanto e lo pubblica come release GitHub.',
+                    '**Aggiornare senza GitHub:** `scripts/update_bundle.py` crea un file firmato con le nuove versioni; un amministratore lo carica in Studio, vede cosa cambia e preme Installa. Nulla di non firmato viene accettato, e se un servizio non resta sano tutti i programmi tornano indietro da soli. Spento per impostazione predefinita ([guida](docs/UPDATE_FROM_A_FILE_ita.md)).',
                     "**Topologia Compose:** un broker Mosquitto non anonimo con un'identità per nodo e una ACL (compresi i nodi d'allarme e le zone Zigbee che il server "
                     'dice loro), il server e Studio dietro un nginx che fa da proxy di `/api/`; solo Studio è pubblicato, su loopback. Container rinforzati, immagini '
                     'fissate, una rete interna del nucleo e volumi con nome per lo stato.',
@@ -305,6 +309,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'Einstellungsdateien und Broker-Konten, sodass Studio nie Root braucht.',
                     '**Pakete jeder Version:** `scripts/package_component.py` baut das Paket einer Komponente (Studio, Server, Netzwerk, Beobachtungsdienst, '
                     'Sprach-Gateway, DevOps), schreibt seinen SHA-256 daneben und veröffentlicht es als GitHub-Release.',
+                    '**Aktualisieren ohne GitHub:** `scripts/update_bundle.py` erstellt eine signierte Datei mit den neuen Versionen; ein Administrator lädt sie in Studio hoch, sieht die Änderungen und drückt Installieren. Nichts Unsigniertes wird angenommen, und bleibt ein Dienst nicht gesund, gehen alle Programme von selbst zurück. Standardmäßig aus ([Anleitung](docs/UPDATE_FROM_A_FILE_deu.md)).',
                     '**Compose-Topologie:** ein nicht anonymer Mosquitto-Broker mit einer Identität je Knoten und einer ACL (einschließlich der Alarmknoten und der '
                     'Zigbee-Zonen, die der Server ihnen sagt), der Server und Studio hinter einem nginx, der `/api/` weiterleitet; nur Studio wird veröffentlicht, auf '
                     'Loopback. Gehärtete Container, festgelegte Images, ein internes Kernnetz und benannte Volumes für den Zustand.',
@@ -362,6 +367,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     '的*更新*标签页驱动；控制台除非开启否则关闭。它保留最新的六份备份，磁盘接近写满时则更少（设置文件中的 `ARMOR_MAINT_MIN_FREE_MB`：默认 500，0 表示关闭）。',
                     '**管理代理**（`armor_admin_agent.py`）：唯一有特权的部分，只有一份封闭的服务、设置文件和代理账户列表，因此 Studio 从不需要 root。',
                     '**每个版本的包：**`scripts/package_component.py` 构建某个组件（Studio、服务器、网络、观察服务、语音网关、DevOps）的包，在旁边写入其 SHA-256，并作为 GitHub 发布版发布。',
+                    '**无需 GitHub 更新：**`scripts/update_bundle.py` 生成包含新版本的已签名文件；管理员在 Studio 中上传，查看变更后点击安装。未签名的内容一律拒绝；若有服务不正常，所有程序会自动回退。默认关闭（[指南](docs/UPDATE_FROM_A_FILE_zho.md)）。',
                     '**Compose 拓扑：**每个节点一个身份并带 ACL 的非匿名 Mosquitto 代理（包括报警节点和服务器告诉它们的 Zigbee 防区）、服务器，以及位于代理 `/api/` 的 nginx 之后的 Studio；只有 Studio '
                     '对外发布，且在回环上。加固的容器、固定的镜像、内部核心网络和用于状态的命名卷。',
                     '**TLS：**可选的 `tls` Compose 配置在 Studio 前放置带自有本地证书颁发机构的 Caddy，并提供基于 TLS 的 Mosquitto 配置（[详情](docs/BACKUP_AND_TLS.md)）。',
@@ -401,6 +407,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'Studio の*アップデート*タブから操作し、コンソールは有効にしない限りオフです。退避したコピーは新しい順に 6 つ保持し、ディスクがほぼ満杯のときはそれより少なくします（設定ファイルの `ARMOR_MAINT_MIN_FREE_MB`：既定は 500、0 で無効）。',
                     '**管理エージェント**（`armor_admin_agent.py`）：唯一の特権部分で、サービス、設定ファイル、ブローカーアカウントの閉じた一覧だけを扱うため、Studio が root を必要とすることはありません。',
                     '**各リリースのパッケージ：**`scripts/package_component.py` はコンポーネント（Studio、サーバー、ネットワーク、観察サービス、音声ゲートウェイ、DevOps）のパッケージを作り、隣に SHA-256 を書き、GitHub リリースとして公開します。',
+                    '**GitHub なしの更新：** `scripts/update_bundle.py` が新しいバージョンをまとめた署名済みファイルを作り、管理者が Studio にアップロードして変更内容を確認してから「インストール」を押します。署名のないものは受け付けず、正常でないサービスがあればすべてのプログラムが自動で元に戻ります。既定はオフです（[ガイド](docs/UPDATE_FROM_A_FILE_jpn.md)）。',
                     '**Compose 構成：**ノードごとに 1 つの ID と ACL（アラームノードやサーバーが伝える Zigbee ゾーンを含む）を持つ匿名でない Mosquitto ブローカー、サーバー、`/api/` をプロキシする nginx の背後の Studio。公開されるのは Studio '
                     'のみで、ループバック上です。堅牢化したコンテナー、固定したイメージ、内部のコアネットワーク、状態用の名前付きボリューム。',
                     '**TLS：**オプションの `tls` Compose プロファイルが、独自のローカル認証局を持つ Caddy を Studio の前に置き、TLS 上の Mosquitto 設定も用意されています（[詳細](docs/BACKUP_AND_TLS.md)）。',
@@ -455,6 +462,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                     'contas do broker, de modo que o Studio nunca precisa de root.',
                     '**Pacotes de cada versão:** `scripts/package_component.py` constrói o pacote de um componente (Studio, servidor, rede, serviço de observação, porta '
                     'de ligação de voz, DevOps), escreve o seu SHA-256 ao lado e publica-o como versão do GitHub.',
+                    '**Atualizar sem o GitHub:** `scripts/update_bundle.py` cria um ficheiro assinado com as versões novas; um administrador carrega-o no Studio, vê o que muda e prime Instalar. Nada sem assinatura é aceite e, se um serviço não ficar saudável, todos os programas voltam atrás sozinhos. Desligado por defeito ([guia](docs/UPDATE_FROM_A_FILE_por.md)).',
                     '**Topologia Compose:** um broker Mosquitto não anónimo com uma identidade por nó e uma ACL (incluindo os nós de alarme e as zonas Zigbee que o '
                     'servidor lhes diz), o servidor e o Studio atrás de um nginx que faz proxy de `/api/`; só o Studio é publicado, em loopback. Contentores reforçados, '
                     'imagens fixadas, uma rede interna do núcleo e volumes com nome para o estado.',
@@ -673,6 +681,7 @@ DOCS = [
     _doc("MQTT_TLS", ("the encrypted door of the broker (also in eight languages)", "la puerta cifrada del broker (también en ocho idiomas)", "die verschlüsselte Tür des Brokers (auch in acht Sprachen)", "la porte chiffrée du broker (aussi en huit langues)", "la porta cifrata del broker (anche in otto lingue)", "ブローカーの暗号化された入口（8 言語版あり）", "代理的加密入口（另有八种语言版）", "a porta cifrada do broker (também em oito idiomas)")),
     _doc("HTTPS_PAIRING", ("trusting the certificate of a node (also in eight languages)", "confiar en el certificado de un nodo (también en ocho idiomas)", "dem Zertifikat eines Knotens vertrauen (auch in acht Sprachen)", "faire confiance au certificat d'un nœud (aussi en huit langues)", "fidarsi del certificato di un nodo (anche in otto lingue)", "ノードの証明書を信頼する（8 言語版あり）", "信任节点的证书（另有八种语言版）", "confiar no certificado de um nó (também em oito idiomas)")),
     _doc("REMOTE_ACCESS", ("VPN, a name for the house and the router, step by step (also in eight languages)", "VPN, un nombre para la casa y el router, paso a paso (también en ocho idiomas)", "VPN, ein Name für das Haus und der Router, Schritt für Schritt (auch in acht Sprachen)", "VPN, un nom pour la maison et le routeur, pas à pas (aussi en huit langues)", "VPN, un nome per la casa e il router, passo dopo passo (anche in otto lingue)", "VPN、家の名前とルーターを手順ごとに（8 言語版あり）", "VPN、房子的域名和路由器，一步一步（另有八种语言版）", "VPN, um nome para a casa e o router, passo a passo (também em oito idiomas)")),
+    _doc("UPDATE_FROM_A_FILE", ("updating the machine from a signed file, without GitHub (also in eight languages)", "actualizar la máquina desde un fichero firmado, sin GitHub (también en ocho idiomas)", "die Maschine aus einer signierten Datei aktualisieren, ohne GitHub (auch in acht Sprachen)", "mettre à jour la machine depuis un fichier signé, sans GitHub (aussi en huit langues)", "aggiornare la macchina da un file firmato, senza GitHub (anche in otto lingue)", "GitHub なしで署名済みファイルから更新する（8 言語版あり）", "无需 GitHub，用已签名文件更新设备（另有八种语言版）", "atualizar a máquina a partir de um ficheiro assinado, sem o GitHub (também em oito línguas)")),
     _doc("SIGNED_PACKAGES", ("the signature of the packages (also in eight languages)", "la firma de los paquetes (también en ocho idiomas)", "die Signatur der Pakete (auch in acht Sprachen)", "la signature des paquets (aussi en huit langues)", "la firma dei pacchetti (anche in otto lingue)", "パッケージの署名（8 言語版あり）", "包的签名（另有八种语言版）", "a assinatura dos pacotes (também em oito idiomas)")),
 ]
 
