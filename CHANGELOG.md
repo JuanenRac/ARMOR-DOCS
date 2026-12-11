@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - The README of the solar node says how far each equipment protocol has been proved (read on real equipment, from a capture published by others, or only with test frames), in the eight languages.
+- **The README source of the solar touch screen tells what its last two versions bring:** the settings in six sections, the radio chip shown on About and updated from the screen, the import of the settings from the microSD card, the battery labels with a QR printed from the web access, the front camera that finds a battery by its label (not tried on a board yet), the balancing line of a module, and the test files that cover them, in the eight languages.
 
 ## [0.8.2.8] - New defaults and the update without GitHub told in the documentation
 
