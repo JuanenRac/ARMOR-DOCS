@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The README of the solar node says how far each equipment protocol has been proved (read on real equipment, from a capture published by others, or only with test frames), in the eight languages.
+
 ## [0.8.2.8] - New defaults and the update without GitHub told in the documentation
 
 - The capability matrix no longer calls the CI baseline *Verified*, which means tried on the real hardware, and a test asks every such row to name the hardware.

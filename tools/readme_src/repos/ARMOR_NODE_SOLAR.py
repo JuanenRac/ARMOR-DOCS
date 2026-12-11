@@ -184,7 +184,15 @@ No frame has been read from a real inverter (Pylontech batteries have been read 
 | MQTT | `armor/solar/<node>/<device>/state` (one message per inverter or battery stack, kind `inverter` or `battery` of the ARMOR-COMMON contract), `armor/solar/<node>/maintenance/{command,result}`, `armor/health/<node>` (last will), `armor/control/<id>/{command,result,maintenance}` and `armor/control/all/command` |
 | Ports | 10 serial ports (3 hardware UARTs and 7 emulated, up to 19200 baud when emulated); per port a type: `voltronic` (2400 baud, every 5 s), `pylontech` (115200, every 10 s), `ant` (19200, every 5 s) or `raw` (9600, listen only, publishes nothing); inverter dialects `auto`, `pi30`, `revo`, `pi18`; the mux profile has 3 groups of ports |
 | Queries | Voltronic: `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (and `QPIGS2`, `QPGS` on a standard inverter with the mux); Pylontech console: `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, event log, up to 16 modules asked cell by cell |
-| Panel | The family routes (`tests/check_routes.py` checks that every route the panel calls exists) plus the ports and readings pages; 52 error codes with a text in eight languages (891 rows in `panel/text.js`); see [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) for the menus of Studio |""",
+| Panel | The family routes (`tests/check_routes.py` checks that every route the panel calls exists) plus the ports and readings pages; 52 error codes with a text in eight languages (891 rows in `panel/text.js`); see [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) for the menus of Studio |
+
+**How far each protocol is proved** (the table of protocols of ARMOR-COMMON; only the first level counts as read on real equipment):
+
+| Proof | Protocols |
+|---|---|
+| Read on real equipment by this project | `pylontech-console` |
+| Decodes a capture of real equipment published by somebody else; this project has not connected it | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Written from public documents, tried only with test frames | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variable | Default | What it sets |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | The settings of each port: on or off, the type, the device name in the topic, the speed (0 = the type's own), the pins (and the DE/RE pin of an RS485), the polling period (0 = the type's own), the number of modules and the inverter dialect; at most 3 backup networks and 2 backup brokers |
@@ -356,7 +364,15 @@ Ninguna trama se ha leído de un inversor real (sí se han leído baterías Pylo
 | MQTT | `armor/solar/<nodo>/<dispositivo>/state` (un mensaje por inversor o pila de baterías, tipo `inverter` o `battery` del contrato de ARMOR-COMMON), `armor/solar/<nodo>/maintenance/{command,result}`, `armor/health/<nodo>` (última voluntad), `armor/control/<id>/{command,result,maintenance}` y `armor/control/all/command` |
 | Puertos | 10 puertos serie (3 UART de hardware y 7 emuladas, hasta 19200 baudios si son emuladas); por puerto un tipo: `voltronic` (2400 baudios, cada 5 s), `pylontech` (115200, cada 10 s), `ant` (19200, cada 5 s) o `raw` (9600, solo escucha, no publica); dialectos de inversor `auto`, `pi30`, `revo`, `pi18`; el perfil mux tiene 3 grupos de puertos |
 | Consultas | Voltronic: `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (y `QPIGS2`, `QPGS` en un inversor estándar con el mux); consola Pylontech: `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, registro de eventos, hasta 16 módulos pedidos celda a celda |
-| Panel | Las rutas de la familia (`tests/check_routes.py` comprueba que toda ruta que llama el panel existe) más las páginas de puertos y lecturas; 52 códigos de error con texto en ocho idiomas (891 filas en `panel/text.js`); los menús de Studio, en [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| Panel | Las rutas de la familia (`tests/check_routes.py` comprueba que toda ruta que llama el panel existe) más las páginas de puertos y lecturas; 52 códigos de error con texto en ocho idiomas (891 filas en `panel/text.js`); los menús de Studio, en [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**Hasta dónde está probado cada protocolo** (la tabla de protocolos de ARMOR-COMMON; solo el primer nivel cuenta como leído en un equipo real):
+
+| Prueba | Protocolos |
+|---|---|
+| Leído en un equipo real por este proyecto | `pylontech-console` |
+| Descifra una captura de un equipo real publicada por otra persona; este proyecto no lo ha conectado | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Escrito a partir de documentos públicos, probado solo con tramas de prueba | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variable | Por defecto | Qué define |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Los ajustes de cada puerto: activado o no, el tipo, el nombre del dispositivo en el topic, la velocidad (0 = la del tipo), los pines (y el pin DE/RE de un RS485), el periodo de sondeo (0 = el del tipo), el número de módulos y el dialecto del inversor; como máximo 3 redes de reserva y 2 brokers de reserva |
@@ -528,7 +544,15 @@ Es wurde noch kein Frame von einem echten Wechselrichter gelesen (Pylontech-Batt
 | MQTT | `armor/solar/<Knoten>/<Gerät>/state` (eine Nachricht je Wechselrichter oder Batteriestapel, Art `inverter` oder `battery` des ARMOR-COMMON-Vertrags), `armor/solar/<Knoten>/maintenance/{command,result}`, `armor/health/<Knoten>` (Last Will), `armor/control/<id>/{command,result,maintenance}` und `armor/control/all/command` |
 | Ports | 10 serielle Ports (3 Hardware-UARTs und 7 emulierte, emuliert bis 19200 Baud); je Port ein Typ: `voltronic` (2400 Baud, alle 5 s), `pylontech` (115200, alle 10 s), `ant` (19200, alle 5 s) oder `raw` (9600, nur hören, veröffentlicht nichts); Wechselrichter-Dialekte `auto`, `pi30`, `revo`, `pi18`; das Mux-Profil hat 3 Portgruppen |
 | Abfragen | Voltronic: `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (und `QPIGS2`, `QPGS` bei einem Standard-Wechselrichter mit dem Mux); Pylontech-Konsole: `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, Ereignisprotokoll, bis zu 16 Module zellenweise abgefragt |
-| Panel | Die Familien-Routen (`tests/check_routes.py` prüft, dass jede vom Panel aufgerufene Route existiert) plus die Seiten für Ports und Messwerte; 52 Fehlercodes mit Text in acht Sprachen (891 Zeilen in `panel/text.js`); die Menüs von Studio stehen in [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| Panel | Die Familien-Routen (`tests/check_routes.py` prüft, dass jede vom Panel aufgerufene Route existiert) plus die Seiten für Ports und Messwerte; 52 Fehlercodes mit Text in acht Sprachen (891 Zeilen in `panel/text.js`); die Menüs von Studio stehen in [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**Wie weit jedes Protokoll nachgewiesen ist** (die Protokolltabelle von ARMOR-COMMON; nur die erste Stufe gilt als an einem echten Gerät gelesen):
+
+| Nachweis | Protokolle |
+|---|---|
+| Von diesem Projekt an einem echten Gerät gelesen | `pylontech-console` |
+| Dekodiert eine von anderen veröffentlichte Aufzeichnung eines echten Geräts; dieses Projekt hat es nicht angeschlossen | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Nach öffentlichen Unterlagen geschrieben, nur mit Testdaten erprobt | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variable | Standard | Was sie festlegt |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Die Einstellungen jedes Ports: ein oder aus, der Typ, der Gerätename im Topic, die Geschwindigkeit (0 = die des Typs), die Pins (und der DE/RE-Pin eines RS485), die Abfrageperiode (0 = die des Typs), die Modulzahl und der Wechselrichter-Dialekt; höchstens 3 Ersatznetze und 2 Ersatz-Broker |
@@ -700,7 +724,15 @@ Aucune trame n'a été lue d'un vrai onduleur (des batteries Pylontech ont été
 | MQTT | `armor/solar/<nœud>/<appareil>/state` (un message par onduleur ou pile de batteries, type `inverter` ou `battery` du contrat d'ARMOR-COMMON), `armor/solar/<nœud>/maintenance/{command,result}`, `armor/health/<nœud>` (testament), `armor/control/<id>/{command,result,maintenance}` et `armor/control/all/command` |
 | Ports | 10 ports série (3 UART matérielles et 7 émulées, jusqu'à 19200 bauds en émulation) ; par port un type : `voltronic` (2400 bauds, toutes les 5 s), `pylontech` (115200, toutes les 10 s), `ant` (19200, toutes les 5 s) ou `raw` (9600, écoute seule, ne publie rien) ; dialectes d'onduleur `auto`, `pi30`, `revo`, `pi18` ; le profil mux a 3 groupes de ports |
 | Requêtes | Voltronic : `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (et `QPIGS2`, `QPGS` sur un onduleur standard avec le mux) ; console Pylontech : `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, journal d'événements, jusqu'à 16 modules interrogés cellule par cellule |
-| Panneau | Les routes de la famille (`tests/check_routes.py` vérifie que toute route appelée par le panneau existe) plus les pages des ports et des mesures ; 52 codes d'erreur avec texte en huit langues (891 lignes dans `panel/text.js`) ; les menus de Studio sont dans [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| Panneau | Les routes de la famille (`tests/check_routes.py` vérifie que toute route appelée par le panneau existe) plus les pages des ports et des mesures ; 52 codes d'erreur avec texte en huit langues (891 lignes dans `panel/text.js`) ; les menus de Studio sont dans [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**Jusqu'où chaque protocole est prouvé** (la table des protocoles d'ARMOR-COMMON ; seul le premier niveau compte comme lu sur un appareil réel) :
+
+| Preuve | Protocoles |
+|---|---|
+| Lu sur un appareil réel par ce projet | `pylontech-console` |
+| Décode une capture d'un appareil réel publiée par quelqu'un d'autre ; ce projet ne l'a pas branché | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Écrit d'après des documents publics, essayé seulement avec des trames de test | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variable | Par défaut | Ce qu'elle règle |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Les réglages de chaque port : activé ou non, le type, le nom de l'appareil dans le topic, la vitesse (0 = celle du type), les broches (et la broche DE/RE d'un RS485), la période d'interrogation (0 = celle du type), le nombre de modules et le dialecte de l'onduleur ; au plus 3 réseaux de secours et 2 brokers de secours |
@@ -872,7 +904,15 @@ Nessun frame è stato letto da un vero inverter (batterie Pylontech sono state l
 | MQTT | `armor/solar/<nodo>/<dispositivo>/state` (un messaggio per inverter o pila di batterie, tipo `inverter` o `battery` del contratto di ARMOR-COMMON), `armor/solar/<nodo>/maintenance/{command,result}`, `armor/health/<nodo>` (last will), `armor/control/<id>/{command,result,maintenance}` e `armor/control/all/command` |
 | Porte | 10 porte seriali (3 UART hardware e 7 emulate, fino a 19200 baud se emulate); per porta un tipo: `voltronic` (2400 baud, ogni 5 s), `pylontech` (115200, ogni 10 s), `ant` (19200, ogni 5 s) o `raw` (9600, solo ascolto, non pubblica nulla); dialetti dell'inverter `auto`, `pi30`, `revo`, `pi18`; il profilo mux ha 3 gruppi di porte |
 | Richieste | Voltronic: `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (e `QPIGS2`, `QPGS` su un inverter standard con il mux); console Pylontech: `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, registro eventi, fino a 16 moduli richiesti cella per cella |
-| Pannello | I percorsi della famiglia (`tests/check_routes.py` verifica che ogni percorso chiamato dal pannello esista) più le pagine di porte e letture; 52 codici di errore con testo in otto lingue (891 righe in `panel/text.js`); i menu di Studio sono in [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| Pannello | I percorsi della famiglia (`tests/check_routes.py` verifica che ogni percorso chiamato dal pannello esista) più le pagine di porte e letture; 52 codici di errore con testo in otto lingue (891 righe in `panel/text.js`); i menu di Studio sono in [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**Fin dove è provato ogni protocollo** (la tabella dei protocolli di ARMOR-COMMON; solo il primo livello vale come letto su un apparecchio reale):
+
+| Prova | Protocolli |
+|---|---|
+| Letto su un apparecchio reale da questo progetto | `pylontech-console` |
+| Decodifica una cattura di un apparecchio reale pubblicata da altri; questo progetto non lo ha collegato | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Scritto da documenti pubblici, provato solo con trame di prova | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variabile | Predefinito | Cosa imposta |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Le impostazioni di ogni porta: attiva o no, il tipo, il nome del dispositivo nel topic, la velocità (0 = quella del tipo), i pin (e il pin DE/RE di un RS485), il periodo di interrogazione (0 = quello del tipo), il numero di moduli e il dialetto dell'inverter; al massimo 3 reti di riserva e 2 broker di riserva |
@@ -1044,7 +1084,15 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 | MQTT | `armor/solar/<ノード>/<機器>/state`（インバーターまたはバッテリースタックごとに 1 メッセージ、ARMOR-COMMON のコントラクトの種別 `inverter` または `battery`）、`armor/solar/<ノード>/maintenance/{command,result}`、`armor/health/<ノード>`（遺言）、`armor/control/<id>/{command,result,maintenance}`、`armor/control/all/command` |
 | ポート | シリアルポート 10 本（ハードウェア UART 3 本とエミュレート 7 本、エミュレート時は最大 19200 ボー）。ポートごとの種別：`voltronic`（2400 ボー、5 秒ごと）、`pylontech`（115200、10 秒ごと）、`ant`（19200、5 秒ごと）、`raw`（9600、受信のみで何も発行しない）。インバーターの方言は `auto`、`pi30`、`revo`、`pi18`。mux プロファイルにはポートのグループが 3 つあります |
 | 問い合わせ | Voltronic：`QPIGS`、`QMOD`、`QPIWS`、`QPIRI`（mux 付きの標準インバーターでは `QPIGS2`、`QPGS` も）。Pylontech コンソール：`pwr`、`bat <n>`、`info <n>`、`stat`、`soh`、イベントログ。最大 16 モジュールをセル単位で問い合わせます |
-| パネル | ファミリー共通のルート（`tests/check_routes.py` がパネルの呼ぶルートの存在を検査）に加え、ポートと測定値のページ。8 言語の文言つきエラーコード 52 個（`panel/text.js` に 891 行）。Studio のメニューは [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| パネル | ファミリー共通のルート（`tests/check_routes.py` がパネルの呼ぶルートの存在を検査）に加え、ポートと測定値のページ。8 言語の文言つきエラーコード 52 個（`panel/text.js` に 891 行）。Studio のメニューは [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**各プロトコルがどこまで検証されたか**（ARMOR-COMMON のプロトコル表。実機で読み取り済みと言えるのは最初の段階だけです）：
+
+| 検証状況 | プロトコル |
+|---|---|
+| このプロジェクトが実機で読み取り済み | `pylontech-console` |
+| 他者が公開した実機の通信記録を解読できる。このプロジェクトでは未接続 | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| 公開資料をもとに作成し、テスト用データでのみ確認 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| 変数 | 既定値 | 設定内容 |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | ポートごとの設定：有効かどうか、種別、トピック内の機器名、速度（0 = 種別の既定値）、ピン（RS485 の DE/RE ピンを含む）、問い合わせ周期（0 = 種別の既定値）、モジュール数、インバーターの方言。予備ネットワークは最大 3、予備ブローカーは最大 2 |
@@ -1216,7 +1264,15 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | MQTT | `armor/solar/<节点>/<设备>/state`（每个逆变器或电池组一条消息，类型为 ARMOR-COMMON 合约中的 `inverter` 或 `battery`）、`armor/solar/<节点>/maintenance/{command,result}`、`armor/health/<节点>`（遗嘱）、`armor/control/<id>/{command,result,maintenance}` 和 `armor/control/all/command` |
 | 端口 | 10 个串口（3 个硬件 UART 和 7 个模拟 UART，模拟时最高 19200 波特）；每个端口有一个类型：`voltronic`（2400 波特，每 5 秒）、`pylontech`（115200，每 10 秒）、`ant`（19200，每 5 秒）或 `raw`（9600，仅监听，不发布任何内容）；逆变器方言有 `auto`、`pi30`、`revo`、`pi18`；mux 方案有 3 组端口 |
 | 查询 | Voltronic：`QPIGS`、`QMOD`、`QPIWS`、`QPIRI`（带 mux 的标准逆变器还有 `QPIGS2`、`QPGS`）；Pylontech 控制台：`pwr`、`bat <n>`、`info <n>`、`stat`、`soh`、事件日志，最多 16 个模块逐个电芯查询 |
-| 面板 | 系列共有的路由（`tests/check_routes.py` 检查面板调用的每条路由都存在）加上端口和读数页面；52 个带八种语言文字的错误码（`panel/text.js` 中 891 行）；Studio 的菜单见 [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| 面板 | 系列共有的路由（`tests/check_routes.py` 检查面板调用的每条路由都存在）加上端口和读数页面；52 个带八种语言文字的错误码（`panel/text.js` 中 891 行）；Studio 的菜单见 [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**每个协议验证到什么程度**（ARMOR-COMMON 的协议表；只有第一级才算在真实设备上读取过）：
+
+| 验证情况 | 协议 |
+|---|---|
+| 本项目已在真实设备上读取 | `pylontech-console` |
+| 能解析他人公开的真实设备抓包；本项目尚未连接过该设备 | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| 依据公开文档编写，仅用测试帧验证过 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| 变量 | 默认值 | 作用 |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | 每个端口的设置：是否启用、类型、主题中的设备名、速度（0 = 该类型的默认值）、引脚（以及 RS485 的 DE/RE 引脚）、轮询周期（0 = 该类型的默认值）、模块数和逆变器方言；备用网络最多 3 个，备用代理最多 2 个 |
@@ -1388,7 +1444,15 @@ Nenhuma trama foi lida de um inversor real (já se leram baterias Pylontech numa
 | MQTT | `armor/solar/<nó>/<dispositivo>/state` (uma mensagem por inversor ou pilha de baterias, tipo `inverter` ou `battery` do contrato do ARMOR-COMMON), `armor/solar/<nó>/maintenance/{command,result}`, `armor/health/<nó>` (testamento), `armor/control/<id>/{command,result,maintenance}` e `armor/control/all/command` |
 | Portas | 10 portas série (3 UART de hardware e 7 emuladas, até 19200 baud se emuladas); por porta um tipo: `voltronic` (2400 baud, a cada 5 s), `pylontech` (115200, a cada 10 s), `ant` (19200, a cada 5 s) ou `raw` (9600, só escuta, não publica nada); dialetos de inversor `auto`, `pi30`, `revo`, `pi18`; o perfil mux tem 3 grupos de portas |
 | Consultas | Voltronic: `QPIGS`, `QMOD`, `QPIWS`, `QPIRI` (e `QPIGS2`, `QPGS` num inversor padrão com o mux); consola Pylontech: `pwr`, `bat <n>`, `info <n>`, `stat`, `soh`, registo de eventos, até 16 módulos pedidos célula a célula |
-| Painel | As rotas da família (`tests/check_routes.py` verifica que toda a rota que o painel chama existe) mais as páginas de portas e leituras; 52 códigos de erro com texto em oito línguas (891 linhas em `panel/text.js`); os menus do Studio estão em [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |""",
+| Painel | As rotas da família (`tests/check_routes.py` verifica que toda a rota que o painel chama existe) mais as páginas de portas e leituras; 52 códigos de erro com texto em oito línguas (891 linhas em `panel/text.js`); os menus do Studio estão em [docs/STUDIO_MENUS.md](docs/STUDIO_MENUS.md) |
+
+**Até onde cada protocolo está provado** (a tabela de protocolos do ARMOR-COMMON; só o primeiro nível conta como lido em equipamento real):
+
+| Prova | Protocolos |
+|---|---|
+| Lido em equipamento real por este projeto | `pylontech-console` |
+| Descodifica uma captura de equipamento real publicada por outra pessoa; este projeto não o ligou | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
+| Escrito a partir de documentos públicos, experimentado apenas com tramas de teste | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",
       "configuration": r"""| Variável | Predefinição | O que define |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | As definições de cada porta: ativada ou não, o tipo, o nome do dispositivo no tópico, a velocidade (0 = a do tipo), os pinos (e o pino DE/RE de um RS485), o período de consulta (0 = o do tipo), o número de módulos e o dialeto do inversor; no máximo 3 redes de reserva e 2 brokers de reserva |
