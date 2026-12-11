@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The capability matrix no longer calls the CI baseline *Verified*, which means tried on the real hardware, and a test asks every such row to name the hardware.
+- The README sources say the new defaults of the nodes and of the server, and that the network node's run on the test bench has no measurement record.
+- The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **The README source of the deployment repository tells how to update the machine without GitHub:** one signed file uploaded in Studio, checked before it is installed and undone by itself when a service is not well, with its guide.
 
 - **The figures of the matrix and the interfaces follow the contract:** 1540 conformance vectors of ARMOR-COMMON (the new optional fields of the solar messages).

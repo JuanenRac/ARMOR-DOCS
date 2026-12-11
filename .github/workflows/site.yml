@@ -31,7 +31,7 @@ jobs:
           path: ARMOR-DOCS
 
       - name: Fetch the shared contracts next to it
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-COMMON.git ARMOR-COMMON
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-COMMON.git" ARMOR-COMMON
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

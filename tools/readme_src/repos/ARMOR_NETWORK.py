@@ -67,7 +67,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 'See the [design](docs/DESIGN.md), the [safety notes](docs/SAFETY.md), the [usage](docs/USAGE.md) and the [messages](docs/MESSAGES.md).',
-        'hardware': 'Runs as a service on the CM5 test bench, watching its real network (a router, the phones and nodes of the house)',
+        'hardware': 'Runs as a service on the CM5 test bench, watching its real network (a router, the phones and nodes of the house) — no measurement record is kept, so the manifest still counts it as tried against the simulator only',
         'fit': "ARMOR-NETWORK is the family's eye on the local network. It runs on a machine of the network (the CM5 on the bench), looks at what is there without "
                'touching it and reports to [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), which keeps the names, the hidden and watched devices and the '
                'outages; the *Network* menu and the *Network Designer* of [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) and the Network screen of '
@@ -127,7 +127,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 'Véanse el [diseño](docs/DESIGN.md), las [notas de seguridad](docs/SAFETY.md), el [uso](docs/USAGE.md) y los [mensajes](docs/MESSAGES.md).',
-        'hardware': 'Corre como servicio en el banco de pruebas de la CM5, vigilando su red real (un router, los móviles y los nodos de la casa)',
+        'hardware': 'Corre como servicio en el banco de pruebas de la CM5, vigilando su red real (un router, los móviles y los nodos de la casa) — no hay un registro de medida guardado, así que el manifiesto lo sigue contando como probado solo con el simulador',
         'fit': 'ARMOR-NETWORK es el ojo de la familia sobre la red local. Corre en una máquina de la red (la CM5 en el banco), mira lo que hay sin tocarlo e informa a '
                '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), que guarda los nombres, los dispositivos ocultos y vigilados y los cortes; el menú *Red* y el '
                '*Diseñador de red* de [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) y la pantalla Red de '
@@ -191,7 +191,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 "Voir la [conception](docs/DESIGN.md), les [notes de sécurité](docs/SAFETY.md), l'[usage](docs/USAGE.md) et les [messages](docs/MESSAGES.md).",
-        'hardware': 'Tourne comme service sur le banc de test CM5, en surveillant son vrai réseau (un routeur, les téléphones et les nœuds de la maison)',
+        'hardware': 'Tourne comme service sur le banc de test CM5, en surveillant son vrai réseau (un routeur, les téléphones et les nœuds de la maison) — aucun relevé de mesure n\'est conservé, le manifeste le compte donc encore comme essayé avec le seul simulateur',
         'fit': "ARMOR-NETWORK est l'œil de la famille sur le réseau local. Il tourne sur une machine du réseau (la CM5 sur le banc), regarde ce qui s'y trouve sans y "
                'toucher et rapporte à [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), qui garde les noms, les appareils masqués et surveillés et les coupures '
                "; le menu *Réseau* et le *Concepteur réseau* d'[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) et l'écran Réseau "
@@ -253,7 +253,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 "Vedi il [progetto](docs/DESIGN.md), le [note di sicurezza](docs/SAFETY.md), l'[uso](docs/USAGE.md) e i [messaggi](docs/MESSAGES.md).",
-        'hardware': 'Gira come servizio sul banco di prova CM5, sorvegliando la sua rete reale (un router, i telefoni e i nodi della casa)',
+        'hardware': 'Gira come servizio sul banco di prova CM5, sorvegliando la sua rete reale (un router, i telefoni e i nodi della casa) — non è conservata una registrazione di misura, quindi il manifesto lo considera ancora provato solo con il simulatore',
         'fit': "ARMOR-NETWORK è l'occhio della famiglia sulla rete locale. Gira su una macchina della rete (la CM5 sul banco), guarda cosa c'è senza toccarlo e "
                'riferisce ad [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), che conserva i nomi, i dispositivi nascosti e sorvegliati e le interruzioni; il '
                'menu *Rete* e il *Progettista di rete* di [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) e la schermata Rete di '
@@ -317,7 +317,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 'Siehe den [Entwurf](docs/DESIGN.md), die [Sicherheitshinweise](docs/SAFETY.md), die [Benutzung](docs/USAGE.md) und die [Nachrichten](docs/MESSAGES.md).',
-        'hardware': 'Läuft als Dienst am CM5-Testaufbau und beobachtet sein echtes Netz (einen Router, die Telefone und Knoten des Hauses)',
+        'hardware': 'Läuft als Dienst am CM5-Testaufbau und beobachtet sein echtes Netz (einen Router, die Telefone und Knoten des Hauses) — es liegt kein Messprotokoll vor, daher zählt das Manifest es weiterhin als nur mit dem Simulator erprobt',
         'fit': 'ARMOR-NETWORK ist das Auge der Familie auf das lokale Netz. Es läuft auf einem Rechner des Netzes (der CM5 am Aufbau), sieht an, was da ist, ohne es zu '
                'berühren, und meldet an [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), der Namen, versteckte und beobachtete Geräte und Ausfälle führt; das '
                'Menü *Netzwerk* und der *Netzwerk-Designer* von [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) sowie der Netzwerk-Bildschirm von '
@@ -351,7 +351,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 '参见[设计](docs/DESIGN.md)、[安全说明](docs/SAFETY.md)、[使用](docs/USAGE.md)和[消息](docs/MESSAGES.md)。',
-        'hardware': '在 CM5 测试台上作为服务运行，监视其真实网络（路由器、住宅的手机和节点）',
+        'hardware': '在 CM5 测试台上作为服务运行，监视其真实网络（路由器、住宅的手机和节点）——没有保存测量记录，因此清单仍将其视为仅用模拟器试过',
         'fit': 'ARMOR-NETWORK 是家族观察本地网络的眼睛。它运行在网络中的一台机器上（测试台上的 CM5），只看不碰，并向 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                '报告，由后者保存名称、隐藏和监视的设备以及中断记录；[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) 的*网络*菜单和*网络设计器*以及 '
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 的网络界面显示这些内容，Studio 还可以给它下达指令。它从不配置路由器或任何设备。',
@@ -388,7 +388,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'See the [usage](docs/USAGE.md) and the [design](docs/DESIGN.md).\n'
                 '\n'
                 '[設計](docs/DESIGN.md)、[安全性のメモ](docs/SAFETY.md)、[使い方](docs/USAGE.md)、[メッセージ](docs/MESSAGES.md)を参照してください。',
-        'hardware': 'CM5 テストベンチ上でサービスとして動き、実際のネットワーク（ルーター、家のスマートフォンとノード）を見張っています',
+        'hardware': 'CM5 テストベンチ上でサービスとして動き、実際のネットワーク（ルーター、家のスマートフォンとノード）を見張っています。測定記録は残していないため、マニフェストでは引き続きシミュレーターのみで試した扱いです',
         'fit': 'ARMOR-NETWORK はファミリーのローカルネットワークを見る目です。ネットワーク上のマシン（ベンチの CM5）で動き、そこにあるものに触れずに見て、[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                'に報告します。サーバーが名前、非表示・監視デバイス、停止を保持し、[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) '
                'の*ネットワーク*メニューと*ネットワークデザイナー*、[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) のネットワーク画面が表示し、Studio '
@@ -447,7 +447,7 @@ LEGACY = {'en': {'tagline': 'Watches the local network: the devices on it, wheth
         'note': 'Veja a [utilização](docs/USAGE.md) e o [desenho](docs/DESIGN.md).\n'
                 '\n'
                 'Veja o [desenho](docs/DESIGN.md), as [notas de segurança](docs/SAFETY.md), a [utilização](docs/USAGE.md) e as [mensagens](docs/MESSAGES.md).',
-        'hardware': 'Corre como serviço na bancada de testes do CM5, vigiando a sua rede real (um router, os telemóveis e os nós da casa)',
+        'hardware': 'Corre como serviço na bancada de testes do CM5, vigiando a sua rede real (um router, os telemóveis e os nós da casa) — não há registo de medição guardado, por isso o manifesto continua a contá-lo como experimentado só com o simulador',
         'fit': 'O ARMOR-NETWORK é o olho da família sobre a rede local. Corre numa máquina da rede (o CM5 na bancada), olha o que lá está sem lhe tocar e reporta ao '
                '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), que guarda os nomes, os dispositivos ocultos e vigiados e as falhas; o menu *Rede* e o '
                '*Desenhador de rede* do [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) e o ecrã Rede do '

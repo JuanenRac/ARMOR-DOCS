@@ -31,7 +31,7 @@ jobs:
         run: |
           for repository in ARMOR-COMMON ARMOR-NODE-RADAR ARMOR-NODE-SOLAR ARMOR-NODE-ELECTRICAL ARMOR-NODE-ALARM ARMOR-NODE-HMI ARMOR-NETWORK ARMOR-SERVER ARMOR-STUDIO ARMOR-ANDROID-CONTROL \
                             ARMOR-SERVER-AI ARMOR-VISION ARMOR-VOICE-AI ARMOR-HARDWARE ARMOR-DEVOPS ARMOR-SIMULATOR ARMOR-UPDATER ARMOR-IOS-CONTROL ARMOR-WATCH ARMOR-NODE-SOLAR-HMI; do
-            git clone --depth 1 "https://github.com/JuanenRac/${repository}.git" "${repository}"
+            git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/${repository}.git" "${repository}"
           done
 
       - name: Set up Python
