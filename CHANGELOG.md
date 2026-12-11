@@ -4,19 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.2.8] - New defaults and the update without GitHub told in the documentation
+
 - The capability matrix no longer calls the CI baseline *Verified*, which means tried on the real hardware, and a test asks every such row to name the hardware.
 - The README sources say the new defaults of the nodes and of the server, and that the network node's run on the test bench has no measurement record.
 - The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **The README source of the deployment repository tells how to update the machine without GitHub:** one signed file uploaded in Studio, checked before it is installed and undone by itself when a service is not well, with its guide.
-
 - **The figures of the matrix and the interfaces follow the contract:** 1540 conformance vectors of ARMOR-COMMON (the new optional fields of the solar messages).
-
 - **The README source of the iOS app tells how to hide the text of the notices:** a switch, off until chosen, makes a notice say only that there is a new one; the text and the picture are seen on opening the app. In the eight languages.
-
 - **The catalogue and the signed registry list the new release of the solar screen:** version 0.1.3, checked with the pinned key.
-
 - **The catalogue and the signed registry list the newest releases:** the shared base, DevOps, the server, Studio, the panel node and the solar node, checked with the pinned key.
-
 - **The catalogue, the signed registry, the computed facts and the compatibility page list the newest releases:** the web console 0.8.4.0.
 - **The catalogue, the signed registry, the computed facts and the compatibility page list the newest releases:** the server 0.8.3.9 and the solar touch screen 0.1.1.
 - **The READMEs and the documents say what has run on real hardware:** the radar node, the solar node (Pylontech batteries, Wi-Fi, MQTT and web panel) and the solar touch screen (boot, server data, charts and web access). Inverters, writes, updates over the network on the solar boards and the other nodes remain not tried.
