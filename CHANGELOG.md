@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the solar touch screen tells that the radio chip is updated from a signed image on the microSD card,** newer than the one the chip runs, instead of an image carried in the screen, and lists the test of the history of the orders, in the eight languages.
+
 - **The sources of the READMEs of ARMOR-IOS-CONTROL and ARMOR-WATCH tell the battery service mode:** the iPhone app has the mode (administrators and operators, sessions, moves, keys that start with `SYN-`) and the Apple Watch app warns of its events with a notification of its own; in the eight languages.
 - **The README source of the solar touch screen tells the labels of the slots, the battery maintenance assistant and the protected push of a firmware image,** with their two new test files, in the eight languages; and the one of the watch tells that the Wear OS app warns of the events of the battery service mode with a notification of its own (it said it had none).
 - The README of the solar node says how far each equipment protocol has been proved (read on real equipment, from a capture published by others, or only with test frames), in the eight languages.
