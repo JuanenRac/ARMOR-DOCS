@@ -193,7 +193,7 @@ No frame has been read from a real inverter (Pylontech batteries have been read 
 |---|---|
 | Read on real equipment by this project | `pylontech-console` |
 | Decodes a capture of real equipment published by somebody else; this project has not connected it | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Written from public documents, tried only with test frames | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Written from public documents, tried only with test frames | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variable | Default | What it sets |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | The settings of each port: on or off, the type, the device name in the topic, the speed (0 = the type's own), the pins (and the DE/RE pin of an RS485), the polling period (0 = the type's own), the number of modules and the inverter dialect; at most 3 backup networks and 2 backup brokers |
@@ -374,7 +374,7 @@ Ninguna trama se ha leído de un inversor real (sí se han leído baterías Pylo
 |---|---|
 | Leído en un equipo real por este proyecto | `pylontech-console` |
 | Descifra una captura de un equipo real publicada por otra persona; este proyecto no lo ha conectado | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Escrito a partir de documentos públicos, probado solo con tramas de prueba | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Escrito a partir de documentos públicos, probado solo con tramas de prueba | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variable | Por defecto | Qué define |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Los ajustes de cada puerto: activado o no, el tipo, el nombre del dispositivo en el topic, la velocidad (0 = la del tipo), los pines (y el pin DE/RE de un RS485), el periodo de sondeo (0 = el del tipo), el número de módulos y el dialecto del inversor; como máximo 3 redes de reserva y 2 brokers de reserva |
@@ -555,7 +555,7 @@ Es wurde noch kein Frame von einem echten Wechselrichter gelesen (Pylontech-Batt
 |---|---|
 | Von diesem Projekt an einem echten Gerät gelesen | `pylontech-console` |
 | Dekodiert eine von anderen veröffentlichte Aufzeichnung eines echten Geräts; dieses Projekt hat es nicht angeschlossen | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Nach öffentlichen Unterlagen geschrieben, nur mit Testdaten erprobt | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Nach öffentlichen Unterlagen geschrieben, nur mit Testdaten erprobt | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variable | Standard | Was sie festlegt |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Die Einstellungen jedes Ports: ein oder aus, der Typ, der Gerätename im Topic, die Geschwindigkeit (0 = die des Typs), die Pins (und der DE/RE-Pin eines RS485), die Abfrageperiode (0 = die des Typs), die Modulzahl und der Wechselrichter-Dialekt; höchstens 3 Ersatznetze und 2 Ersatz-Broker |
@@ -736,7 +736,7 @@ Aucune trame n'a été lue d'un vrai onduleur (des batteries Pylontech ont été
 |---|---|
 | Lu sur un appareil réel par ce projet | `pylontech-console` |
 | Décode une capture d'un appareil réel publiée par quelqu'un d'autre ; ce projet ne l'a pas branché | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Écrit d'après des documents publics, essayé seulement avec des trames de test | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Écrit d'après des documents publics, essayé seulement avec des trames de test | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variable | Par défaut | Ce qu'elle règle |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Les réglages de chaque port : activé ou non, le type, le nom de l'appareil dans le topic, la vitesse (0 = celle du type), les broches (et la broche DE/RE d'un RS485), la période d'interrogation (0 = celle du type), le nombre de modules et le dialecte de l'onduleur ; au plus 3 réseaux de secours et 2 brokers de secours |
@@ -917,7 +917,7 @@ Nessun frame è stato letto da un vero inverter (batterie Pylontech sono state l
 |---|---|
 | Letto su un apparecchio reale da questo progetto | `pylontech-console` |
 | Decodifica una cattura di un apparecchio reale pubblicata da altri; questo progetto non lo ha collegato | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Scritto da documenti pubblici, provato solo con trame di prova | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Scritto da documenti pubblici, provato solo con trame di prova | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variabile | Predefinito | Cosa imposta |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | Le impostazioni di ogni porta: attiva o no, il tipo, il nome del dispositivo nel topic, la velocità (0 = quella del tipo), i pin (e il pin DE/RE di un RS485), il periodo di interrogazione (0 = quello del tipo), il numero di moduli e il dialetto dell'inverter; al massimo 3 reti di riserva e 2 broker di riserva |
@@ -1098,7 +1098,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 |---|---|
 | このプロジェクトが実機で読み取り済み | `pylontech-console` |
 | 他者が公開した実機の通信記録を解読できる。このプロジェクトでは未接続 | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| 公開資料をもとに作成し、テスト用データでのみ確認 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| 公開資料をもとに作成し、テスト用データでのみ確認 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| 変数 | 既定値 | 設定内容 |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | ポートごとの設定：有効かどうか、種別、トピック内の機器名、速度（0 = 種別の既定値）、ピン（RS485 の DE/RE ピンを含む）、問い合わせ周期（0 = 種別の既定値）、モジュール数、インバーターの方言。予備ネットワークは最大 3、予備ブローカーは最大 2 |
@@ -1279,7 +1279,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 |---|---|
 | 本项目已在真实设备上读取 | `pylontech-console` |
 | 能解析他人公开的真实设备抓包；本项目尚未连接过该设备 | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| 依据公开文档编写，仅用测试帧验证过 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| 依据公开文档编写，仅用测试帧验证过 | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| 变量 | 默认值 | 作用 |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | 每个端口的设置：是否启用、类型、主题中的设备名、速度（0 = 该类型的默认值）、引脚（以及 RS485 的 DE/RE 引脚）、轮询周期（0 = 该类型的默认值）、模块数和逆变器方言；备用网络最多 3 个，备用代理最多 2 个 |
@@ -1460,7 +1460,7 @@ Nenhuma trama foi lida de um inversor real (já se leram baterias Pylontech numa
 |---|---|
 | Lido em equipamento real por este projeto | `pylontech-console` |
 | Descodifica uma captura de equipamento real publicada por outra pessoa; este projeto não o ligou | `pylontech-rs485`, `ant-bms`, `seplos-rs485` |
-| Escrito a partir de documentos públicos, experimentado apenas com tramas de teste | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` |""",, `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |
+| Escrito a partir de documentos públicos, experimentado apenas com tramas de teste | `pi30`, `pi00`, `pi17`, `pi30-revo`, `pi18`, `pi41`, `pi34`, `modbus-smg2`, `modbus-srne-hybrid`, `modbus-srne-mppt`, `modbus-srne-mppt-table`, `vedirect-mppt`, `vedirect-inverter`, `vedirect-monitor`, `vedirect-monitor-hex`, `pylontech-rs485-system`, `daly-uart`, `jbd`, `jk-rs485`, `modbus-growatt`, `pace-rs485` , `pace-modbus`, `daly-modbus`, `jk-modbus`, `seplos-v3` |""",
       "configuration": r"""| Variável | Predefinição | O que define |
 |---|---|---|
 | `enabled`, `kind`, `name`, `baud`, `rx`, `tx`, `de`, `poll_s`, `modules`, `dialect` | - | As definições de cada porta: ativada ou não, o tipo, o nome do dispositivo no tópico, a velocidade (0 = a do tipo), os pinos (e o pino DE/RE de um RS485), o período de consulta (0 = o do tipo), o número de módulos e o dialeto do inversor; no máximo 3 redes de reserva e 2 brokers de reserva |
