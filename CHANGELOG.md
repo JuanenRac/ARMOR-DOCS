@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the solar touch screen tells the backup Wi-Fi network, the public address of the server, the updates from the server and the card, and the battery, speaker and microphone,** with their two new test files, in the eight languages.
 - **The README source of the solar touch screen tells that the radio chip is updated from a signed image on the microSD card,** newer than the one the chip runs, instead of an image carried in the screen, and lists the test of the history of the orders, in the eight languages.
 
 - **The sources of the READMEs of ARMOR-IOS-CONTROL and ARMOR-WATCH tell the battery service mode:** the iPhone app has the mode (administrators and operators, sessions, moves, keys that start with `SYN-`) and the Apple Watch app warns of its events with a notification of its own; in the eight languages.
