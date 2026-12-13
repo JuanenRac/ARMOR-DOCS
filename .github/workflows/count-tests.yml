@@ -11,8 +11,6 @@
 name: A.R.M.O.R. count the tests
 
 on:
-  schedule:
-    - cron: "41 4 * * 1"
   workflow_dispatch:
 
 permissions:

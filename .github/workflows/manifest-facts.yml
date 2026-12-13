@@ -10,8 +10,6 @@
 name: A.R.M.O.R. manifest facts
 
 on:
-  schedule:
-    - cron: "47 3 * * *"
   workflow_dispatch:
     inputs:
       max_calls:

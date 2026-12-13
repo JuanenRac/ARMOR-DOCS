@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 - **The README source of the solar touch screen tells the backup Wi-Fi network, the public address of the server, the updates from the server and the card, and the battery, speaker and microphone,** with their two new test files, in the eight languages.
 - **The README source of the solar touch screen tells that the radio chip is updated from a signed image on the microSD card,** newer than the one the chip runs, instead of an image carried in the screen, and lists the test of the history of the orders, in the eight languages.
 
