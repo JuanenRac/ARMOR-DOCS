@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README sources of the solar touch screen: clock view, release check, demonstration checkers, settings on the microSD card, web energy flow and history, and the adapter board of the checker with its connections.
+- The README of the solar node describes its PACE, DALY, JK and Seplos V3 batteries over Modbus RTU, Seplos and Growatt, and lists the four new protocols as tried only with test frames.
 - The README of the iPhone app says that the voice of the alarms keeps hidden notice text to itself.
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
