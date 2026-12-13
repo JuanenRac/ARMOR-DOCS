@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The README of the iPhone app says that the voice of the alarms keeps hidden notice text to itself.
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The README source of the solar touch screen tells the backup Wi-Fi network, the public address of the server, the updates from the server and the card, and the battery, speaker and microphone,** with their two new test files, in the eight languages.
