@@ -138,7 +138,7 @@ The text that comes out of a speech recogniser is *untrusted input*. So it is no
 
 * It does not recognise or synthesise speech: those are programs the installation chooses.
 * It does not arm, disarm or silence anything: an accepted command is a recommendation to ARMOR-SERVER.
-* It does not disarm from the wall panel at all: the PIN is typed on the screen, never said aloud.""",
+* It does not disarm from the wall panel on its own: only when the server's policy allows it (no PIN asked), and always after a spoken yes to a question that names the action.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) asks this service, then authenticates and authorises the command as it would a click in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). It is meant to live behind the microphone of the [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) wall panel (push to talk) and it answers the written and spoken assistant of [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). On the test bench it is installed by [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | It talks to | How | What for |
@@ -151,7 +151,7 @@ The text that comes out of a speech recogniser is *untrusted input*. So it is no
   <img src="images/architecture.svg" alt="ARMOR-VOICE-AI architecture: callers, ARMOR-SERVER, the voice service with its modules, and the speech engines chosen by the installation" width="100%">
 </p>
 
-**A spoken turn that arms the system** (the panel is asked twice, and disarming is refused):
+**A spoken turn that arms the system** (the panel is asked twice; disarming goes the same way when the server's policy allows it):
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -178,7 +178,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -239,7 +239,7 @@ The PIN (4 to 12 digits, `ARMOR_VOICE_SILENCE_PIN`) is compared in constant time
 
 ### The wall-panel turn
 
-`POST /v1/turn` takes the audio of one turn, runs the speech-to-text command, gives the words to ARMOR-SERVER's voice route, and answers with what was heard, what to say and, when a text-to-speech command is configured, a recording of it. The panel has no keyboard, so the question of `arm` is remembered per panel for 30 seconds and the next turn that says *yes* (in the language of the panel) confirms it and the next that says *no* cancels it. If the server answers `disarm`, the turn answers that disarming needs the PIN on the screen. Past nine seconds of listening nothing is asked of the server (the panel gives up at twelve), so what the person was told and what the house did cannot disagree.
+`POST /v1/turn` takes the audio of one turn, runs the speech-to-text command, gives the words to ARMOR-SERVER's voice route, and answers with what was heard, what to say and, when a text-to-speech command is configured, a recording of it. The panel has no keyboard, so the question of `arm` (or `disarm`) is remembered per panel for 30 seconds and the next turn that says *yes* (in the language of the panel) confirms it and the next that says *no* cancels it. `disarm` is taken from the panel only when the server's policy says `panel_disarm: voice`; otherwise the turn answers that disarming needs the PIN on the screen. Past nine seconds of listening nothing is asked of the server (the panel gives up at twelve), so what the person was told and what the house did cannot disagree.
 
 ### Decisions on record
 
@@ -257,7 +257,7 @@ With `--audit-file`, one JSON line per decision: time, intent, outcome and a key
 | Logs reveal what was said | Never logged; the audit has a hash only |
 | A stale turn acts late | Past nine seconds nothing is executed (504) |
 
-Disarming by voice is **never** done from the wall panel. From the app it follows the server's `ARMOR_DISARM_PIN` (set it to `required`). Nothing here is a safety function: an accepted command is a recommendation that ARMOR-SERVER still authenticates and authorises. Read [docs/SAFETY.md](docs/SAFETY.md) for the full rules and [SECURITY.md](SECURITY.md) to report a vulnerability.""",
+Disarming by voice asks **no PIN** by default: after a spoken yes it is carried out from the panel, the phone or a written command. ARMOR-SERVER's option `voice.disarm_pin_required` (or `alarm.disarm_pin` `always`) asks for the PIN again. Anybody who can be heard near a microphone can then disarm: turn the option on if that is not acceptable. Nothing here is a safety function: an accepted command is a recommendation that ARMOR-SERVER still authenticates and authorises. Read [docs/SAFETY.md](docs/SAFETY.md) for the full rules and [SECURITY.md](SECURITY.md) to report a vulnerability.""",
      "interfaces": r"""### HTTP service
 
 | Route | Auth | What it does |
@@ -377,7 +377,7 @@ GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the 
 | 501 `server_not_configured` | No server address or token | Set `ARMOR_VOICE_SERVER_URL` and `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | The engine failed, timed out or answered too much (or a TTS WAV that is not 16 kHz 16-bit mono) | Run it by hand with the same input |
 | 504 `turn_too_slow` | The speech engine took more than nine seconds | Use a faster model; nothing was executed |
-| "Disarming needs your PIN" | Disarming is never done by voice from the panel | Use the screen |
+| "Disarming needs your PIN" | The server asks a PIN to disarm (`voice.disarm_pin_required` on, or `alarm.disarm_pin` `always`) | Use the screen |
 | A spoken "yes" does nothing | The question was not remembered (it took over 12 s to ask, more than 30 s passed, or another panel answered) | Say the command again |""",
      "structure": structure("en", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Known limits today**
@@ -466,7 +466,7 @@ El texto que sale de un reconocedor de voz es *entrada no fiable*. Por eso no se
 
 * No reconoce ni sintetiza voz: son programas que elige la instalación.
 * No arma, desarma ni silencia nada: una orden aceptada es una recomendación para ARMOR-SERVER.
-* No desarma desde el panel de pared en ningún caso: el PIN se teclea en la pantalla, nunca se dice en voz alta.""",
+* No desarma desde el panel de pared por su cuenta: solo cuando la política del servidor lo permite (sin pedir PIN), y siempre tras un sí hablado a una pregunta que nombra la acción.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) consulta a este servicio y luego autentica y autoriza el comando como haría con un clic en [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Está pensado para vivir tras el micrófono del panel de pared [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (pulsar para hablar) y responde al asistente escrito y hablado de [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). En el banco de pruebas lo instala [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Habla con | Cómo | Para qué |
@@ -479,7 +479,7 @@ El texto que sale de un reconocedor de voz es *entrada no fiable*. Por eso no se
   <img src="images/architecture.svg" alt="Arquitectura de ARMOR-VOICE-AI: quien llama, ARMOR-SERVER, el servicio de voz con sus módulos y los motores de voz que elige la instalación" width="100%">
 </p>
 
-**Un turno hablado que arma el sistema** (al panel se le pregunta dos veces, y desarmar se rechaza):
+**Un turno hablado que arma el sistema** (al panel se le pregunta dos veces; desarmar va igual cuando la política del servidor lo permite):
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -506,7 +506,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -567,7 +567,7 @@ El PIN (de 4 a 12 dígitos, `ARMOR_VOICE_SILENCE_PIN`) se compara en tiempo cons
 
 ### El turno del panel de pared
 
-`POST /v1/turn` recibe el audio de un turno, ejecuta el comando de voz a texto, entrega las palabras a la ruta de voz de ARMOR-SERVER y responde con lo oído, lo que hay que decir y, si hay un comando de texto a voz configurado, una grabación de la respuesta. El panel no tiene teclado, así que la pregunta de `arm` se recuerda por panel durante 30 segundos y el siguiente turno que diga *sí* (en el idioma del panel) la confirma y el que diga *no* la cancela. Si el servidor responde `disarm`, el turno contesta que para desarmar hace falta el PIN en la pantalla. Pasados nueve segundos de escucha no se consulta al servidor (el panel se rinde a los doce), así que lo que se le dijo a la persona y lo que hizo la casa no pueden contradecirse.
+`POST /v1/turn` recibe el audio de un turno, ejecuta el comando de voz a texto, entrega las palabras a la ruta de voz de ARMOR-SERVER y responde con lo oído, lo que hay que decir y, si hay un comando de texto a voz configurado, una grabación de la respuesta. El panel no tiene teclado, así que la pregunta de `arm` (o `disarm`) se recuerda por panel durante 30 segundos y el siguiente turno que diga *sí* (en el idioma del panel) la confirma y el que diga *no* la cancela. `disarm` solo se acepta desde el panel cuando la política del servidor dice `panel_disarm: voice`; si no, el turno contesta que para desarmar hace falta el PIN en la pantalla. Pasados nueve segundos de escucha no se consulta al servidor (el panel se rinde a los doce), así que lo que se le dijo a la persona y lo que hizo la casa no pueden contradecirse.
 
 ### Decisiones registradas
 
@@ -585,7 +585,7 @@ Con `--audit-file`, una línea JSON por decisión: hora, intención, resultado y
 | Los registros revelan lo dicho | Nunca se registra; la auditoría solo tiene un hash |
 | Un turno rancio actúa tarde | Pasados nueve segundos no se ejecuta nada (504) |
 
-Desarmar por voz **nunca** se hace desde el panel de pared. Desde la app sigue el `ARMOR_DISARM_PIN` del servidor (ponlo en `required`). Nada de esto es una función de seguridad certificada: una orden aceptada es una recomendación que ARMOR-SERVER aún autentica y autoriza. Lee [docs/SAFETY.md](docs/SAFETY.md) para las reglas completas y [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
+Desarmar por voz **no pide PIN** por defecto: tras un sí hablado se ejecuta desde el panel, el móvil o una orden escrita. La opción `voice.disarm_pin_required` de ARMOR-SERVER (o `alarm.disarm_pin` en `always`) vuelve a pedir el PIN. Cualquiera a quien se oiga cerca de un micrófono puede desarmar: activa la opción si eso no es aceptable. Nada de esto es una función de seguridad certificada: una orden aceptada es una recomendación que ARMOR-SERVER aún autentica y autoriza. Lee [docs/SAFETY.md](docs/SAFETY.md) para las reglas completas y [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
      "interfaces": r"""### Servicio HTTP
 
 | Ruta | Autenticación | Qué hace |
@@ -794,7 +794,7 @@ Le texte produit par un moteur de reconnaissance vocale est une *entrée non fia
 
 * Il ne reconnaît ni ne synthétise la parole : ce sont des programmes que choisit l'installation.
 * Il n'arme, ne désarme ni ne met rien en silence : une commande acceptée est une recommandation pour ARMOR-SERVER.
-* Il ne désarme jamais depuis le panneau mural : le PIN se saisit sur l'écran, il n'est jamais dit à voix haute.""",
+* Il ne désarme pas de lui-même depuis le panneau mural : seulement quand la politique du serveur le permet (sans PIN), et toujours après un oui dit à une question qui nomme l'action.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) interroge ce service, puis authentifie et autorise la commande comme pour un clic dans [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Il est conçu pour vivre derrière le microphone du panneau mural [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (appuyer pour parler) et il répond à l'assistant écrit et vocal d'[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Sur le banc d'essai, il est installé par [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Il parle à | Comment | Pour quoi faire |
@@ -807,7 +807,7 @@ Le texte produit par un moteur de reconnaissance vocale est une *entrée non fia
   <img src="images/architecture.svg" alt="Architecture d'ARMOR-VOICE-AI : les appelants, ARMOR-SERVER, le service vocal avec ses modules et les moteurs vocaux choisis par l'installation" width="100%">
 </p>
 
-**Un tour vocal qui arme le système** (le panneau est interrogé deux fois, et le désarmement est refusé) :
+**Un tour vocal qui arme le système** (le panneau est interrogé deux fois ; le désarmement suit le même chemin quand la politique du serveur le permet) :
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -834,7 +834,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -895,7 +895,7 @@ Le PIN (de 4 à 12 chiffres, `ARMOR_VOICE_SILENCE_PIN`) est comparé en temps co
 
 ### Le tour du panneau mural
 
-`POST /v1/turn` reçoit l'audio d'un tour, exécute la commande de reconnaissance vocale, donne les mots à la route vocale d'ARMOR-SERVER et répond avec ce qui a été entendu, ce qu'il faut dire et, quand une commande de synthèse vocale est configurée, un enregistrement de la réponse. Le panneau n'a pas de clavier : la question d'`arm` est donc mémorisée par panneau pendant 30 secondes, et le tour suivant qui dit *oui* (dans la langue du panneau) la confirme, tandis que celui qui dit *non* l'annule. Si le serveur répond `disarm`, le tour répond que le désarmement exige le PIN sur l'écran. Au-delà de neuf secondes d'écoute, rien n'est demandé au serveur (le panneau abandonne à douze), de sorte que ce qui a été dit à la personne et ce que la maison a fait ne peuvent pas se contredire.
+`POST /v1/turn` reçoit l'audio d'un tour, exécute la commande de reconnaissance vocale, donne les mots à la route vocale d'ARMOR-SERVER et répond avec ce qui a été entendu, ce qu'il faut dire et, quand une commande de synthèse vocale est configurée, un enregistrement de la réponse. Le panneau n'a pas de clavier : la question d'`arm` (ou de `disarm`) est donc mémorisée par panneau pendant 30 secondes, et le tour suivant qui dit *oui* (dans la langue du panneau) la confirme, tandis que celui qui dit *non* l'annule. `disarm` n'est accepté depuis le panneau que si la politique du serveur dit `panel_disarm: voice` ; sinon le tour répond que le désarmement exige le PIN sur l'écran. Au-delà de neuf secondes d'écoute, rien n'est demandé au serveur (le panneau abandonne à douze), de sorte que ce qui a été dit à la personne et ce que la maison a fait ne peuvent pas se contredire.
 
 ### Décisions consignées
 
@@ -913,7 +913,7 @@ Avec `--audit-file`, une ligne JSON par décision : heure, intention, résultat 
 | Les journaux révèlent ce qui a été dit | Jamais journalisé ; l'audit ne contient qu'un hachage |
 | Un tour périmé agit trop tard | Au-delà de neuf secondes, rien n'est exécuté (504) |
 
-Le désarmement par la voix n'est **jamais** effectué depuis le panneau mural. Depuis l'application, il suit le `ARMOR_DISARM_PIN` du serveur (réglez-le sur `required`). Rien ici n'est une fonction de sécurité certifiée : une commande acceptée est une recommandation qu'ARMOR-SERVER authentifie et autorise encore. Lisez [docs/SAFETY.md](docs/SAFETY.md) pour les règles complètes et [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
+Désarmer à la voix ne demande **aucun PIN** par défaut : après un oui, c'est exécuté depuis le panneau, le téléphone ou une commande écrite. L'option `voice.disarm_pin_required` d'ARMOR-SERVER (ou `alarm.disarm_pin` sur `always`) redemande le PIN. Toute personne que l'on entend près d'un micro peut désarmer : activez l'option si ce n'est pas acceptable. Rien ici n'est une fonction de sécurité certifiée : une commande acceptée est une recommandation qu'ARMOR-SERVER authentifie et autorise encore. Lisez [docs/SAFETY.md](docs/SAFETY.md) pour les règles complètes et [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
      "interfaces": r"""### Service HTTP
 
 | Route | Authentification | Ce qu'elle fait |
@@ -1122,7 +1122,7 @@ Il testo che esce da un riconoscitore vocale è un *input non attendibile*. Perc
 
 * Non riconosce né sintetizza la voce: sono programmi scelti dall'installazione.
 * Non inserisce, non disinserisce e non silenzia nulla: un comando accettato è una raccomandazione per ARMOR-SERVER.
-* Non disinserisce mai dal pannello a parete: il PIN si digita sullo schermo, non si dice mai ad alta voce.""",
+* Non disinserisce dal pannello a parete di propria iniziativa: solo quando la politica del server lo consente (senza PIN), e sempre dopo un sì detto a una domanda che nomina l'azione.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) interroga questo servizio, poi autentica e autorizza il comando come farebbe con un clic in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). È pensato per vivere dietro il microfono del pannello a parete [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (premi per parlare) e risponde all'assistente scritto e vocale di [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Sul banco di prova è installato da [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Parla con | Come | A che scopo |
@@ -1135,7 +1135,7 @@ Il testo che esce da un riconoscitore vocale è un *input non attendibile*. Perc
   <img src="images/architecture.svg" alt="Architettura di ARMOR-VOICE-AI: i chiamanti, ARMOR-SERVER, il servizio vocale con i suoi moduli e i motori vocali scelti dall'installazione" width="100%">
 </p>
 
-**Un turno vocale che inserisce il sistema** (al pannello si chiede due volte, e il disinserimento viene rifiutato):
+**Un turno vocale che inserisce il sistema** (al pannello si chiede due volte; il disinserimento segue la stessa strada quando la politica del server lo consente):
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -1162,7 +1162,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -1223,7 +1223,7 @@ Il PIN (da 4 a 12 cifre, `ARMOR_VOICE_SILENCE_PIN`) è confrontato in tempo cost
 
 ### Il turno del pannello a parete
 
-`POST /v1/turn` riceve l'audio di un turno, esegue il comando di riconoscimento vocale, passa le parole alla rotta vocale di ARMOR-SERVER e risponde con ciò che è stato sentito, ciò che va detto e, quando è configurato un comando di sintesi vocale, una registrazione della risposta. Il pannello non ha tastiera, quindi la domanda di `arm` viene ricordata per pannello per 30 secondi e il turno successivo che dice *sì* (nella lingua del pannello) la conferma, mentre quello che dice *no* la annulla. Se il server risponde `disarm`, il turno risponde che per disinserire serve il PIN sullo schermo. Oltre i nove secondi di ascolto non si chiede nulla al server (il pannello rinuncia a dodici), così ciò che è stato detto alla persona e ciò che ha fatto la casa non possono contraddirsi.
+`POST /v1/turn` riceve l'audio di un turno, esegue il comando di riconoscimento vocale, passa le parole alla rotta vocale di ARMOR-SERVER e risponde con ciò che è stato sentito, ciò che va detto e, quando è configurato un comando di sintesi vocale, una registrazione della risposta. Il pannello non ha tastiera, quindi la domanda di `arm` (o `disarm`) viene ricordata per pannello per 30 secondi e il turno successivo che dice *sì* (nella lingua del pannello) la conferma, mentre quello che dice *no* la annulla. `disarm` è accettato dal pannello solo quando la politica del server dice `panel_disarm: voice`; altrimenti il turno risponde che per disinserire serve il PIN sullo schermo. Oltre i nove secondi di ascolto non si chiede nulla al server (il pannello rinuncia a dodici), così ciò che è stato detto alla persona e ciò che ha fatto la casa non possono contraddirsi.
 
 ### Decisioni registrate
 
@@ -1241,7 +1241,7 @@ Con `--audit-file`, una riga JSON per decisione: ora, intento, esito e un'impron
 | I log rivelano ciò che è stato detto | Mai registrato; l'audit contiene solo un hash |
 | Un turno scaduto agisce in ritardo | Oltre i nove secondi non viene eseguito nulla (504) |
 
-Il disinserimento a voce **non** avviene mai dal pannello a parete. Dall'app segue l'`ARMOR_DISARM_PIN` del server (impostalo su `required`). Nulla qui è una funzione di sicurezza certificata: un comando accettato è una raccomandazione che ARMOR-SERVER autentica e autorizza comunque. Leggi [docs/SAFETY.md](docs/SAFETY.md) per le regole complete e [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
+Disinserire a voce **non chiede il PIN** per impostazione predefinita: dopo un sì viene eseguito dal pannello, dal telefono o da un comando scritto. L'opzione `voice.disarm_pin_required` di ARMOR-SERVER (o `alarm.disarm_pin` su `always`) torna a chiedere il PIN. Chiunque si faccia sentire vicino a un microfono può disinserire: attivare l'opzione se non è accettabile. Nulla qui è una funzione di sicurezza certificata: un comando accettato è una raccomandazione che ARMOR-SERVER autentica e autorizza comunque. Leggi [docs/SAFETY.md](docs/SAFETY.md) per le regole complete e [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
      "interfaces": r"""### Servizio HTTP
 
 | Rotta | Autenticazione | Cosa fa |
@@ -1450,7 +1450,7 @@ Der Text, der aus einer Spracherkennung kommt, ist eine *nicht vertrauenswürdig
 
 * Er erkennt oder synthetisiert keine Sprache: Das sind Programme, die die Installation wählt.
 * Er schaltet nichts scharf, unscharf oder stumm: Ein akzeptierter Befehl ist eine Empfehlung an ARMOR-SERVER.
-* Er schaltet vom Wandpanel aus nie unscharf: Die PIN wird auf dem Bildschirm getippt, nie laut gesprochen.""",
+* Es schaltet nicht von sich aus vom Wandpanel unscharf: nur wenn die Richtlinie des Servers es erlaubt (ohne PIN), und immer erst nach einem gesprochenen Ja auf eine Frage, die die Aktion nennt.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) fragt diesen Dienst ab und authentifiziert und autorisiert den Befehl dann wie bei einem Klick in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Er ist dafür gedacht, hinter dem Mikrofon des Wandpanels [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) zu leben (Push-to-Talk), und beantwortet den geschriebenen und gesprochenen Assistenten von [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Auf dem Prüfstand wird er von [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installiert (`scripts/install_cm5.sh --with-voice`).
 
 | Er spricht mit | Wie | Wozu |
@@ -1463,7 +1463,7 @@ Der Text, der aus einer Spracherkennung kommt, ist eine *nicht vertrauenswürdig
   <img src="images/architecture.svg" alt="Architektur von ARMOR-VOICE-AI: Aufrufer, ARMOR-SERVER, der Sprachdienst mit seinen Modulen und die von der Installation gewählten Sprach-Engines" width="100%">
 </p>
 
-**Ein gesprochener Turn, der das System scharf schaltet** (das Panel wird zweimal gefragt, und Unscharfschalten wird abgelehnt):
+**Ein gesprochener Turn, der das System scharf schaltet** (das Panel wird zweimal gefragt; Unscharfschalten geht genauso, wenn die Richtlinie des Servers es erlaubt):
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -1490,7 +1490,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -1551,7 +1551,7 @@ Die PIN (4 bis 12 Ziffern, `ARMOR_VOICE_SILENCE_PIN`) wird in konstanter Zeit ve
 
 ### Der Turn des Wandpanels
 
-`POST /v1/turn` nimmt das Audio eines Turns entgegen, führt den Spracherkennungsbefehl aus, gibt die Wörter an die Sprachroute von ARMOR-SERVER und antwortet mit dem Gehörten, dem zu Sagenden und, wenn ein Sprachsynthesebefehl konfiguriert ist, einer Aufnahme davon. Das Panel hat keine Tastatur, daher wird die Frage von `arm` pro Panel 30 Sekunden lang gemerkt, und der nächste Turn, der *Ja* sagt (in der Sprache des Panels), bestätigt sie, der nächste, der *Nein* sagt, bricht sie ab. Antwortet der Server `disarm`, antwortet der Turn, dass zum Unscharfschalten die PIN auf dem Bildschirm nötig ist. Nach neun Sekunden Zuhörzeit wird dem Server nichts mehr gefragt (das Panel gibt nach zwölf auf), sodass sich das, was der Person gesagt wurde, und das, was das Haus tat, nicht widersprechen können.
+`POST /v1/turn` nimmt das Audio eines Turns entgegen, führt den Spracherkennungsbefehl aus, gibt die Wörter an die Sprachroute von ARMOR-SERVER und antwortet mit dem Gehörten, dem zu Sagenden und, wenn ein Sprachsynthesebefehl konfiguriert ist, einer Aufnahme davon. Das Panel hat keine Tastatur, daher wird die Frage von `arm` (oder `disarm`) pro Panel 30 Sekunden lang gemerkt, und der nächste Turn, der *Ja* sagt (in der Sprache des Panels), bestätigt sie, der nächste, der *Nein* sagt, bricht sie ab. `disarm` wird vom Panel nur angenommen, wenn die Richtlinie des Servers `panel_disarm: voice` sagt; sonst antwortet der Turn, dass zum Unscharfschalten die PIN auf dem Bildschirm nötig ist. Nach neun Sekunden Zuhörzeit wird dem Server nichts mehr gefragt (das Panel gibt nach zwölf auf), sodass sich das, was der Person gesagt wurde, und das, was das Haus tat, nicht widersprechen können.
 
 ### Aufgezeichnete Entscheidungen
 
@@ -1569,7 +1569,7 @@ Mit `--audit-file` eine JSON-Zeile pro Entscheidung: Zeit, Absicht, Ergebnis und
 | Protokolle verraten, was gesagt wurde | Nie protokolliert; das Audit enthält nur einen Hash |
 | Ein veralteter Turn handelt zu spät | Nach neun Sekunden wird nichts mehr ausgeführt (504) |
 
-Unscharfschalten per Sprache geschieht **nie** vom Wandpanel aus. Aus der App folgt es dem `ARMOR_DISARM_PIN` des Servers (setze ihn auf `required`). Nichts davon ist eine zertifizierte Sicherheitsfunktion: Ein akzeptierter Befehl ist eine Empfehlung, die ARMOR-SERVER weiterhin authentifiziert und autorisiert. Lies [docs/SAFETY.md](docs/SAFETY.md) für die vollständigen Regeln und [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
+Unscharfschalten per Sprache verlangt standardmäßig **keine PIN**: Nach einem gesprochenen Ja wird es vom Panel, vom Telefon oder aus einem geschriebenen Befehl ausgeführt. Die Option `voice.disarm_pin_required` von ARMOR-SERVER (oder `alarm.disarm_pin` auf `always`) verlangt die PIN wieder. Wer in der Nähe eines Mikrofons zu hören ist, kann unscharf schalten: Schalten Sie die Option ein, wenn das nicht akzeptabel ist. Nichts davon ist eine zertifizierte Sicherheitsfunktion: Ein akzeptierter Befehl ist eine Empfehlung, die ARMOR-SERVER weiterhin authentifiziert und autorisiert. Lies [docs/SAFETY.md](docs/SAFETY.md) für die vollständigen Regeln und [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
      "interfaces": r"""### HTTP-Dienst
 
 | Route | Authentifizierung | Was sie tut |
@@ -1778,7 +1778,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
 
 * 它不识别也不合成语音：这些是由安装方选择的程序。
 * 它不布防、不撤防，也不静音任何东西：被接受的命令只是对 ARMOR-SERVER 的一个建议。
-* 它绝不从壁挂面板撤防：PIN 在屏幕上输入，绝不口述。""",
+* 它不会自行从壁挂面板撤防：只有当服务器策略允许时（不要求 PIN），并且总是在对点明该操作的问题说“是”之后。""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 先查询本服务，然后像处理 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) 中的一次点击那样，对命令进行认证和授权。它设计为放在 [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) 壁挂面板的麦克风之后（按键说话），并为 [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 的文字和语音助手提供应答。在测试台上，它由 [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) 安装（`scripts/install_cm5.sh --with-voice`）。
 
 | 对话对象 | 方式 | 用途 |
@@ -1791,7 +1791,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
   <img src="images/architecture.svg" alt="ARMOR-VOICE-AI architecture: callers, ARMOR-SERVER, the voice service with its modules, and the speech engines chosen by the installation" width="100%">
 </p>
 
-**一个完成布防的语音轮次**（面板会被询问两次，撤防会被拒绝）：
+**一个完成布防的语音轮次**（面板会被询问两次；当服务器策略允许时，撤防走同样的流程）：
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -1818,7 +1818,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -1879,7 +1879,7 @@ PIN（4 到 12 位数字，`ARMOR_VOICE_SILENCE_PIN`）以恒定时间比较，�
 
 ### 壁挂面板轮次
 
-`POST /v1/turn` 接收一个轮次的音频，运行语音转文字命令，把文字交给 ARMOR-SERVER 的语音路由，并返回听到的内容、要说的话，以及在配置了文字转语音命令时的一段录音。面板没有键盘，所以 `arm` 的询问会按面板记住 30 秒，之后说*是*（使用面板的语言）的下一个轮次会确认它，说*否*的下一个轮次会取消它。如果服务器回答 `disarm`，该轮次会回答撤防需要在屏幕上输入 PIN。收听超过九秒后不再询问服务器（面板在十二秒时放弃），因此对人说的话和房子实际做的事不会相互矛盾。
+`POST /v1/turn` 接收一个轮次的音频，运行语音转文字命令，把文字交给 ARMOR-SERVER 的语音路由，并返回听到的内容、要说的话，以及在配置了文字转语音命令时的一段录音。面板没有键盘，所以 `arm`（或 `disarm`）的询问会按面板记住 30 秒，之后说*是*（使用面板的语言）的下一个轮次会确认它，说*否*的下一个轮次会取消它。只有当服务器策略为 `panel_disarm: voice` 时，面板上的 `disarm` 才会被接受；否则该轮次会回答撤防需要在屏幕上输入 PIN。收听超过九秒后不再询问服务器（面板在十二秒时放弃），因此对人说的话和房子实际做的事不会相互矛盾。
 
 ### 决策记录
 
@@ -1897,7 +1897,7 @@ PIN（4 到 12 位数字，`ARMOR_VOICE_SILENCE_PIN`）以恒定时间比较，�
 | 日志泄露说过的话 | 绝不记录；审计中只有哈希 |
 | 过期的轮次延迟执行 | 超过九秒后不执行任何东西（504） |
 
-语音撤防**绝不会**从壁挂面板进行。从应用发起时，则遵循服务器的 `ARMOR_DISARM_PIN`（将其设为 `required`）。这里的一切都不是安全功能：被接受的命令只是一个建议，ARMOR-SERVER 仍会对其认证和授权。完整规则请阅读 [docs/SAFETY.md](docs/SAFETY.md)，报告漏洞请见 [SECURITY.md](SECURITY.md)。""",
+语音撤防默认**不要求 PIN**：说“是”之后即可从面板、手机或文字命令执行。ARMOR-SERVER 的选项 `voice.disarm_pin_required`（或把 `alarm.disarm_pin` 设为 `always`）会重新要求 PIN。任何能在麦克风附近被听到的人都可以撤防：如果这不可接受，请打开该选项。 这里的一切都不是安全功能：被接受的命令只是一个建议，ARMOR-SERVER 仍会对其认证和授权。完整规则请阅读 [docs/SAFETY.md](docs/SAFETY.md)，报告漏洞请见 [SECURITY.md](SECURITY.md)。""",
      "interfaces": r"""### HTTP 服务
 
 | 路由 | 认证 | 作用 |
@@ -2017,7 +2017,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
 | 501 `server_not_configured` | 没有服务器地址或令牌 | 设置 `ARMOR_VOICE_SERVER_URL` 和 `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | 引擎失败、超时或输出过多（或文字转语音的 WAV 不是 16 kHz 16 位单声道） | 用相同的输入手动运行它 |
 | 504 `turn_too_slow` | 语音引擎耗时超过九秒 | 使用更快的模型；没有执行任何东西 |
-| “Disarming needs your PIN” | 撤防绝不能通过面板上的语音完成 | 使用屏幕 |
+| “Disarming needs your PIN” | 服务器要求 PIN 才能撤防（`voice.disarm_pin_required` 已开启，或 `alarm.disarm_pin` 为 `always`） | 使用屏幕 |
 | 说出的“是”没有任何反应 | 询问没有被记住（询问耗时超过 12 秒、已超过 30 秒，或由另一个面板作答） | 重新说一遍命令 |""",
      "structure": structure("zh", "ARMOR-VOICE-AI"),
      "roadmap": r"""**当前已知限制**
@@ -2106,7 +2106,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
 
 * 音声の認識も合成もしません。それは設備が選ぶプログラムです。
 * 警戒、解除、サイレンスは一切しません。受け入れられたコマンドは ARMOR-SERVER への推奨です。
-* 壁面パネルからの解除は一切行いません。PIN は画面で入力するもので、声には出しません。""",
+* 壁面パネルから勝手に解除することはありません。サーバーのポリシーが許可し（PIN 不要）、かつ操作名を含む質問に「はい」と答えた後だけです。""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) がこのサービスに問い合わせ、その後 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) でのクリックと同じようにコマンドを認証、認可します。[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) 壁面パネルのマイクの後ろ（プッシュトゥトーク）に置く想定で、[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) の文字・音声アシスタントにも応答します。テストベンチでは [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS)（`scripts/install_cm5.sh --with-voice`）がインストールします。
 
 | 連携先 | 方法 | 目的 |
@@ -2119,7 +2119,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
   <img src="images/architecture.svg" alt="ARMOR-VOICE-AI architecture: callers, ARMOR-SERVER, the voice service with its modules, and the speech engines chosen by the installation" width="100%">
 </p>
 
-**システムを警戒状態にする音声ターン**（パネルには 2 回尋ね、解除は拒否されます）：
+**システムを警戒状態にする音声ターン**（パネルには 2 回尋ねます。サーバーのポリシーが許可すれば解除も同じ流れです）：
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -2146,7 +2146,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -2207,7 +2207,7 @@ PIN（4〜12 桁、`ARMOR_VOICE_SILENCE_PIN`）は一定時間で比較され、
 
 ### 壁面パネルのターン
 
-`POST /v1/turn` は 1 ターン分の音声を受け取り、音声からテキストへのコマンドを実行し、その言葉を ARMOR-SERVER の音声ルートへ渡して、聞き取った内容、返すべき言葉、そしてテキストから音声へのコマンドが設定されていればその録音を返します。パネルにはキーボードがないため、`arm` の質問はパネルごとに 30 秒間記憶され、次に*はい*（パネルの言語で）と言うターンが確認し、*いいえ*と言うターンが取り消します。サーバーが `disarm` と答えた場合、そのターンは、解除には画面での PIN が必要だと返します。聞き取りに 9 秒を超えるとサーバーには何も問い合わせません（パネルは 12 秒で諦めます）。そのため、人に伝えた内容と家が実際にしたことが食い違うことはありません。
+`POST /v1/turn` は 1 ターン分の音声を受け取り、音声からテキストへのコマンドを実行し、その言葉を ARMOR-SERVER の音声ルートへ渡して、聞き取った内容、返すべき言葉、そしてテキストから音声へのコマンドが設定されていればその録音を返します。パネルにはキーボードがないため、`arm`（または `disarm`）の質問はパネルごとに 30 秒間記憶され、次に*はい*（パネルの言語で）と言うターンが確認し、*いいえ*と言うターンが取り消します。パネルからの `disarm` は、サーバーのポリシーが `panel_disarm: voice` のときだけ受け付けます。それ以外では、解除には画面での PIN が必要だと返します。聞き取りに 9 秒を超えるとサーバーには何も問い合わせません（パネルは 12 秒で諦めます）。そのため、人に伝えた内容と家が実際にしたことが食い違うことはありません。
 
 ### 判断の記録
 
@@ -2225,7 +2225,7 @@ PIN（4〜12 桁、`ARMOR_VOICE_SILENCE_PIN`）は一定時間で比較され、
 | ログから話した内容が分かる | 記録しない。監査にはハッシュのみ |
 | 古くなったターンが遅れて動く | 9 秒を超えたら何も実行しない（504） |
 
-音声での解除は、壁面パネルからは**決して**行いません。アプリからはサーバーの `ARMOR_DISARM_PIN` に従います（`required` に設定してください）。ここにある何ものも安全機能ではありません。受け入れられたコマンドは推奨であり、ARMOR-SERVER が引き続き認証と認可を行います。完全なルールは [docs/SAFETY.md](docs/SAFETY.md)、脆弱性の報告は [SECURITY.md](SECURITY.md) をお読みください。""",
+音声での解除は、既定では **PIN を求めません**。「はい」と答えると、パネル、電話、文字コマンドから実行されます。ARMOR-SERVER のオプション `voice.disarm_pin_required`（または `alarm.disarm_pin` を `always`）で PIN を再び求めます。マイクの近くで声が届く人は誰でも解除できます。許容できない場合はオプションを有効にしてください。 ここにある何ものも安全機能ではありません。受け入れられたコマンドは推奨であり、ARMOR-SERVER が引き続き認証と認可を行います。完全なルールは [docs/SAFETY.md](docs/SAFETY.md)、脆弱性の報告は [SECURITY.md](SECURITY.md) をお読みください。""",
      "interfaces": r"""### HTTP サービス
 
 | ルート | 認証 | 内容 |
@@ -2345,7 +2345,7 @@ GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベース�
 | 501 `server_not_configured` | サーバーのアドレスまたはトークンがない | `ARMOR_VOICE_SERVER_URL` と `ARMOR_VOICE_SERVER_TOKEN` を設定する |
 | 502 `engine_failed` | エンジンが失敗した、タイムアウトした、または出力が多すぎた（あるいはテキストから音声への WAV が 16 kHz 16 ビットモノラルではない） | 同じ入力で手動実行してみる |
 | 504 `turn_too_slow` | 音声エンジンが 9 秒以上かかった | より速いモデルを使う。何も実行されていない |
-| "Disarming needs your PIN" | パネルからの音声による解除は一切行われない | 画面を使う |
+| "Disarming needs your PIN" | サーバーが解除に PIN を求めています（`voice.disarm_pin_required` が有効、または `alarm.disarm_pin` が `always`） | 画面を使う |
 | 話した「はい」が何も起こさない | 質問が記憶されていなかった（質問に 12 秒超かかった、30 秒以上経過した、または別のパネルが答えた） | コマンドをもう一度言う |""",
      "structure": structure("ja", "ARMOR-VOICE-AI"),
      "roadmap": r"""**現時点の既知の制限**
@@ -2434,7 +2434,7 @@ O texto que sai de um reconhecedor de voz é *entrada não fiável*. Por isso n�
 
 * Não reconhece nem sintetiza voz: são programas que a instalação escolhe.
 * Não arma, não desarma nem silencia nada: um comando aceite é uma recomendação para o ARMOR-SERVER.
-* Não desarma de todo a partir do painel de parede: o PIN digita-se no ecrã, nunca se diz em voz alta.""",
+* Não desarma a partir do painel de parede por sua conta: só quando a política do servidor o permite (sem pedir PIN), e sempre depois de um sim dito a uma pergunta que nomeia a ação.""",
      "role": r"""O [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) consulta este serviço e depois autentica e autoriza o comando como faria com um clique no [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Destina-se a viver atrás do microfone do painel de parede [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (premir para falar) e responde ao assistente escrito e falado do [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Na bancada de testes é instalado pelo [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Fala com | Como | Para quê |
@@ -2447,7 +2447,7 @@ O texto que sai de um reconhecedor de voz é *entrada não fiável*. Por isso n�
   <img src="images/architecture.svg" alt="ARMOR-VOICE-AI architecture: callers, ARMOR-SERVER, the voice service with its modules, and the speech engines chosen by the installation" width="100%">
 </p>
 
-**Um turno falado que arma o sistema** (ao painel pergunta-se duas vezes, e desarmar é recusado):
+**Um turno falado que arma o sistema** (ao painel pergunta-se duas vezes; desarmar segue o mesmo caminho quando a política do servidor o permite):
 
 <p align="center">
   <img src="images/turn-sequence.svg" alt="A spoken turn that arms the system: the wall panel, ARMOR-VOICE-AI, ARMOR-SERVER and the speech engines, in eleven numbered messages over two turns" width="100%">
@@ -2474,7 +2474,7 @@ sequenceDiagram
     V->>S: /api/v1/voice/command {text, confirmation}
     S-->>V: accepted
     V-->>P: "Command accepted"
-    Note over V,S: "disarm" is refused here: it needs a PIN, typed on the screen
+    Note over V,S: "disarm" from the panel needs the server policy panel_disarm=voice
 ```
 
 </details>
@@ -2535,7 +2535,7 @@ O PIN (de 4 a 12 dígitos, `ARMOR_VOICE_SILENCE_PIN`) é comparado em tempo cons
 
 ### O turno do painel de parede
 
-`POST /v1/turn` recebe o áudio de um turno, executa o comando de voz para texto, entrega as palavras à rota de voz do ARMOR-SERVER e responde com o que foi ouvido, o que há a dizer e, quando há um comando de texto para voz configurado, uma gravação da resposta. O painel não tem teclado, pelo que a pergunta de `arm` é recordada por painel durante 30 segundos e o turno seguinte que disser *sim* (no idioma do painel) confirma-a e o que disser *não* cancela-a. Se o servidor responder `disarm`, o turno responde que desarmar precisa do PIN no ecrã. Passados nove segundos de escuta não se consulta o servidor (o painel desiste aos doze), pelo que o que se disse à pessoa e o que a casa fez não se podem contradizer.
+`POST /v1/turn` recebe o áudio de um turno, executa o comando de voz para texto, entrega as palavras à rota de voz do ARMOR-SERVER e responde com o que foi ouvido, o que há a dizer e, quando há um comando de texto para voz configurado, uma gravação da resposta. O painel não tem teclado, pelo que a pergunta de `arm` (ou `disarm`) é recordada por painel durante 30 segundos e o turno seguinte que disser *sim* (no idioma do painel) confirma-a e o que disser *não* cancela-a. `disarm` só é aceite a partir do painel quando a política do servidor diz `panel_disarm: voice`; caso contrário, o turno responde que desarmar precisa do PIN no ecrã. Passados nove segundos de escuta não se consulta o servidor (o painel desiste aos doze), pelo que o que se disse à pessoa e o que a casa fez não se podem contradizer.
 
 ### Decisões registadas
 
@@ -2553,7 +2553,7 @@ Com `--audit-file`, uma linha JSON por decisão: hora, intenção, resultado e u
 | Os registos revelam o que foi dito | Nunca se regista; a auditoria só tem um hash |
 | Um turno antigo atua tarde | Passados nove segundos não se executa nada (504) |
 
-Desarmar por voz **nunca** se faz a partir do painel de parede. A partir da app segue o `ARMOR_DISARM_PIN` do servidor (defina-o como `required`). Nada disto é uma função de segurança: um comando aceite é uma recomendação que o ARMOR-SERVER ainda autentica e autoriza. Leia [docs/SAFETY.md](docs/SAFETY.md) para as regras completas e [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
+Desarmar por voz **não pede PIN** por predefinição: depois de um sim dito, é executado a partir do painel, do telemóvel ou de um comando escrito. A opção `voice.disarm_pin_required` do ARMOR-SERVER (ou `alarm.disarm_pin` em `always`) volta a pedir o PIN. Quem se fizer ouvir perto de um microfone pode desarmar: ative a opção se isso não for aceitável. Nada disto é uma função de segurança: um comando aceite é uma recomendação que o ARMOR-SERVER ainda autentica e autoriza. Leia [docs/SAFETY.md](docs/SAFETY.md) para as regras completas e [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
      "interfaces": r"""### Serviço HTTP
 
 | Rota | Autenticação | O que faz |
@@ -2673,7 +2673,7 @@ O GitHub Actions executa a base do A.R.M.O.R. em cada push e pull request: a val
 | 501 `server_not_configured` | Falta o endereço ou o token do servidor | Defina `ARMOR_VOICE_SERVER_URL` e `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | O motor falhou, esgotou o tempo ou respondeu demasiado (ou um WAV de texto para voz que não é mono de 16 bits a 16 kHz) | Execute-o à mão com a mesma entrada |
 | 504 `turn_too_slow` | O motor de voz demorou mais de nove segundos | Use um modelo mais rápido; não se executou nada |
-| "Disarming needs your PIN" | Desarmar nunca se faz por voz a partir do painel | Use o ecrã |
+| "Disarming needs your PIN" | O servidor pede PIN para desarmar (`voice.disarm_pin_required` ligada, ou `alarm.disarm_pin` em `always`) | Use o ecrã |
 | Um "sim" falado não faz nada | A pergunta não foi recordada (demorou mais de 12 s a fazer-se, passaram mais de 30 s, ou respondeu outro painel) | Diga o comando outra vez |""",
      "structure": structure("pt", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Limites conhecidos hoje**
