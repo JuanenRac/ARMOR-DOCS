@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.2.9] - Catalogue and READMEs follow the current releases
+
 - Project catalogue regenerated.
 
 - The check of the camera redirect claim follows the current server code.
