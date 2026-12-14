@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Project catalogue regenerated.
+
+- The check of the camera redirect claim follows the current server code.
+
 - The project catalogue, the capability matrix and the interface list were refreshed with the current releases and figures.
 
 - README sources of the solar touch screen: clock view, release check, demonstration checkers, settings on the microSD card, web energy flow and history, and the adapter board of the checker with its connections.
