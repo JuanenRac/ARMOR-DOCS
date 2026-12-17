@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The project catalogue lists the solar node 0.8.1.1 (bigger stack for the start-up task).
 - The description of the voice gateway tells that disarming by voice asks no PIN unless the server is set to ask one, and the READMEs follow the current figures.
 
 ## [0.8.2.9] - Catalogue and READMEs follow the current releases
