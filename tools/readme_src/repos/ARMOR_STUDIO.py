@@ -94,8 +94,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'Alarms, Connections, Devices, System and Settings, with the list of every device and app that connects to the server (last seen, open sessions, '
                     'sign-ins and refusals) and the events of the nodes, the broker, services, updates and arming. Addresses are shown to administrators only.',
                     "**Battery maintenance (Configuration, administrators):** a four-step wizard - battery and operation, values, confirmation with the battery's serial "
-                    'number typed, result - to change what a Pylontech battery keeps; limits in volts and degrees a whole group at a time, a firmware file read before '
-                    'it is sent, the battery read before and after with the difference and the transcript, and an output put back as it was.',
+                    'number typed, result - to change what a Pylontech battery keeps; limits in volts and degrees a whole group at a time, no firmware is ever sent to a battery (that operation is blocked), '
+                    'the battery read before and after with the difference and the transcript, and an output put back as it was.',
                     '**Control of the nodes from the node health card:** each node has a menu (Restart, Pause or Resume, Standby - work off, still connected - or Power '
                     'on, Identify, Diagnostics, Maintenance on or off) and the card has the group actions Restart all (all at once, or one after another with the alarm '
                     "panel last), Pause all, Standby all and Resume all. The node's name (or the word RESTART, PAUSE or STANDBY for all) is typed again and a fresh "
@@ -218,7 +218,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'broker, los servicios, las actualizaciones y el armado. Las direcciones solo las ven los administradores.',
                     '**Mantenimiento de baterías (Configuración, administradores):** un asistente de cuatro pasos - batería y operación, valores, confirmación '
                     'escribiendo el número de serie de la batería, resultado - para cambiar lo que guarda una batería Pylontech; límites en voltios y grados un grupo '
-                    'entero cada vez, un archivo de firmware leído antes de enviarlo, la batería leída antes y después con la diferencia y la transcripción, y una '
+                    'entero cada vez, el firmware nunca se envía a una batería (esa operación está bloqueada), la batería leída antes y después con la diferencia y la transcripción, y una '
                     'salida que se puede dejar como estaba.',
                     '**Control de los nodos desde la tarjeta de salud:** cada nodo tiene un menú (Reiniciar, Pausar o Reanudar, Poner en espera - trabajo apagado, sigue '
                     'conectado - o Encender, Identificar, Diagnóstico, Mantenimiento activado o desactivado) y la tarjeta tiene las acciones de grupo Reiniciar todos (a '
@@ -345,7 +345,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     "nœuds, du broker, des services, des mises à jour et de l'armement. Les adresses ne sont visibles que des administrateurs.",
                     '**Maintenance des batteries (Configuration, administrateurs) :** un assistant en quatre étapes - batterie et opération, valeurs, confirmation en '
                     'saisissant le numéro de série de la batterie, résultat - pour modifier ce que garde une batterie Pylontech ; limites en volts et en degrés un '
-                    "groupe entier à la fois, un fichier de firmware lu avant d'être envoyé, la batterie lue avant et après avec la différence et la transcription, et "
+                    "groupe entier à la fois, aucun firmware n'est jamais envoyé à une batterie (cette opération est bloquée), la batterie lue avant et après avec la différence et la transcription, et "
                     "une sortie qu'on peut remettre comme avant.",
                     '**Commande des nœuds depuis la carte de santé :** chaque nœud a un menu (Redémarrer, Mettre en pause ou Reprendre, Mettre en veille - travail '
                     'arrêté, reste connecté - ou Rallumer, Identifier, Diagnostic, Maintenance activée ou désactivée) et la carte offre les actions de groupe Tout '
@@ -473,7 +473,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'gli amministratori.',
                     '**Manutenzione delle batterie (Configurazione, amministratori):** una procedura guidata in quattro passi - batteria e operazione, valori, conferma '
                     'digitando il numero di serie della batteria, risultato - per modificare ciò che conserva una batteria Pylontech; limiti in volt e gradi un gruppo '
-                    "intero alla volta, un file firmware letto prima di essere inviato, la batteria letta prima e dopo con la differenza e la trascrizione, e un'uscita "
+                    "intero alla volta, nessun firmware viene mai inviato a una batteria (l'operazione è bloccata), la batteria letta prima e dopo con la differenza e la trascrizione, e un'uscita "
                     "che si può rimettere com'era.",
                     '**Controllo dei nodi dalla scheda di salute:** ogni nodo ha un menu (Riavvia, Pausa o Riprendi, Standby - lavoro spento, resta connesso - o '
                     'Accendi, Identifica, Diagnostica, Manutenzione attivata o disattivata) e la scheda ha le azioni di gruppo Riavvia tutti (insieme, o uno dopo '
@@ -600,7 +600,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'der Dienste, Updates und des Scharfschaltens. Adressen sehen nur Administratoren.',
                     '**Batteriewartung (Konfiguration, Administratoren):** ein Assistent in vier Schritten - Batterie und Operation, Werte, Bestätigung mit eingetippter '
                     'Seriennummer der Batterie, Ergebnis - um zu ändern, was eine Pylontech-Batterie speichert; Grenzwerte in Volt und Grad jeweils als ganze Gruppe, '
-                    'eine Firmware-Datei wird vor dem Senden gelesen, die Batterie davor und danach mit Unterschied und Protokoll, und ein Ausgang lässt sich wie vorher '
+                    'Firmware wird nie an eine Batterie gesendet (diese Operation ist gesperrt), die Batterie davor und danach mit Unterschied und Protokoll, und ein Ausgang lässt sich wie vorher '
                     'zurücksetzen.',
                     '**Steuerung der Knoten über die Gesundheitskarte:** Jeder Knoten hat ein Menü (Neustart, Pause oder Fortsetzen, Standby - Arbeit aus, bleibt '
                     'verbunden - oder Einschalten, Identifizieren, Diagnose, Wartung ein oder aus), und die Karte bietet die Gruppenaktionen Alle neu starten '
@@ -678,7 +678,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     '**节点健康与布防模式：** “系统”有一张卡片显示每个节点的健康报告（运行时间、重启原因、内存、连接与信号、代理连接、最后错误、历史与重启），“报警主机”有模式选择（离家、在家、夜间和自定义）及模式编辑器，全部提供八种语言，并带有帮助、引导步骤和助手回答。',
                     '**适配密码管理器的登录与带标签的历史：** '
                     '登录是真正的表单，浏览器或系统的密码管理器可以保存并填充；可选的“记住我”只记住用户名（绝不保存密码），并附有说明。历史有“全部”“报警”“连接”“设备”“系统”“设置”标签，列出所有连接服务器的设备和应用（最后出现、已打开的会话、登录与被拒），以及节点、代理、服务、更新和布防的事件。地址只显示给管理员。',
-                    '**电池维护（配置，管理员）：** 四步向导——电池和操作、数值、输入电池序列号确认、结果——用于修改 Pylontech 电池保存的内容；限值以伏特和摄氏度输入并整组发送，固件文件在发送前先被读取，操作前后读取电池并显示差异和记录，输出可以恢复原状。',
+                    '**电池维护（配置，管理员）：** 四步向导——电池和操作、数值、输入电池序列号确认、结果——用于修改 Pylontech 电池保存的内容；限值以伏特和摄氏度输入并整组发送，绝不向电池发送固件（该操作已被阻止），操作前后读取电池并显示差异和记录，输出可以恢复原状。',
                     '**在节点健康卡片上控制节点：** 每个节点都有一个菜单（重启、暂停或恢复、待机——停止工作，保持连接——或开机、识别、诊断、开启或关闭维护），卡片上有群组操作：全部重启（同时进行，或逐个进行并把报警主机放在最后）、全部暂停、全部待机和全部恢复。需要再次输入节点名称（对所有节点则输入单词 '
                     'RESTART、PAUSE 或 STANDBY），并要求新的身份验证；标签跟踪每个节点（已发送、已确认、离线、已恢复、已应用），并显示已暂停、自何时起由谁设为待机以及维护；警告会说明报警主机或雷达处于暂停或待机时，家中将失去保护。没有恢复出厂设置、擦除或深度睡眠。',
                     '**实时状态：** Studio 监听服务器的实时通道（WebSocket），报警、布防或节点恢复会立即显示；通道打开时，状态仅每二十秒轮询一次作为保底，底栏显示“实时”。报警、电气和网络设计器除原有按键外，还支持 F（适应窗口）、加减号（缩放）和 Ctrl+D（复制）。'],
@@ -750,7 +750,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     '**パスワードマネージャー対応のサインインとタブ付きの履歴:** サインインは本物のフォームで、ブラウザーや OS '
                     'のパスワードマネージャーが保存・入力できます。任意の「ユーザー名を記憶」はユーザー名だけを保存し（パスワードは決して保存しません）、その旨の注記があります。履歴には「すべて」「アラーム」「接続」「デバイス」「システム」「設定」のタブがあり、サーバーに接続するすべてのデバイスとアプリの一覧（最終確認、開いているセッション、サインインと拒否）と、ノード・ブローカー・サービス・更新・警戒操作のイベントが見られます。アドレスは管理者にだけ表示されます。',
                     '**バッテリーのメンテナンス（設定、管理者向け）：** '
-                    '4段階のウィザード——バッテリーと操作、値、バッテリーのシリアル番号を入力して確認、結果——で、Pylontechバッテリーが保持する内容を変更します。制限値は電圧・温度で入力しグループ単位で送信、ファームウェアファイルは送信前に読み取り、前後のバッテリー状態を差分と記録とともに表示し、出力は元に戻せます。',
+                    '4段階のウィザード——バッテリーと操作、値、バッテリーのシリアル番号を入力して確認、結果——で、Pylontechバッテリーが保持する内容を変更します。制限値は電圧・温度で入力しグループ単位で送信、ファームウェアはバッテリーに一切送信せず（この操作はブロック）、前後のバッテリー状態を差分と記録とともに表示し、出力は元に戻せます。',
                     '**ノードの健全性カードからの制御：** '
                     '各ノードにメニュー（再起動、一時停止または再開、スタンバイ（動作停止、接続は維持）または電源オン、識別、診断、メンテナンスのオン／オフ）があり、カードにはグループ操作として、すべて再起動（同時、または警報パネルを最後にして順番に）、すべて一時停止、すべてスタンバイ、すべて再開があります。ノード名（全ノードの場合は '
                     'RESTART、PAUSE、STANDBY '
@@ -862,8 +862,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'cada dispositivo e aplicação que se liga ao servidor (última vez, sessões abertas, inícios de sessão e recusas) e os eventos dos nós, do broker, '
                     'dos serviços, das atualizações e do armar. Os endereços só os veem os administradores.',
                     '**Manutenção de baterias (Configuração, administradores):** um assistente de quatro passos - bateria e operação, valores, confirmação escrevendo o '
-                    'número de série da bateria, resultado - para alterar o que uma bateria Pylontech guarda; limites em volts e graus um grupo inteiro de cada vez, um '
-                    'ficheiro de firmware lido antes de ser enviado, a bateria lida antes e depois com a diferença e a transcrição, e uma saída que se pode repor como '
+                    'número de série da bateria, resultado - para alterar o que uma bateria Pylontech guarda; limites em volts e graus um grupo inteiro de cada vez, nunca se envia firmware a uma bateria (essa operação está bloqueada), '
+                    ' a bateria lida antes e depois com a diferença e a transcrição, e uma saída que se pode repor como '
                     'estava.',
                     '**Controlo dos nós a partir do cartão de saúde:** cada nó tem um menu (Reiniciar, Pausar ou Retomar, Pôr em espera - trabalho desligado, continua '
                     'ligado - ou Ligar, Identificar, Diagnóstico, Manutenção ligada ou desligada) e o cartão tem as ações de grupo Reiniciar todos (de uma vez, ou um a '
