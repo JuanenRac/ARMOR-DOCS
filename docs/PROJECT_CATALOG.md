@@ -12,7 +12,7 @@
 | ARMOR-NODE-SOLAR-HMI | 0.3.0 | Solar touch screen: shows the batteries and the inverters of the installation from ARMOR-SERVER on a 7-inch wall screen | Functional |
 | ARMOR-NETWORK | 0.2.1 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
 | ARMOR-SERVER | 0.8.4.4 | Central event coordinator and web API | Established |
-| ARMOR-STUDIO | 0.8.4.4 | Web administration and calibration console | Established |
+| ARMOR-STUDIO | 0.8.4.5 | Web administration and calibration console | Established |
 | ARMOR-ANDROID-CONTROL | 0.8.1.7 | Android operator client | Established |
 | ARMOR-IOS-CONTROL | 0.1.4 | iPhone operator client | Scaffolding |
 | ARMOR-WATCH | 0.0.6 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
