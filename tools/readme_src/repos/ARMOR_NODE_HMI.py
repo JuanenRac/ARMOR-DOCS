@@ -181,6 +181,7 @@ The firmware has been built once and has never run on a board: the screen, the t
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | The polling period of the summary and the live channel by WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Seconds until the screen sleeps (0 = never); the brightness and the night brightness are also settings |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | The lowest volume of a critical sound, the siren repeat period (0 or 10 to 600 s) and its maximum repeats |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | The peak of the microphone test of the screen at or below which it says nothing was heard, and at or above which it says the sound was too loud |
 | `audio.tone_by_source` | by severity | The sound of each alarm source (device, solar, electrical, network, central, other): as its severity says, as a notice, as an alarm, as a siren, no sound, `spoken` (the alarm said out loud) or `custom` (the sound uploaded for that origin), both made by the server and played only if they arrive whole, else the usual tone; a chosen sound plays even below the minimum severity |
 | `audio.clip_max_bytes` | 200000 | The most audio, in bytes of 16 kHz 16-bit mono (3200 to 262144), taken from the server for an alarm said out loud or a sound of its own; a longer answer is not played |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | The voice service: off by default; the address is at most 160 characters and is validated (`required` or `invalid` otherwise); the token is erased when the host changes |
@@ -351,6 +352,7 @@ El firmware se compiló una vez y nunca ha corrido en una placa: la pantalla, el
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | El periodo de sondeo del resumen y el canal vivo por WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Segundos hasta que la pantalla duerme (0 = nunca); el brillo y el brillo nocturno también son ajustes |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | El volumen mínimo de un sonido crítico, el periodo de repetición de la sirena (0 o de 10 a 600 s) y sus repeticiones máximas |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | El pico de la prueba del micrófono de la pantalla a partir del cual (o por debajo del cual) dice que no se oyó nada, y desde el cual dice que el sonido fue demasiado fuerte |
 | `audio.tone_by_source` | según la gravedad | El sonido de cada origen de alarma (dispositivo, solar, eléctrico, red, central, otro): el que dice su gravedad, como aviso, como alarma, como sirena sin sonido, `spoken` (la alarma dicha en voz alta) o `custom` (el sonido subido para ese origen), ambos hechos por el servidor y reproducidos solo si llegan enteros, y si no el tono habitual; un sonido elegido suena aunque la gravedad esté por debajo del mínimo |
 | `audio.clip_max_bytes` | 200000 | El máximo de audio, en bytes de 16 kHz, 16 bits, mono (de 3200 a 262144), que se toma del servidor para una alarma dicha en voz alta o un sonido propio; una respuesta más larga no se reproduce |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | El servicio de voz: apagado por defecto; la dirección tiene como máximo 160 caracteres y se valida (`required` o `invalid` si no); el token se borra al cambiar de host |
@@ -521,6 +523,7 @@ Die Firmware wurde einmal gebaut und lief nie auf einer Platine: Bildschirm, Tou
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | Die Abfrageperiode der Zusammenfassung und der Live-Kanal per WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Sekunden bis der Bildschirm schläft (0 = nie); Helligkeit und Nachthelligkeit sind ebenfalls Einstellungen |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | Die niedrigste Lautstärke eines kritischen Tons, die Wiederholperiode der Sirene (0 oder 10 bis 600 s) und ihre maximalen Wiederholungen |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | Die Spitze des Mikrofontests des Bildschirms, bei oder unter der er meldet, dass nichts gehört wurde, und bei oder über der er meldet, dass der Ton zu laut war |
 | `audio.tone_by_source` | nach Schweregrad | Der Ton jeder Alarmquelle (Gerät, Solar, Elektrik, Netz, Zentrale, andere): wie es der Schweregrad vorgibt, als Hinweis, als Alarm, als Sirene ohne Ton, `spoken` (der Alarm laut gesprochen) oder `custom` (der für diese Herkunft hochgeladene Ton), beides vom Server erzeugt und nur bei vollständigem Eintreffen abgespielt, sonst der übliche Ton; ein gewählter Ton erklingt auch unterhalb des Mindestschweregrads |
 | `audio.clip_max_bytes` | 200000 | Höchstmenge Audio in Bytes (16 kHz, 16 Bit, Mono; 3200 bis 262144), die der Server für einen laut gesprochenen Alarm oder einen eigenen Ton liefern darf; eine längere Antwort wird nicht abgespielt |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | Der Sprachdienst: standardmäßig aus; die Adresse hat höchstens 160 Zeichen und wird geprüft (sonst `required` oder `invalid`); das Token wird beim Hostwechsel gelöscht |
@@ -691,6 +694,7 @@ Le firmware a été compilé une fois et n'a jamais tourné sur une carte : l'é
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | La période d'interrogation du résumé et le canal en direct par WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Secondes avant la mise en veille de l'écran (0 = jamais) ; la luminosité et la luminosité de nuit sont aussi des réglages |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | Le volume minimal d'un son critique, la période de répétition de la sirène (0 ou de 10 à 600 s) et ses répétitions maximales |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | Le pic du test du micro de l'écran à ou sous lequel il indique que rien n'a été entendu, et à ou au-dessus duquel il indique que le son était trop fort |
 | `audio.tone_by_source` | selon la gravité | Le son de chaque origine d'alarme (appareil, solaire, électrique, réseau, centrale, autre) : celui que dicte sa gravité, en avis, en alarme, en sirène sans son, `spoken` (l'alarme dite à voix haute) ou `custom` (le son téléversé pour cette origine), tous deux produits par le serveur et joués seulement s'ils arrivent entiers, sinon le son habituel ; un son choisi retentit même sous la gravité minimale |
 | `audio.clip_max_bytes` | 200000 | Le maximum d'audio, en octets de 16 kHz, 16 bits, mono (de 3200 à 262144), pris au serveur pour une alarme dite à voix haute ou un son personnalisé ; une réponse plus longue n'est pas jouée |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | Le service vocal : désactivé par défaut ; l'adresse fait au plus 160 caractères et est validée (sinon `required` ou `invalid`) ; le jeton est effacé quand l'hôte change |
@@ -861,6 +865,7 @@ Il firmware è stato compilato una volta e non è mai girato su una scheda: sche
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | Il periodo di interrogazione del riepilogo e il canale live via WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Secondi prima che lo schermo vada a riposo (0 = mai); anche la luminosità e la luminosità notturna sono impostazioni |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | Il volume minimo di un suono critico, il periodo di ripetizione della sirena (0 o da 10 a 600 s) e le sue ripetizioni massime |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | Il picco della prova del microfono dello schermo a o sotto il quale dice che non si è sentito nulla, e a o sopra il quale dice che il suono era troppo forte |
 | `audio.tone_by_source` | secondo la gravità | Il suono di ogni origine di allarme (dispositivo, solare, elettrico, rete, centrale, altro): quello che dice la sua gravità, come avviso, come allarme, come sirena senza suono, `spoken` (l'allarme pronunciato ad alta voce) o `custom` (il suono caricato per quell'origine), entrambi prodotti dal server e riprodotti solo se arrivano integri, altrimenti il tono abituale; un suono scelto suona anche sotto la gravità minima |
 | `audio.clip_max_bytes` | 200000 | Il massimo di audio, in byte a 16 kHz, 16 bit, mono (da 3200 a 262144), preso dal server per un allarme pronunciato ad alta voce o un suono personalizzato; una risposta più lunga non viene riprodotta |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | Il servizio vocale: spento di default; l'indirizzo è lungo al massimo 160 caratteri e viene validato (altrimenti `required` o `invalid`); il token si cancella quando cambia l'host |
@@ -1031,6 +1036,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | 概要の問い合わせ周期と WebSocket のライブチャネル |
 | `display.sleep_s` | 300 (0-3600) | 画面がスリープするまでの秒数（0 = なし）。明るさと夜間の明るさも設定です |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | 重大な音の最小音量、サイレンの繰り返し周期（0 または 10〜600 秒）、最大繰り返し回数 |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | 画面のマイクテストで、ピークがこの値以下なら「何も聞こえない」、この値以上なら「音が大きすぎる」と表示する境目 |
 | `audio.tone_by_source` | 重大度に従う | 警報の発生元ごと(デバイス、ソーラー、電気、ネットワーク、中央、その他)の音:重大度どおり、通知、警報、サイレン、または無音、あるいは `spoken`(アラームを音声で読み上げる)、`custom`(その発生元用にアップロードした音)。後の 2 つはサーバーが作成し、欠けずに届いた場合だけ再生され、届かなければ通常の音になります。選んだ音は最低重大度を下回っても鳴ります |
 | `audio.clip_max_bytes` | 200000 | 音声で読み上げるアラームや独自の音のためにサーバーから受け取る音声の最大量(16 kHz・16 ビット・モノラルのバイト数、3200〜262144)。これより長い応答は再生されません |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | 音声サービス：初期はオフ。アドレスは 160 文字以内で検証され（満たさないと `required` か `invalid`）、ホストが変わるとトークンは消えます |
@@ -1201,6 +1207,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | 概要的轮询周期以及通过 WebSocket 的实时通道 |
 | `display.sleep_s` | 300 (0-3600) | 屏幕休眠前的秒数（0 = 从不）；亮度和夜间亮度也是设置项 |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | 严重提示音的最低音量、警笛重复周期（0 或 10 到 600 秒）及其最大重复次数 |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | 屏幕麦克风测试的峰值界限：等于或低于前者提示没有声音，等于或高于后者提示声音太响 |
 | `audio.tone_by_source` | 按严重程度 | 每个告警来源(设备、太阳能、电气、网络、中心、其他)的声音:按其严重程度、作为通知、作为告警、作为警笛或静音,或 `spoken`(大声播报告警)、`custom`(为该来源上传的声音);后两者由服务器生成,完整到达才播放,否则用通常的声音;所选声音即使严重程度低于最低值也会响起 |
 | `audio.clip_max_bytes` | 200000 | 为大声播报的告警或自定义声音从服务器获取的音频上限(16 kHz、16 位、单声道的字节数,3200 至 262144);更长的应答不会播放 |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | 语音服务：默认关闭；地址最长 160 个字符并会被校验（否则为 `required` 或 `invalid`）；更换主机时令牌会被清除 |
@@ -1371,6 +1378,7 @@ O firmware foi compilado uma vez e nunca correu numa placa: o ecrã, o tátil, o
 | `server.poll_s`, `server.live_events` | 3 (1-60), true | O período de consulta do resumo e o canal em direto por WebSocket |
 | `display.sleep_s` | 300 (0-3600) | Segundos até o ecrã adormecer (0 = nunca); o brilho e o brilho noturno também são definições |
 | `audio.critical_min_volume`, `audio.siren_repeat_s`, `audio.siren_max_repeats` | 40 (0-100), 30, 10 | O volume mínimo de um som crítico, o período de repetição da sirene (0 ou de 10 a 600 s) e as suas repetições máximas |
+| `audio.mic_silent_level`, `audio.mic_loud_level` | 3 (0-30), 90 (50-100) | O pico do teste do microfone do ecrã em que, ao nível ou abaixo, diz que nada foi ouvido e, ao nível ou acima, diz que o som foi demasiado alto |
 | `audio.tone_by_source` | conforme a gravidade | O som de cada origem de alarme (dispositivo, solar, elétrico, rede, central, outro): o que a sua gravidade indica, como aviso, como alarme, como sirene sem som, `spoken` (o alarme dito em voz alta) ou `custom` (o som carregado para essa origem), ambos feitos pelo servidor e reproduzidos só se chegarem inteiros, senão o tom habitual; um som escolhido toca mesmo abaixo da gravidade mínima |
 | `audio.clip_max_bytes` | 200000 | O máximo de áudio, em bytes de 16 kHz, 16 bits, mono (de 3200 a 262144), obtido do servidor para um alarme dito em voz alta ou um som próprio; uma resposta mais longa não é reproduzida |
 | `voice.enabled`, `voice.url`, `voice.token` | false, "", - | O serviço de voz: desligado por omissão; o endereço tem no máximo 160 caracteres e é validado (senão `required` ou `invalid`); o token apaga-se quando o anfitrião muda |
