@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.0] - README sources and project catalogue for the latest releases
+
+- The project catalogue lists the common library 0.8.2.8, the wall screen 0.6.1, the server 0.8.4.4, the camera observation service 0.3.8, the voice gateway 0.4.1 and the solar node 0.8.1.3.
 - The README source of ARMOR-NODE-HMI lists the two levels of the microphone test of the screen (`audio.mic_silent_level`, `audio.mic_loud_level`), in the eight languages.
 - The watch README source passes the type check of the baseline again (the bullet about the service mode is appended through a typed alias).
 - The README sources of ARMOR-STUDIO and ARMOR-NODE-SOLAR no longer say that firmware can be sent to a battery (it is blocked in the node, the server and Studio), in the eight languages.
