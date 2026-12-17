@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The watch README source passes the type check of the baseline again (the bullet about the service mode is appended through a typed alias).
 - The README sources of ARMOR-STUDIO and ARMOR-NODE-SOLAR no longer say that firmware can be sent to a battery (it is blocked in the node, the server and Studio), in the eight languages.
 
 - The project catalogue lists the solar node 0.8.1.1 (bigger stack for the start-up task).
