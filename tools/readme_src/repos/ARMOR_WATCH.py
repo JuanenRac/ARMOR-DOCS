@@ -734,4 +734,5 @@ APPLE_WATCH_SERVICE_BULLET = {
     'pt': '**A app do Apple Watch avisa dos mesmos eventos, com uma notificação própria (ainda por compilar: à espera de um Mac):** o núcleo Swift reconhece-os pelo `svc-` no início do seu identificador e a força de cada um pela gravidade; a app lança uma notificação local sem som e com um, dois ou três toques no pulso, e um evento do modo nunca oferece confirmar, diga o que disser a mensagem. Testado num computador; nada foi compilado nem usado num Apple Watch.',
 }
 for _lg, _bullet in APPLE_WATCH_SERVICE_BULLET.items():
-    TEXT[_lg]["body"]["overview"] = TEXT[_lg]["body"]["overview"].rstrip("\n") + "\n* " + _bullet
+    _body: dict = TEXT[_lg]["body"]  # type: ignore[assignment]
+    _body["overview"] = _body["overview"].rstrip("\n") + "\n* " + _bullet
