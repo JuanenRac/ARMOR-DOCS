@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the solar node tells the Growatt mode of a Dyness B4850 / Turbo Energy battery and the new verdict of the port probe,** in the eight languages: the read-only `growatt-bms` driver (Pylontech port, 9600 baud, addresses 1 to 16, function `0x03` only, tried only with the simulator and pending on the bench), its entry in the brand list and the RS-485 profile of the panel, the Growatt BMS questions of the probe, and the advice to swap A and B first when not one byte comes back. The protocol table lists `growatt-bms` among the ones tried only with test frames.
+- **The README source of the solar touch screen follows its versions up to 0.3.0 and the next one,** in the eight languages: the alarms told in full with their detail page and the levels as settings, the battery notices of the server, the energy page, the charts of the cells, the coverage and refresh icons with the choice of the Wi-Fi network, the four reasons of a failed update download, the PIN asked once, the spoken alarms and orders (host side only), the cells of the RS-485 reading of the checker, the delivery of the service-mode orders to the server (host test only), the six new test files and the next steps to try on the board.
+
 - When a repository fails in the nightly family check, `check_all.sh` now prints every `not ok` line of its test output (with one line before and two after) as well as the last 60 lines, so a failing test far above the end of a long run is no longer hidden; the same text is written to the job summary of the run. A test covers a run whose `not ok` is outside the last 60 lines.
 - The project catalogue lists the solar node at 0.8.1.4, so the nightly comparison of the generated catalogue passes again.
 - The project catalogue lists the deployment repository at 0.8.0.4, so the nightly comparison of the generated catalogue passes again.
