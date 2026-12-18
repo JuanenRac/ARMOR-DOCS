@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - The project catalogue lists the solar node at 0.8.1.4, so the nightly comparison of the generated catalogue passes again.
+- The compatibility lock and the compatibility table of the current train (eco-1) are refreshed to the versions published today, with no new train, so the nightly family comparison passes again.
 
 ## [0.8.3.0] - README sources and project catalogue for the latest releases
 
