@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- When a repository fails in the nightly family check, `check_all.sh` now prints every `not ok` line of its test output (with one line before and two after) as well as the last 60 lines, so a failing test far above the end of a long run is no longer hidden; the same text is written to the job summary of the run. A test covers a run whose `not ok` is outside the last 60 lines.
 - The project catalogue lists the solar node at 0.8.1.4, so the nightly comparison of the generated catalogue passes again.
 - The compatibility lock and the compatibility table of the current train (eco-1) are refreshed to the versions published today, with no new train, so the nightly family comparison passes again.
 
