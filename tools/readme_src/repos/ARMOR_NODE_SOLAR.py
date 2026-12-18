@@ -95,7 +95,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "Reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel. Inverters and writes to batteries: not tried",
+        "Reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel. Inverters and writes to batteries: not tried. Evidence level: bench only (a board on the maintainer's bench); not proven in the field",
       ],
       [
         "License",
@@ -278,7 +278,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       ],
       [
         "En hardware real",
-        "Lectura de baterías Pylontech por sus puertos, Wi-Fi, MQTT y panel web. Inversores y escrituras en baterías: sin probar",
+        "Lectura de baterías Pylontech por sus puertos, Wi-Fi, MQTT y panel web. Inversores y escrituras en baterías: sin probar. Nivel de evidencia: solo banco (una placa en el banco del mantenedor); no probado en campo",
       ],
       [
         "Licencia",
@@ -461,7 +461,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       ],
       [
         "Auf echter Hardware",
-        "Lesen von Pylontech-Batterien über die Ports, WLAN, MQTT und Web-Panel. Wechselrichter und Schreiben auf Batterien: nicht erprobt",
+        "Lesen von Pylontech-Batterien über die Ports, WLAN, MQTT und Web-Panel. Wechselrichter und Schreiben auf Batterien: nicht erprobt. Nachweisstufe: nur Prüfstand (eine Platine auf dem Prüfstand des Betreuers); nicht im Feldeinsatz bewährt",
       ],
       [
         "Lizenz",
@@ -644,7 +644,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       ],
       [
         "Sur matériel réel",
-        "Lecture de batteries Pylontech par ses ports, Wi-Fi, MQTT et panneau web. Onduleurs et écritures sur les batteries : non essayés",
+        "Lecture de batteries Pylontech par ses ports, Wi-Fi, MQTT et panneau web. Onduleurs et écritures sur les batteries : non essayés. Niveau de preuve : banc d'essai seulement (une carte sur le banc du mainteneur) ; non éprouvé sur le terrain",
       ],
       [
         "Licence",
@@ -827,7 +827,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       ],
       [
         "Su hardware reale",
-        "Lettura di batterie Pylontech dalle sue porte, Wi-Fi, MQTT e pannello web. Inverter e scritture sulle batterie: non provati",
+        "Lettura di batterie Pylontech dalle sue porte, Wi-Fi, MQTT e pannello web. Inverter e scritture sulle batterie: non provati. Livello di evidenza: solo banco (una scheda sul banco del manutentore); non provato sul campo",
       ],
       [
         "Licenza",
@@ -1010,7 +1010,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       ],
       [
         "実機での確認",
-        "ポート経由の Pylontech バッテリー読み取り、Wi-Fi、MQTT、Web パネル。インバーターとバッテリーへの書き込み：未検証",
+        "ポート経由の Pylontech バッテリー読み取り、Wi-Fi、MQTT、Web パネル。インバーターとバッテリーへの書き込み：未検証。エビデンスの段階：ベンチのみ（メンテナーの作業台上の基板）。現場では未実証",
       ],
       [
         "ライセンス",
@@ -1193,7 +1193,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
       [
         "真实硬件",
-        "通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。逆变器和电池写入：未试过",
+        "通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。逆变器和电池写入：未试过。证据等级：仅限试验台（维护者试验台上的一块板子）；未经现场验证",
       ],
       [
         "许可证",
@@ -1376,7 +1376,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
       [
         "Em hardware real",
-        "Leitura de baterias Pylontech pelas portas, Wi-Fi, MQTT e painel web. Inversores e escritas em baterias: por experimentar",
+        "Leitura de baterias Pylontech pelas portas, Wi-Fi, MQTT e painel web. Inversores e escritas em baterias: por experimentar. Nível de evidência: só bancada (uma placa na bancada do mantenedor); não comprovado no terreno",
       ],
       [
         "Licença",

@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The project catalogue lists the solar touch screen at 0.3.2, so the nightly comparison of the generated catalogue passes again.
+- **The README source of the solar node says that it has been shown on the bench only,** in the eight languages: the "On real hardware" row ends with the evidence level (bench, a board on the maintainer's bench) and says that it is not proven in the field.
+- **The README source of the solar touch screen says that the front camera is off unless a build asks for it,** in the eight languages: the sensor is not asked for its id and the screen shows no Scan button by default (`SOLAR_CAMERA`), as in the firmware.
 - The project catalogue lists the solar touch screen at 0.3.1, the iPhone client at 0.1.5, the voice assistant at 0.4.2 and the updater at 0.2.8, so the nightly comparison of the generated catalogue passes again.
 - **The README source of the solar touch screen tells the three additions of its web access,** in the eight languages: the clock view page, the marks of the summary, batteries and inverters pages that move as they do on the screen (still for an old reading, with the animations off and when the browser asks for less motion) and the preparation of an equipment firmware from the microSD card, one folder at a time, with no order that sends anything to any equipment. All of it is marked as tried with the simulator and on the host, not on a board.
 - **The README source of the voice assistant tells the spoken confirmations and the closed grammar,** in the eight languages: the words heard are read back before arming or disarming, the lights ask for a spoken yes too (`ARMOR_VOICE_CONFIRM_ACTIONS`) and the closed grammar for the speech program (`ARMOR_VOICE_GRAMMAR`, off by default, tried on the host only). The table of test files reads each count from the repository instead of a typed figure, and the total follows the real count (311).
