@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.1] - Solar README sources, nightly check output and refreshed manifest facts
+
 - The project catalogue lists the solar node at 0.8.1.5, so the comparison of the generated catalogue passes again.
 
 - **The README source of the solar node tells the Growatt mode of a Dyness B4850 / Turbo Energy battery and the new verdict of the port probe,** in the eight languages: the read-only `growatt-bms` driver (Pylontech port, 9600 baud, addresses 1 to 16, function `0x03` only, tried only with the simulator and pending on the bench), its entry in the brand list and the RS-485 profile of the panel, the Growatt BMS questions of the probe, and the advice to swap A and B first when not one byte comes back. The protocol table lists `growatt-bms` among the ones tried only with test frames.
