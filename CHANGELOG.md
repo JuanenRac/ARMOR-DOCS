@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The project catalogue lists the solar node at 0.8.1.4, so the nightly comparison of the generated catalogue passes again.
+
 ## [0.8.3.0] - README sources and project catalogue for the latest releases
 
 - The project catalogue lists the common library 0.8.2.8, the wall screen 0.6.1, the server 0.8.4.4, Studio 0.8.4.5, the camera observation service 0.3.8, the voice gateway 0.4.1 and the solar node 0.8.1.3.
