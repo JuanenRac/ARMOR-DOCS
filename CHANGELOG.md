@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The project catalogue lists the solar touch screen at 0.3.2, so the nightly comparison of the generated catalogue passes again.
 - **The README source of the solar node says that it has been shown on the bench only,** in the eight languages: the "On real hardware" row ends with the evidence level (bench, a board on the maintainer's bench) and says that it is not proven in the field.
 - **The README source of the solar touch screen says that the front camera is off unless a build asks for it,** in the eight languages: the sensor is not asked for its id and the screen shows no Scan button by default (`SOLAR_CAMERA`), as in the firmware.
 - The project catalogue lists the solar touch screen at 0.3.1, the iPhone client at 0.1.5, the voice assistant at 0.4.2 and the updater at 0.2.8, so the nightly comparison of the generated catalogue passes again.
