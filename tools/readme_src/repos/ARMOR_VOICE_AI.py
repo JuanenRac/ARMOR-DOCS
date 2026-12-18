@@ -133,6 +133,8 @@ The text that comes out of a speech recogniser is *untrusted input*. So it is no
 * Runs as a **local HTTP service** and as a **JSON-lines gateway** for adapters and tests.
 * Takes the **audio of a turn** from the wall panel, runs the speech engines you configure and answers in text and, with a speech synthesiser, in audio.
 * Records **decisions, never audio or words**: a keyed digest (HMAC-SHA-256) of the transcript.
+* Reads back **what it heard** before it arms or disarms, and asks for a spoken yes ("I heard: ... Say yes to confirm."), so an order heard as its opposite can be refused; the lights ask for the same spoken yes (`ARMOR_VOICE_CONFIRM_ACTIONS=off` turns it off for the lights only, never for arming or disarming).
+* Can give the speech program a **closed grammar** (`ARMOR_VOICE_GRAMMAR=on`, off by default): every phrase of the closed list, the yes and no and the digit words of each language. Tested on the host only, not with a real model or a microphone.
 
 **What it does not do**
 
@@ -321,6 +323,8 @@ Outcomes: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-needed
 | `ARMOR_VOICE_ENGINE_*` | optional | Passed on to the speech engines (together with `ARMOR_VOICE_LANGUAGE`, set per turn) |
 | `ARMOR_WAKE_WORD` | optional | `on` starts the local wake word detector (openWakeWord, no cloud) behind `/v1/wake`; any other value leaves it off |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | optional | The folder of the detector's models and the path of a `wake_words.json` (phrase, model and threshold for each language; without it, English and Spanish) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | optional | `off` stops the lights from asking for a spoken yes (on by default); arming and disarming always ask, whatever this says |
+| `ARMOR_VOICE_GRAMMAR` | optional | `on` gives the speech program the closed grammar of the language in `ARMOR_VOICE_ENGINE_GRAMMAR` (off by default; `python -m armor_voice_ai.grammar LANGUAGE` prints it) |
 
 ### Command line
 
@@ -357,12 +361,12 @@ python -I tools/armor_ci_validate.py        # manifest, version, changelog and R
 
 | Test file | Tests | What it covers |
 |---|---|---|
-| `test_silence.py` | 31 | The silence policy, the spoken PIN in eight languages, the lock |
-| `test_edges.py` | 29 | The line protocol, the service settings, the link to the server (a stand-in on the loopback), the engines' limits |
-| `test_gateway.py` | 23 | The gateway, the confirmation, replays and forgeries |
-| `test_turn.py` | 15 | The turn, the engines, the spoken yes and no, the time budget |
-| `test_languages.py` | 11 | Phrases in normal form, no phrase for two commands, each language arms, disarms, asks and silences |
-| `test_service.py` | 5 | The HTTP routes |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | The silence policy, the spoken PIN in eight languages, the lock |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | The line protocol, the service settings, the link to the server (a stand-in on the loopback), the engines' limits |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | The gateway, the confirmation, replays and forgeries |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | The turn, the engines, the spoken yes and no, the time budget |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Phrases in normal form, no phrase for two commands, each language arms, disarms, asks and silences |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | The HTTP routes |
 
 GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the validation of the manifest, version, changelog and README parity, then the project's own build and tests.""",
      "build": "It is plain Python: nothing to compile. The version lives in `pyproject.toml`, in `armor.project.json` and in the README badge (read from the manifest); each version has its entry in [CHANGELOG.md](CHANGELOG.md). Releases are published on GitHub.",
@@ -461,6 +465,8 @@ El texto que sale de un reconocedor de voz es *entrada no fiable*. Por eso no se
 * Funciona como **servicio HTTP local** y como **pasarela de líneas JSON** para adaptadores y pruebas.
 * Recibe el **audio de un turno** del panel de pared, ejecuta los motores de voz que configures y responde en texto y, con un sintetizador, en audio.
 * Registra **decisiones, nunca audio ni palabras**: un resumen con clave (HMAC-SHA-256) de la transcripción.
+* Repite **lo que ha oído** antes de armar o desarmar y pide un sí hablado ("He oído: ... Di sí para confirmar."), de modo que una orden oída como su contraria se pueda rechazar; las luces piden el mismo sí hablado (`ARMOR_VOICE_CONFIRM_ACTIONS=off` lo apaga solo para las luces, nunca para armar o desarmar).
+* Puede dar al programa de voz una **gramática cerrada** (`ARMOR_VOICE_GRAMMAR=on`, apagada por defecto): todas las frases de la lista cerrada, el sí y el no y las palabras de los dígitos de cada idioma. Probado solo en el equipo anfitrión, no con un modelo real ni un micrófono.
 
 **Qué no hace**
 
@@ -649,6 +655,8 @@ Resultados: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_VOICE_ENGINE_*` | opcional | Se pasan a los motores de voz (junto con `ARMOR_VOICE_LANGUAGE`, que se fija en cada turno) |
 | `ARMOR_WAKE_WORD` | opcional | `on` arranca el detector local de palabra de activación (openWakeWord, sin nube) detrás de `/v1/wake`; cualquier otro valor lo deja apagado |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | opcional | La carpeta de los modelos del detector y la ruta de un `wake_words.json` (frase, modelo y umbral de cada idioma; sin él, inglés y español) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | opcional | `off` hace que las luces no pidan un sí hablado (activo por defecto); armar y desarmar siempre lo piden, diga lo que diga esto |
+| `ARMOR_VOICE_GRAMMAR` | opcional | `on` da al programa de voz la gramática cerrada del idioma en `ARMOR_VOICE_ENGINE_GRAMMAR` (apagada por defecto; `python -m armor_voice_ai.grammar IDIOMA` la imprime) |
 
 ### Línea de órdenes
 
@@ -685,12 +693,12 @@ python -I tools/armor_ci_validate.py        # manifiesto, versión, registro de 
 
 | Fichero de pruebas | Pruebas | Qué cubre |
 |---|---|---|
-| `test_silence.py` | 31 | La política de silenciado, el PIN hablado en ocho idiomas, el bloqueo |
-| `test_edges.py` | 29 | El protocolo de líneas, los ajustes del servicio, el enlace con el servidor (un doble en el bucle local), los límites de los motores |
-| `test_gateway.py` | 23 | La pasarela, la confirmación, repeticiones y falsificaciones |
-| `test_turn.py` | 15 | El turno, los motores, el sí y el no hablados, el presupuesto de tiempo |
-| `test_languages.py` | 11 | Frases en forma normal, ninguna frase para dos comandos, cada idioma arma, desarma, pregunta y silencia |
-| `test_service.py` | 5 | Las rutas HTTP |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | La política de silenciado, el PIN hablado en ocho idiomas, el bloqueo |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | El protocolo de líneas, los ajustes del servicio, el enlace con el servidor (un doble en el bucle local), los límites de los motores |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | La pasarela, la confirmación, repeticiones y falsificaciones |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | El turno, los motores, el sí y el no hablados, el presupuesto de tiempo |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Frases en forma normal, ninguna frase para dos comandos, cada idioma arma, desarma, pregunta y silencia |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | Las rutas HTTP |
 
 GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la validación del manifiesto, la versión, el registro de cambios y la paridad del README, y después la compilación y las pruebas propias del proyecto.""",
      "build": "Es Python puro: no hay nada que compilar. La versión vive en `pyproject.toml`, en `armor.project.json` y en la insignia del README (leída del manifiesto); cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). Las versiones se publican en GitHub.",
@@ -789,6 +797,8 @@ Le texte produit par un moteur de reconnaissance vocale est une *entrée non fia
 * Fonctionne comme **service HTTP local** et comme **passerelle en lignes JSON** pour les adaptateurs et les tests.
 * Reçoit l'**audio d'un tour** depuis le panneau mural, exécute les moteurs vocaux que vous configurez et répond en texte et, avec un synthétiseur vocal, en audio.
 * Enregistre des **décisions, jamais l'audio ni les mots** : une empreinte à clé (HMAC-SHA-256) de la transcription.
+* Répète **ce qu'il a entendu** avant d'armer ou de désarmer et demande un oui prononcé (« J'ai entendu : ... Dites oui pour confirmer. »), afin qu'un ordre entendu comme son contraire puisse être refusé ; les lumières demandent le même oui prononcé (`ARMOR_VOICE_CONFIRM_ACTIONS=off` le désactive pour les lumières seulement, jamais pour armer ou désarmer).
+* Peut donner au programme de reconnaissance une **grammaire fermée** (`ARMOR_VOICE_GRAMMAR=on`, désactivée par défaut) : chaque phrase de la liste fermée, le oui et le non et les mots des chiffres de chaque langue. Testé seulement sur l'hôte, pas avec un vrai modèle ni un microphone.
 
 **Ce qu'il ne fait pas**
 
@@ -977,6 +987,8 @@ Résultats : `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-nee
 | `ARMOR_VOICE_ENGINE_*` | facultative | Transmises aux moteurs vocaux (avec `ARMOR_VOICE_LANGUAGE`, fixée à chaque tour) |
 | `ARMOR_WAKE_WORD` | facultative | `on` démarre le détecteur local de mot d'éveil (openWakeWord, sans cloud) derrière `/v1/wake` ; toute autre valeur le laisse éteint |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | facultatives | Le dossier des modèles du détecteur et le chemin d'un `wake_words.json` (phrase, modèle et seuil pour chaque langue ; sans lui, anglais et espagnol) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | facultative | `off` empêche les lumières de demander un oui prononcé (actif par défaut) ; armer et désarmer le demandent toujours, quoi que dise ceci |
+| `ARMOR_VOICE_GRAMMAR` | facultative | `on` donne au programme de reconnaissance la grammaire fermée de la langue dans `ARMOR_VOICE_ENGINE_GRAMMAR` (désactivée par défaut ; `python -m armor_voice_ai.grammar LANGUE` l'affiche) |
 
 ### Ligne de commande
 
@@ -1013,12 +1025,12 @@ python -I tools/armor_ci_validate.py        # manifeste, version, journal des mo
 
 | Fichier de tests | Tests | Ce qu'il couvre |
 |---|---|---|
-| `test_silence.py` | 31 | La politique de mise en silence, le PIN prononcé en huit langues, le blocage |
-| `test_edges.py` | 29 | Le protocole en lignes, les réglages du service, la liaison avec le serveur (un substitut sur la boucle locale), les limites des moteurs |
-| `test_gateway.py` | 23 | La passerelle, la confirmation, les rejeux et les falsifications |
-| `test_turn.py` | 15 | Le tour, les moteurs, le oui et le non prononcés, le budget de temps |
-| `test_languages.py` | 11 | Phrases sous forme normale, aucune phrase pour deux commandes, chaque langue arme, désarme, interroge et met en silence |
-| `test_service.py` | 5 | Les routes HTTP |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | La politique de mise en silence, le PIN prononcé en huit langues, le blocage |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | Le protocole en lignes, les réglages du service, la liaison avec le serveur (un substitut sur la boucle locale), les limites des moteurs |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | La passerelle, la confirmation, les rejeux et les falsifications |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | Le tour, les moteurs, le oui et le non prononcés, le budget de temps |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Phrases sous forme normale, aucune phrase pour deux commandes, chaque langue arme, désarme, interroge et met en silence |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | Les routes HTTP |
 
 GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la validation du manifeste, de la version, du journal des modifications et de la parité des README, puis la compilation et les tests propres au projet.""",
      "build": "C'est du Python pur : rien à compiler. La version se trouve dans `pyproject.toml`, dans `armor.project.json` et dans le badge du README (lu depuis le manifeste) ; chaque version a son entrée dans [CHANGELOG.md](CHANGELOG.md). Les versions sont publiées sur GitHub.",
@@ -1117,6 +1129,8 @@ Il testo che esce da un riconoscitore vocale è un *input non attendibile*. Perc
 * Gira come **servizio HTTP locale** e come **gateway a righe JSON** per adattatori e test.
 * Riceve l'**audio di un turno** dal pannello a parete, esegue i motori vocali che configuri e risponde in testo e, con un sintetizzatore vocale, in audio.
 * Registra **decisioni, mai audio né parole**: un'impronta con chiave (HMAC-SHA-256) della trascrizione.
+* Ripete **ciò che ha sentito** prima di inserire o disinserire e chiede un sì pronunciato ("Ho sentito: ... Di' sì per confermare."), così un ordine sentito come il suo contrario può essere rifiutato; le luci chiedono lo stesso sì pronunciato (`ARMOR_VOICE_CONFIRM_ACTIONS=off` lo spegne solo per le luci, mai per inserire o disinserire).
+* Può dare al programma di riconoscimento una **grammatica chiusa** (`ARMOR_VOICE_GRAMMAR=on`, spenta di default): ogni frase della lista chiusa, il sì e il no e le parole delle cifre di ogni lingua. Provata solo sull'host, non con un modello reale né un microfono.
 
 **Cosa non fa**
 
@@ -1305,6 +1319,8 @@ Esiti: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-needed`, 
 | `ARMOR_VOICE_ENGINE_*` | facoltativa | Passate ai motori vocali (insieme a `ARMOR_VOICE_LANGUAGE`, impostata a ogni turno) |
 | `ARMOR_WAKE_WORD` | facoltativa | `on` avvia il rilevatore locale della parola di attivazione (openWakeWord, senza cloud) dietro `/v1/wake`; qualsiasi altro valore lo lascia spento |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | facoltative | La cartella dei modelli del rilevatore e il percorso di un `wake_words.json` (frase, modello e soglia per ogni lingua; senza, inglese e spagnolo) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | facoltativa | `off` evita che le luci chiedano un sì pronunciato (attivo di default); inserire e disinserire lo chiedono sempre, qualunque cosa dica questa |
+| `ARMOR_VOICE_GRAMMAR` | facoltativa | `on` dà al programma di riconoscimento la grammatica chiusa della lingua in `ARMOR_VOICE_ENGINE_GRAMMAR` (spenta di default; `python -m armor_voice_ai.grammar LINGUA` la stampa) |
 
 ### Riga di comando
 
@@ -1341,12 +1357,12 @@ python -I tools/armor_ci_validate.py        # manifesto, versione, registro dell
 
 | File di test | Test | Cosa copre |
 |---|---|---|
-| `test_silence.py` | 31 | La politica di silenziamento, il PIN pronunciato in otto lingue, il blocco |
-| `test_edges.py` | 29 | Il protocollo a righe, le impostazioni del servizio, il collegamento al server (un sostituto sul loopback), i limiti dei motori |
-| `test_gateway.py` | 23 | Il gateway, la conferma, i replay e le falsificazioni |
-| `test_turn.py` | 15 | Il turno, i motori, il sì e il no pronunciati, il budget di tempo |
-| `test_languages.py` | 11 | Frasi in forma normale, nessuna frase per due comandi, ogni lingua inserisce, disinserisce, interroga e silenzia |
-| `test_service.py` | 5 | Le rotte HTTP |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | La politica di silenziamento, il PIN pronunciato in otto lingue, il blocco |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | Il protocollo a righe, le impostazioni del servizio, il collegamento al server (un sostituto sul loopback), i limiti dei motori |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | Il gateway, la conferma, i replay e le falsificazioni |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | Il turno, i motori, il sì e il no pronunciati, il budget di tempo |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Frasi in forma normale, nessuna frase per due comandi, ogni lingua inserisce, disinserisce, interroga e silenzia |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | Le rotte HTTP |
 
 GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazione del manifesto, della versione, del registro delle modifiche e della parità dei README, poi la compilazione e i test propri del progetto.""",
      "build": "È Python puro: nulla da compilare. La versione risiede in `pyproject.toml`, in `armor.project.json` e nel badge del README (letto dal manifesto); ogni versione ha la sua voce in [CHANGELOG.md](CHANGELOG.md). Le versioni sono pubblicate su GitHub.",
@@ -1445,6 +1461,8 @@ Der Text, der aus einer Spracherkennung kommt, ist eine *nicht vertrauenswürdig
 * Läuft als **lokaler HTTP-Dienst** und als **JSON-Lines-Gateway** für Adapter und Tests.
 * Nimmt das **Audio eines Turns** vom Wandpanel entgegen, führt die konfigurierten Sprach-Engines aus und antwortet als Text und, mit einem Sprachsynthesizer, als Audio.
 * Zeichnet **Entscheidungen auf, nie Audio oder Wörter**: einen Schlüssel-Hash (HMAC-SHA-256) des Transkripts.
+* Wiederholt **was es gehört hat**, bevor es scharf- oder unscharfschaltet, und verlangt ein gesprochenes Ja ("Ich habe gehört: ... Sagen Sie Ja zur Bestätigung."), damit ein als Gegenteil verstandener Befehl abgelehnt werden kann; das Licht verlangt dasselbe gesprochene Ja (`ARMOR_VOICE_CONFIRM_ACTIONS=off` schaltet es nur für das Licht aus, nie für Scharf- oder Unscharfschalten).
+* Kann dem Spracherkenner eine **geschlossene Grammatik** mitgeben (`ARMOR_VOICE_GRAMMAR=on`, standardmäßig aus): jeder Satz der geschlossenen Liste, Ja und Nein und die Ziffernwörter jeder Sprache. Nur auf dem Host getestet, nicht mit einem echten Modell oder Mikrofon.
 
 **Was er nicht tut**
 
@@ -1633,6 +1651,8 @@ Ergebnisse: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_VOICE_ENGINE_*` | optional | An die Sprach-Engines weitergegeben (zusammen mit `ARMOR_VOICE_LANGUAGE`, pro Turn gesetzt) |
 | `ARMOR_WAKE_WORD` | optional | `on` startet den lokalen Aktivierungswort-Detektor (openWakeWord, ohne Cloud) hinter `/v1/wake`; jeder andere Wert lässt ihn aus |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | optional | Der Ordner der Modelle des Detektors und der Pfad einer `wake_words.json` (Phrase, Modell und Schwelle je Sprache; ohne sie Englisch und Spanisch) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | optional | `off` verhindert, dass das Licht ein gesprochenes Ja verlangt (standardmäßig an); Scharf- und Unscharfschalten verlangen es immer, was dies auch sagt |
+| `ARMOR_VOICE_GRAMMAR` | optional | `on` gibt dem Spracherkenner die geschlossene Grammatik der Sprache in `ARMOR_VOICE_ENGINE_GRAMMAR` (standardmäßig aus; `python -m armor_voice_ai.grammar SPRACHE` gibt sie aus) |
 
 ### Kommandozeile
 
@@ -1669,12 +1689,12 @@ python -I tools/armor_ci_validate.py        # Manifest, Version, Änderungsproto
 
 | Testdatei | Tests | Was sie abdeckt |
 |---|---|---|
-| `test_silence.py` | 31 | Die Stummschaltungsrichtlinie, die gesprochene PIN in acht Sprachen, die Sperre |
-| `test_edges.py` | 29 | Das Zeilenprotokoll, die Diensteinstellungen, die Anbindung an den Server (ein Stellvertreter auf Loopback), die Grenzen der Engines |
-| `test_gateway.py` | 23 | Das Gateway, die Bestätigung, Wiederholungen und Fälschungen |
-| `test_turn.py` | 15 | Der Turn, die Engines, das gesprochene Ja und Nein, das Zeitbudget |
-| `test_languages.py` | 11 | Sätze in Normalform, kein Satz für zwei Befehle, jede Sprache schaltet scharf, unscharf, fragt ab und schaltet stumm |
-| `test_service.py` | 5 | Die HTTP-Routen |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | Die Stummschaltungsrichtlinie, die gesprochene PIN in acht Sprachen, die Sperre |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | Das Zeilenprotokoll, die Diensteinstellungen, die Anbindung an den Server (ein Stellvertreter auf Loopback), die Grenzen der Engines |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | Das Gateway, die Bestätigung, Wiederholungen und Fälschungen |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | Der Turn, die Engines, das gesprochene Ja und Nein, das Zeitbudget |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Sätze in Normalform, kein Satz für zwei Befehle, jede Sprache schaltet scharf, unscharf, fragt ab und schaltet stumm |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | Die HTTP-Routen |
 
 GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: die Validierung von Manifest, Version, Änderungsprotokoll und README-Parität, danach den projekteigenen Build und die Tests.""",
      "build": "Es ist reines Python: Es gibt nichts zu kompilieren. Die Version steht in `pyproject.toml`, in `armor.project.json` und im README-Badge (aus dem Manifest gelesen); jede Version hat ihren Eintrag in [CHANGELOG.md](CHANGELOG.md). Releases werden auf GitHub veröffentlicht.",
@@ -1773,6 +1793,8 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
 * 既作为**本地 HTTP 服务**运行，也作为面向适配器和测试的 **JSON 行网关**运行。
 * 从壁挂面板接收**一个轮次的音频**，运行你配置的语音引擎，并以文字回答；配有语音合成器时还以音频回答。
 * 记录**决策，绝不记录音频或原话**：只保存转写文本的带密钥摘要（HMAC-SHA-256）。
+* 在布防或撤防之前**复述听到的内容**并要求口头回答“是”（“听到的是：……请说是以确认。”），这样被听成相反意思的指令可以被拒绝；灯光也要求同样的口头确认（`ARMOR_VOICE_CONFIRM_ACTIONS=off` 只对灯光关闭它，布防和撤防从不受影响）。
+* 可以向语音识别程序提供**封闭语法**（`ARMOR_VOICE_GRAMMAR=on`，默认关闭）：封闭列表中的每个短语、各语言的“是”和“否”以及数字词。仅在主机上测试过，未用真实模型或麦克风试过。
 
 **它不做什么**
 
@@ -1961,6 +1983,8 @@ PIN（4 到 12 位数字，`ARMOR_VOICE_SILENCE_PIN`）以恒定时间比较，�
 | `ARMOR_VOICE_ENGINE_*` | 可选 | 传给语音引擎（连同每个轮次设置的 `ARMOR_VOICE_LANGUAGE`） |
 | `ARMOR_WAKE_WORD` | 可选 | `on` 会在 `/v1/wake` 之后启动本地唤醒词检测器（openWakeWord，无云）；其他任何值都保持关闭 |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | 可选 | 检测器模型所在的文件夹，以及 `wake_words.json` 的路径（每种语言的短语、模型和阈值；没有它则为英语和西班牙语） |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | 可选 | `off` 让灯光不再要求口头“是”（默认开启）；布防和撤防无论此项如何都始终要求 |
+| `ARMOR_VOICE_GRAMMAR` | 可选 | `on` 在 `ARMOR_VOICE_ENGINE_GRAMMAR` 中向语音识别程序提供该语言的封闭语法（默认关闭；`python -m armor_voice_ai.grammar 语言` 可打印） |
 
 ### 命令行
 
@@ -1997,12 +2021,12 @@ python -I tools/armor_ci_validate.py        # 清单、版本、更新日志和 
 
 | 测试文件 | 测试数 | 覆盖内容 |
 |---|---|---|
-| `test_silence.py` | 31 | 静音策略、八种语言的口述 PIN、锁定 |
-| `test_edges.py` | 29 | 行协议、服务设置、与服务器的连接（回环上的替身）、引擎的限制 |
-| `test_gateway.py` | 23 | 网关、确认、重放和伪造 |
-| `test_turn.py` | 15 | 轮次、引擎、口述的“是”和“否”、时间预算 |
-| `test_languages.py` | 11 | 规范形式的短语、没有短语对应两个命令、每种语言都能布防、撤防、查询和静音 |
-| `test_service.py` | 5 | HTTP 路由 |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | 静音策略、八种语言的口述 PIN、锁定 |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | 行协议、服务设置、与服务器的连接（回环上的替身）、引擎的限制 |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | 网关、确认、重放和伪造 |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | 轮次、引擎、口述的“是”和“否”、时间预算 |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | 规范形式的短语、没有短语对应两个命令、每种语言都能布防、撤防、查询和静音 |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | HTTP 路由 |
 
 GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先验证清单、版本、更新日志和 README 一致性，再运行项目自身的构建和测试。""",
      "build": "这是纯 Python：无需编译。版本记录在 `pyproject.toml`、`armor.project.json` 和 README 徽章中（读取自清单）；每个版本在 [CHANGELOG.md](CHANGELOG.md) 中都有对应条目。发布版本发布在 GitHub 上。",
@@ -2101,6 +2125,8 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
 * **ローカル HTTP サービス**として、またアダプターとテスト用の **JSON Lines ゲートウェイ**として動作します。
 * 壁面パネルから **1 ターン分の音声**を受け取り、設定した音声エンジンを実行して、テキストで、音声合成器があれば音声でも応答します。
 * 記録するのは**判断だけで、音声も言葉も残しません**：書き起こしの鍵付きダイジェスト（HMAC-SHA-256）のみです。
+* 警戒・解除の前に**聞き取った内容を読み返し**、声での「はい」を求めます（「聞こえた内容：…。確認するには「はい」と言ってください。」）。反対の意味に聞こえた命令は拒否できます。照明も同じ声での確認を求めます（`ARMOR_VOICE_CONFIRM_ACTIONS=off` は照明だけをオフにし、警戒・解除には影響しません）。
+* 音声認識プログラムに**閉じた文法**を渡せます（`ARMOR_VOICE_GRAMMAR=on`、初期設定はオフ）：閉じたリストのすべてのフレーズ、各言語の「はい」「いいえ」、数字の言葉です。ホストでのみ試験済みで、実際のモデルやマイクでは未確認です。
 
 **できないこと**
 
@@ -2289,6 +2315,8 @@ PIN（4〜12 桁、`ARMOR_VOICE_SILENCE_PIN`）は一定時間で比較され、
 | `ARMOR_VOICE_ENGINE_*` | 任意 | 音声エンジンへ渡される（ターンごとに設定される `ARMOR_VOICE_LANGUAGE` とともに） |
 | `ARMOR_WAKE_WORD` | 任意 | `on` で `/v1/wake` の背後にあるローカルのウェイクワード検出器（openWakeWord、クラウドなし）を起動する。他の値では無効のまま |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | 任意 | 検出器のモデルのフォルダと `wake_words.json` のパス（言語ごとのフレーズ、モデル、しきい値。なければ英語とスペイン語） |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | 任意 | `off` にすると照明は声での「はい」を求めなくなります（初期設定はオン）。警戒・解除はこの設定に関係なく常に求めます |
+| `ARMOR_VOICE_GRAMMAR` | 任意 | `on` にすると、その言語の閉じた文法を `ARMOR_VOICE_ENGINE_GRAMMAR` で音声認識プログラムに渡します（初期設定はオフ。`python -m armor_voice_ai.grammar 言語` で表示） |
 
 ### コマンドライン
 
@@ -2325,12 +2353,12 @@ python -I tools/armor_ci_validate.py        # マニフェスト、バージョ�
 
 | テストファイル | テスト数 | 対象 |
 |---|---|---|
-| `test_silence.py` | 31 | サイレンスのポリシー、8 言語の音声 PIN、ロック |
-| `test_edges.py` | 29 | 行プロトコル、サービスの設定、サーバーとの接続（ループバック上の代役）、エンジンの制限 |
-| `test_gateway.py` | 23 | ゲートウェイ、確認、リプレイと偽造 |
-| `test_turn.py` | 15 | ターン、エンジン、音声の「はい」と「いいえ」、時間の持ち時間 |
-| `test_languages.py` | 11 | 正規形のフレーズ、2 つのコマンドに属するフレーズがないこと、各言語で警戒、解除、問い合わせ、サイレンスができること |
-| `test_service.py` | 5 | HTTP ルート |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | サイレンスのポリシー、8 言語の音声 PIN、ロック |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | 行プロトコル、サービスの設定、サーバーとの接続（ループバック上の代役）、エンジンの制限 |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | ゲートウェイ、確認、リプレイと偽造 |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | ターン、エンジン、音声の「はい」と「いいえ」、時間の持ち時間 |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | 正規形のフレーズ、2 つのコマンドに属するフレーズがないこと、各言語で警戒、解除、問い合わせ、サイレンスができること |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | HTTP ルート |
 
 GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベースラインを実行します：マニフェスト、バージョン、変更履歴、README の整合の検証に続き、プロジェクト自身のビルドとテストです。""",
      "build": "純粋な Python なので、コンパイルするものはありません。バージョンは `pyproject.toml`、`armor.project.json`、README のバッジ（マニフェストから読み取り）にあり、各バージョンには [CHANGELOG.md](CHANGELOG.md) にエントリーがあります。リリースは GitHub で公開されます。",
@@ -2429,6 +2457,8 @@ O texto que sai de um reconhecedor de voz é *entrada não fiável*. Por isso n�
 * Funciona como **serviço HTTP local** e como **porta de ligação de linhas JSON** para adaptadores e testes.
 * Recebe o **áudio de um turno** do painel de parede, executa os motores de voz que configurar e responde em texto e, com um sintetizador, em áudio.
 * Regista **decisões, nunca áudio nem palavras**: um resumo com chave (HMAC-SHA-256) da transcrição.
+* Repete **o que ouviu** antes de armar ou desarmar e pede um sim falado ("Ouvi: ... Diga sim para confirmar."), para que uma ordem ouvida como o seu contrário possa ser recusada; as luzes pedem o mesmo sim falado (`ARMOR_VOICE_CONFIRM_ACTIONS=off` desliga-o só para as luzes, nunca para armar ou desarmar).
+* Pode dar ao programa de reconhecimento uma **gramática fechada** (`ARMOR_VOICE_GRAMMAR=on`, desligada por omissão): todas as frases da lista fechada, o sim e o não e as palavras dos dígitos de cada idioma. Testado só no anfitrião, não com um modelo real nem um microfone.
 
 **O que não faz**
 
@@ -2617,6 +2647,8 @@ Resultados: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_VOICE_ENGINE_*` | opcional | Passadas aos motores de voz (juntamente com `ARMOR_VOICE_LANGUAGE`, definida em cada turno) |
 | `ARMOR_WAKE_WORD` | opcional | `on` arranca o detetor local da palavra de ativação (openWakeWord, sem nuvem) por trás de `/v1/wake`; qualquer outro valor deixa-o desligado |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | opcional | A pasta dos modelos do detetor e o caminho de um `wake_words.json` (frase, modelo e limiar de cada idioma; sem ele, inglês e espanhol) |
+| `ARMOR_VOICE_CONFIRM_ACTIONS` | opcional | `off` impede que as luzes peçam um sim falado (ligado por omissão); armar e desarmar pedem-no sempre, diga isto o que disser |
+| `ARMOR_VOICE_GRAMMAR` | opcional | `on` dá ao programa de reconhecimento a gramática fechada do idioma em `ARMOR_VOICE_ENGINE_GRAMMAR` (desligada por omissão; `python -m armor_voice_ai.grammar IDIOMA` imprime-a) |
 
 ### Linha de comandos
 
@@ -2653,12 +2685,12 @@ python -I tools/armor_ci_validate.py        # manifesto, versão, registo de alt
 
 | Ficheiro de testes | Testes | O que cobre |
 |---|---|---|
-| `test_silence.py` | 31 | A política de silenciamento, o PIN falado em oito idiomas, o bloqueio |
-| `test_edges.py` | 29 | O protocolo de linhas, as definições do serviço, a ligação ao servidor (um substituto em loopback), os limites dos motores |
-| `test_gateway.py` | 23 | A porta de ligação, a confirmação, repetições e falsificações |
-| `test_turn.py` | 15 | O turno, os motores, o sim e o não falados, o orçamento de tempo |
-| `test_languages.py` | 11 | Frases na forma normal, nenhuma frase para dois comandos, cada idioma arma, desarma, consulta e silencia |
-| `test_service.py` | 5 | As rotas HTTP |
+| `test_silence.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_silence.py}} | A política de silenciamento, o PIN falado em oito idiomas, o bloqueio |
+| `test_edges.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_edges.py}} | O protocolo de linhas, as definições do serviço, a ligação ao servidor (um substituto em loopback), os limites dos motores |
+| `test_gateway.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_gateway.py}} | A porta de ligação, a confirmação, repetições e falsificações |
+| `test_turn.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_turn.py}} | O turno, os motores, o sim e o não falados, o orçamento de tempo |
+| `test_languages.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_languages.py}} | Frases na forma normal, nenhuma frase para dois comandos, cada idioma arma, desarma, consulta e silencia |
+| `test_service.py` | {{fact:tests_in:ARMOR-VOICE-AI:test_service.py}} | As rotas HTTP |
 
 O GitHub Actions executa a base do A.R.M.O.R. em cada push e pull request: a validação do manifesto, da versão, do registo de alterações e da paridade do README, e depois a compilação e os testes do próprio projeto.""",
      "build": "É Python puro: não há nada para compilar. A versão está em `pyproject.toml`, em `armor.project.json` e no emblema do README (lido do manifesto); cada versão tem a sua entrada em [CHANGELOG.md](CHANGELOG.md). As versões são publicadas no GitHub.",

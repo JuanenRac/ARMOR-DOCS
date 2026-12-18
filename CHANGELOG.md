@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the solar touch screen tells the three additions of its web access,** in the eight languages: the clock view page, the marks of the summary, batteries and inverters pages that move as they do on the screen (still for an old reading, with the animations off and when the browser asks for less motion) and the preparation of an equipment firmware from the microSD card, one folder at a time, with no order that sends anything to any equipment. All of it is marked as tried with the simulator and on the host, not on a board.
+- **The README source of the voice assistant tells the spoken confirmations and the closed grammar,** in the eight languages: the words heard are read back before arming or disarming, the lights ask for a spoken yes too (`ARMOR_VOICE_CONFIRM_ACTIONS`) and the closed grammar for the speech program (`ARMOR_VOICE_GRAMMAR`, off by default, tried on the host only). The table of test files reads each count from the repository instead of a typed figure, and the total follows the real count (311).
+
 ## [0.8.3.1] - Solar README sources, nightly check output and refreshed manifest facts
 
 - The project catalogue lists the solar node at 0.8.1.5, so the comparison of the generated catalogue passes again.
