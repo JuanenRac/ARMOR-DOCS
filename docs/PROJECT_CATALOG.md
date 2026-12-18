@@ -20,7 +20,7 @@
 | ARMOR-VISION | 0.2.1 | Camera zones, masks and detection rules | Functional |
 | ARMOR-VOICE-AI | 0.4.1 | Offline speech and intent gateway | Established |
 | ARMOR-HARDWARE | 0.3.2 | Open hardware and parametric enclosure designs | Functional |
-| ARMOR-DEVOPS | 0.8.0.3 | Repeatable deployment and operations | Established |
+| ARMOR-DEVOPS | 0.8.0.4 | Repeatable deployment and operations | Established |
 | ARMOR-SIMULATOR | 0.4.2 | Offline telemetry and environment simulator | Established |
 | ARMOR-UPDATER | 0.2.7 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
 | ARMOR-DOCS | 0.8.3.0 | System architecture and operator documentation | Established |
