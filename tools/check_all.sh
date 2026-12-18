@@ -31,11 +31,34 @@ run() {
   if ( cd "$ROOT/$name" && "$@" ) >"$LOGS/$name.log" 2>&1; then
     report "$name" PASS "$(grep -E '(passed|Ran [0-9]+ tests|[0-9]+ checks|Tests +[0-9]+ passed|ℹ pass [0-9]+)' "$LOGS/$name.log" | tail -1 | sed 's/^ *//')"
   else
-    report "$name" FAIL "see below"; sed 's/^/    | /' "$LOGS/$name.log" | grep -v -E "^ *(universal_readme|UNIVERSAL_README)" | tail -60
+    report "$name" FAIL "see below"; show_failure "$name" "$LOGS/$name.log"
+  fi
+}
+
+# show_failure NAME LOG : the end of the log, and ALWAYS the failing TAP lines ("not ok ...") with one line before and two
+# after them, which a long run leaves far above the last 60 lines; the same text goes to the job summary of GitHub Actions.
+show_failure() {
+  local name="$1" log="$2" kept="$LOGS/$1.kept" tail_part="$LOGS/$1.tail" not_ok_part="$LOGS/$1.notok"
+  grep -v -E "^ *(universal_readme|UNIVERSAL_README)" "$log" >"$kept" || true
+  tail -60 "$kept" >"$tail_part"
+  grep -E -B1 -A2 -e '(^|[[:space:]])not ok( |$)' "$kept" 2>/dev/null | head -300 >"$not_ok_part" || true
+  if [[ -s "$not_ok_part" ]]; then
+    echo "    | --- failing tests (every 'not ok' line, with context) ---"; sed 's/^/    | /' "$not_ok_part"
+    echo "    | --- end of the output (last 60 lines) ---"
+  fi
+  sed 's/^/    | /' "$tail_part"
+  if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    {
+      echo "### $name FAIL"; echo
+      if [[ -s "$not_ok_part" ]]; then echo "Failing tests (every \`not ok\` line, with context):"; echo; echo '```'; cat "$not_ok_part"; echo '```'; echo; fi
+      echo "End of the output (last 60 lines):"; echo; echo '```'; cat "$tail_part"; echo '```'; echo
+    } >>"$GITHUB_STEP_SUMMARY" 2>/dev/null || true
   fi
 }
 skip() { report "$1" SKIP "$2"; }
 have() { command -v "$1" >/dev/null 2>&1; }
+# the tests load the functions above without running the checks
+if [[ "${ARMOR_CHECK_ALL_SOURCE_ONLY:-}" == "1" ]]; then return 0 2>/dev/null || exit 0; fi
 
 if have npm; then
   run ARMOR-SERVER bash -c 'npm run -s typecheck && npm test'
