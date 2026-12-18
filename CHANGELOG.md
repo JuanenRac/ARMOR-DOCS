@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.2] - Solar and voice README sources and refreshed catalogue
+
+- **The README source of the solar touch screen tells the two new figures of its batteries page,** in the eight languages: how long each bank lasts and which cells are the extremes.
+- **The compatibility train eco-2 is opened:** `docs/ecosystem.lock.json`, `docs/COMPATIBILITY.md` and `docs/release_train.json` carry the versions of this round of releases, so the nightly comparison no longer lists repositories that moved on from the train.
 - The project catalogue lists the solar touch screen at 0.3.2, so the nightly comparison of the generated catalogue passes again.
 - **The README source of the solar node says that it has been shown on the bench only,** in the eight languages: the "On real hardware" row ends with the evidence level (bench, a board on the maintainer's bench) and says that it is not proven in the field.
 - **The README source of the solar touch screen says that the front camera is off unless a build asks for it,** in the eight languages: the sensor is not asked for its id and the screen shows no Scan button by default (`SOLAR_CAMERA`), as in the firmware.
