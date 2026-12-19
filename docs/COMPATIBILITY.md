@@ -14,10 +14,10 @@ This table is a photograph of the train, not of today: the versions are those of
 | ARMOR-NODE-ELECTRICAL | 0.6.8 | 0.8.1.6 (behind) |
 | ARMOR-NODE-ALARM | 0.6.7 | 0.8.1.6 (behind) |
 | ARMOR-NODE-HMI | 0.6.1 | 0.8.1.6 (behind) |
-| ARMOR-NODE-SOLAR-HMI | 0.3.3 | 0.8.1.6 (behind) |
+| ARMOR-NODE-SOLAR-HMI | 0.3.4 | 0.8.1.6 (behind) |
 | ARMOR-NETWORK | 0.2.1 | 0.8.1.6 (behind) |
-| ARMOR-SERVER | 0.8.4.4 | 0.8.1.6 (behind) |
-| ARMOR-STUDIO | 0.8.4.5 | 0.8.1.6 (behind) |
+| ARMOR-SERVER | 0.8.4.5 | 0.8.1.6 (behind) |
+| ARMOR-STUDIO | 0.8.4.6 | 0.8.1.6 (behind) |
 | ARMOR-ANDROID-CONTROL | 0.8.1.8 | 0.8.1.6 (behind) |
 | ARMOR-IOS-CONTROL | 0.1.5 | 0.8.1.6 (behind) |
 | ARMOR-WATCH | 0.0.6 | 0.8.1.6 (behind) |
