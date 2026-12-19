@@ -13,7 +13,7 @@
 | ARMOR-NETWORK | 0.2.1 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
 | ARMOR-SERVER | 0.8.4.6 | Central event coordinator and web API | Established |
 | ARMOR-STUDIO | 0.8.4.7 | Web administration and calibration console | Established |
-| ARMOR-ANDROID-CONTROL | 0.8.1.8 | Android operator client | Established |
+| ARMOR-ANDROID-CONTROL | 0.8.1.9 | Android operator client | Established |
 | ARMOR-IOS-CONTROL | 0.1.6 | iPhone operator client | Scaffolding |
 | ARMOR-WATCH | 0.0.6 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
 | ARMOR-SERVER-AI | 0.3.8 | Camera movement observation service (CM5 today, Jetson planned) | Established |
