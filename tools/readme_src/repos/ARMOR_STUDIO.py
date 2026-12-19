@@ -8,12 +8,12 @@ FACTS: dict[str, Any] = {'emoji': '🎛️',
  'layout': 'universal',
  'license_badge': 'License-GPL%203.0--or--later-blue',
  'status': [['software', 'green'], ['tests', 'green'], ['ui', 'yellow'], ['hardware', 'orange'], ['security', 'orange'], ['integration', 'orange'], ['docs', 'green']],
- 'badges': [['Language', 'TypeScript', '3178c6'], ['UI', 'React%2019', '61dafb'], ['Languages', '8', '00E5FF'], ['Tests', '990%20passing', '2ea44f']]}
+ 'badges': [['Language', 'TypeScript', '3178c6'], ['UI', 'React%2019', '61dafb'], ['Languages', '8', '00E5FF'], ['Tests', '2351%20passing', '2ea44f']]}
 
 # the sentences of the previous layout that the new one keeps (already written in the eight languages)
 LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: cameras, radar, alarms, energy, the local network, evidence, the site plan and the upkeep of the installation',
         'status': {'software': 'The console runs in daily use against the real server of the CM5 test bench.',
-                   'tests': '990 unit tests pass (`npm test`) and the browser tests run: settings, camera merging, the solar charts, the geometry and checks of the '
+                   'tests': '2351 unit tests pass (`npm test`) and the browser tests run: settings, camera merging, the solar charts, the geometry and checks of the '
                             "designers, the alarm announcer, the assistant's dictionary and every menu in the eight languages.",
                    'ui': 'Live video and PTZ are not proven against every possible camera, there has been no formal accessibility or usability review, and the pictures '
                          'of the Help are made with example data.',
@@ -22,7 +22,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                    'security': 'Sessions, roles and the refusal of camera logins in addresses are covered by tests; there has been no independent review.',
                    'integration': 'While the server cannot be reached Studio shows demonstration data and says so in the top bar.',
                    'docs': 'Eight languages, the in-app Help and guided tours, the security notes and the changelog are up to date.'},
-        'honest': 'Studio talks to [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) and is covered by 990 unit tests (settings parsing, camera merging, the '
+        'honest': 'Studio talks to [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) and is covered by 2351 unit tests (settings parsing, camera merging, the '
                   "arithmetic of the solar charts, the geometry and checks of the designers, the alarm announcer, the assistant's dictionary, every menu rendered in the "
                   'eight languages, the static host) and by browser tests. It runs in daily use against the CM5 test bench with the real server, real IP cameras and a '
                   'radar node on its board; the pictures of the Help are made with example data. What has **not** been proven is live video and PTZ against every '
@@ -134,7 +134,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                     'wait for real nodes'},
  'es': {'tagline': 'Consola de operación y diseño: cámaras, radar, alarmas, energía, la red local, evidencias, el plano del sitio y el mantenimiento de la instalación',
         'status': {'software': 'La consola funciona a diario contra el servidor real del banco de pruebas CM5.',
-                   'tests': 'Pasan 990 pruebas unitarias (`npm test`) y se ejecutan las pruebas de navegador: ajustes, fusión de cámaras, gráficas solares, geometría y '
+                   'tests': 'Pasan 2351 pruebas unitarias (`npm test`) y se ejecutan las pruebas de navegador: ajustes, fusión de cámaras, gráficas solares, geometría y '
                             'comprobaciones de los diseñadores, el anunciador de alarmas, el diccionario del asistente y cada menú en los ocho idiomas.',
                    'ui': 'El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles, no ha habido una revisión formal de accesibilidad o usabilidad, y '
                          'las imágenes de la Ayuda se hacen con datos de ejemplo.',
@@ -144,7 +144,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                                'independiente.',
                    'integration': 'Mientras no se puede alcanzar el servidor, Studio muestra datos de demostración y lo dice en la barra superior.',
                    'docs': 'Ocho idiomas, la Ayuda integrada y los recorridos guiados, las notas de seguridad y el historial de cambios están al día.'},
-        'honest': 'Studio habla con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) y está cubierto por 990 tests unitarios (lectura de ajustes, fusión de '
+        'honest': 'Studio habla con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) y está cubierto por 2351 tests unitarios (lectura de ajustes, fusión de '
                   'cámaras, la aritmética de las gráficas solares, la geometría y las comprobaciones de los diseñadores, el anunciador de alarmas, el diccionario del '
                   'asistente, cada menú dibujado en los ocho idiomas, el servidor estático) y por pruebas en navegador. Funciona en uso diario contra el banco de '
                   'pruebas de la CM5 con el servidor real, cámaras IP reales y un nodo radar en su placa; las imágenes de la Ayuda se hacen con datos de ejemplo. Lo que '
@@ -258,7 +258,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER en marcha (si no, Studio muestra datos de demostración)']},
  'fr': {'tagline': "Console d'exploitation et de conception : caméras, radar, alarmes, énergie, réseau local, preuves, plan du site et entretien de l'installation",
         'status': {'software': "La console tourne au quotidien contre le vrai serveur du banc d'essai CM5.",
-                   'tests': "990 tests unitaires réussissent (`npm test`) et les tests de navigateur s'exécutent : réglages, fusion des caméras, graphiques solaires, "
+                   'tests': "2351 tests unitaires réussissent (`npm test`) et les tests de navigateur s'exécutent : réglages, fusion des caméras, graphiques solaires, "
                             "géométrie et contrôles des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant et chaque menu dans les huit langues.",
                    'ui': "La vidéo en direct et le PTZ ne sont pas prouvés avec toutes les caméras possibles, il n'y a pas eu de revue formelle d'accessibilité ou "
                          "d'utilisabilité, et les images de l'aide sont faites avec des données d'exemple.",
@@ -268,7 +268,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                                'indépendante.',
                    'integration': 'Tant que le serveur est injoignable, Studio affiche des données de démonstration et le dit dans la barre du haut.',
                    'docs': "Huit langues, l'aide intégrée et les visites guidées, les notes de sécurité et le journal des modifications sont à jour."},
-        'honest': 'Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 990 tests unitaires (lecture des réglages, fusion '
+        'honest': 'Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 2351 tests unitaires (lecture des réglages, fusion '
                   "des caméras, arithmétique des graphiques solaires, géométrie et vérifications des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant, "
                   'chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il fonctionne en usage quotidien contre le banc de test '
                   "CM5 avec le vrai serveur, de vraies caméras IP et un nœud radar sur sa carte ; les images de l'Aide sont faites avec des données d'exemple. Ce qui "
@@ -388,7 +388,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER en marche (sinon Studio affiche des données de démonstration)']},
  'it': {'tagline': "Console di gestione e progettazione: telecamere, radar, allarmi, energia, rete locale, prove, planimetria del sito e manutenzione dell'impianto",
         'status': {'software': 'La console funziona ogni giorno contro il server reale del banco di prova CM5.',
-                   'tests': 'Superano 990 test unitari (`npm test`) e girano i test nel browser: impostazioni, fusione delle telecamere, grafici solari, geometria e '
+                   'tests': 'Superano 2351 test unitari (`npm test`) e girano i test nel browser: impostazioni, fusione delle telecamere, grafici solari, geometria e '
                             "controlli dei progettisti, annunciatore di allarmi, dizionario dell'assistente e ogni menu nelle otto lingue.",
                    'ui': "Il video dal vivo e il PTZ non sono provati con ogni telecamera possibile, non c'è stata una revisione formale di accessibilità o usabilità e "
                          'le immagini della Guida sono fatte con dati di esempio.',
@@ -398,7 +398,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                                'indipendente.',
                    'integration': 'Finché il server non è raggiungibile, Studio mostra dati dimostrativi e lo dice nella barra superiore.',
                    'docs': 'Otto lingue, la Guida integrata e i percorsi guidati, le note di sicurezza e il registro delle modifiche sono aggiornati.'},
-        'honest': 'Studio dialoga con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ed è coperto da 990 test unitari (lettura delle impostazioni, fusione '
+        'honest': 'Studio dialoga con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ed è coperto da 2351 test unitari (lettura delle impostazioni, fusione '
                   "delle telecamere, aritmetica dei grafici solari, geometria e controlli dei progettisti, annunciatore degli allarmi, dizionario dell'assistente, ogni "
                   'menu reso nelle otto lingue, host statico) e da test nel browser. Funziona in uso quotidiano contro il banco di prova CM5 con il vero server, vere '
                   'telecamere IP e un nodo radar sulla sua scheda; le immagini della Guida sono fatte con dati di esempio. Ciò che **non** è stato provato è il video '
@@ -514,7 +514,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER in esecuzione (altrimenti Studio mostra dati dimostrativi)']},
  'de': {'tagline': 'Betriebs- und Entwurfskonsole: Kameras, Radar, Alarme, Energie, das lokale Netz, Beweise, der Standortplan und die Wartung der Anlage',
         'status': {'software': 'Die Konsole läuft täglich gegen den echten Server des CM5-Prüfstands.',
-                   'tests': '990 Unit-Tests bestehen (`npm test`) und die Browser-Tests laufen: Einstellungen, Zusammenführen der Kameras, Solardiagramme, Geometrie und '
+                   'tests': '2351 Unit-Tests bestehen (`npm test`) und die Browser-Tests laufen: Einstellungen, Zusammenführen der Kameras, Solardiagramme, Geometrie und '
                             'Prüfungen der Designer, Alarm-Ansager, Wörterbuch des Assistenten und jedes Menü in den acht Sprachen.',
                    'ui': 'Live-Video und PTZ sind nicht mit jeder möglichen Kamera belegt, es gab keine formale Prüfung der Barrierefreiheit oder Bedienbarkeit, und die '
                          'Bilder der Hilfe entstehen mit Beispieldaten.',
@@ -523,7 +523,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                    'security': 'Sitzungen, Rollen und die Ablehnung von Kamera-Zugangsdaten in Adressen sind durch Tests abgedeckt; es gab keine unabhängige Prüfung.',
                    'integration': 'Solange der Server nicht erreichbar ist, zeigt Studio Demodaten und sagt das in der oberen Leiste.',
                    'docs': 'Acht Sprachen, die eingebaute Hilfe und die geführten Rundgänge, die Sicherheitshinweise und das Änderungsprotokoll sind aktuell.'},
-        'honest': 'Studio spricht mit [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) und wird von 990 Unit-Tests abgedeckt (Einstellungen lesen, Kameras '
+        'honest': 'Studio spricht mit [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) und wird von 2351 Unit-Tests abgedeckt (Einstellungen lesen, Kameras '
                   'zusammenführen, die Arithmetik der Solardiagramme, Geometrie und Prüfungen der Entwurfswerkzeuge, der Alarmansager, das Wörterbuch des Assistenten, '
                   'jedes Menü in den acht Sprachen, der statische Host) sowie durch Browsertests. Es läuft im täglichen Einsatz am CM5-Testaufbau mit dem echten Server, '
                   'echten IP-Kameras und einem Radarknoten auf seiner Platine; die Bilder der Hilfe entstehen mit Beispieldaten. **Nicht** bewiesen sind Livevideo und '
@@ -642,13 +642,13 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', 'ein laufender ARMOR-SERVER (sonst zeigt Studio Demodaten)']},
  'zh': {'tagline': '运营与设计控制台：摄像头、雷达、报警、能源、本地网络、证据、场地平面图和系统维护',
         'status': {'software': '控制台每天都对 CM5 测试台的真实服务器运行。',
-                   'tests': '990 项单元测试通过（`npm test`）并运行浏览器测试：设置、摄像头合并、光伏图表、设计器的几何与检查、报警播报、助手词典以及八种语言的每个菜单。',
+                   'tests': '2351 项单元测试通过（`npm test`）并运行浏览器测试：设置、摄像头合并、光伏图表、设计器的几何与检查、报警播报、助手词典以及八种语言的每个菜单。',
                    'ui': '实时视频和云台并未对所有可能的摄像头验证过，也没有做过正式的无障碍或可用性评审，帮助中的图片使用的是示例数据。',
                    'hardware': '每天与真实服务器、真实 IP 摄像头和真实雷达节点一起使用；光伏、电气、报警面板和触摸面板菜单在等待真实节点。',
                    'security': '会话、角色以及拒绝在地址中携带摄像头登录信息均有测试覆盖；没有经过独立审查。',
                    'integration': '在服务器无法连接时，Studio 会显示演示数据，并在顶部栏中说明。',
                    'docs': '八种语言、应用内帮助和引导导览、安全说明以及更新日志均为最新。'},
-        'honest': 'Studio 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 通信，由 990 '
+        'honest': 'Studio 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 通信，由 2351 '
                   '个单元测试覆盖（设置解析、摄像头合并、太阳能图表的算术、设计器的几何与检查、报警播报器、助手的词典、八种语言的每个菜单、静态主机），并有浏览器测试。它在 CM5 测试台上日常运行，配有真实的服务器、真实的 IP '
                   '摄像头和板上的雷达节点；帮助中的图片使用示例数据制作。**尚未**证明的是：所有可能摄像头的实时视频和 PTZ、使用真实设备的太阳能、电气、报警主机和触摸屏菜单，以及正式的无障碍或可用性评审。当无法连接服务器时，Studio 会显示演示数据，并在顶部栏说明。',
         'bullets': ['**概览与系统：**周界状态、每个部分一块卡片（报警主机、雷达、摄像头、设备、能源、网络、服务器）、带有每个设备和报警的设计实时地图，以及需要关注的事项，全部在一个无需滚动的屏幕上；管理员还有系统页面和审计记录。',
@@ -702,13 +702,13 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', '运行中的 ARMOR-SERVER（否则 Studio 显示演示数据）']},
  'ja': {'tagline': '運用・設計コンソール：カメラ、レーダー、警報、エネルギー、ローカルネットワーク、証拠、サイト図、設備の保守',
         'status': {'software': 'コンソールは CM5 テストベンチの実際のサーバーに対して毎日使われています。',
-                   'tests': '990 件のユニットテストが通り（`npm test`）、ブラウザーテストも実行されます：設定、カメラの統合、太陽光のグラフ、デザイナーの図形と検査、警報アナウンス、アシスタントの辞書、8 言語すべてのメニュー。',
+                   'tests': '2351 件のユニットテストが通り（`npm test`）、ブラウザーテストも実行されます：設定、カメラの統合、太陽光のグラフ、デザイナーの図形と検査、警報アナウンス、アシスタントの辞書、8 言語すべてのメニュー。',
                    'ui': 'ライブ映像と PTZ はすべてのカメラで確認したわけではなく、アクセシビリティやユーザビリティの正式なレビューもありません。ヘルプの画像はサンプルデータで作っています。',
                    'hardware': '実際のサーバー、実際の IP カメラ、実際のレーダーノードとともに毎日使っています。太陽光・電気・警報パネル・タッチパネルのメニューは、実機のノードを待っています。',
                    'security': 'セッション、ロール、アドレスにカメラのログイン情報を含めることの拒否はテストでカバーされています。独立したレビューはありません。',
                    'integration': 'サーバーに接続できない間は、Studio はデモデータを表示し、上部のバーでそのことを知らせます。',
                    'docs': '8 言語、アプリ内ヘルプとガイドツアー、セキュリティ注記、変更履歴は最新です。'},
-        'honest': 'Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、990 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 '
+        'honest': 'Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、2351 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 '
                   '言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP '
                   'カメラ、基板上のレーダーノードと組み合わせて日常的に動作しており、ヘルプの画像は例示データで作られています。**まだ**証明されていないもの：あらゆるカメラでのライブ映像と '
                   'PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。',
@@ -780,7 +780,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'requirements': ['Node.js 22+', '稼働中の ARMOR-SERVER（なければ Studio はデモデータを表示します）']},
  'pt': {'tagline': 'Consola de operação e desenho: câmaras, radar, alarmes, energia, a rede local, provas, a planta do local e a manutenção da instalação',
         'status': {'software': 'A consola funciona todos os dias contra o servidor real da bancada de testes CM5.',
-                   'tests': 'Passam 990 testes unitários (`npm test`) e correm os testes de navegador: definições, fusão das câmaras, gráficos solares, geometria e '
+                   'tests': 'Passam 2351 testes unitários (`npm test`) e correm os testes de navegador: definições, fusão das câmaras, gráficos solares, geometria e '
                             'verificações dos desenhadores, anunciador de alarmes, dicionário do assistente e cada menu nos oito idiomas.',
                    'ui': 'O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis, não houve uma revisão formal de acessibilidade ou usabilidade, e '
                          'as imagens da Ajuda são feitas com dados de exemplo.',
@@ -789,7 +789,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                    'security': 'As sessões, os papéis e a recusa de credenciais de câmara nos endereços estão cobertos por testes; não houve revisão independente.',
                    'integration': 'Enquanto o servidor não puder ser alcançado, o Studio mostra dados de demonstração e di-lo na barra superior.',
                    'docs': 'Oito idiomas, a Ajuda integrada e os percursos guiados, as notas de segurança e o registo de alterações estão atualizados.'},
-        'honest': 'O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 990 testes unitários (leitura de definições, fusão '
+        'honest': 'O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 2351 testes unitários (leitura de definições, fusão '
                   'de câmaras, a aritmética dos gráficos solares, a geometria e as verificações dos desenhadores, o anunciador de alarmes, o dicionário do assistente, '
                   'cada menu desenhado nos oito idiomas, o servidor estático) e por testes no navegador. Funciona em uso diário contra a bancada de testes do CM5 com o '
                   'servidor real, câmaras IP reais e um nó radar na sua placa; as imagens da Ajuda são feitas com dados de exemplo. O que **não** foi provado é o vídeo '
@@ -1041,7 +1041,7 @@ WEATHER = P("**Only the weather reaches other services.** Fonts are local stacks
 def fix(lg, s):
     a, b = SESSION[lg]
     c, d = THEMES[lg]
-    return s.replace(a, b).replace(c, d).replace("990", NT).replace("982", NT).replace("961", NT)
+    return s.replace(a, b).replace(c, d).replace("2351", NT).replace("982", NT).replace("961", NT)
 
 
 def L(lg, key):
