@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The source of the README files of the server states its current number of automated tests (1685).
 - The sources of the generated README files state the current number of automated tests of the server and Studio.
 
 - **The README sources of the solar touch screen tell its new options,** in the eight languages: spoken orders, repeated spoken alarms, silencing a battery notice with the PIN, the charts of the whole bank and the installation page, all off by default and not tried on a board. The measured test counts of ARMOR-SERVER (1678) and ARMOR-STUDIO (2348) replace the old ones, and the project catalogue and the compatibility train carry the versions of this round.
