@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README sources of the solar touch screen tell its new options,** in the eight languages: spoken orders, repeated spoken alarms, silencing a battery notice with the PIN, the charts of the whole bank and the installation page, all off by default and not tried on a board. The measured test counts of ARMOR-SERVER (1678) and ARMOR-STUDIO (2348) replace the old ones, and the project catalogue and the compatibility train carry the versions of this round.
+
 ## [0.8.3.2] - Solar and voice README sources and refreshed catalogue
 
 - **The README source of the solar touch screen tells the two new figures of its batteries page,** in the eight languages: how long each bank lasts and which cells are the extremes.

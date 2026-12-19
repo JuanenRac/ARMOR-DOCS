@@ -28,7 +28,7 @@
       "contracts": "0.8.1.6"
     },
     "ARMOR-NODE-SOLAR-HMI": {
-      "version": "0.3.3",
+      "version": "0.3.4",
       "contracts": "0.8.1.6"
     },
     "ARMOR-NETWORK": {
@@ -36,11 +36,11 @@
       "contracts": "0.8.1.6"
     },
     "ARMOR-SERVER": {
-      "version": "0.8.4.4",
+      "version": "0.8.4.5",
       "contracts": "0.8.1.6"
     },
     "ARMOR-STUDIO": {
-      "version": "0.8.4.5",
+      "version": "0.8.4.6",
       "contracts": "0.8.1.6"
     },
     "ARMOR-ANDROID-CONTROL": {
