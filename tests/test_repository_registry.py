@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """Every tool that names the repositories of the family reads them from the registry of ARMOR-COMMON (registry/repositories.json) or keeps a list that is compared with it here: a repository
 added to one list and forgotten in another is found by this test, not in a release."""
 import re

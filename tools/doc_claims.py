@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - the sentences of the documents that depend on the code, checked against the code.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/doc_claims.py            # every claim of docs/*.md against the repository it names
     python tools/doc_claims.py --list     # the claims, where each is written and what it looks for

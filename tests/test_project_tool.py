@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The workflow tool that every repository carries a copy of (version odometer, version bump, local secrets, link check). This is the copy of ARMOR-DOCS."""
 import contextlib
 import io

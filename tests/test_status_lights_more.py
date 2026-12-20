@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """status_lights.py: what the answer of the CI becomes, how a repository without a manifest or with a broken one is refused, and what --suggest says about a light that could be better or is
 above its ceiling. The call to gh is replaced by a double, so nothing here reaches a network."""
 from __future__ import annotations

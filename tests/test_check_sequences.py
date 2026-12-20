@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The sequence page names only routes and topics that the contracts have, and the check fails on a name that is gone."""
 import json
 import tempfile

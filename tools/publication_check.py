@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - what would leak if the repositories were published.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/publication_check.py            # every ARMOR-* repository next to this one, tracked files and history
     python tools/publication_check.py ARMOR-NODE-RADAR --no-history

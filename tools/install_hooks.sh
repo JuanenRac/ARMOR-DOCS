@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ARMOR-DOCS - install the pre-commit hook of publication_check in one repository (or in every ARMOR-* repository next to this one).
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 #
 #   tools/install_hooks.sh ARMOR-SERVER      # one repository
 #   tools/install_hooks.sh --all             # every ARMOR-* repository next to this one

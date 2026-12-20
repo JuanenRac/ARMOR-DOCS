@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The command lines of the two checkers of the sentences that depend on the code (doc_claims.py and doc_facts.py): what each prints and which code it returns, over a folder of documents
 made for the test, so nothing reads the real family."""
 import contextlib

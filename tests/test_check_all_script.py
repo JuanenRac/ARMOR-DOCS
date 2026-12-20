@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """tools/check_all.sh runs every check of the family; here only what can be said about it without running the other repositories."""
 import os
 import re

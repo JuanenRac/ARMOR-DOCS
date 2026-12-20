@@ -1,5 +1,5 @@
 # Small helpers shared by the universal README sources of the repositories (words that every source repeats, tables and the two pictures).
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 from __future__ import annotations
 
 import importlib.util

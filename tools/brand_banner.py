@@ -1,6 +1,6 @@
 """The banner of a repository: one drawing for the whole family (the circuit board, the shield with the radar sweep), with the name, the kind, the group and the technologies of the repository on it.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 Everything that changes from one repository to another is text: the kind in the two labels, the name, the group, the line of technologies and the pills of the first four of them.
 The width of a pill follows the length of its text (the same rule the family has always used), so the drawing needs no font to be measured.

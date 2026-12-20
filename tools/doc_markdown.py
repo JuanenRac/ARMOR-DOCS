@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - the tables and the Mermaid diagrams of the Markdown files, checked without a browser.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/doc_markdown.py               # docs/*.md of this repository
     python tools/doc_markdown.py --all         # also the READMEs of every ARMOR-* repository next to this one

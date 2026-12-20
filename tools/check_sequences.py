@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - the routes and topics named in docs/SEQUENCES.md exist in the contracts.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/check_sequences.py            # compare with the OpenAPI and AsyncAPI files of the ARMOR-COMMON next to this repository
     python tools/check_sequences.py --common DIR

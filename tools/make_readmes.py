@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the README of every A.R.M.O.R. repository in the eight languages of the family.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 Every repository is described once, in tools/readme_src/repos/<REPOSITORY>.py: the FACTS that do not depend on the language (the badges, the diagram, the commands, the structure) and the
 TEXT of each language. The words around every README and the one-line description of each repository are in tools/readme_src/ui.py. The eight files of a repository are rendered
@@ -342,7 +342,9 @@ def render(name: str, language: str) -> str:
     """The README of a repository in a language: the figures written as {{fact:NAME}} are read from the repositories, and a figure typed by hand that is not the real one is remembered."""
     text = with_trees(render_text(name, language), ROOT)
     TYPED_PROBLEMS.extend(typed_figure_problems(Path(name) / "README.md", text))
-    return facts_in(text, f"{name}/{language}")
+    head = (f"<!-- =============================================================================\n{name}\nCopyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>\n"
+            f"{'CERN-OHL-S-2.0' if name == 'ARMOR-HARDWARE' else 'GPL-3.0-or-later'} - see LICENSE\n============================================================================= -->\n\n")
+    return head + facts_in(text, f"{name}/{language}")
 
 
 def render_text(name: str, language: str) -> str:

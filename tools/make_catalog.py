@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the table of docs/PROJECT_CATALOG.md from the manifests of the repositories, so that no version or maturity in it can be behind its project.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/make_catalog.py          # write the table
     python tools/make_catalog.py --check  # fail when the table is out of date

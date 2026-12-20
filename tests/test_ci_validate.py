@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The baseline validation every repository runs in CI (manifest, version restated in the docs, changelog order, README parity, local links)."""
 import contextlib
 import io
