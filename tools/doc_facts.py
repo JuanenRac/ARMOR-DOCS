@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - the figures of the documents, read from the repositories instead of typed.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/doc_facts.py            # rewrite every marked figure of docs/*.md
     python tools/doc_facts.py --check    # fail when one is out of date (a figure whose source is not next to this repository is skipped, and said)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - the drift report: what the nightly family check found, as one small document a dashboard can show.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/drift_report.py                       # run the checks of the nightly run (every repository next to this one), print the table as Markdown, write drift.json
     python tools/drift_report.py --out FILE            # write the report somewhere else

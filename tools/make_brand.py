@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the A.R.M.O.R. brand assets: one banner and one icon per repository, and the map of the family.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 The look: a near-black gradient, thin cyan circuit traces, a glowing line emblem and bold letter-spaced titles. Every repository wears the same shield,
 with its own drawing inside it (a radar sweep for the radar firmware, a sun for the solar monitor, a rack for the server, and so on), so that the

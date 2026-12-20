@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The drift report: the result of each nightly check and the counts, with no output of the checks in it."""
 import json
 import tempfile

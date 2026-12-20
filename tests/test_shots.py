@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The Screenshots section: read from docs/screenshots.json, checked (eight languages, files, weight) and rendered as picture plus caption."""
 from __future__ import annotations
 

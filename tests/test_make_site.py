@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The static site: a small Markdown subset, only public text, and a build that stops when a page would carry something that must not go public."""
 import json
 import tempfile

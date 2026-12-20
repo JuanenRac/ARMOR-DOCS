@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - a static site from the documents that are already public.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/make_site.py                 # write site/ (ignored by git) from docs/*.md, the contract documents of ARMOR-COMMON and the OpenAPI and AsyncAPI files
     python tools/make_site.py --out DIR       # write somewhere else

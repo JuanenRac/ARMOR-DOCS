@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """READMEs written by hand in the universal layout (readme_src/verbatim/<REPOSITORY>/): the generator fills in only the version and the maturity colour."""
 import tempfile
 import unittest

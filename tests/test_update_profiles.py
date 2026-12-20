@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The update profiles of the machine roles (data/update-profiles.json): the schema, the eight languages and that the composition is the confirmed one."""
 import json
 import unittest

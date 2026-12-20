@@ -4,7 +4,7 @@
 The versions come from the manifests of the repositories and the pins of ARMOR-COMMON (registry/contract_pins.json). The files are written when a version of the family is
 prepared: they are a photograph of that train, and any repository may move on after that. `--check` says how far each one has moved (it never fails unless `--strict` is given).
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/make_compatibility.py               write the two files for the current train
     python tools/make_compatibility.py --new-train   start the next train (eco-2 after eco-1, and so on) and write the files

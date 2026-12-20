@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ARMOR-DOCS - run every check of every ARMOR repository and print one line each.
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 #
 #   tools/check_all.sh              # everything that can run on this machine
 #   tools/check_all.sh --android    # also the Gradle unit tests and debug build (slow)

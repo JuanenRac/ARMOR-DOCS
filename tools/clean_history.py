@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-DOCS - a publishable copy of a repository: its current files as ONE commit, with none of the history behind it.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/clean_history.py ARMOR-STUDIO            # a dry run: says what it would do and checks the files
     python tools/clean_history.py ARMOR-STUDIO --apply    # makes the branch `publicacion` with one root commit

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # ARMOR-DOCS - tools/sync_ci_tools.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Vendors ARMOR-COMMON's canonical CI tooling into every other A.R.M.O.R.

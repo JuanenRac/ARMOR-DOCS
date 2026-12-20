@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The tool that copies the canonical CI files of ARMOR-COMMON into every repository."""
 import contextlib
 import io

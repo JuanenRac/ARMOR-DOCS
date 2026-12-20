@@ -1,6 +1,6 @@
 """The list of the repositories of the family, read from the one place that keeps it: registry/repositories.json of ARMOR-COMMON.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 Every tool of this repository that has to name the repositories (the order of the READMEs, the brand pictures and the map of the family, the repositories that get the shared tools and the
 workflow of Studio and the server, the catalogue) reads them from here, so a repository is added once. ARMOR-COMMON must be next to this repository (the workflow of the CI fetches it);

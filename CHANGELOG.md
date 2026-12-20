@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The name and e-mail of the author are now in the file headers and at the start of the README.
+
 - **The project catalogue states the current versions:** ARMOR-ANDROID-CONTROL 0.8.1.9, ARMOR-COMMON 0.8.3.0, ARMOR-SERVER 0.8.4.6, ARMOR-STUDIO 0.8.4.7, ARMOR-NODE-HMI 0.6.2 and ARMOR-IOS-CONTROL 0.1.6.
 
 - The source of the README files of the server states its current number of automated tests (1685).
