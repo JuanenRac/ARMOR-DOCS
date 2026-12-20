@@ -22,7 +22,7 @@
 | ARMOR-HARDWARE | 0.3.2 | Open hardware and parametric enclosure designs | Functional |
 | ARMOR-DEVOPS | 0.8.0.5 | Repeatable deployment and operations | Established |
 | ARMOR-SIMULATOR | 0.4.2 | Offline telemetry and environment simulator | Established |
-| ARMOR-UPDATER | 0.2.8 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
+| ARMOR-UPDATER | 0.2.9 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
 | ARMOR-DOCS | 0.8.3.2 | System architecture and operator documentation | Established |
 <!-- catalog:end -->
 
