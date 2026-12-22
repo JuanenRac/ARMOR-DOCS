@@ -6,7 +6,7 @@
         "python"
       ],
       "fact_scan": {
-        "kotlin_tests": 797
+        "kotlin_tests": 798
       },
       "kinds": {
         "python": 23
@@ -29,11 +29,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 777,
-        "unittest": 777
+        "tests": 789,
+        "unittest": 789
       },
       "kinds": {
-        "python": 786
+        "python": 798
       }
     },
     "ARMOR-DOCS": {
@@ -41,11 +41,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 576,
-        "unittest": 576
+        "tests": 627,
+        "unittest": 627
       },
       "kinds": {
-        "python": 576
+        "python": 627
       }
     },
     "ARMOR-HARDWARE": {
@@ -89,11 +89,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 310,
-        "unittest": 310
+        "tests": 275,
+        "unittest": 275
       },
       "kinds": {
-        "python": 310
+        "python": 275
       }
     },
     "ARMOR-SIMULATOR": {
@@ -113,11 +113,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 762,
-        "unittest": 762
+        "tests": 763,
+        "unittest": 763
       },
       "kinds": {
-        "python": 1019
+        "python": 1020
       }
     },
     "ARMOR-VISION": {
@@ -137,11 +137,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 338,
-        "unittest": 338
+        "tests": 351,
+        "unittest": 351
       },
       "kinds": {
-        "python": 338
+        "python": 351
       }
     },
     "ARMOR-WATCH": {
