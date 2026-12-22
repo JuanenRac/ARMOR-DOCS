@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The tool that reads the real number of tests has its own tests,** 51 of them: the exact limits of the source scan of every kind of suite (a test file only, async and indented methods, `TestMain` and `#[test_case]` left out, a name counted once), the Tests row and badge in every language (a number cut at a comma or a dot, Unicode digits, a last line without a line break), the manifest keys (a bool, a float or a text is no count), the commands of a documentation hub that choose the suites, the schema of a report, the line ending kept when a count is written, and the check that fails only on an exactly measured difference.
+
 - **The number of tests in the README source of the web studio is 2386,** the figure the unit test run of its main branch reports, so the eight READMEs of the studio state it again.
 
 - **The README source of the solar touch screen tells how a network update is written,** in the eight languages: the pace of the flash writes (pause and block size set in the build configuration), the breadcrumb of the last step shown after a restart, its new host test and the count of sockets on the Batteries page. It says plainly that this is not tried on a board.
