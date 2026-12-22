@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
+
 - **The README source of the solar touch screen tells how a network update is written,** in the eight languages: the pace of the flash writes (pause and block size set in the build configuration), the breadcrumb of the last step shown after a restart, its new host test and the count of sockets on the Batteries page. It says plainly that this is not tried on a board.
 
 - The project catalogue states ARMOR-UPDATER 0.2.9.
