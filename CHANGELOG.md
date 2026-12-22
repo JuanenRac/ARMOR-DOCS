@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README source of the solar touch screen tells how a network update is written,** in the eight languages: the pace of the flash writes (pause and block size set in the build configuration), the breadcrumb of the last step shown after a restart, and its new host test. It says plainly that this is not tried on a board.
+
 - The project catalogue states ARMOR-UPDATER 0.2.9.
 
 ### Changed
