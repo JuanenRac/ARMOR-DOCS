@@ -1018,7 +1018,7 @@ PORT_PROBLEMS_BULLET = {
 for _lg in PORT_PROBLEMS_BULLET:
     LEGACY[_lg]["bullets"] = list(LEGACY[_lg]["bullets"]) + [PORT_PROBLEMS_BULLET[_lg]]
 
-NT = "2348"
+NT = "2375"
 FACTS["badges"] = [x for x in FACTS["badges"] if x[0] != "Tests"] + [["Tests", NT + "%20passing", "2ea44f"]]
 
 # the claims of the previous README that the code no longer supports, corrected in every language
