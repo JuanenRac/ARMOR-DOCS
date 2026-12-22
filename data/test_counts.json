@@ -89,11 +89,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 275,
-        "unittest": 275
+        "tests": 310,
+        "unittest": 310
       },
       "kinds": {
-        "python": 275
+        "python": 310
       }
     },
     "ARMOR-SIMULATOR": {
