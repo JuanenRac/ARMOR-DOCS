@@ -1,3 +1,8 @@
+# =============================================================================
+# ARMOR-DOCS - tests/_support.py
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
 """Shared helpers of the tests of the documentation tools: the tools are loaded from tools/, and a throwaway git repository is built in a temporary folder (never the real ones)."""
 from __future__ import annotations
 
