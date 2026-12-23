@@ -5,12 +5,21 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
+## [0.8.3.3] - Refreshed catalogue, test counts and README sources
+
+- **The measured test counts are refreshed from the runners,** the figures `tools/doc_facts.py` follows: the Python suites of ARMOR-COMMON (819), ARMOR-DEVOPS (798), ARMOR-HARDWARE (200), ARMOR-SERVER-AI (275), ARMOR-SIMULATOR (498), ARMOR-UPDATER (1020), ARMOR-VISION (409), ARMOR-VOICE-AI (351), ARMOR-NETWORK (381), ARMOR-DOCS (627) and the Python checks of ARMOR-WATCH (96), ARMOR-ANDROID-CONTROL (23) and ARMOR-NODE-RADAR.
+
+- **The tool that reads the real number of tests has its own tests,** 51 of them: the exact limits of the source scan of every kind of suite (a test file only, async and indented methods, `TestMain` and `#[test_case]` left out, a name counted once), the Tests row and badge in every language (a number cut at a comma or a dot, Unicode digits, a last line without a line break), the manifest keys (a bool, a float or a text is no count), the commands of a documentation hub that choose the suites, the schema of a report, the line ending kept when a count is written, and the check that fails only on an exactly measured difference.
+
+- **The number of tests in the README source of the web studio is 2386,** the figure the unit test run of its main branch reports, so the eight READMEs of the studio state it again.
 
 - **The README source of the solar touch screen tells how a network update is written,** in the eight languages: the pace of the flash writes (pause and block size set in the build configuration), the breadcrumb of the last step shown after a restart, its new host test and the count of sockets on the Batteries page. It says plainly that this is not tried on a board.
 
 - The project catalogue states ARMOR-UPDATER 0.2.9.
 
 ### Changed
+
+- **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 
