@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.3] - Refreshed catalogue, test counts and README sources
+
 - **The measured test counts are refreshed from the runners,** the figures `tools/doc_facts.py` follows: the Python suites of ARMOR-COMMON (819), ARMOR-DEVOPS (798), ARMOR-HARDWARE (200), ARMOR-SERVER-AI (275), ARMOR-SIMULATOR (498), ARMOR-UPDATER (1020), ARMOR-VISION (409), ARMOR-VOICE-AI (351), ARMOR-NETWORK (381), ARMOR-DOCS (627) and the Python checks of ARMOR-WATCH (96), ARMOR-ANDROID-CONTROL (23) and ARMOR-NODE-RADAR.
 
 - **The tool that reads the real number of tests has its own tests,** 51 of them: the exact limits of the source scan of every kind of suite (a test file only, async and indented methods, `TestMain` and `#[test_case]` left out, a name counted once), the Tests row and badge in every language (a number cut at a comma or a dot, Unicode digits, a last line without a line break), the manifest keys (a bool, a float or a text is no count), the commands of a documentation hub that choose the suites, the schema of a report, the line ending kept when a count is written, and the check that fails only on an exactly measured difference.
