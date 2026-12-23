@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
+- **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red. The main workflow is generated again from the shared template.
 ## [0.8.3.3] - Refreshed catalogue, test counts and README sources
 
 - **The measured test counts are refreshed from the runners,** the figures `tools/doc_facts.py` follows: the Python suites of ARMOR-COMMON (819), ARMOR-DEVOPS (798), ARMOR-HARDWARE (200), ARMOR-SERVER-AI (275), ARMOR-SIMULATOR (498), ARMOR-UPDATER (1020), ARMOR-VISION (409), ARMOR-VOICE-AI (351), ARMOR-NETWORK (381), ARMOR-DOCS (627) and the Python checks of ARMOR-WATCH (96), ARMOR-ANDROID-CONTROL (23) and ARMOR-NODE-RADAR.
