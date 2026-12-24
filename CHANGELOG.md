@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The project catalogue states ARMOR-NODE-SOLAR-HMI 0.3.6.
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red. The main workflow is generated again from the shared template.
 ## [0.8.3.3] - Refreshed catalogue, test counts and README sources
 
