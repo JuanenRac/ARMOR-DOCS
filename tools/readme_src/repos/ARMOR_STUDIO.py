@@ -12,22 +12,16 @@ FACTS: dict[str, Any] = {'emoji': '🎛️',
 
 # the sentences of the previous layout that the new one keeps (already written in the eight languages)
 LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: cameras, radar, alarms, energy, the local network, evidence, the site plan and the upkeep of the installation',
-        'status': {'software': 'The console runs in daily use against the real server of the CM5 test bench.',
+        'status': {'software': 'The console runs against the real server of the CM5 test bench.',
                    'tests': '2351 unit tests pass (`npm test`) and the browser tests run: settings, camera merging, the solar charts, the geometry and checks of the '
                             "designers, the alarm announcer, the assistant's dictionary and every menu in the eight languages.",
                    'ui': 'Live video and PTZ are not proven against every possible camera, there has been no formal accessibility or usability review, and the pictures '
                          'of the Help are made with example data.',
-                   'hardware': 'It is used daily with the real server, real IP cameras and a real radar node; the solar, electrical, alarm-panel and touch-panel menus '
-                               'wait for real nodes.',
+                   'hardware': 'It is used with the real server, real IP cameras, a real radar node and real solar batteries; the electrical, alarm-panel and touch-panel menus wait for real nodes.',
                    'security': 'Sessions, roles and the refusal of camera logins in addresses are covered by tests; there has been no independent review.',
                    'integration': 'While the server cannot be reached Studio shows demonstration data and says so in the top bar.',
                    'docs': 'Eight languages, the in-app Help and guided tours, the security notes and the changelog are up to date.'},
-        'honest': 'Studio talks to [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) and is covered by 2351 unit tests (settings parsing, camera merging, the '
-                  "arithmetic of the solar charts, the geometry and checks of the designers, the alarm announcer, the assistant's dictionary, every menu rendered in the "
-                  'eight languages, the static host) and by browser tests. It runs in daily use against the CM5 test bench with the real server, real IP cameras and a '
-                  'radar node on its board; the pictures of the Help are made with example data. What has **not** been proven is live video and PTZ against every '
-                  'possible camera, the solar, electrical, alarm-panel and touch-panel menus with real equipment and a formal accessibility '
-                  'or usability review. While the server cannot be reached Studio shows demonstration data and says so in the top bar.',
+        'honest': "Studio talks to [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) and is covered by 2351 unit tests (settings parsing, camera merging, the arithmetic of the solar charts, the geometry and checks of the designers, the alarm announcer, the assistant's dictionary, every menu rendered in the eight languages, the static host) and by browser tests. It runs against the CM5 test bench with the real server, real IP cameras, a radar node on its board and a solar node reading real batteries; the pictures of the Help are made with example data. What has **not** been proven is live video and PTZ against every possible camera, the electrical, alarm-panel and touch-panel menus with real equipment and a formal accessibility or usability review. While the server cannot be reached Studio shows demonstration data and says so in the top bar.",
         'bullets': ['**Overview and system:** the state of the perimeter, a tile for every part (alarm panels, radar, cameras, devices, energy, network, server), a live '
                     'map of the design with every device and alarm, and what needs attention, all on one screen with no scrolling; a system page and an audit trail for '
                     'an administrator.',
@@ -130,27 +124,19 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                "It is also where the site, the alarm, the electrical installation and the network are designed, where the nodes' firmware and the installation's own "
                'updates are driven from, and where the Help and the assistant live. The same server is used by '
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) on the phone.',
-        'hardware': 'Used daily against the CM5 test bench (real server, real IP cameras, a real radar node); the solar, electrical, alarm-panel and touch-panel menus '
-                    'wait for real nodes'},
+        'hardware': 'Used against the CM5 test bench (real server, real IP cameras, a real radar node, real solar batteries); the electrical, alarm-panel and touch-panel menus wait for real data'},
  'es': {'tagline': 'Consola de operación y diseño: cámaras, radar, alarmas, energía, la red local, evidencias, el plano del sitio y el mantenimiento de la instalación',
-        'status': {'software': 'La consola funciona a diario contra el servidor real del banco de pruebas CM5.',
+        'status': {'software': 'La consola corre contra el servidor real del banco de pruebas CM5.',
                    'tests': 'Pasan 2351 pruebas unitarias (`npm test`) y se ejecutan las pruebas de navegador: ajustes, fusión de cámaras, gráficas solares, geometría y '
                             'comprobaciones de los diseñadores, el anunciador de alarmas, el diccionario del asistente y cada menú en los ocho idiomas.',
                    'ui': 'El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles, no ha habido una revisión formal de accesibilidad o usabilidad, y '
                          'las imágenes de la Ayuda se hacen con datos de ejemplo.',
-                   'hardware': 'Se usa a diario con el servidor real, cámaras IP reales y un nodo radar real; los menús solar, eléctrico, de panel de alarma y de panel '
-                               'táctil esperan nodos reales.',
+                   'hardware': 'Se usa con el servidor real, cámaras IP reales, un nodo radar real y baterías solares reales; los menús eléctrico, de centrales de alarma y del panel táctil esperan nodos reales.',
                    'security': 'Las sesiones, los roles y el rechazo de credenciales de cámara en las direcciones están cubiertos por pruebas; no ha habido una revisión '
                                'independiente.',
                    'integration': 'Mientras no se puede alcanzar el servidor, Studio muestra datos de demostración y lo dice en la barra superior.',
                    'docs': 'Ocho idiomas, la Ayuda integrada y los recorridos guiados, las notas de seguridad y el historial de cambios están al día.'},
-        'honest': 'Studio habla con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) y está cubierto por 2351 tests unitarios (lectura de ajustes, fusión de '
-                  'cámaras, la aritmética de las gráficas solares, la geometría y las comprobaciones de los diseñadores, el anunciador de alarmas, el diccionario del '
-                  'asistente, cada menú dibujado en los ocho idiomas, el servidor estático) y por pruebas en navegador. Funciona en uso diario contra el banco de '
-                  'pruebas de la CM5 con el servidor real, cámaras IP reales y un nodo radar en su placa; las imágenes de la Ayuda se hacen con datos de ejemplo. Lo que '
-                  '**no** se ha probado es el vídeo en directo y el PTZ con todas las cámaras posibles, los menús solar, eléctrico, de centrales de alarma y de panel '
-                  'táctil con equipos reales y una revisión formal de accesibilidad o usabilidad. Mientras no se alcanza el servidor, Studio '
-                  'muestra datos de demostración y lo dice en la barra superior.',
+        'honest': 'Studio habla con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) y está cubierto por 2351 tests unitarios (lectura de ajustes, fusión de cámaras, la aritmética de las gráficas solares, la geometría y las comprobaciones de los diseñadores, el anunciador de alarmas, el diccionario del asistente, cada menú dibujado en los ocho idiomas, el servidor estático) y por pruebas en navegador. Corre contra el banco de pruebas CM5 con el servidor real, cámaras IP reales, un nodo radar en su placa y un nodo solar que lee baterías reales; las imágenes de la Ayuda se hacen con datos de ejemplo. Lo que **no** está probado es el vídeo en directo y el PTZ con cualquier cámara posible, los menús eléctrico, de centrales de alarma y del panel táctil con equipos reales y una revisión formal de accesibilidad o usabilidad. Mientras no se alcanza el servidor, Studio muestra datos de demostración y lo dice en la barra superior.',
         'bullets': ['**Resumen y sistema:** el estado del perímetro, una tarjeta por cada parte (centrales de alarma, radar, cámaras, dispositivos, energía, red, '
                     'servidor), un mapa vivo del diseño con cada dispositivo y alarma, y lo que necesita atención, todo en una pantalla sin desplazamiento; una página '
                     'de sistema y un registro de auditoría para el administrador.',
@@ -253,28 +239,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                'que es lo único que decide (la única excepción es un enlace al panel propio de cada nodo). También es donde se diseñan el sitio, la alarma, la '
                'instalación eléctrica y la red, desde donde se gobiernan el firmware de los nodos y las actualizaciones de la propia instalación, y donde viven la Ayuda '
                'y el asistente. El mismo servidor lo usa [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) en el móvil.',
-        'hardware': 'Usado a diario contra el banco de pruebas de la CM5 (servidor real, cámaras IP reales, un nodo radar real); los menús solar, eléctrico, de '
-                    'centrales de alarma y de panel táctil esperan nodos reales',
+        'hardware': 'Usado contra el banco de pruebas CM5 (servidor real, cámaras IP reales, un nodo radar real, baterías solares reales); los menús eléctrico, de centrales de alarma y del panel táctil esperan datos reales',
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER en marcha (si no, Studio muestra datos de demostración)']},
  'fr': {'tagline': "Console d'exploitation et de conception : caméras, radar, alarmes, énergie, réseau local, preuves, plan du site et entretien de l'installation",
-        'status': {'software': "La console tourne au quotidien contre le vrai serveur du banc d'essai CM5.",
+        'status': {'software': "La console tourne contre le vrai serveur du banc d'essai CM5.",
                    'tests': "2351 tests unitaires réussissent (`npm test`) et les tests de navigateur s'exécutent : réglages, fusion des caméras, graphiques solaires, "
                             "géométrie et contrôles des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant et chaque menu dans les huit langues.",
                    'ui': "La vidéo en direct et le PTZ ne sont pas prouvés avec toutes les caméras possibles, il n'y a pas eu de revue formelle d'accessibilité ou "
                          "d'utilisabilité, et les images de l'aide sont faites avec des données d'exemple.",
-                   'hardware': 'Il est utilisé chaque jour avec le vrai serveur, de vraies caméras IP et un vrai nœud radar ; les menus solaire, électrique, de centrale '
-                               "d'alarme et de panneau tactile attendent de vrais nœuds.",
+                   'hardware': "Il est utilisé avec le vrai serveur, de vraies caméras IP, un vrai nœud radar et de vraies batteries solaires ; les menus électrique, des centrales d'alarme et du panneau tactile attendent de vrais nœuds.",
                    'security': "Les sessions, les rôles et le refus des identifiants de caméra dans les adresses sont couverts par des tests ; il n'y a pas eu de revue "
                                'indépendante.',
                    'integration': 'Tant que le serveur est injoignable, Studio affiche des données de démonstration et le dit dans la barre du haut.',
                    'docs': "Huit langues, l'aide intégrée et les visites guidées, les notes de sécurité et le journal des modifications sont à jour."},
-        'honest': 'Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 2351 tests unitaires (lecture des réglages, fusion '
-                  "des caméras, arithmétique des graphiques solaires, géométrie et vérifications des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant, "
-                  'chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il fonctionne en usage quotidien contre le banc de test '
-                  "CM5 avec le vrai serveur, de vraies caméras IP et un nœud radar sur sa carte ; les images de l'Aide sont faites avec des données d'exemple. Ce qui "
-                  "n'a **pas** été prouvé : la vidéo en direct et le PTZ avec toutes les caméras possibles, les menus solaire, électrique, centrales d'alarme et panneau "
-                  "tactile avec du vrai matériel et une revue formelle d'accessibilité ou d'utilisabilité. Tant que le serveur est "
-                  'injoignable, Studio affiche des données de démonstration et le dit dans la barre supérieure.',
+        'honest': "Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 2351 tests unitaires (lecture des réglages, fusion des caméras, arithmétique des graphiques solaires, géométrie et vérifications des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant, chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il tourne contre le banc d'essai CM5 avec le vrai serveur, de vraies caméras IP, un nœud radar sur sa carte et un nœud solaire qui lit de vraies batteries ; les images de l'Aide sont faites avec des données d'exemple. Ce qui n'est **pas** prouvé : la vidéo en direct et le PTZ avec toute caméra possible, les menus électrique, des centrales d'alarme et du panneau tactile avec du matériel réel, et une revue formelle d'accessibilité ou d'ergonomie. Tant que le serveur est injoignable, Studio affiche des données de démonstration et le dit dans la barre supérieure.",
         'bullets': ["**Aperçu et système :** l'état du périmètre, une tuile par partie (centrales d'alarme, radar, caméras, appareils, énergie, réseau, serveur), une "
                     'carte vivante du plan avec chaque appareil et alarme, et ce qui demande attention, le tout sur un seul écran sans défilement ; une page système et '
                     "un journal d'audit pour l'administrateur.",
@@ -383,28 +361,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                "aussi là que se conçoivent le site, l'alarme, l'installation électrique et le réseau, d'où se pilotent le firmware des nœuds et les mises à jour de "
                "l'installation elle-même, et où vivent l'Aide et l'assistant. Le même serveur est utilisé par "
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) sur le téléphone.',
-        'hardware': 'Utilisé chaque jour sur le banc de test CM5 (vrai serveur, vraies caméras IP, un vrai nœud radar) ; les menus solaire, électrique, centrales '
-                    "d'alarme et panneau tactile attendent de vrais nœuds",
+        'hardware': "Utilisé contre le banc d'essai CM5 (vrai serveur, vraies caméras IP, un vrai nœud radar, de vraies batteries solaires) ; les menus électrique, des centrales d'alarme et du panneau tactile attendent des données réelles",
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER en marche (sinon Studio affiche des données de démonstration)']},
  'it': {'tagline': "Console di gestione e progettazione: telecamere, radar, allarmi, energia, rete locale, prove, planimetria del sito e manutenzione dell'impianto",
-        'status': {'software': 'La console funziona ogni giorno contro il server reale del banco di prova CM5.',
+        'status': {'software': 'La console gira contro il server reale del banco di prova CM5.',
                    'tests': 'Superano 2351 test unitari (`npm test`) e girano i test nel browser: impostazioni, fusione delle telecamere, grafici solari, geometria e '
                             "controlli dei progettisti, annunciatore di allarmi, dizionario dell'assistente e ogni menu nelle otto lingue.",
                    'ui': "Il video dal vivo e il PTZ non sono provati con ogni telecamera possibile, non c'è stata una revisione formale di accessibilità o usabilità e "
                          'le immagini della Guida sono fatte con dati di esempio.',
-                   'hardware': "È usato ogni giorno con il server reale, telecamere IP reali e un nodo radar reale; i menu solare, elettrico, della centralina d'allarme "
-                               'e del pannello touch attendono nodi reali.',
+                   'hardware': "È usato con il server reale, telecamere IP reali, un vero nodo radar e batterie solari reali; i menu elettrico, delle centrali d'allarme e del pannello touch aspettano nodi reali.",
                    'security': "Sessioni, ruoli e rifiuto delle credenziali delle telecamere negli indirizzi sono coperti da test; non c'è stata una revisione "
                                'indipendente.',
                    'integration': 'Finché il server non è raggiungibile, Studio mostra dati dimostrativi e lo dice nella barra superiore.',
                    'docs': 'Otto lingue, la Guida integrata e i percorsi guidati, le note di sicurezza e il registro delle modifiche sono aggiornati.'},
-        'honest': 'Studio dialoga con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ed è coperto da 2351 test unitari (lettura delle impostazioni, fusione '
-                  "delle telecamere, aritmetica dei grafici solari, geometria e controlli dei progettisti, annunciatore degli allarmi, dizionario dell'assistente, ogni "
-                  'menu reso nelle otto lingue, host statico) e da test nel browser. Funziona in uso quotidiano contro il banco di prova CM5 con il vero server, vere '
-                  'telecamere IP e un nodo radar sulla sua scheda; le immagini della Guida sono fatte con dati di esempio. Ciò che **non** è stato provato è il video '
-                  "dal vivo e il PTZ con tutte le telecamere possibili, i menu solare, elettrico, centrali d'allarme e pannello touch con apparecchi reali (esiste solo "
-                  'il nodo radar) e una revisione formale di accessibilità o usabilità. Finché il server non è raggiungibile, Studio mostra dati dimostrativi e lo dice '
-                  'nella barra superiore.',
+        'honest': "Studio dialoga con [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) ed è coperto da 2351 test unitari (lettura delle impostazioni, fusione delle telecamere, aritmetica dei grafici solari, geometria e controlli dei progettisti, annunciatore degli allarmi, dizionario dell'assistente, ogni menu reso nelle otto lingue, host statico) e da test nel browser. Gira contro il banco di prova CM5 con il server reale, telecamere IP reali, un nodo radar sulla sua scheda e un nodo solare che legge batterie reali; le immagini della Guida sono fatte con dati di esempio. Ciò che **non** è provato: video dal vivo e PTZ con ogni possibile telecamera, i menu elettrico, delle centrali d'allarme e del pannello touch con apparecchi reali e una revisione formale di accessibilità o usabilità. Finché il server non è raggiungibile, Studio mostra dati dimostrativi e lo dice nella barra superiore.",
         'bullets': ["**Panoramica e sistema:** lo stato del perimetro, una scheda per ogni parte (centrali d'allarme, radar, telecamere, dispositivi, energia, rete, "
                     'server), una mappa viva del progetto con ogni dispositivo e allarme, e ciò che richiede attenzione, tutto in una schermata senza scorrimento; una '
                     "pagina di sistema e un registro di audit per l'amministratore.",
@@ -509,27 +479,19 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                "anche il luogo dove si progettano il sito, l'allarme, l'impianto elettrico e la rete, da cui si governano il firmware dei nodi e gli aggiornamenti "
                "dell'impianto stesso, e dove vivono la Guida e l'assistente. Lo stesso server è usato da "
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) sul telefono.',
-        'hardware': "Usato ogni giorno sul banco di prova CM5 (vero server, vere telecamere IP, un vero nodo radar); i menu solare, elettrico, centrali d'allarme e "
-                    'pannello touch attendono nodi reali',
+        'hardware': "Usato contro il banco di prova CM5 (server reale, telecamere IP reali, un vero nodo radar, batterie solari reali); i menu elettrico, delle centrali d'allarme e del pannello touch aspettano dati reali",
         'requirements': ['Node.js 22+', 'un ARMOR-SERVER in esecuzione (altrimenti Studio mostra dati dimostrativi)']},
  'de': {'tagline': 'Betriebs- und Entwurfskonsole: Kameras, Radar, Alarme, Energie, das lokale Netz, Beweise, der Standortplan und die Wartung der Anlage',
-        'status': {'software': 'Die Konsole läuft täglich gegen den echten Server des CM5-Prüfstands.',
+        'status': {'software': 'Die Konsole läuft gegen den echten Server des CM5-Prüfstands.',
                    'tests': '2351 Unit-Tests bestehen (`npm test`) und die Browser-Tests laufen: Einstellungen, Zusammenführen der Kameras, Solardiagramme, Geometrie und '
                             'Prüfungen der Designer, Alarm-Ansager, Wörterbuch des Assistenten und jedes Menü in den acht Sprachen.',
                    'ui': 'Live-Video und PTZ sind nicht mit jeder möglichen Kamera belegt, es gab keine formale Prüfung der Barrierefreiheit oder Bedienbarkeit, und die '
                          'Bilder der Hilfe entstehen mit Beispieldaten.',
-                   'hardware': 'Er wird täglich mit dem echten Server, echten IP-Kameras und einem echten Radar-Knoten genutzt; die Menüs für Solar, Elektrik, '
-                               'Alarmzentrale und Touch-Panel warten auf echte Knoten.',
+                   'hardware': 'Er wird mit dem echten Server, echten IP-Kameras, einem echten Radarknoten und echten Solarbatterien genutzt; die Menüs für Elektrik, Alarmzentralen und Touchpanel warten auf echte Knoten.',
                    'security': 'Sitzungen, Rollen und die Ablehnung von Kamera-Zugangsdaten in Adressen sind durch Tests abgedeckt; es gab keine unabhängige Prüfung.',
                    'integration': 'Solange der Server nicht erreichbar ist, zeigt Studio Demodaten und sagt das in der oberen Leiste.',
                    'docs': 'Acht Sprachen, die eingebaute Hilfe und die geführten Rundgänge, die Sicherheitshinweise und das Änderungsprotokoll sind aktuell.'},
-        'honest': 'Studio spricht mit [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) und wird von 2351 Unit-Tests abgedeckt (Einstellungen lesen, Kameras '
-                  'zusammenführen, die Arithmetik der Solardiagramme, Geometrie und Prüfungen der Entwurfswerkzeuge, der Alarmansager, das Wörterbuch des Assistenten, '
-                  'jedes Menü in den acht Sprachen, der statische Host) sowie durch Browsertests. Es läuft im täglichen Einsatz am CM5-Testaufbau mit dem echten Server, '
-                  'echten IP-Kameras und einem Radarknoten auf seiner Platine; die Bilder der Hilfe entstehen mit Beispieldaten. **Nicht** bewiesen sind Livevideo und '
-                  'PTZ mit allen möglichen Kameras, die Menüs für Solar, Elektro, Alarmzentralen und Touchpanel mit echten Geräten sowie '
-                  'eine formale Prüfung auf Barrierefreiheit oder Bedienbarkeit. Solange der Server nicht erreichbar ist, zeigt Studio Demodaten und sagt das in der '
-                  'oberen Leiste.',
+        'honest': 'Studio spricht mit [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) und wird von 2351 Unit-Tests abgedeckt (Einstellungen lesen, Kameras zusammenführen, die Arithmetik der Solardiagramme, Geometrie und Prüfungen der Entwurfswerkzeuge, der Alarmansager, das Wörterbuch des Assistenten, jedes Menü in den acht Sprachen, der statische Host) sowie durch Browsertests. Er läuft gegen den CM5-Prüfstand mit dem echten Server, echten IP-Kameras, einem Radarknoten auf seiner Platine und einem Solarknoten, der echte Batterien liest; die Bilder der Hilfe entstehen mit Beispieldaten. **Nicht** belegt sind Livebild und PTZ mit jeder denkbaren Kamera, die Menüs für Elektrik, Alarmzentralen und Touchpanel mit echten Geräten und eine formale Prüfung von Barrierefreiheit oder Bedienbarkeit. Solange der Server nicht erreichbar ist, zeigt Studio Demodaten und sagt das in der oberen Leiste.',
         'bullets': ['**Überblick und System:** der Zustand des Perimeters, eine Kachel für jeden Teil (Alarmzentralen, Radar, Kameras, Geräte, Energie, Netzwerk, '
                     'Server), eine Live-Karte des Plans mit jedem Gerät und Alarm und was Aufmerksamkeit braucht, alles auf einem Bildschirm ohne Scrollen; eine '
                     'Systemseite und ein Audit-Protokoll für Administratoren.',
@@ -637,20 +599,17 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                'Knotens). Hier werden auch Standort, Alarmanlage, Elektroinstallation und Netzwerk entworfen, die Firmware der Knoten und die Updates der Anlage selbst '
                'gesteuert, und hier leben die Hilfe und der Assistent. Denselben Server nutzt '
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) auf dem Telefon.',
-        'hardware': 'Täglich am CM5-Testaufbau im Einsatz (echter Server, echte IP-Kameras, ein echter Radarknoten); die Menüs für Solar, Elektro, Alarmzentralen und '
-                    'Touchpanel warten auf echte Knoten',
+        'hardware': 'Gegen den CM5-Prüfstand genutzt (echter Server, echte IP-Kameras, ein echter Radarknoten, echte Solarbatterien); die Menüs für Elektrik, Alarmzentralen und Touchpanel warten auf echte Daten',
         'requirements': ['Node.js 22+', 'ein laufender ARMOR-SERVER (sonst zeigt Studio Demodaten)']},
  'zh': {'tagline': '运营与设计控制台：摄像头、雷达、报警、能源、本地网络、证据、场地平面图和系统维护',
-        'status': {'software': '控制台每天都对 CM5 测试台的真实服务器运行。',
+        'status': {'software': '控制台对接 CM5 测试台的真实服务器运行。',
                    'tests': '2351 项单元测试通过（`npm test`）并运行浏览器测试：设置、摄像头合并、光伏图表、设计器的几何与检查、报警播报、助手词典以及八种语言的每个菜单。',
                    'ui': '实时视频和云台并未对所有可能的摄像头验证过，也没有做过正式的无障碍或可用性评审，帮助中的图片使用的是示例数据。',
-                   'hardware': '每天与真实服务器、真实 IP 摄像头和真实雷达节点一起使用；光伏、电气、报警面板和触摸面板菜单在等待真实节点。',
+                   'hardware': '它与真实服务器、真实 IP 摄像头、真实雷达节点和真实太阳能电池配合使用；电气、报警主机和触摸面板菜单等待真实节点。',
                    'security': '会话、角色以及拒绝在地址中携带摄像头登录信息均有测试覆盖；没有经过独立审查。',
                    'integration': '在服务器无法连接时，Studio 会显示演示数据，并在顶部栏中说明。',
                    'docs': '八种语言、应用内帮助和引导导览、安全说明以及更新日志均为最新。'},
-        'honest': 'Studio 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 通信，由 2351 '
-                  '个单元测试覆盖（设置解析、摄像头合并、太阳能图表的算术、设计器的几何与检查、报警播报器、助手的词典、八种语言的每个菜单、静态主机），并有浏览器测试。它在 CM5 测试台上日常运行，配有真实的服务器、真实的 IP '
-                  '摄像头和板上的雷达节点；帮助中的图片使用示例数据制作。**尚未**证明的是：所有可能摄像头的实时视频和 PTZ、使用真实设备的太阳能、电气、报警主机和触摸屏菜单，以及正式的无障碍或可用性评审。当无法连接服务器时，Studio 会显示演示数据，并在顶部栏说明。',
+        'honest': 'Studio 与 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 通信，由 2351 个单元测试覆盖（设置解析、摄像头合并、太阳能图表的算术、设计器的几何与检查、报警播报器、助手的词典、八种语言的每个菜单、静态主机），并有浏览器测试。它在 CM5 测试台上运行，配合真实服务器、真实 IP 摄像头、板上的雷达节点以及读取真实电池的太阳能节点；帮助中的图片用示例数据制作。**未**证实的有：所有可能摄像头上的实时视频和云台、电气、报警主机和触摸面板菜单与真实设备的配合，以及正式的无障碍或可用性评审。当无法连接服务器时，Studio 会显示演示数据，并在顶部栏说明。',
         'bullets': ['**概览与系统：**周界状态、每个部分一块卡片（报警主机、雷达、摄像头、设备、能源、网络、服务器）、带有每个设备和报警的设计实时地图，以及需要关注的事项，全部在一个无需滚动的屏幕上；管理员还有系统页面和审计记录。',
                     '**摄像头监视器：**1、2、4、6、8、9、12 或 16 个适应画框的画面（16:9，整个矩阵可见，不裁剪）、带有限定范围云台面板的放大视图、快照和 MP4 录像；**录像库**可筛选、预览、播放、保护和删除证据，并下载**保管证明**。',
                     '**报警：**现在需要有人处理的事项，可确认并有已关闭记录；**布防前检查**和撤防 PIN；报警绘制在实时地图上；每种严重级别都有声音，朗读语音有自己的风格（中性、动作英雄、黑暗君主、戏剧化），并会说出有设备连接；弹窗、帮助旁的静音按钮，以及可选的跳转到相应菜单。',
@@ -698,20 +657,17 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'fit': 'Studio 是操作员观察整个系统的窗口。它从不直接与节点通信：一切都经过 '
                '[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)，只有它做决定（唯一的例外是指向每个节点自带面板的链接）。场地、报警、电气设施和网络也在这里设计，节点固件和系统自身的更新也从这里操作，帮助和助手也在这里。手机上的 '
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 使用同一个服务器。',
-        'hardware': '每天在 CM5 测试台上使用（真实服务器、真实 IP 摄像头、真实雷达节点）；太阳能、电气、报警主机和触摸屏菜单在等待真实节点',
+        'hardware': '在 CM5 测试台上使用（真实服务器、真实 IP 摄像头、真实雷达节点、真实太阳能电池）；电气、报警主机和触摸面板菜单等待真实数据',
         'requirements': ['Node.js 22+', '运行中的 ARMOR-SERVER（否则 Studio 显示演示数据）']},
  'ja': {'tagline': '運用・設計コンソール：カメラ、レーダー、警報、エネルギー、ローカルネットワーク、証拠、サイト図、設備の保守',
-        'status': {'software': 'コンソールは CM5 テストベンチの実際のサーバーに対して毎日使われています。',
+        'status': {'software': 'コンソールは CM5 テストベンチの実サーバーに対して動作しています。',
                    'tests': '2351 件のユニットテストが通り（`npm test`）、ブラウザーテストも実行されます：設定、カメラの統合、太陽光のグラフ、デザイナーの図形と検査、警報アナウンス、アシスタントの辞書、8 言語すべてのメニュー。',
                    'ui': 'ライブ映像と PTZ はすべてのカメラで確認したわけではなく、アクセシビリティやユーザビリティの正式なレビューもありません。ヘルプの画像はサンプルデータで作っています。',
-                   'hardware': '実際のサーバー、実際の IP カメラ、実際のレーダーノードとともに毎日使っています。太陽光・電気・警報パネル・タッチパネルのメニューは、実機のノードを待っています。',
+                   'hardware': '実サーバー、実 IP カメラ、実レーダーノード、実際の太陽光バッテリーと共に使用しています。電気・警報盤・タッチパネルのメニューは実ノード待ちです。',
                    'security': 'セッション、ロール、アドレスにカメラのログイン情報を含めることの拒否はテストでカバーされています。独立したレビューはありません。',
                    'integration': 'サーバーに接続できない間は、Studio はデモデータを表示し、上部のバーでそのことを知らせます。',
                    'docs': '8 言語、アプリ内ヘルプとガイドツアー、セキュリティ注記、変更履歴は最新です。'},
-        'honest': 'Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、2351 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 '
-                  '言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP '
-                  'カメラ、基板上のレーダーノードと組み合わせて日常的に動作しており、ヘルプの画像は例示データで作られています。**まだ**証明されていないもの：あらゆるカメラでのライブ映像と '
-                  'PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。',
+        'honest': 'Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、2351 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP カメラ、基板上のレーダーノード、実際のバッテリーを読む太陽光ノードと共に動作しています。**実証していない**のは、あらゆるカメラでのライブ映像と PTZ、実機での電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティや使いやすさのレビューです。まだ**証明されていないもの：あらゆるカメラでのライブ映像と PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。',
         'bullets': ['**概要とシステム：**境界の状態、各部分のタイル（警報盤、レーダー、カメラ、デバイス、エネルギー、ネットワーク、サーバー）、すべてのデバイスと警報を載せた設計のライブマップ、注意が必要なもの。すべてスクロールなしの 1 画面で、管理者にはシステムページと監査記録があります。',
                     '**カメラモニター：**枠に収まる 1、2、4、6、8、9、12、16 タイル（16:9、マトリクス全体が見え、切り取りなし）、範囲を限った PTZ パッド付きの拡大表示、スナップショットと MP4 '
                     '録画。**録画ライブラリ**で証拠のフィルター、プレビュー、再生、保護、削除、**保管証明**のダウンロードができます。',
@@ -776,26 +732,19 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
         'fit': 'Studio はシステム全体を見渡すオペレーターの窓口です。ノードとは直接話さず、すべて [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) '
                'を通します（唯一の例外は各ノード自身のパネルへのリンク）。サイト、警報、電気設備、ネットワークの設計、ノードのファームウェアや設備自身のアップデートの操作、ヘルプとアシスタントもここにあります。同じサーバーを、スマートフォンの '
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) も使います。',
-        'hardware': 'CM5 テストベンチ（実サーバー、実際の IP カメラ、実際のレーダーノード）で毎日使用。ソーラー・電気・警報盤・タッチパネルのメニューは実ノードを待っています',
+        'hardware': 'CM5 テストベンチで使用（実サーバー、実 IP カメラ、実レーダーノード、実際の太陽光バッテリー）。電気・警報盤・タッチパネルのメニューは実データ待ち',
         'requirements': ['Node.js 22+', '稼働中の ARMOR-SERVER（なければ Studio はデモデータを表示します）']},
  'pt': {'tagline': 'Consola de operação e desenho: câmaras, radar, alarmes, energia, a rede local, provas, a planta do local e a manutenção da instalação',
-        'status': {'software': 'A consola funciona todos os dias contra o servidor real da bancada de testes CM5.',
+        'status': {'software': 'A consola corre contra o servidor real da bancada CM5.',
                    'tests': 'Passam 2351 testes unitários (`npm test`) e correm os testes de navegador: definições, fusão das câmaras, gráficos solares, geometria e '
                             'verificações dos desenhadores, anunciador de alarmes, dicionário do assistente e cada menu nos oito idiomas.',
                    'ui': 'O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis, não houve uma revisão formal de acessibilidade ou usabilidade, e '
                          'as imagens da Ajuda são feitas com dados de exemplo.',
-                   'hardware': 'É usada todos os dias com o servidor real, câmaras IP reais e um nó radar real; os menus solar, elétrico, de painel de alarme e de '
-                               'painel tátil esperam nós reais.',
+                   'hardware': 'É usada com o servidor real, câmaras IP reais, um nó radar real e baterias solares reais; os menus elétrico, das centrais de alarme e do painel tátil aguardam nós reais.',
                    'security': 'As sessões, os papéis e a recusa de credenciais de câmara nos endereços estão cobertos por testes; não houve revisão independente.',
                    'integration': 'Enquanto o servidor não puder ser alcançado, o Studio mostra dados de demonstração e di-lo na barra superior.',
                    'docs': 'Oito idiomas, a Ajuda integrada e os percursos guiados, as notas de segurança e o registo de alterações estão atualizados.'},
-        'honest': 'O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 2351 testes unitários (leitura de definições, fusão '
-                  'de câmaras, a aritmética dos gráficos solares, a geometria e as verificações dos desenhadores, o anunciador de alarmes, o dicionário do assistente, '
-                  'cada menu desenhado nos oito idiomas, o servidor estático) e por testes no navegador. Funciona em uso diário contra a bancada de testes do CM5 com o '
-                  'servidor real, câmaras IP reais e um nó radar na sua placa; as imagens da Ajuda são feitas com dados de exemplo. O que **não** foi provado é o vídeo '
-                  'em direto e o PTZ com todas as câmaras possíveis, os menus solar, elétrico, de centrais de alarme e de painel tátil com equipamentos reais (só existe '
-                  'o nó radar) e uma revisão formal de acessibilidade ou usabilidade. Enquanto o servidor não é alcançado, o Studio mostra dados de demonstração e di-lo '
-                  'na barra superior.',
+        'honest': 'O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 2351 testes unitários (leitura de definições, fusão de câmaras, a aritmética dos gráficos solares, a geometria e as verificações dos desenhadores, o anunciador de alarmes, o dicionário do assistente, cada menu desenhado nos oito idiomas, o servidor estático) e por testes no navegador. Corre contra a bancada CM5 com o servidor real, câmaras IP reais, um nó radar na sua placa e um nó solar que lê baterias reais; as imagens da Ajuda são feitas com dados de exemplo. O que **não** está comprovado é o vídeo em direto e o PTZ com qualquer câmara possível, os menus elétrico, das centrais de alarme e do painel tátil com equipamentos reais e uma revisão formal de acessibilidade ou usabilidade. Enquanto o servidor não é alcançado, o Studio mostra dados de demonstração e di-lo na barra superior.',
         'bullets': ['**Resumo e sistema:** o estado do perímetro, um cartão para cada parte (centrais de alarme, radar, câmaras, dispositivos, energia, rede, servidor), '
                     'um mapa vivo do desenho com cada dispositivo e alarme, e o que precisa de atenção, tudo num só ecrã sem deslocamento; uma página de sistema e um '
                     'registo de auditoria para o administrador.',
@@ -898,8 +847,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Operations and design console: came
                'que é o único que decide (a única exceção é uma ligação ao painel próprio de cada nó). É também onde se desenham o local, o alarme, a instalação '
                'elétrica e a rede, de onde se governam o firmware dos nós e as atualizações da própria instalação, e onde vivem a Ajuda e o assistente. O mesmo servidor '
                'é usado pelo [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) no telemóvel.',
-        'hardware': 'Usado diariamente contra a bancada de testes do CM5 (servidor real, câmaras IP reais, um nó radar real); os menus solar, elétrico, de centrais de '
-                    'alarme e de painel tátil esperam nós reais',
+        'hardware': 'Usado contra a bancada CM5 (servidor real, câmaras IP reais, um nó radar real, baterias solares reais); os menus elétrico, das centrais de alarme e do painel tátil aguardam dados reais',
         'requirements': ['Node.js 22+', 'um ARMOR-SERVER em execução (senão o Studio mostra dados de demonstração)']}}
 
 # the text tree of docs/structure.json (make_structure.py --tree <language>); the repository's own check fails when it and the file disagree
@@ -1191,14 +1139,14 @@ TROUBLE = [
 ]
 
 ROADMAP = P(
-    "**Known limits today**\n\n* Live video and PTZ are not proven against every possible camera.\n* The solar, electrical, alarm-panel and touch-panel menus have not been proven with real equipment.\n* There has been no formal accessibility or usability review, and the pictures of the Help are made with example data.\n* No independent security review.\n\n**Next**\n\n* Try the menus of the other nodes with their boards.\n* Review accessibility and usability.",
-    "**Límites conocidos hoy**\n\n* El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles.\n* Los menús de solar, eléctrico, panel de alarma y panel táctil no se han probado con equipos reales.\n* No ha habido revisión formal de accesibilidad ni de usabilidad, y las imágenes de la Ayuda usan datos de ejemplo.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar los menús de los demás nodos con sus placas.\n* Revisar accesibilidad y usabilidad.",
-    "**Bekannte Grenzen heute**\n\n* Live-Video und PTZ sind nicht mit allen möglichen Kameras erprobt.\n* Die Menüs für Solar, Elektro, Alarmpanel und Touchpanel sind nicht mit echten Geräten nachgewiesen.\n* Es gab keine formale Prüfung von Barrierefreiheit oder Bedienbarkeit, und die Bilder der Hilfe nutzen Beispieldaten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Menüs der anderen Knoten mit ihren Platinen ausprobieren.\n* Barrierefreiheit und Bedienbarkeit prüfen.",
-    "**Limites connues aujourd'hui**\n\n* La vidéo en direct et le PTZ ne sont pas éprouvés avec toutes les caméras possibles.\n* Les menus solaire, électrique, tableau d'alarme et écran tactile ne sont pas éprouvés avec du vrai matériel.\n* Il n'y a pas eu de revue formelle d'accessibilité ni d'ergonomie, et les images de l'Aide utilisent des données d'exemple.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer les menus des autres nœuds avec leurs cartes.\n* Revoir l'accessibilité et l'ergonomie.",
-    "**Limiti noti oggi**\n\n* Il video dal vivo e il PTZ non sono provati con tutte le telecamere possibili.\n* I menu solare, elettrico, pannello allarme e pannello touch non sono provati con apparecchi reali.\n* Non c'è stata una revisione formale di accessibilità o usabilità, e le immagini della Guida usano dati di esempio.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare i menu degli altri nodi con le loro schede.\n* Rivedere accessibilità e usabilità.",
-    "**現時点の既知の制限**\n\n* ライブ映像と PTZ は、考えられるすべてのカメラで確認されたわけではありません。\n* ソーラー、電気、アラームパネル、タッチパネルのメニューは実機では未確認です。\n* アクセシビリティとユーザビリティの正式なレビューはなく、ヘルプの画像はサンプルデータで作られています。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 他のノードのメニューを各基板で試す。\n* アクセシビリティとユーザビリティを見直す。",
-    "**当前已知限制**\n\n* 实时视频和 PTZ 尚未在所有可能的摄像头上验证。\n* 太阳能、电气、报警面板和触摸面板的菜单尚未用真实设备验证。\n* 没有做过正式的无障碍或可用性评审，帮助中的图片使用示例数据。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用其他节点的开发板试用它们的菜单。\n* 评审无障碍与可用性。",
-    "**Limites conhecidos hoje**\n\n* O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis.\n* Os menus solar, elétrico, de painel de alarme e de painel tátil não estão provados com equipamento real.\n* Não houve revisão formal de acessibilidade nem de usabilidade, e as imagens da Ajuda usam dados de exemplo.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar os menus dos outros nós com as suas placas.\n* Rever acessibilidade e usabilidade.")
+    "**Known limits today**\n\n* Live video and PTZ are not proven against every possible camera.\n* The electrical, alarm-panel and touch-panel menus have not been proven with real equipment.\n* There has been no formal accessibility or usability review, and the pictures of the Help are made with example data.\n* No independent security review.\n\n**Next**\n\n* Try the menus of the other nodes with their boards.\n* Review accessibility and usability.",
+    "**Límites conocidos hoy**\n\n* El vídeo en vivo y el PTZ no están probados con todas las cámaras posibles.\n* Los menús eléctrico, de centrales de alarma y del panel táctil no se han probado con equipos reales.\n* No ha habido revisión formal de accesibilidad ni de usabilidad, y las imágenes de la Ayuda usan datos de ejemplo.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar los menús de los demás nodos con sus placas.\n* Revisar accesibilidad y usabilidad.",
+    "**Bekannte Grenzen heute**\n\n* Live-Video und PTZ sind nicht mit allen möglichen Kameras erprobt.\n* Die Menüs für Elektrik, Alarmzentralen und Touchpanel sind nicht mit echten Geräten belegt.\n* Es gab keine formale Prüfung von Barrierefreiheit oder Bedienbarkeit, und die Bilder der Hilfe nutzen Beispieldaten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Menüs der anderen Knoten mit ihren Platinen ausprobieren.\n* Barrierefreiheit und Bedienbarkeit prüfen.",
+    "**Limites connues aujourd'hui**\n\n* La vidéo en direct et le PTZ ne sont pas éprouvés avec toutes les caméras possibles.\n* Les menus électrique, des centrales d'alarme et du panneau tactile ne sont pas prouvés avec du matériel réel.\n* Il n'y a pas eu de revue formelle d'accessibilité ni d'ergonomie, et les images de l'Aide utilisent des données d'exemple.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer les menus des autres nœuds avec leurs cartes.\n* Revoir l'accessibilité et l'ergonomie.",
+    "**Limiti noti oggi**\n\n* Il video dal vivo e il PTZ non sono provati con tutte le telecamere possibili.\n* I menu elettrico, delle centrali d'allarme e del pannello touch non sono provati con apparecchi reali.\n* Non c'è stata una revisione formale di accessibilità o usabilità, e le immagini della Guida usano dati di esempio.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare i menu degli altri nodi con le loro schede.\n* Rivedere accessibilità e usabilità.",
+    "**現時点の既知の制限**\n\n* ライブ映像と PTZ は、考えられるすべてのカメラで確認されたわけではありません。\n* 電気・警報盤・タッチパネルのメニューは実機で実証していません。\n* アクセシビリティとユーザビリティの正式なレビューはなく、ヘルプの画像はサンプルデータで作られています。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 他のノードのメニューを各基板で試す。\n* アクセシビリティとユーザビリティを見直す。",
+    "**当前已知限制**\n\n* 实时视频和 PTZ 尚未在所有可能的摄像头上验证。\n* 电气、报警主机和触摸面板菜单尚未用真实设备证实。\n* 没有做过正式的无障碍或可用性评审，帮助中的图片使用示例数据。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用其他节点的开发板试用它们的菜单。\n* 评审无障碍与可用性。",
+    "**Limites conhecidos hoje**\n\n* O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis.\n* Os menus elétrico, das centrais de alarme e do painel tátil não foram comprovados com equipamentos reais.\n* Não houve revisão formal de acessibilidade nem de usabilidade, e as imagens da Ajuda usam dados de exemplo.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar os menus dos outros nós com as suas placas.\n* Rever acessibilidade e usabilidade.")
 
 DOCS = [
     P("[Design aids](docs/DESIGN_AIDS.md): the alarm templates and the coverage check of the site plan",

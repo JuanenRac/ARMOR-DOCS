@@ -1,278 +1,257 @@
 {
  "repos": {
   "ARMOR-ANDROID-CONTROL": {
-   "changelog_head": "0.8.1.7",
+   "changelog_head": "0.8.2.1",
    "ci_simulation": true,
-   "evidence": "field",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.1.7",
-   "manifest_version": "0.8.1.7",
+   "manifest_version": "0.8.2.1",
    "maturity": "established",
    "native": {
-    "app/build.gradle.kts": "0.8.1.7"
+    "app/build.gradle.kts": "0.8.2.1"
    },
    "tests_present": true,
    "unreleased_entries": 1
   },
   "ARMOR-COMMON": {
-   "changelog_head": "0.8.2.8",
+   "changelog_head": "0.8.3.1",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.2.8",
-   "manifest_version": "0.8.2.8",
+   "manifest_version": "0.8.3.1",
    "maturity": "established",
    "native": {
-    "pyproject.toml": "0.8.2.8"
+    "pyproject.toml": "0.8.3.1"
    },
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 0
   },
   "ARMOR-DEVOPS": {
-   "changelog_head": "0.8.0.4",
+   "changelog_head": "0.8.0.6",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.0.4",
-   "manifest_version": "0.8.0.4",
+   "manifest_version": "0.8.0.6",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 2
   },
   "ARMOR-DOCS": {
-   "changelog_head": "0.8.3.0",
+   "changelog_head": "0.8.3.3",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.8.3.0",
-   "manifest_version": "0.8.3.0",
+   "manifest_version": "0.8.3.3",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 2
   },
   "ARMOR-HARDWARE": {
-   "changelog_head": "0.3.2",
+   "changelog_head": "0.3.3",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": false,
-   "latest_release": "v0.3.2",
-   "manifest_version": "0.3.2",
+   "manifest_version": "0.3.3",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
    "unreleased_entries": 1
   },
   "ARMOR-IOS-CONTROL": {
-   "changelog_head": "0.1.4",
+   "changelog_head": "0.1.6",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.1.4",
-   "manifest_version": "0.1.4",
+   "manifest_version": "0.1.6",
    "maturity": "scaffolding",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 0
   },
   "ARMOR-NETWORK": {
-   "changelog_head": "0.2.1",
+   "changelog_head": "0.2.2",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.2.1",
-   "manifest_version": "0.2.1",
+   "manifest_version": "0.2.2",
    "maturity": "established",
    "native": {
-    "pyproject.toml": "0.2.1",
-    "src/armor_network/__init__.py": "0.2.1"
+    "pyproject.toml": "0.2.2",
+    "src/armor_network/__init__.py": "0.2.2"
    },
    "tests_present": true,
-   "unreleased_entries": 1
+   "unreleased_entries": 2
   },
   "ARMOR-NODE-ALARM": {
-   "changelog_head": "0.6.7",
-   "ci_simulation": true,
-   "evidence": "simulator",
-   "hardware_bound": true,
-   "latest_release": "v0.6.7",
-   "manifest_version": "0.6.7",
-   "maturity": "functional",
-   "native": {},
-   "tests_present": true,
-   "unreleased_entries": 3
-  },
-  "ARMOR-NODE-ELECTRICAL": {
    "changelog_head": "0.6.8",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.6.8",
    "manifest_version": "0.6.8",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 0
   },
-  "ARMOR-NODE-HMI": {
-   "changelog_head": "0.6.1",
+  "ARMOR-NODE-ELECTRICAL": {
+   "changelog_head": "0.6.9",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.6.1",
-   "manifest_version": "0.6.1",
+   "manifest_version": "0.6.9",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 4
+   "unreleased_entries": 0
+  },
+  "ARMOR-NODE-HMI": {
+   "changelog_head": "0.6.3",
+   "ci_simulation": true,
+   "evidence": "bench",
+   "hardware_bound": true,
+   "manifest_version": "0.6.3",
+   "maturity": "functional",
+   "native": {},
+   "tests_present": true,
+   "unreleased_entries": 0
   },
   "ARMOR-NODE-RADAR": {
-   "changelog_head": "0.8.2.2",
+   "changelog_head": "0.8.2.3",
    "ci_simulation": true,
-   "evidence": "field",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.2.2",
-   "manifest_version": "0.8.2.2",
+   "manifest_version": "0.8.2.3",
    "maturity": "established",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 3
+   "unreleased_entries": 0
   },
   "ARMOR-NODE-SOLAR": {
-   "changelog_head": "0.8.1.4",
+   "changelog_head": "0.8.1.7",
    "ci_simulation": true,
    "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.1.4",
-   "manifest_version": "0.8.1.4",
+   "manifest_version": "0.8.1.7",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
-   "unreleased_entries": 2
+   "unreleased_entries": 0
   },
   "ARMOR-NODE-SOLAR-HMI": {
-   "changelog_head": "0.3.0",
+   "changelog_head": "0.3.6",
    "ci_simulation": true,
    "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.3.0",
-   "manifest_version": "0.3.0",
+   "manifest_version": "0.3.6",
    "maturity": "functional",
    "native": {},
    "tests_present": true,
    "unreleased_entries": 1
   },
   "ARMOR-SERVER": {
-   "changelog_head": "0.8.4.4",
+   "changelog_head": "0.8.4.7",
    "ci_simulation": true,
-   "evidence": "field",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.4.4",
-   "manifest_version": "0.8.4.4",
+   "manifest_version": "0.8.4.7",
    "maturity": "established",
    "native": {
-    "package.json": "0.8.4.4"
-   },
-   "tests_present": true,
-   "unreleased_entries": 2
-  },
-  "ARMOR-SERVER-AI": {
-   "changelog_head": "0.3.8",
-   "ci_simulation": true,
-   "evidence": "simulator",
-   "hardware_bound": true,
-   "latest_release": "v0.3.8",
-   "manifest_version": "0.3.8",
-   "maturity": "established",
-   "native": {
-    "pyproject.toml": "0.3.8",
-    "src/armor_server_ai/__init__.py": "0.3.8"
+    "package.json": "0.8.4.7"
    },
    "tests_present": true,
    "unreleased_entries": 0
   },
-  "ARMOR-SIMULATOR": {
-   "changelog_head": "0.4.2",
+  "ARMOR-SERVER-AI": {
+   "changelog_head": "0.3.9",
    "ci_simulation": true,
-   "evidence": "simulator",
-   "hardware_bound": false,
-   "latest_release": "v0.4.2",
-   "manifest_version": "0.4.2",
-   "maturity": "established",
-   "native": {
-    "pyproject.toml": "0.4.2",
-    "src/armor_simulator/__init__.py": "0.4.2"
-   },
-   "tests_present": true,
-   "unreleased_entries": 1
-  },
-  "ARMOR-STUDIO": {
-   "changelog_head": "0.8.4.5",
-   "ci_simulation": true,
-   "evidence": "field",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.8.4.5",
-   "manifest_version": "0.8.4.5",
+   "manifest_version": "0.3.9",
    "maturity": "established",
    "native": {
-    "package.json": "0.8.4.5"
-   },
-   "tests_present": true,
-   "unreleased_entries": 1
-  },
-  "ARMOR-UPDATER": {
-   "changelog_head": "0.2.7",
-   "ci_simulation": true,
-   "evidence": "simulator",
-   "hardware_bound": false,
-   "latest_release": "v0.2.7",
-   "manifest_version": "0.2.7",
-   "maturity": "established",
-   "native": {
-    "pyproject.toml": "0.2.7",
-    "src/armor_updater/__init__.py": "0.2.7"
+    "pyproject.toml": "0.3.9",
+    "src/armor_server_ai/__init__.py": "0.3.9"
    },
    "tests_present": true,
    "unreleased_entries": 2
   },
+  "ARMOR-SIMULATOR": {
+   "changelog_head": "0.4.3",
+   "ci_simulation": true,
+   "evidence": "simulator",
+   "hardware_bound": false,
+   "manifest_version": "0.4.3",
+   "maturity": "established",
+   "native": {
+    "pyproject.toml": "0.4.3",
+    "src/armor_simulator/__init__.py": "0.4.3"
+   },
+   "tests_present": true,
+   "unreleased_entries": 2
+  },
+  "ARMOR-STUDIO": {
+   "changelog_head": "0.8.4.8",
+   "ci_simulation": true,
+   "evidence": "bench",
+   "hardware_bound": true,
+   "manifest_version": "0.8.4.8",
+   "maturity": "established",
+   "native": {
+    "package.json": "0.8.4.8"
+   },
+   "tests_present": true,
+   "unreleased_entries": 0
+  },
+  "ARMOR-UPDATER": {
+   "changelog_head": "0.3.0",
+   "ci_simulation": true,
+   "evidence": "simulator",
+   "hardware_bound": false,
+   "manifest_version": "0.3.0",
+   "maturity": "established",
+   "native": {
+    "pyproject.toml": "0.3.0",
+    "src/armor_updater/__init__.py": "0.3.0"
+   },
+   "tests_present": true,
+   "unreleased_entries": 1
+  },
   "ARMOR-VISION": {
-   "changelog_head": "0.2.1",
+   "changelog_head": "0.2.2",
    "ci_simulation": true,
    "evidence": "simulator",
    "hardware_bound": true,
-   "latest_release": "v0.2.1",
-   "manifest_version": "0.2.1",
+   "manifest_version": "0.2.2",
    "maturity": "functional",
    "native": {
-    "pyproject.toml": "0.2.1",
-    "src/armor_vision/__init__.py": "0.2.1"
+    "pyproject.toml": "0.2.2",
+    "src/armor_vision/__init__.py": "0.2.2"
    },
    "tests_present": true,
    "unreleased_entries": 1
   },
   "ARMOR-VOICE-AI": {
-   "changelog_head": "0.4.1",
+   "changelog_head": "0.4.3",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.4.1",
-   "manifest_version": "0.4.1",
+   "manifest_version": "0.4.3",
    "maturity": "established",
    "native": {
-    "pyproject.toml": "0.4.1",
-    "src/armor_voice_ai/__init__.py": "0.4.1"
+    "pyproject.toml": "0.4.3",
+    "src/armor_voice_ai/__init__.py": "0.4.3"
    },
    "tests_present": true,
-   "unreleased_entries": 0
+   "unreleased_entries": 2
   },
   "ARMOR-WATCH": {
-   "changelog_head": "0.0.6",
+   "changelog_head": "0.0.7",
    "ci_simulation": true,
-   "evidence": "simulator",
+   "evidence": "bench",
    "hardware_bound": true,
-   "latest_release": "v0.0.6",
-   "manifest_version": "0.0.6",
+   "manifest_version": "0.0.7",
    "maturity": "scaffolding",
    "native": {},
    "tests_present": true,

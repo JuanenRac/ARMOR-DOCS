@@ -104,7 +104,7 @@ ARMOR-DOCS ist das Gedächtnis der Familie: Hier leben die Architektur, die Sich
 |---|---|
 | Etwas Privates veröffentlichen | `publication_check.py` liest nur git (versionierte Dateien und Verlauf, nie ignorierte) und gibt das Geheimnis nie aus. BLOCK: ein privater Schlüssel, eine öffentliche IP-Adresse, eine persönliche E-Mail-Adresse, ein versioniertes `secrets/` oder `.env`, ein Commit mit Co-Autor oder KI-Zeile, ein Commit-Autor, der nicht der des Projekts ist; REVIEW: eine Zeile, die wie ein Klartext-Passwort oder -Token aussieht; Ausstieg mit 1 bei jedem BLOCK |
 | Ein Verlauf mit Überresten | `clean_history.py` erzeugt eine veröffentlichbare Kopie eines Repositorys mit einem einzigen Commit des Projektautors |
-| Mehr behaupten, als belegt ist | `docs/CAPABILITY_MATRIX.md` hat drei Stufen (Simulated, Local, Verified) sowie None, Absent und Local-not-activated; nur die Verified-Zeilen haben Hardware berührt (der CM5-Prüfstand im Alltag) |
+| Mehr behaupten, als belegt ist | `docs/CAPABILITY_MATRIX.md` hat drei Stufen (Simulated, Local, Verified) sowie None, Absent und Local-not-activated; nur die Verified-Zeilen haben Hardware berührt (der CM5-Prüfstand) |
 | Ein README, das etwas anderes sagt als das Projekt | Version und Reife jedes READMEs werden aus dessen eigenem Manifest gelesen; jeder Push prüft, dass READMEs, Banner und Katalog aktuell sind und jedes Repository des Registers seine Statustabelle hat |
 
 Die Sicherheitsdokumente der Familie sind [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) (das VLAN-Design, was der Code durchsetzt und was noch fehlt) und [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Nichts davon beweist die Abwesenheit eines Geheimnisses.
@@ -229,7 +229,7 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Elektroknoten: Zähler, die Nachricht der Netzmesswerte und die Regeln fürs Schalten
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Alarmknoten und Alarmzentrale: Zonen, Scharfschalten, Verzögerungen, Sirene und PIN, mit dem Server oder ohne ihn
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Touch-Panel: der Systemzustand auf einem Wandbildschirm, Scharf- und Quittieren sowie das Zuhause des Sprachassistenten
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar-Touchscreen: Batterien und Wechselrichter, wie ARMOR-SERVER sie kennt (läuft auf ihrer echten Platine; das Update über das Netz wurde dort nicht erprobt)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar-Touchscreen: Batterien und Wechselrichter, wie ARMOR-SERVER sie kennt (läuft auf ihrer echten Platine)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - Das lokale Netzwerk: seine Geräte, das Internet und was sich ändert
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Zentraler Koordinator: Telemetrie, Alarme, Geräte, Solarmesswerte und Kameras
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web-Konsole: Kameras, Radar, Alarme, Solarenergie und 2D/3D-Standortdesigner

@@ -104,7 +104,7 @@ ARMOR-DOCS はファミリーの記憶です。アーキテクチャ、セキュ
 |---|---|
 | 非公開情報の公開 | `publication_check.py` は git だけを読み（追跡ファイルと履歴。無視ファイルは読まない）、秘密は決して表示しません。BLOCK：秘密鍵、公開 IP アドレス、個人のメールアドレス、追跡された `secrets/` や `.env`、共著者や AI の行を含むコミット、プロジェクト以外の作者のコミット。REVIEW：平文のパスワードやトークンに見える行。BLOCK があれば終了コード 1 |
 | 残骸の残る履歴 | `clean_history.py` は、プロジェクトの作者による 1 コミットだけの公開用コピーを作ります |
-| 実証以上の主張 | `docs/CAPABILITY_MATRIX.md` は 3 段階（Simulated、Local、Verified）に None、Absent、Local-not-activated を加えたもの。実機に触れたのは Verified の行だけです（日常運用中の CM5 テストベンチ） |
+| 実証以上の主張 | `docs/CAPABILITY_MATRIX.md` は 3 段階（Simulated、Local、Verified）に None、Absent、Local-not-activated を加えたもの。実機に触れたのは Verified の行だけです（CM5 テストベンチ） |
 | プロジェクトと食い違う README | 各 README のバージョンと成熟度は自身のマニフェストから読み取ります。push のたびに、README、バナー、カタログが最新で、レジストリの全リポジトリに状態表があることを検査します |
 
 ファミリーのセキュリティ文書は [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md)（VLAN 設計、コードが強制すること、まだ足りないこと）と [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) です。ここで秘密がないことが証明されるわけではありません。
@@ -229,7 +229,7 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - 電気ノード：メーター、系統の読み取り値のメッセージ、切り替えのルール
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - 警報ノードとパネル：ゾーン、警戒、遅延、サイレン、PIN。サーバーありでもなしでも動作
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - タッチパネル：壁面画面でのシステムの状態、警戒と確認応答、そして音声アシスタントの置き場
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太陽光タッチ画面：ARMOR-SERVER が把握するバッテリーとインバーター（実機の基板で動作。ネットワーク経由の更新は基板で未確認）
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太陽光タッチ画面：ARMOR-SERVER が把握するバッテリーとインバーター（実機の基板で動作）
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - ローカルネットワーク：そのデバイス、インターネット、そして変化
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - 中央コーディネーター：テレメトリ、警報、デバイス、ソーラーの読み取り値、カメラ
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web コンソール：カメラ、レーダー、警報、太陽光エネルギー、2D/3D のサイトデザイナー

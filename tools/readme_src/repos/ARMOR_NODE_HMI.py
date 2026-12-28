@@ -26,7 +26,7 @@ FACTS = {
     ],
     [
       "hardware",
-      "red",
+      "orange",
     ],
     [
       "security",
@@ -72,7 +72,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "The touch panel of the house: a 7-inch screen on the wall that shows the state of the system, arms and disarms it and acknowledges alarms, with a microphone and a speaker for the voice assistant to come (a node of the family on the Guition JC1060P470C, with its own web page for the settings)",
-    "honest": "What does not depend on the board is real and tested on a computer (the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice conversation and the long answer of the speech service, the board's pins, the words of the screen in eight languages and the glyphs of its fonts, the release and signature checks: The checks of {{fact:ctest_cpp:ARMOR-NODE-HMI}} test programs) and so is the web page (run against a stand-in in a real browser). **The firmware has been built once (ESP-IDF 5.5.5, not checked by the continuous integration) and has never run on a board:** the screen, the touch, the sound and the link to the server are written from the maker's documents for this family of boards and need their first power-up. The speech service (ARMOR-VOICE-AI) answers this panel's requests, there is no wake word: it is push to talk.",
+    "honest": "What does not depend on the board is real and tested on a computer (the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice conversation and the long answer of the speech service, the board's pins, the words of the screen in eight languages and the glyphs of its fonts, the release and signature checks: The checks of {{fact:ctest_cpp:ARMOR-NODE-HMI}} test programs) and so is the web page (run against a stand-in in a real browser). **The firmware boots on a real board.** The screen, the touch, the sound and the link to the server are written from the maker's documents for this family of boards and are not confirmed on it. The speech service (ARMOR-VOICE-AI) answers this panel's requests, there is no wake word: it is push to talk.",
     "glance": [
       [
         "Role",
@@ -96,7 +96,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "None yet: the firmware builds (ESP-IDF 5.5.5, not checked by CI) but has not run on the board",
+        "The firmware boots on a real board; screen, touch, sound and server link not confirmed",
       ],
       [
         "License",
@@ -104,11 +104,11 @@ TEXT = {
       ],
     ],
     "status": {
-      "software": "The firmware compiles for the ESP32-P4 in GitHub Actions and has never run on a board.",
+      "software": "The firmware compiles for the ESP32-P4 in GitHub Actions and boots on a real board.",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} host programs pass (`ctest`): the settings, what the panel knows of the server and when that is stale, the duress alarm that is never shown, the voice exchange, the pins, the words of the screen in eight languages and the glyphs of its fonts.",
       "protocols": "The exchange with the server and with the speech service ARMOR-VOICE-AI is tested against stand-ins; it is push to talk, plus an optional wake word (off by default) that has only run against stand-ins, and the number of the spoken challenge is shown on the screen.",
-      "ui": "The web page runs against a stand-in in a real browser; the screen, the touch and the sound are written from the maker's documents and wait for their first power-up.",
-      "hardware": "The firmware has not run on the board: nothing has run on real equipment yet.",
+      "ui": "The web page runs against a stand-in in a real browser; the screen, the touch and the sound are written from the maker's documents and are not confirmed on the board.",
+      "hardware": "The firmware boots on a real board; nothing else has been confirmed on real equipment.",
       "security": "The set-up code, the login limit, the Bluetooth PIN, the duress handling and the signed updates are tested on the host; there has been no independent review.",
       "updates": "The hash and signature checks pass on the host; an update over the air has never been run on a board.",
       "integration": "The messages are validated against the shared schemas of ARMOR-COMMON; the link to the server and to the speech service has not been tried from a board. Its MQTT client is played against a real Mosquitto in the tests.",
@@ -131,7 +131,7 @@ TEXT = {
 * **The board:** Guition JC1060P470C (ESP32-P4 with an ESP32-C6 for Wi-Fi, 16 MB flash, 32 MB PSRAM, a 7-inch 1024x600 MIPI-DSI screen with a GT911 touch, Ethernet, one microphone, a speaker). Cable first, Wi-Fi as the other way in. On this board there is no Bluetooth set-up and no battery reading, whatever other sections say about them. Not verified on a board ([the board](docs/HARDWARE.md)).
 * **Signed over-the-air updates:** the node installs from GitHub only an image whose SHA-256 matches and that carries a valid Ed25519 signature of the maintainer (the public key is in the firmware, the private one never leaves the maintainer); a file uploaded by hand by an administrator in the panel is still accepted. The pages and messages of the panel are in eight languages.
 * **Bluetooth pairing with a PIN:** the six-digit PIN is derived from the set-up code, printed on the USB console and shown to an administrator in the panel; the phone has to enter it before it may write the node's settings.
-* **Not yet:** a first compilation and power-up of the firmware, the wake word on the board with a trained model, the speech service on the Jetson, and a view of the cameras on the screen.
+* **Not yet:** the wake word on the board with a trained model, the speech service on the Jetson, and a view of the cameras on the screen.
 * **Only the house may use the panel:** the panel answers the private network by default (or the networks its owner lists, such as a VPN), refuses a list that would lock out whoever saves it, counts wrong passwords for each person as well as each address, and works behind the server's proxy so that it can be reached from outside the house without publishing the node.
 * **It says what happens:** the screen knows the text, in eight languages, of every alarm code the server raises (network, solar, electrical, alarm zones...), and it tells the server that it is a wall panel, so it is listed as one and does not count as a radar.
 * **Optional encrypted link to the broker (TLS):** off by default, so the node talks plain MQTT as before. A switch and a box for the certificate of the installation's own authority (PEM, at most 2 KB) in the Broker page make it connect with `mqtts://`, trust that authority only and check that the broker's certificate was made for the address it reached; anything that is not one PEM certificate is refused. Covered by host tests; the handshake has not been run on a board yet.
@@ -170,7 +170,7 @@ TEXT = {
 | Voice audio to an unexpected place | Off by default (`voice.enabled` false); the audio goes only to the service whose address is in the settings (the address is validated and changing the host erases the token); the panel carries out no command by itself and there is no wake word: it is push to talk |
 | A siren that nobody hears | One priority queue (siren, alarm, voice, confirmation, notice); the siren repeats while critical alarms are unconfirmed (`audio.siren_repeat_s` 30, 10 to 600, 0 = no repeats; `audio.siren_max_repeats` 10) and the critical volume never goes under `audio.critical_min_volume` (40 %) |
 
-The firmware has been built once and has never run on a board: the screen, the touch, the sound and the link to the server are written from the maker's documents, waiting for the first power-up. Read [SECURITY.md](SECURITY.md) to report a vulnerability.""",
+The firmware boots on a real board; the screen, the touch, the sound and the link to the server are written from the maker's documents and have not been confirmed there yet. Read [SECURITY.md](SECURITY.md) to report a vulnerability.""",
       "interfaces": r"""| Part | What it sets |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` every `server.poll_s` (3 s, 1 to 60) only while the live channel is down, and the WebSocket `/api/v1/panel/events` while `server.live_events` is true (the default): the summary arrives when the mode, the alarms, the nodes or the energy change; the panel's own user has the role `panel` |
@@ -228,10 +228,10 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       "structure": structure("en", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Known limits today**
 
-* The firmware has been built once (ESP-IDF 5.5.5), but the build is not checked by the continuous integration and it has never run on a board.
+* The firmware boots on a real board, but its build is not checked by the continuous integration.
 * The exchange with the server and with the speech service ARMOR-VOICE-AI is tested against stand-ins; it is push to talk, plus an optional wake word (off by default) that has only run against stand-ins, and the number of the spoken challenge is shown on the screen.
-* The web page runs against a stand-in in a real browser; the screen, the touch and the sound are written from the maker's documents and wait for their first power-up.
-* The firmware has not run on the board: nothing has run on real equipment yet.
+* The web page runs against a stand-in in a real browser; the screen, the touch and the sound are written from the maker's documents and are not confirmed on the board.
+* The firmware boots on a real board; nothing else has been confirmed on real equipment.
 * The set-up code, the login limit, the Bluetooth PIN, the duress handling and the signed updates are tested on the host; there has been no independent review.
 * The hash and signature checks pass on the host; an update over the air has never been run on a board.
 * The messages are validated against the shared schemas of ARMOR-COMMON; the link to the server and to the speech service has not been tried from a board.
@@ -243,7 +243,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
   },
   "es": {
     "tagline": "El panel táctil de la casa: una pantalla de 7 pulgadas en la pared que muestra el estado del sistema, lo arma y desarma y reconoce alarmas, con micrófono y altavoz para el asistente de voz que vendrá (un nodo de la familia en la Guition JC1060P470C, con su propia página web de ajustes)",
-    "honest": "Lo que no depende de la placa es real y está probado en un ordenador (los ajustes, lo que el panel sabe del servidor y cuándo está desfasado, la alarma de coacción que nunca se muestra, la conversación de voz y la respuesta larga del servicio de voz, los pines de la placa, los textos de la pantalla en ocho idiomas y los glifos de sus fuentes, las comprobaciones de versión y firma: 102,399 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de test) y también lo está la página web (ejecutada contra un sustituto en un navegador real). **El firmware se ha compilado una vez (ESP-IDF 5.5.5, que la integración continua no comprueba) y nunca ha corrido en una placa:** la pantalla, el táctil, el sonido y el enlace con el servidor están escritos a partir de los documentos del fabricante para esta familia de placas y necesitan su primer encendido. El servicio de voz (ARMOR-VOICE-AI) atiende las peticiones de este panel; no hay palabra de activación: es pulsar para hablar.",
+    "honest": "Lo que no depende de la placa es real y está probado en un ordenador (los ajustes, lo que el panel sabe del servidor y cuándo está desfasado, la alarma de coacción que nunca se muestra, la conversación de voz y la respuesta larga del servicio de voz, los pines de la placa, los textos de la pantalla en ocho idiomas y los glifos de sus fuentes, las comprobaciones de versión y firma: 102,399 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de test) y también lo está la página web (ejecutada contra un sustituto en un navegador real). **El firmware arranca en una placa real.** La pantalla, el táctil, el sonido y el enlace con el servidor están escritos a partir de la documentación del fabricante para esta familia de placas y no están confirmados en ella. El servicio de voz (ARMOR-VOICE-AI) atiende las peticiones de este panel; no hay palabra de activación: es pulsar para hablar.",
     "glance": [
       [
         "Función",
@@ -267,7 +267,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       ],
       [
         "En hardware real",
-        "Ninguno todavía: el firmware compila (ESP-IDF 5.5.5, sin comprobar en CI) pero no ha corrido en la placa",
+        "El firmware arranca en una placa real; pantalla, táctil, sonido y enlace con el servidor sin confirmar",
       ],
       [
         "Licencia",
@@ -275,11 +275,11 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       ],
     ],
     "status": {
-      "software": "El firmware compila para el ESP32-P4 en GitHub Actions y nunca ha funcionado en una placa.",
+      "software": "El firmware compila para el ESP32-P4 en GitHub Actions y arranca en una placa real.",
       "tests": "Pasan {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de host (`ctest`): los ajustes, lo que el panel sabe del servidor y cuándo está obsoleto, la alarma de coacción que nunca se muestra, el intercambio de voz, los pines, los textos de la pantalla en ocho idiomas y los glifos de sus fuentes.",
       "protocols": "El intercambio con el servidor y con el servicio de voz ARMOR-VOICE-AI se prueba contra simulaciones; es pulsar para hablar, más una palabra de activación opcional (apagada por defecto) probada solo contra simulaciones, y el número del reto hablado se muestra en la pantalla.",
-      "ui": "La página web se ha ejecutado contra una simulación en un navegador real; la pantalla, el táctil y el sonido están escritos a partir de los documentos del fabricante y esperan su primer encendido.",
-      "hardware": "El firmware no ha funcionado en la placa: nada ha funcionado todavía con equipos reales.",
+      "ui": "La página web corre contra un sustituto en un navegador real; la pantalla, el táctil y el sonido están escritos a partir de la documentación del fabricante y no están confirmados en la placa.",
+      "hardware": "El firmware arranca en una placa real; no se ha confirmado nada más en equipos reales.",
       "security": "El código de configuración, el límite de accesos, el PIN Bluetooth, el manejo de la coacción y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.",
       "updates": "Las comprobaciones de hash y de firma pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.",
       "integration": "Los mensajes se validan contra los esquemas compartidos de ARMOR-COMMON; el enlace con el servidor y con el servicio de voz no se ha probado desde una placa. Su cliente MQTT se prueba contra un Mosquitto real en los tests.",
@@ -302,7 +302,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
 * **La placa:** Guition JC1060P470C (ESP32-P4 con un ESP32-C6 para el Wi-Fi, 16 MB de flash, 32 MB de PSRAM, pantalla MIPI-DSI de 7 pulgadas y 1024x600 con táctil GT911, Ethernet, un micrófono y un altavoz). Primero el cable, Wi-Fi como la otra entrada. En esta placa no hay configuración por Bluetooth ni lectura de batería, digan lo que digan otras secciones. Sin verificar en placa ([la placa](docs/HARDWARE.md)).
 * **Actualizaciones por aire firmadas:** el nodo solo instala desde GitHub una imagen cuyo SHA-256 coincide y que lleva una firma Ed25519 válida del responsable (la clave pública está en el firmware, la privada nunca sale del responsable); un archivo subido a mano por un administrador en el panel se sigue aceptando. Las páginas y mensajes del panel están en ocho idiomas.
 * **Emparejamiento Bluetooth con PIN:** el PIN de seis cifras se deriva del código de configuración, se imprime en la consola USB y se muestra a un administrador en el panel; el móvil tiene que escribirlo antes de poder cambiar los ajustes del nodo.
-* **Todavía no:** una primera compilación y encendido del firmware, la palabra de activación en la placa con un modelo entrenado, el servicio de voz en la Jetson y una vista de las cámaras en la pantalla.
+* **Todavía no:** la palabra de activación en la placa con un modelo entrenado, el servicio de voz en el Jetson y una vista de las cámaras en la pantalla.
 * **Solo la casa puede usar el panel:** el panel responde por defecto a la red privada (o a las redes que su dueño indique, como una VPN), rechaza una lista que dejaría fuera a quien la guarda, cuenta las contraseñas erróneas por persona y por dirección, y funciona detrás del proxy del servidor para llegar a él desde fuera de casa sin publicar el nodo.
 * **Dice qué pasa:** la pantalla conoce el texto, en ocho idiomas, de cada código de alarma que levanta el servidor (red, solar, eléctrica, zonas de alarma...), y avisa al servidor de que es un panel de pared, así que se lista como tal y no cuenta como radar.
 * **Enlace cifrado opcional con el broker (TLS):** desactivado por defecto, así que el nodo habla MQTT sin cifrar como antes. Un interruptor y una caja para el certificado de la autoridad propia de la instalación (PEM, 2 KB como máximo) en la página Broker hacen que se conecte con `mqtts://`, confíe solo en esa autoridad y compruebe que el certificado del broker se hizo para la dirección a la que llegó; lo que no sea un único certificado PEM se rechaza. Cubierto con pruebas en el ordenador; el handshake aún no se ha ejecutado en una placa.
@@ -341,7 +341,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
 | Audio de voz a un lugar inesperado | Apagada por defecto (`voice.enabled` falso); el audio va solo al servicio cuya dirección está en los ajustes (la dirección se valida y cambiar de host borra el token); la central no ejecuta ninguna orden por sí sola y no hay palabra de activación: es pulsar para hablar |
 | Una sirena que nadie oye | Una sola cola de prioridad (sirena, alarma, voz, confirmación, aviso); la sirena se repite mientras haya alarmas críticas sin reconocer (`audio.siren_repeat_s` 30, de 10 a 600, 0 = sin repeticiones; `audio.siren_max_repeats` 10) y el volumen crítico nunca baja de `audio.critical_min_volume` (40 %) |
 
-El firmware se compiló una vez y nunca ha corrido en una placa: la pantalla, el táctil, el sonido y el enlace con el servidor están escritos a partir de los documentos del fabricante, a la espera del primer encendido. Lee [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
+El firmware arranca en una placa real; la pantalla, el táctil, el sonido y el enlace con el servidor están escritos a partir de los documentos del fabricante y aún no se han confirmado en ella. Lee [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
       "interfaces": r"""| Parte | Qué define |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` cada `server.poll_s` (3 s, de 1 a 60) solo mientras el canal vivo está caído, y el WebSocket `/api/v1/panel/events` mientras `server.live_events` sea verdadero (por defecto): el resumen llega cuando cambian el modo, las alarmas, los nodos o la energía; el usuario propio de la central tiene el rol `panel` |
@@ -399,10 +399,10 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       "structure": structure("es", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Límites conocidos hoy**
 
-* El firmware se ha compilado una vez (ESP-IDF 5.5.5), pero la compilación no la comprueba la integración continua y nunca ha funcionado en una placa.
+* El firmware arranca en una placa real, pero la integración continua no comprueba su compilación.
 * El intercambio con el servidor y con el servicio de voz ARMOR-VOICE-AI se prueba contra simulaciones; es pulsar para hablar, más una palabra de activación opcional (apagada por defecto) probada solo contra simulaciones, y el número del reto hablado se muestra en la pantalla.
-* La página web se ha ejecutado contra una simulación en un navegador real; la pantalla, el táctil y el sonido están escritos a partir de los documentos del fabricante y esperan su primer encendido.
-* El firmware no ha funcionado en la placa: nada ha funcionado todavía con equipos reales.
+* La página web corre contra un sustituto en un navegador real; la pantalla, el táctil y el sonido están escritos a partir de la documentación del fabricante y no están confirmados en la placa.
+* El firmware arranca en una placa real; no se ha confirmado nada más en equipos reales.
 * El código de configuración, el límite de accesos, el PIN Bluetooth, el manejo de la coacción y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.
 * Las comprobaciones de hash y de firma pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.
 * Los mensajes se validan contra los esquemas compartidos de ARMOR-COMMON; el enlace con el servidor y con el servicio de voz no se ha probado desde una placa.
@@ -414,7 +414,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
   },
   "de": {
     "tagline": "Das Touch-Panel des Hauses: ein 7-Zoll-Bildschirm an der Wand, der den Systemzustand zeigt, es scharf und unscharf schaltet und Alarme quittiert, mit Mikrofon und Lautsprecher für den kommenden Sprachassistenten (ein Knoten der Familie auf dem Guition JC1060P470C mit eigener Webseite für die Einstellungen)",
-    "honest": "Was nicht von der Platine abhängt, ist real und auf einem Computer getestet (die Einstellungen, was das Panel vom Server weiß und wann das veraltet ist, der Zwangsalarm, der nie angezeigt wird, das Sprachgespräch und die lange Antwort des Sprachdienstes, die Pins der Platine, die Texte des Bildschirms in acht Sprachen und die Glyphen seiner Schriften, die Release- und Signaturprüfungen: 102,399 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-HMI}} Testprogrammen), ebenso die Webseite (gegen einen Ersatz in einem echten Browser ausgeführt). **Die Firmware wurde einmal gebaut (ESP-IDF 5.5.5, von der kontinuierlichen Integration nicht geprüft) und lief nie auf einer Platine:** Bildschirm, Touch, Ton und die Verbindung zum Server sind nach den Unterlagen des Herstellers geschrieben und brauchen ihr erstes Einschalten. Der Sprachdienst (ARMOR-VOICE-AI) beantwortet die Anfragen dieses Panels; es gibt kein Aktivierungswort: Man tippt zum Sprechen.",
+    "honest": "Was nicht von der Platine abhängt, ist real und auf einem Computer getestet (die Einstellungen, was das Panel vom Server weiß und wann das veraltet ist, der Zwangsalarm, der nie angezeigt wird, das Sprachgespräch und die lange Antwort des Sprachdienstes, die Pins der Platine, die Texte des Bildschirms in acht Sprachen und die Glyphen seiner Schriften, die Release- und Signaturprüfungen: 102,399 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-HMI}} Testprogrammen), ebenso die Webseite (gegen einen Ersatz in einem echten Browser ausgeführt). **Die Firmware startet auf einer echten Platine.** Bildschirm, Touch, Ton und Verbindung zum Server sind nach den Herstellerunterlagen für diese Platinenfamilie geschrieben und darauf nicht bestätigt. Der Sprachdienst (ARMOR-VOICE-AI) beantwortet die Anfragen dieses Panels; es gibt kein Aktivierungswort: Man tippt zum Sprechen.",
     "glance": [
       [
         "Rolle",
@@ -438,7 +438,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       ],
       [
         "Auf echter Hardware",
-        "Noch keiner: die Firmware baut (ESP-IDF 5.5.5, von der CI nicht geprüft), lief aber nicht auf der Platine",
+        "Die Firmware startet auf einer echten Platine; Bildschirm, Touch, Ton und Serververbindung nicht bestätigt",
       ],
       [
         "Lizenz",
@@ -446,11 +446,11 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       ],
     ],
     "status": {
-      "software": "Die Firmware wird in GitHub Actions für den ESP32-P4 gebaut und lief nie auf einer Platine.",
+      "software": "Die Firmware wird für den ESP32-P4 in GitHub Actions gebaut und startet auf einer echten Platine.",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} Host-Programme bestehen (`ctest`): die Einstellungen, was das Panel vom Server weiß und wann das veraltet ist, der nie angezeigte Zwangsalarm, der Sprachaustausch, die Pins, die Texte des Bildschirms in acht Sprachen und die Glyphen seiner Schriften.",
       "protocols": "Der Austausch mit dem Server und mit dem Sprachdienst ARMOR-VOICE-AI ist gegen Nachbildungen getestet; es ist Push-to-Talk, dazu ein optionales Weckwort (standardmäßig aus), nur gegen Nachbildungen getestet, und die Zahl der gesprochenen Herausforderung erscheint auf dem Bildschirm.",
-      "ui": "Die Webseite lief gegen eine Nachbildung in einem echten Browser; Bildschirm, Touch und Ton sind nach den Unterlagen des Herstellers geschrieben und warten auf das erste Einschalten.",
-      "hardware": "Die Firmware lief nicht auf der Platine: Bisher lief nichts auf echten Geräten.",
+      "ui": "Die Webseite läuft in einem echten Browser gegen einen Ersatz; Bildschirm, Touch und Ton sind nach den Herstellerunterlagen geschrieben und auf der Platine nicht bestätigt.",
+      "hardware": "Die Firmware startet auf einer echten Platine; sonst wurde nichts an echten Geräten bestätigt.",
       "security": "Der Einrichtungscode, die Anmeldebegrenzung, die Bluetooth-PIN, der Umgang mit Zwang und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.",
       "updates": "Die Hash- und Signaturprüfungen bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.",
       "integration": "Die Nachrichten werden gegen die gemeinsamen Schemas von ARMOR-COMMON geprüft; die Verbindung zum Server und zum Sprachdienst wurde nicht von einer Platine aus erprobt. Sein MQTT-Client wird in den Tests gegen einen echten Mosquitto gespielt.",
@@ -473,7 +473,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
 * **Das Board:** Guition JC1060P470C (ESP32-P4 mit einem ESP32-C6 für WLAN, 16 MB Flash, 32 MB PSRAM, 7-Zoll-MIPI-DSI-Bildschirm 1024x600 mit GT911-Touch, Ethernet, ein Mikrofon, ein Lautsprecher). Zuerst das Kabel, WLAN als zweiter Weg. Auf diesem Board gibt es keine Einrichtung per Bluetooth und keine Batterieanzeige, auch wenn andere Abschnitte davon sprechen. Nicht auf einer Platine geprüft ([das Board](docs/HARDWARE.md)).
 * **Signierte Over-the-Air-Updates:** der Knoten installiert von GitHub nur ein Abbild, dessen SHA-256 stimmt und das eine gültige Ed25519-Signatur des Betreuers trägt (der öffentliche Schlüssel steckt in der Firmware, der private verlässt den Betreuer nie); eine von einem Administrator im Panel von Hand hochgeladene Datei wird weiterhin akzeptiert. Seiten und Meldungen des Panels sind in acht Sprachen.
 * **Bluetooth-Kopplung mit PIN:** die sechsstellige PIN wird aus dem Einrichtungscode abgeleitet, auf der USB-Konsole ausgegeben und einem Administrator im Panel angezeigt; das Telefon muss sie eingeben, bevor es die Einstellungen des Knotens schreiben darf.
-* **Noch nicht:** eine erste Kompilierung und ein erster Start der Firmware, das Weckwort auf der Platine mit einem trainierten Modell, der Sprachdienst auf dem Jetson und eine Kameraansicht auf dem Bildschirm.
+* **Noch nicht:** das Aktivierungswort auf der Platine mit einem trainierten Modell, der Sprachdienst auf dem Jetson und eine Kameraansicht auf dem Bildschirm.
 * **Nur das Haus darf das Panel nutzen:** Das Panel antwortet standardmäßig dem privaten Netz (oder den Netzen, die der Besitzer nennt, etwa einem VPN), lehnt eine Liste ab, die den Speichernden aussperren würde, zählt falsche Passwörter je Person und je Adresse und funktioniert hinter dem Proxy des Servers, sodass man es von außerhalb des Hauses erreicht, ohne den Knoten zu veröffentlichen.
 * **Es sagt, was passiert:** der Bildschirm kennt den Text jedes Alarmcodes des Servers (Netzwerk, Solar, Elektrik, Alarmzonen...) in acht Sprachen und meldet dem Server, dass er ein Wandpanel ist; so wird er als solches gelistet und zählt nicht als Radar.
 * **Optionale verschlüsselte Verbindung zum Broker (TLS):** standardmäßig aus, der Knoten spricht also wie bisher unverschlüsseltes MQTT. Ein Schalter und ein Feld für das Zertifikat der eigenen Zertifizierungsstelle der Anlage (PEM, höchstens 2 KB) auf der Broker-Seite sorgen dafür, dass er sich mit `mqtts://` verbindet, nur dieser Stelle vertraut und prüft, ob das Zertifikat des Brokers für die erreichte Adresse ausgestellt wurde; alles, was nicht genau ein PEM-Zertifikat ist, wird abgelehnt. Durch Host-Tests abgedeckt; der Handshake wurde auf einer Platine noch nicht ausgeführt.
@@ -512,7 +512,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
 | Sprachaudio an einen unerwarteten Ort | Standardmäßig aus (`voice.enabled` falsch); das Audio geht nur an den Dienst, dessen Adresse in den Einstellungen steht (die Adresse wird geprüft, und ein Hostwechsel löscht das Token); das Panel führt von sich aus keinen Befehl aus, und es gibt kein Aktivierungswort: Es ist Push-to-Talk |
 | Eine Sirene, die niemand hört | Eine einzige Prioritätswarteschlange (Sirene, Alarm, Sprache, Bestätigung, Hinweis); die Sirene wiederholt sich, solange kritische Alarme unquittiert sind (`audio.siren_repeat_s` 30, 10 bis 600, 0 = keine Wiederholung; `audio.siren_max_repeats` 10), und die kritische Lautstärke sinkt nie unter `audio.critical_min_volume` (40 %) |
 
-Die Firmware wurde einmal gebaut und lief nie auf einer Platine: Bildschirm, Touch, Ton und Serververbindung sind nach den Unterlagen des Herstellers geschrieben und warten auf das erste Einschalten. Lies [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
+Die Firmware startet auf einer echten Platine; Bildschirm, Touch, Ton und Serververbindung sind nach den Unterlagen des Herstellers geschrieben und dort noch nicht bestätigt. Lies [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
       "interfaces": r"""| Teil | Was sie festlegt |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` alle `server.poll_s` (3 s, 1 bis 60) nur solange der Live-Kanal ausgefallen ist, und der WebSocket `/api/v1/panel/events`, solange `server.live_events` wahr ist (Standard): Die Zusammenfassung kommt, wenn sich Modus, Alarme, Knoten oder Energie ändern; der eigene Benutzer des Panels hat die Rolle `panel` |
@@ -570,10 +570,10 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       "structure": structure("de", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Bekannte Grenzen heute**
 
-* Die Firmware wurde einmal gebaut (ESP-IDF 5.5.5), der Build wird aber nicht von der kontinuierlichen Integration geprüft, und sie lief nie auf einer Platine.
+* Die Firmware startet auf einer echten Platine, ihr Build wird aber nicht von der kontinuierlichen Integration geprüft.
 * Der Austausch mit dem Server und mit dem Sprachdienst ARMOR-VOICE-AI ist gegen Nachbildungen getestet; es ist Push-to-Talk, dazu ein optionales Weckwort (standardmäßig aus), nur gegen Nachbildungen getestet, und die Zahl der gesprochenen Herausforderung erscheint auf dem Bildschirm.
-* Die Webseite lief gegen eine Nachbildung in einem echten Browser; Bildschirm, Touch und Ton sind nach den Unterlagen des Herstellers geschrieben und warten auf das erste Einschalten.
-* Die Firmware lief nicht auf der Platine: Bisher lief nichts auf echten Geräten.
+* Die Webseite läuft in einem echten Browser gegen einen Ersatz; Bildschirm, Touch und Ton sind nach den Herstellerunterlagen geschrieben und auf der Platine nicht bestätigt.
+* Die Firmware startet auf einer echten Platine; sonst wurde nichts an echten Geräten bestätigt.
 * Der Einrichtungscode, die Anmeldebegrenzung, die Bluetooth-PIN, der Umgang mit Zwang und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.
 * Die Hash- und Signaturprüfungen bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.
 * Die Nachrichten werden gegen die gemeinsamen Schemas von ARMOR-COMMON geprüft; die Verbindung zum Server und zum Sprachdienst wurde nicht von einer Platine aus erprobt.
@@ -585,7 +585,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
   },
   "fr": {
     "tagline": "Le panneau tactile de la maison : un écran de 7 pouces au mur qui montre l'état du système, l'arme et le désarme et acquitte les alarmes, avec un micro et un haut-parleur pour l'assistant vocal à venir (un nœud de la famille sur l'Guition JC1060P470C, avec sa propre page web de réglages)",
-    "honest": "Ce qui ne dépend pas de la carte est réel et testé sur un ordinateur (les réglages, ce que le panneau sait du serveur et quand cela est périmé, l'alarme de contrainte qui n'est jamais affichée, la conversation vocale et la longue réponse du service vocal, les broches de la carte, les textes de l'écran en huit langues et les glyphes de ses polices, les contrôles de version et de signature : 102,399 vérifications en {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmes de test), de même que la page web (exécutée contre un substitut dans un vrai navigateur). **Le firmware a été compilé une fois (ESP-IDF 5.5.5, non vérifié par l'intégration continue) et n'a jamais tourné sur une carte :** l'écran, le tactile, le son et la liaison avec le serveur sont écrits d'après les documents du fabricant pour cette famille de cartes et attendent leur première mise sous tension. Le service vocal (ARMOR-VOICE-AI) répond aux requêtes de ce panneau ; il n'y a pas de mot d'activation : c'est appuyer pour parler.",
+    "honest": "Ce qui ne dépend pas de la carte est réel et testé sur un ordinateur (les réglages, ce que le panneau sait du serveur et quand cela est périmé, l'alarme de contrainte qui n'est jamais affichée, la conversation vocale et la longue réponse du service vocal, les broches de la carte, les textes de l'écran en huit langues et les glyphes de ses polices, les contrôles de version et de signature : 102,399 vérifications en {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmes de test), de même que la page web (exécutée contre un substitut dans un vrai navigateur). **Le firmware démarre sur une vraie carte.** L'écran, le tactile, le son et la liaison avec le serveur sont écrits d'après les documents du fabricant pour cette famille de cartes et n'y sont pas confirmés. Le service vocal (ARMOR-VOICE-AI) répond aux requêtes de ce panneau ; il n'y a pas de mot d'activation : c'est appuyer pour parler.",
     "glance": [
       [
         "Rôle",
@@ -609,7 +609,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       ],
       [
         "Sur matériel réel",
-        "Aucun pour l'instant : le firmware se compile (ESP-IDF 5.5.5, non vérifié par la CI) mais n'a pas tourné sur la carte",
+        "Le firmware démarre sur une vraie carte ; écran, tactile, son et liaison serveur non confirmés",
       ],
       [
         "Licence",
@@ -617,11 +617,11 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       ],
     ],
     "status": {
-      "software": "Le firmware compile pour l'ESP32-P4 dans GitHub Actions et n'a jamais tourné sur une carte.",
+      "software": "Le firmware compile pour l'ESP32-P4 dans GitHub Actions et démarre sur une vraie carte.",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} programmes d'hôte réussissent (`ctest`) : les réglages, ce que le panneau sait du serveur et quand c'est périmé, l'alarme sous contrainte qui n'est jamais affichée, l'échange vocal, les broches, les textes de l'écran en huit langues et les glyphes de ses polices.",
       "protocols": "L'échange avec le serveur et avec le service vocal ARMOR-VOICE-AI est testé contre des simulations ; c'est du push-to-talk, plus un mot d'activation facultatif (désactivé par défaut) testé seulement contre des simulations, et le nombre du défi vocal s'affiche à l'écran.",
-      "ui": "La page web a tourné contre une simulation dans un vrai navigateur ; l'écran, le tactile et le son sont écrits d'après les documents du fabricant et attendent leur première mise sous tension.",
-      "hardware": "Le firmware n'a pas tourné sur la carte : rien n'a encore tourné sur de vrais équipements.",
+      "ui": "La page web tourne contre un substitut dans un vrai navigateur ; l'écran, le tactile et le son sont écrits d'après les documents du fabricant et ne sont pas confirmés sur la carte.",
+      "hardware": "Le firmware démarre sur une vraie carte ; rien d'autre n'a été confirmé sur du matériel réel.",
       "security": "Le code de configuration, la limite de connexions, le PIN Bluetooth, la gestion de la contrainte et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.",
       "updates": "Les contrôles de hash et de signature réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.",
       "integration": "Les messages sont validés par rapport aux schémas partagés d'ARMOR-COMMON ; la liaison avec le serveur et avec le service vocal n'a pas été essayée depuis une carte. Son client MQTT est joué contre un vrai Mosquitto dans les tests.",
@@ -644,7 +644,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
 * **La carte :** Guition JC1060P470C (ESP32-P4 avec un ESP32-C6 pour le Wi-Fi, 16 Mo de flash, 32 Mo de PSRAM, écran MIPI-DSI de 7 pouces 1024x600 avec tactile GT911, Ethernet, un micro, un haut-parleur). D'abord le câble, le Wi-Fi comme autre accès. Sur cette carte il n'y a ni configuration par Bluetooth ni lecture de batterie, quoi qu'en disent d'autres sections. Non vérifiée sur une carte ([la carte](docs/HARDWARE.md)).
 * **Mises à jour par radio signées :** le nœud n'installe depuis GitHub qu'une image dont le SHA-256 correspond et qui porte une signature Ed25519 valide du responsable (la clé publique est dans le firmware, la privée ne quitte jamais le responsable) ; un fichier envoyé à la main par un administrateur dans le panneau reste accepté. Les pages et messages du panneau sont en huit langues.
 * **Appairage Bluetooth avec un PIN :** le PIN à six chiffres est dérivé du code de configuration, imprimé sur la console USB et montré à un administrateur dans le panneau ; le téléphone doit le saisir avant de pouvoir écrire les réglages du nœud.
-* **Pas encore :** une première compilation et mise sous tension du firmware, le mot d'activation sur la carte avec un modèle entraîné, le service vocal sur le Jetson et une vue des caméras à l'écran.
+* **Pas encore :** le mot d'activation sur la carte avec un modèle entraîné, le service vocal sur le Jetson et une vue des caméras à l'écran.
 * **Seule la maison peut utiliser le panneau :** le panneau répond par défaut au réseau privé (ou aux réseaux que son propriétaire indique, comme un VPN), refuse une liste qui exclurait celui qui l'enregistre, compte les mauvais mots de passe par personne et par adresse, et fonctionne derrière le proxy du serveur pour être atteint depuis l'extérieur sans publier le nœud.
 * **Il dit ce qui se passe :** l'écran connaît le texte, en huit langues, de chaque code d'alarme que lève le serveur (réseau, solaire, électrique, zones d'alarme...) et il indique au serveur qu'il est un panneau mural ; il est donc listé comme tel et ne compte pas comme un radar.
 * **Liaison chiffrée facultative avec le broker (TLS) :** désactivée par défaut, le nœud parle donc MQTT non chiffré comme avant. Un interrupteur et une zone pour le certificat de l'autorité propre à l'installation (PEM, 2 Ko au plus) dans la page Broker lui font se connecter en `mqtts://`, ne faire confiance qu'à cette autorité et vérifier que le certificat du broker a été établi pour l'adresse atteinte ; ce qui n'est pas un seul certificat PEM est refusé. Couvert par des tests sur ordinateur ; la poignée de main n'a pas encore été exécutée sur une carte.
@@ -683,7 +683,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
 | Audio vocal vers un endroit inattendu | Désactivée par défaut (`voice.enabled` faux) ; l'audio ne va qu'au service dont l'adresse est dans les réglages (l'adresse est validée et changer d'hôte efface le jeton) ; le panneau n'exécute aucun ordre de lui-même et il n'y a pas de mot d'activation : c'est appuyer pour parler |
 | Une sirène que personne n'entend | Une seule file de priorité (sirène, alarme, voix, confirmation, avis) ; la sirène se répète tant que des alarmes critiques ne sont pas acquittées (`audio.siren_repeat_s` 30, de 10 à 600, 0 = pas de répétition ; `audio.siren_max_repeats` 10) et le volume critique ne descend jamais sous `audio.critical_min_volume` (40 %) |
 
-Le firmware a été compilé une fois et n'a jamais tourné sur une carte : l'écran, le tactile, le son et la liaison avec le serveur sont écrits d'après les documents du fabricant, en attendant la première mise sous tension. Lisez [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
+Le firmware démarre sur une carte réelle ; l'écran, le tactile, le son et la liaison avec le serveur sont écrits d'après les documents du fabricant et n'y sont pas encore confirmés. Lisez [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
       "interfaces": r"""| Partie | Ce qu'elle règle |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` toutes les `server.poll_s` (3 s, de 1 à 60) seulement quand le canal en direct est tombé, et le WebSocket `/api/v1/panel/events` tant que `server.live_events` est vrai (par défaut) : le résumé arrive quand le mode, les alarmes, les nœuds ou l'énergie changent ; l'utilisateur propre du panneau a le rôle `panel` |
@@ -741,10 +741,10 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       "structure": structure("fr", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Limites connues aujourd'hui**
 
-* Le firmware a été compilé une fois (ESP-IDF 5.5.5), mais la compilation n'est pas contrôlée par l'intégration continue et il n'a jamais tourné sur une carte.
+* Le firmware démarre sur une vraie carte, mais l'intégration continue ne vérifie pas sa compilation.
 * L'échange avec le serveur et avec le service vocal ARMOR-VOICE-AI est testé contre des simulations ; c'est du push-to-talk, plus un mot d'activation facultatif (désactivé par défaut) testé seulement contre des simulations, et le nombre du défi vocal s'affiche à l'écran.
-* La page web a tourné contre une simulation dans un vrai navigateur ; l'écran, le tactile et le son sont écrits d'après les documents du fabricant et attendent leur première mise sous tension.
-* Le firmware n'a pas tourné sur la carte : rien n'a encore tourné sur de vrais équipements.
+* La page web tourne contre un substitut dans un vrai navigateur ; l'écran, le tactile et le son sont écrits d'après les documents du fabricant et ne sont pas confirmés sur la carte.
+* Le firmware démarre sur une vraie carte ; rien d'autre n'a été confirmé sur du matériel réel.
 * Le code de configuration, la limite de connexions, le PIN Bluetooth, la gestion de la contrainte et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.
 * Les contrôles de hash et de signature réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.
 * Les messages sont validés par rapport aux schémas partagés d'ARMOR-COMMON ; la liaison avec le serveur et avec le service vocal n'a pas été essayée depuis une carte.
@@ -756,7 +756,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
   },
   "it": {
     "tagline": "Il pannello touch della casa: uno schermo da 7 pollici a parete che mostra lo stato del sistema, lo attiva e disattiva e riconosce gli allarmi, con microfono e altoparlante per l'assistente vocale che arriverà (un nodo della famiglia sull'Guition JC1060P470C, con la sua pagina web per le impostazioni)",
-    "honest": "Ciò che non dipende dalla scheda è reale e provato su un computer (le impostazioni, ciò che il pannello sa del server e quando è obsoleto, l'allarme di coercizione che non viene mai mostrato, la conversazione vocale e la lunga risposta del servizio vocale, i pin della scheda, i testi dello schermo in otto lingue e i glifi dei suoi caratteri, i controlli di versione e firma: 102,399 verifiche in {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmi di test) e lo è anche la pagina web (eseguita contro un sostituto in un browser reale). **Il firmware è stato compilato una volta (ESP-IDF 5.5.5, non verificato dall'integrazione continua) e non è mai girato su una scheda:** lo schermo, il touch, l'audio e il collegamento al server sono scritti dai documenti del produttore per questa famiglia di schede e attendono la prima accensione. Il servizio vocale (ARMOR-VOICE-AI) risponde alle richieste di questo pannello; non c'è una parola di attivazione: si tocca per parlare.",
+    "honest": "Ciò che non dipende dalla scheda è reale e provato su un computer (le impostazioni, ciò che il pannello sa del server e quando è obsoleto, l'allarme di coercizione che non viene mai mostrato, la conversazione vocale e la lunga risposta del servizio vocale, i pin della scheda, i testi dello schermo in otto lingue e i glifi dei suoi caratteri, i controlli di versione e firma: 102,399 verifiche in {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmi di test) e lo è anche la pagina web (eseguita contro un sostituto in un browser reale). **Il firmware si avvia su una scheda reale.** Schermo, touch, audio e collegamento al server sono scritti dai documenti del produttore per questa famiglia di schede e non sono confermati su di essa. Il servizio vocale (ARMOR-VOICE-AI) risponde alle richieste di questo pannello; non c'è una parola di attivazione: si tocca per parlare.",
     "glance": [
       [
         "Ruolo",
@@ -780,7 +780,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       ],
       [
         "Su hardware reale",
-        "Ancora nessuno: il firmware si compila (ESP-IDF 5.5.5, non verificato dalla CI) ma non è girato sulla scheda",
+        "Il firmware si avvia su una scheda reale; schermo, touch, audio e collegamento al server non confermati",
       ],
       [
         "Licenza",
@@ -788,11 +788,11 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       ],
     ],
     "status": {
-      "software": "Il firmware compila per l'ESP32-P4 in GitHub Actions e non ha mai girato su una scheda.",
+      "software": "Il firmware si compila per l'ESP32-P4 in GitHub Actions e si avvia su una scheda reale.",
       "tests": "Superano {{fact:ctest_cpp:ARMOR-NODE-HMI}} programmi host (`ctest`): le impostazioni, ciò che il pannello sa del server e quando è obsoleto, l'allarme sotto minaccia che non viene mai mostrato, lo scambio vocale, i pin, i testi dello schermo in otto lingue e i glifi dei suoi caratteri.",
       "protocols": "Lo scambio con il server e con il servizio vocale ARMOR-VOICE-AI è provato contro simulazioni; è push to talk, più una parola di attivazione facoltativa (spenta per impostazione predefinita) provata solo contro simulazioni, e il numero della sfida vocale compare sullo schermo.",
-      "ui": "La pagina web è stata eseguita contro una simulazione in un browser reale; lo schermo, il tocco e l'audio sono scritti dai documenti del produttore e attendono la prima accensione.",
-      "hardware": "Il firmware non ha mai girato sulla scheda: nulla ha ancora funzionato su apparecchiature reali.",
+      "ui": "La pagina web gira contro un sostituto in un browser reale; schermo, touch e audio sono scritti dai documenti del produttore e non sono confermati sulla scheda.",
+      "hardware": "Il firmware si avvia su una scheda reale; nient'altro è stato confermato su apparecchi reali.",
       "security": "Il codice di configurazione, il limite di accessi, il PIN Bluetooth, la gestione della minaccia e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.",
       "updates": "I controlli di hash e firma passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.",
       "integration": "I messaggi sono validati contro gli schemi condivisi di ARMOR-COMMON; il collegamento con il server e con il servizio vocale non è stato provato da una scheda. Il suo client MQTT viene provato contro un vero Mosquitto nei test.",
@@ -815,7 +815,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
 * **La scheda:** Guition JC1060P470C (ESP32-P4 con un ESP32-C6 per il Wi-Fi, 16 MB di flash, 32 MB di PSRAM, schermo MIPI-DSI da 7 pollici 1024x600 con tocco GT911, Ethernet, un microfono, un altoparlante). Prima il cavo, il Wi-Fi come altra via. Su questa scheda non ci sono configurazione via Bluetooth né lettura della batteria, qualunque cosa dicano altre sezioni. Non verificata su una scheda ([la scheda](docs/HARDWARE.md)).
 * **Aggiornamenti via etere firmati:** il nodo installa da GitHub solo un'immagine il cui SHA-256 coincide e che porta una firma Ed25519 valida del responsabile (la chiave pubblica è nel firmware, quella privata non lascia mai il responsabile); un file caricato a mano da un amministratore nel pannello resta accettato. Le pagine e i messaggi del pannello sono in otto lingue.
 * **Abbinamento Bluetooth con PIN:** il PIN a sei cifre deriva dal codice di configurazione, è stampato sulla console USB e mostrato a un amministratore nel pannello; il telefono deve inserirlo prima di poter scrivere le impostazioni del nodo.
-* **Non ancora:** una prima compilazione e accensione del firmware, la parola di attivazione sulla scheda con un modello addestrato, il servizio vocale sul Jetson e una vista delle telecamere sullo schermo.
+* **Non ancora:** la parola di attivazione sulla scheda con un modello addestrato, il servizio vocale sul Jetson e una vista delle telecamere sullo schermo.
 * **Solo la casa può usare il pannello:** il pannello risponde per impostazione predefinita alla rete privata (o alle reti indicate dal proprietario, come una VPN), rifiuta un elenco che escluderebbe chi lo salva, conta le password errate per persona e per indirizzo e funziona dietro il proxy del server per essere raggiunto da fuori casa senza pubblicare il nodo.
 * **Dice cosa succede:** lo schermo conosce il testo, in otto lingue, di ogni codice d'allarme che il server solleva (rete, solare, elettrico, zone d'allarme...) e dice al server di essere un pannello a parete, quindi viene elencato come tale e non conta come radar.
 * **Collegamento cifrato facoltativo con il broker (TLS):** disattivato per impostazione predefinita, quindi il nodo parla MQTT non cifrato come prima. Un interruttore e una casella per il certificato dell'autorità propria dell'installazione (PEM, al massimo 2 KB) nella pagina Broker lo fanno collegare con `mqtts://`, fidarsi solo di quell'autorità e verificare che il certificato del broker sia stato fatto per l'indirizzo raggiunto; ciò che non è un solo certificato PEM viene rifiutato. Coperto da test sul computer; l'handshake non è ancora stato eseguito su una scheda.
@@ -854,7 +854,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
 | Audio vocale verso un posto inatteso | Spenta di default (`voice.enabled` falso); l'audio va solo al servizio il cui indirizzo è nelle impostazioni (l'indirizzo è validato e cambiare host cancella il token); il pannello non esegue alcun ordine da solo e non c'è parola di attivazione: è premi per parlare |
 | Una sirena che nessuno sente | Una sola coda di priorità (sirena, allarme, voce, conferma, avviso); la sirena si ripete finché ci sono allarmi critici non confermati (`audio.siren_repeat_s` 30, da 10 a 600, 0 = nessuna ripetizione; `audio.siren_max_repeats` 10) e il volume critico non scende mai sotto `audio.critical_min_volume` (40 %) |
 
-Il firmware è stato compilato una volta e non è mai girato su una scheda: schermo, touch, suono e collegamento al server sono scritti dai documenti del produttore, in attesa della prima accensione. Leggi [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
+Il firmware si avvia su una scheda reale; schermo, touch, suono e collegamento al server sono scritti dai documenti del produttore e non vi sono ancora confermati. Leggi [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
       "interfaces": r"""| Parte | Cosa imposta |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` ogni `server.poll_s` (3 s, da 1 a 60) solo mentre il canale live è caduto, e il WebSocket `/api/v1/panel/events` finché `server.live_events` è vero (predefinito): il riepilogo arriva quando cambiano modalità, allarmi, nodi o energia; l'utente proprio del pannello ha il ruolo `panel` |
@@ -912,10 +912,10 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       "structure": structure("it", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Limiti noti oggi**
 
-* Il firmware è stato compilato una volta (ESP-IDF 5.5.5), ma la compilazione non è controllata dall'integrazione continua e non ha mai girato su una scheda.
+* Il firmware si avvia su una scheda reale, ma l'integrazione continua non ne controlla la compilazione.
 * Lo scambio con il server e con il servizio vocale ARMOR-VOICE-AI è provato contro simulazioni; è push to talk, più una parola di attivazione facoltativa (spenta per impostazione predefinita) provata solo contro simulazioni, e il numero della sfida vocale compare sullo schermo.
-* La pagina web è stata eseguita contro una simulazione in un browser reale; lo schermo, il tocco e l'audio sono scritti dai documenti del produttore e attendono la prima accensione.
-* Il firmware non ha mai girato sulla scheda: nulla ha ancora funzionato su apparecchiature reali.
+* La pagina web gira contro un sostituto in un browser reale; schermo, touch e audio sono scritti dai documenti del produttore e non sono confermati sulla scheda.
+* Il firmware si avvia su una scheda reale; nient'altro è stato confermato su apparecchi reali.
 * Il codice di configurazione, il limite di accessi, il PIN Bluetooth, la gestione della minaccia e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.
 * I controlli di hash e firma passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.
 * I messaggi sono validati contro gli schemi condivisi di ARMOR-COMMON; il collegamento con il server e con il servizio vocale non è stato provato da una scheda.
@@ -927,7 +927,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
   },
   "ja": {
     "tagline": "家のタッチパネル：壁に掛ける7インチ画面でシステムの状態を表示し、警戒・解除とアラームの確認ができ、将来の音声アシスタント用にマイクとスピーカーを備えています（Guition JC1060P470C 上のファミリーのノードで、設定用の専用Webページ付き）",
-    "honest": "ボードに依存しない部分は実在し、コンピューター上でテストされています（設定、パネルがサーバーについて知っていることとそれが古くなる時点、決して表示されない強要警報、音声会話と音声サービスの長い応答、ボードのピン、8言語の画面テキストとフォントのグリフ、リリースと署名の検査：{{fact:ctest_cpp:ARMOR-NODE-HMI}} のテストプログラムで 102,399 項目）。Webページも同様です（実ブラウザで代替機に対して実行）。**ファームウェアは一度ビルドされましたが（ESP-IDF 5.5.5、継続的インテグレーションでは確認していません）、ボード上で動作したことはありません。**画面、タッチ、音、サーバーとの接続は、メーカーの資料をもとに書かれており、初めての電源投入が必要です。音声サービス（ARMOR-VOICE-AI）はこのパネルの要求に応答します。ウェイクワードはなく、タッチして話します。",
+    "honest": "ボードに依存しない部分は実在し、コンピューター上でテストされています（設定、パネルがサーバーについて知っていることとそれが古くなる時点、決して表示されない強要警報、音声会話と音声サービスの長い応答、ボードのピン、8言語の画面テキストとフォントのグリフ、リリースと署名の検査：{{fact:ctest_cpp:ARMOR-NODE-HMI}} のテストプログラムで 102,399 項目）。**ファームウェアは実際の基板で起動します。**画面、タッチ、音、サーバーとの接続は、この基板ファミリー向けのメーカー資料に基づいて実装したもので、基板上では未確認です。ファームウェアは一度ビルドされましたが（ESP-IDF 5.5.5、継続的インテグレーションでは確認していません）、ボード上で動作したことはありません。**画面、タッチ、音、サーバーとの接続は、メーカーの資料をもとに書かれており、初めての電源投入が必要です。音声サービス（ARMOR-VOICE-AI）はこのパネルの要求に応答します。ウェイクワードはなく、タッチして話します。",
     "glance": [
       [
         "役割",
@@ -951,7 +951,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       ],
       [
         "実機での確認",
-        "まだありません：ファームウェアはビルドできます（ESP-IDF 5.5.5、CI では未確認）が、ボード上では動作していません",
+        "ファームウェアは実際の基板で起動。画面、タッチ、音、サーバー接続は未確認",
       ],
       [
         "ライセンス",
@@ -959,11 +959,11 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       ],
     ],
     "status": {
-      "software": "ファームウェアは GitHub Actions で ESP32-P4 向けにビルドできますが、基板では一度も動いていません。",
+      "software": "ファームウェアは GitHub Actions で ESP32-P4 向けにビルドでき、実際の基板で起動します。",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} のホストプログラムでのチェックが通ります（`ctest`）：設定、パネルがサーバーについて知っていることとその古さ、決して表示しない脅迫警報、音声のやり取り、ピン、8 言語の画面文言とフォントのグリフ。",
       "protocols": "サーバーおよび音声サービス ARMOR-VOICE-AI とのやり取りは模擬に対してテストしています。プッシュトゥトークで、任意のウェイクワード（既定ではオフ）は模擬に対してのみテストし、音声チャレンジの番号は画面に表示します。",
-      "ui": "Web ページは実ブラウザーで模擬に対して動かしました。画面、タッチ、音声は メーカーの資料をもとに書いたもので、初回の電源投入を待っています。",
-      "hardware": "ファームウェアはボード上で動かしていません。実機ではまだ何も動かしていません。",
+      "ui": "Web ページは実際のブラウザーで代役を相手に動作します。画面、タッチ、音はメーカー資料に基づいて実装したもので、基板上では未確認です。",
+      "hardware": "ファームウェアは実際の基板で起動します。それ以外は実際の機器で確認していません。",
       "security": "設定コード、ログイン制限、Bluetooth の PIN、脅迫時の扱い、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。",
       "updates": "ハッシュと署名の確認はホストで通ります。無線アップデートはボード上で一度も実行していません。",
       "integration": "メッセージは ARMOR-COMMON の共有スキーマに対して検証されています。サーバーおよび音声サービスとの接続は、ボードからはまだ試していません。MQTT クライアントはテストで本物の Mosquitto を相手に動かしています。",
@@ -986,7 +986,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 * **ボード：** Guition JC1060P470C（ESP32-P4 と Wi-Fi 用の ESP32-C6、フラッシュ 16 MB、PSRAM 32 MB、GT911 タッチ付き 7 インチ 1024x600 MIPI-DSI 画面、Ethernet、マイク 1 個、スピーカー）。有線が第一で、Wi-Fi はもう一つの経路です。このボードには、他の節の記述にかかわらず、Bluetooth での設定もバッテリーの読み取りもありません。基板では未検証です（[ボード](docs/HARDWARE.md)）。
 * **未対応：** ファームウェアの最初のコンパイルと電源投入、学習済みモデルによる基板上のウェイクワード、Jetson 上の音声サービス、画面上のカメラ表示。
 * **署名付きの無線アップデート：**ノードが GitHub からインストールするのは、SHA-256 が一致し、管理者の有効な Ed25519 署名を持つイメージだけです（公開鍵はファームウェア内、秘密鍵は管理者の手元から出ません）。管理者がパネルで手動アップロードしたファイルは引き続き受け付けます。パネルのページとメッセージは 8 言語です。
-* **PIN 付きの Bluetooth ペアリング：**6 桁の PIN は設定コードから導出され、USB コンソールに表示され、管理者にはパネルにも表示されます。スマートフォンはこれを入力して初めてノードの設定を書き込めます。
+* **未対応：**学習済みモデルによる基板上のウェイクワード、Jetson 上の音声サービス、画面でのカメラ表示。
 * **パネルを使えるのは家だけ：**パネルは既定でプライベートネットワーク（または所有者が指定した VPN などのネットワーク）にだけ応答し、保存する本人を締め出す一覧は拒否します。誤ったパスワードは人ごと・アドレスごとに数え、サーバーのプロキシの背後でも動くので、ノードを公開せずに家の外から使えます。
 * **何が起きたかを伝えます：** 画面はサーバーが発する全てのアラームコード（ネットワーク、太陽光、電気、警報ゾーンなど）の文言を8言語で持ち、サーバーに壁掛けパネルであることを伝えるため、レーダーとして数えられず、パネルとして一覧されます。
 * **ブローカーとの暗号化通信(TLS、任意):** 初期状態ではオフで、ノードはこれまでどおり暗号化なしの MQTT で通信します。ブローカーページのスイッチと、設備独自の認証局の証明書(PEM、最大 2 KB)の入力欄により、`mqtts://` で接続し、その認証局だけを信頼し、到達したアドレス向けに発行された証明書かを確認します。PEM 証明書 1 つでないものは拒否されます。ホストテストで検証済みで、ハンドシェイクはまだ基板では実行していません。
@@ -1025,7 +1025,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 | 音声が想定外の場所へ送られる | 初期はオフ（`voice.enabled` が false）。音声は設定にあるアドレスのサービスにだけ送られ（アドレスは検証され、ホストを変えるとトークンは消えます）、パネルが自分でコマンドを実行することはなく、ウェイクワードもなくプッシュトゥトークです |
 | 誰にも聞こえないサイレン | 優先度つきキューは 1 つだけ（サイレン、アラーム、音声、確認、通知）。重大アラームが未確認の間はサイレンを繰り返し（`audio.siren_repeat_s` 30、10〜600、0 = 繰り返しなし、`audio.siren_max_repeats` 10）、重大時の音量は `audio.critical_min_volume`（40 %）を下回りません |
 
-ファームウェアは一度ビルドしただけで、基板では一度も動いていません。画面、タッチ、音、サーバーとの接続は メーカーの資料をもとに書いたもので、初めての電源投入を待っています。脆弱性の報告は [SECURITY.md](SECURITY.md) を参照してください。""",
+ファームウェアは実際の基板で起動します。画面、タッチ、音、サーバーとの接続はメーカーの資料をもとに書いたもので、基板上ではまだ確認していません。脆弱性の報告は [SECURITY.md](SECURITY.md) を参照してください。""",
       "interfaces": r"""| 部分 | 設定内容 |
 |---|---|
 | ARMOR-SERVER | ライブチャネルが落ちている間だけ `server.poll_s`（3 秒、1〜60）ごとに `GET /api/v1/panel/summary`、`server.live_events` が true（既定）の間は WebSocket `/api/v1/panel/events`。モード、アラーム、ノード、エネルギーが変わると概要が届きます。パネル専用ユーザーのロールは `panel` |
@@ -1083,10 +1083,10 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "structure": structure("ja", "ARMOR-NODE-HMI"),
       "roadmap": r"""**現時点の既知の制限**
 
-* ファームウェアは一度ビルドしました（ESP-IDF 5.5.5）が、そのビルドは継続的インテグレーションでは確認されておらず、ボード上でも動かしていません。
+* ファームウェアは実際の基板で起動しますが、ビルドは継続的インテグレーションで確認していません。
 * サーバーおよび音声サービス ARMOR-VOICE-AI とのやり取りは模擬に対してテストしています。プッシュトゥトークで、任意のウェイクワード（既定ではオフ）は模擬に対してのみテストし、音声チャレンジの番号は画面に表示します。
-* Web ページは実ブラウザーで模擬に対して動かしました。画面、タッチ、音声は メーカーの資料をもとに書いたもので、初回の電源投入を待っています。
-* ファームウェアはボード上で動かしていません。実機ではまだ何も動かしていません。
+* Web ページは実際のブラウザーで代役を相手に動作します。画面、タッチ、音はメーカー資料に基づいて実装したもので、基板上では未確認です。
+* ファームウェアは実際の基板で起動します。それ以外は実際の機器で確認していません。
 * 設定コード、ログイン制限、Bluetooth の PIN、脅迫時の扱い、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。
 * ハッシュと署名の確認はホストで通ります。無線アップデートはボード上で一度も実行していません。
 * メッセージは ARMOR-COMMON の共有スキーマに対して検証されています。サーバーおよび音声サービスとの接続は、ボードからはまだ試していません。
@@ -1098,7 +1098,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
   },
   "zh": {
     "tagline": "家用触摸面板：挂在墙上的7英寸屏幕，显示系统状态、布防与撤防并确认警报，配有麦克风和扬声器供将来的语音助手使用（家族中基于 Guition JC1060P470C 的节点，带有自己的设置网页）",
-    "honest": "不依赖板子的部分是真实的，并已在计算机上测试（设置、面板对服务器的了解及其何时过期、永不显示的胁迫告警、语音对话和语音服务的长回复、板子的引脚、八种语言的屏幕文字及其字体字形、发布与签名检查：{{fact:ctest_cpp:ARMOR-NODE-HMI}} 个测试程序共 102,399 项检查），网页也是如此（在真实浏览器中对替身运行）。**固件已构建过一次（ESP-IDF 5.5.5，持续集成不检查），但从未在板上运行：**屏幕、触摸、声音和与服务器的连接是根据制造商的资料编写的，等待首次上电。语音服务（ARMOR-VOICE-AI）会应答此面板的请求；没有唤醒词，需点按说话。",
+    "honest": "不依赖板子的部分是真实的，并已在计算机上测试（设置、面板对服务器的了解及其何时过期、永不显示的胁迫告警、语音对话和语音服务的长回复、板子的引脚、八种语言的屏幕文字及其字体字形、发布与签名检查：{{fact:ctest_cpp:ARMOR-NODE-HMI}} 个测试程序共 102,399 项检查），网页也是如此（在真实浏览器中对替身运行）。****固件可在真实电路板上启动。**屏幕、触摸、声音以及与服务器的连接是根据厂商针对该系列电路板的文档编写的，尚未在板上确认。语音服务（ARMOR-VOICE-AI）会应答此面板的请求；没有唤醒词，需点按说话。",
     "glance": [
       [
         "角色",
@@ -1122,7 +1122,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
       [
         "真实硬件",
-        "暂无：固件可以构建（ESP-IDF 5.5.5，CI 未检查），但还没有在板上运行",
+        "固件可在真实电路板上启动；屏幕、触摸、声音和服务器连接未确认",
       ],
       [
         "许可证",
@@ -1130,11 +1130,11 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
     ],
     "status": {
-      "software": "固件可在 GitHub Actions 中为 ESP32-P4 编译，但从未在电路板上运行。",
+      "software": "固件在 GitHub Actions 中为 ESP32-P4 编译通过，并可在真实电路板上启动。",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-HMI}} 个主机程序的检查通过（`ctest`）：设置、面板对服务器的了解及其何时过期、从不显示的胁迫报警、语音交换、引脚、屏幕上八种语言的文字及其字体的字形。",
       "protocols": "与服务器和语音服务 ARMOR-VOICE-AI 的交互已对照模拟测试；采用按键说话，另有可选的唤醒词（默认关闭），仅对照模拟测试，语音挑战的号码显示在屏幕上。",
-      "ui": "网页已在真实浏览器中对模拟运行过；屏幕、触摸和声音依据制造商的资料编写，等待首次上电。",
-      "hardware": "固件尚未在板子上运行过：还没有在真实设备上运行过。",
+      "ui": "网页在真实浏览器中对照替身运行；屏幕、触摸和声音根据厂商文档编写，尚未在电路板上确认。",
+      "hardware": "固件可在真实电路板上启动；其他功能尚未在真实设备上确认。",
       "security": "设置码、登录限制、蓝牙 PIN、胁迫处理和签名更新已在主机上测试；没有经过独立审查。",
       "updates": "哈希和签名检查在主机上通过；空中更新从未在板子上运行过。",
       "integration": "消息已对照 ARMOR-COMMON 的共享模式验证；与服务器和语音服务的连接尚未从板子上试过。其 MQTT 客户端在测试中与真实的 Mosquitto 对接。",
@@ -1157,7 +1157,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 * **开发板：** Guition JC1060P470C（ESP32-P4，另有用于 Wi-Fi 的 ESP32-C6，16 MB 闪存、32 MB PSRAM、带 GT911 触摸的 7 英寸 1024x600 MIPI-DSI 屏幕、以太网、一个麦克风、一个扬声器）。以网线为先，Wi-Fi 为另一条途径。无论其他章节如何描述，这块板上没有蓝牙配置，也不读取电池。尚未在电路板上验证（[开发板](docs/HARDWARE.md)）。
 * **签名的无线更新：**节点只会从 GitHub 安装 SHA-256 匹配且带有维护者有效 Ed25519 签名的镜像（公钥在固件中，私钥从不离开维护者）；管理员在面板中手动上传的文件仍然被接受。面板的页面和消息有八种语言。
 * **带 PIN 的蓝牙配对：**六位 PIN 由设置码派生，打印在 USB 控制台上并向管理员显示在面板中；手机必须输入它才能写入节点的设置。
-* **尚未完成：** 固件的第一次编译和上电、使用训练模型的板上唤醒词、Jetson 上的语音服务，以及屏幕上的摄像头视图。
+* **尚未完成：**电路板上使用训练模型的唤醒词、Jetson 上的语音服务，以及屏幕上的摄像头画面。
 * **只有家中才能使用面板：**面板默认只响应私有网络（或所有者列出的网络，如 VPN），拒绝会把保存者自己挡在外面的列表，按人和按地址统计错误密码，并可在服务器代理之后工作，从而无需公开节点就能在家外访问。
 * **它会说明发生了什么：** 屏幕知道服务器发出的每个报警代码（网络、太阳能、电气、报警防区等）的八种语言文字，并告诉服务器自己是壁挂面板，因此会作为面板列出，不计为雷达。
 * **可选的与代理加密连接(TLS):** 默认关闭,因此节点仍像以前一样使用未加密的 MQTT。代理页面中的一个开关和一个用于填写本安装自有证书颁发机构证书(PEM,最大 2 KB)的框,会让节点用 `mqtts://` 连接、只信任该机构,并检查代理证书是否为其所到达的地址而签发;不是单个 PEM 证书的内容会被拒绝。已有主机测试覆盖;握手尚未在电路板上运行。
@@ -1196,7 +1196,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | 语音音频被发送到意外的地方 | 默认关闭（`voice.enabled` 为 false）；音频只发送到设置中地址对应的服务（地址会被校验，更换主机会清除令牌）；面板不会自行执行任何命令，也没有唤醒词：按住说话 |
 | 没人听见的警笛 | 只有一个优先级队列（警笛、报警、语音、确认、通知）；只要有严重报警未确认，警笛就会重复（`audio.siren_repeat_s` 30，范围 10 到 600，0 = 不重复；`audio.siren_max_repeats` 10），严重音量不会低于 `audio.critical_min_volume`（40 %） |
 
-固件只构建过一次，从未在电路板上运行：屏幕、触摸、声音和与服务器的连接都是依据制造商的资料编写的，等待首次通电。报告漏洞请阅读 [SECURITY.md](SECURITY.md)。""",
+固件可在真实电路板上启动；屏幕、触摸、声音和与服务器的连接是依据制造商的资料编写的，尚未在电路板上确认。报告漏洞请阅读 [SECURITY.md](SECURITY.md)。""",
       "interfaces": r"""| 部分 | 作用 |
 |---|---|
 | ARMOR-SERVER | 仅在实时通道中断时每 `server.poll_s`（3 秒，范围 1 到 60）调用一次 `GET /api/v1/panel/summary`；`server.live_events` 为 true（默认）时使用 WebSocket `/api/v1/panel/events`：模式、报警、节点或能源变化时会收到概要；面板自己的用户角色为 `panel` |
@@ -1254,10 +1254,10 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "structure": structure("zh", "ARMOR-NODE-HMI"),
       "roadmap": r"""**目前已知的限制**
 
-* 固件构建过一次（ESP-IDF 5.5.5），但该构建不在持续集成的检查范围内，也从未在板子上运行过。
+* 固件可在真实电路板上启动，但持续集成并不检查其编译。
 * 与服务器和语音服务 ARMOR-VOICE-AI 的交互已对照模拟测试；采用按键说话，另有可选的唤醒词（默认关闭），仅对照模拟测试，语音挑战的号码显示在屏幕上。
-* 网页已在真实浏览器中对模拟运行过；屏幕、触摸和声音依据制造商的资料编写，等待首次上电。
-* 固件尚未在板子上运行过：还没有在真实设备上运行过。
+* 网页在真实浏览器中对照替身运行；屏幕、触摸和声音根据厂商文档编写，尚未在电路板上确认。
+* 固件可在真实电路板上启动；其他功能尚未在真实设备上确认。
 * 设置码、登录限制、蓝牙 PIN、胁迫处理和签名更新已在主机上测试；没有经过独立审查。
 * 哈希和签名检查在主机上通过；空中更新从未在板子上运行过。
 * 消息已对照 ARMOR-COMMON 的共享模式验证；与服务器和语音服务的连接尚未从板子上试过。
@@ -1269,7 +1269,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
   },
   "pt": {
     "tagline": "O painel tátil da casa: um ecrã de 7 polegadas na parede que mostra o estado do sistema, arma e desarma e reconhece alarmes, com um microfone e um altifalante para o assistente de voz que virá (um nó da família na Guition JC1060P470C, com a sua própria página web para as definições)",
-    "honest": "O que não depende da placa é real e está testado num computador (as definições, o que o painel sabe do servidor e quando está desatualizado, o alarme de coação que nunca é mostrado, a conversa de voz e a resposta longa do serviço de voz, os pinos da placa, os textos do ecrã em oito idiomas e os glifos das suas fontes, as verificações de versão e assinatura: 102,399 verificações em {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de teste), e a página web também (executada contra um substituto num navegador real). **O firmware foi compilado uma vez (ESP-IDF 5.5.5, não verificado pela integração contínua) e nunca correu numa placa:** o ecrã, o toque, o som e a ligação ao servidor estão escritos a partir dos documentos do fabricante e precisam do primeiro arranque. O serviço de voz (ARMOR-VOICE-AI) responde aos pedidos deste painel; não há palavra de ativação: toca-se para falar.",
+    "honest": "O que não depende da placa é real e está testado num computador (as definições, o que o painel sabe do servidor e quando está desatualizado, o alarme de coação que nunca é mostrado, a conversa de voz e a resposta longa do serviço de voz, os pinos da placa, os textos do ecrã em oito idiomas e os glifos das suas fontes, as verificações de versão e assinatura: 102,399 verificações em {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de teste), e a página web também (executada contra um substituto num navegador real). **O firmware arranca numa placa real.** O ecrã, o toque, o som e a ligação ao servidor estão escritos a partir da documentação do fabricante para esta família de placas e não estão confirmados nela. O serviço de voz (ARMOR-VOICE-AI) responde aos pedidos deste painel; não há palavra de ativação: toca-se para falar.",
     "glance": [
       [
         "Função",
@@ -1293,7 +1293,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
       [
         "Em hardware real",
-        "Nenhum ainda: o firmware compila (ESP-IDF 5.5.5, não verificado pela CI) mas não correu na placa",
+        "O firmware arranca numa placa real; ecrã, toque, som e ligação ao servidor por confirmar",
       ],
       [
         "Licença",
@@ -1301,11 +1301,11 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
     ],
     "status": {
-      "software": "O firmware compila para o ESP32-P4 no GitHub Actions e nunca correu numa placa.",
+      "software": "O firmware compila para o ESP32-P4 no GitHub Actions e arranca numa placa real.",
       "tests": "Passam {{fact:ctest_cpp:ARMOR-NODE-HMI}} programas de anfitrião (`ctest`): as definições, o que o painel sabe do servidor e quando isso está desatualizado, o alarme de coação que nunca se mostra, a troca de voz, os pinos, os textos do ecrã em oito idiomas e os glifos dos seus tipos de letra.",
       "protocols": "A troca com o servidor e com o serviço de voz ARMOR-VOICE-AI é testada contra simulações; é premir para falar, mais uma palavra de ativação opcional (desligada por defeito) testada apenas contra simulações, e o número do desafio de voz aparece no ecrã.",
-      "ui": "A página web correu contra uma simulação num navegador real; o ecrã, o toque e o som foram escritos a partir dos documentos do fabricante e esperam a primeira ligação.",
-      "hardware": "O firmware não funcionou na placa: nada funcionou ainda em equipamentos reais.",
+      "ui": "A página web corre contra um substituto num navegador real; o ecrã, o toque e o som estão escritos a partir da documentação do fabricante e não estão confirmados na placa.",
+      "hardware": "O firmware arranca numa placa real; nada mais foi confirmado em equipamentos reais.",
       "security": "O código de configuração, o limite de acessos, o PIN Bluetooth, o tratamento da coação e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.",
       "updates": "As verificações de hash e de assinatura passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.",
       "integration": "As mensagens são validadas contra os esquemas partilhados do ARMOR-COMMON; a ligação ao servidor e ao serviço de voz não foi experimentada a partir de uma placa. O seu cliente MQTT é exercitado contra um Mosquitto real nos testes.",
@@ -1328,7 +1328,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 * **A placa:** Guition JC1060P470C (ESP32-P4 com um ESP32-C6 para o Wi-Fi, 16 MB de flash, 32 MB de PSRAM, ecrã MIPI-DSI de 7 polegadas 1024x600 com toque GT911, Ethernet, um microfone, um altifalante). Primeiro o cabo, o Wi-Fi como outra via. Nesta placa não há configuração por Bluetooth nem leitura de bateria, digam o que disserem outras secções. Não verificada numa placa ([a placa](docs/HARDWARE.md)).
 * **Atualizações pelo ar assinadas:** o nó só instala do GitHub uma imagem cujo SHA-256 coincide e que leva uma assinatura Ed25519 válida do responsável (a chave pública está no firmware, a privada nunca sai do responsável); um ficheiro carregado à mão por um administrador no painel continua a ser aceite. As páginas e mensagens do painel estão em oito idiomas.
 * **Emparelhamento Bluetooth com PIN:** o PIN de seis dígitos deriva do código de configuração, é impresso na consola USB e mostrado a um administrador no painel; o telemóvel tem de o introduzir antes de poder escrever as definições do nó.
-* **Ainda não:** uma primeira compilação e arranque do firmware, a palavra de ativação na placa com um modelo treinado, o serviço de fala no Jetson, e uma vista das câmaras no ecrã.
+* **Ainda não:** a palavra de ativação na placa com um modelo treinado, o serviço de voz no Jetson e uma vista das câmaras no ecrã.
 * **Só a casa pode usar o painel:** o painel responde por omissão à rede privada (ou às redes que o dono indicar, como uma VPN), recusa uma lista que deixaria de fora quem a guarda, conta as palavras-passe erradas por pessoa e por endereço e funciona atrás do proxy do servidor para ser alcançado de fora de casa sem publicar o nó.
 * **Diz o que se passa:** o ecrã conhece o texto, em oito idiomas, de cada código de alarme que o servidor levanta (rede, solar, elétrica, zonas de alarme...) e avisa o servidor de que é um painel de parede, por isso é listado como tal e não conta como radar.
 * **Ligação cifrada opcional ao broker (TLS):** desativada por predefinição, por isso o nó fala MQTT sem cifra como antes. Um interruptor e uma caixa para o certificado da autoridade própria da instalação (PEM, no máximo 2 KB) na página Broker fazem-no ligar-se com `mqtts://`, confiar só nessa autoridade e verificar que o certificado do broker foi feito para o endereço alcançado; o que não for um único certificado PEM é recusado. Coberto por testes no computador; o handshake ainda não foi executado numa placa.
@@ -1367,7 +1367,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 | Áudio de voz para um sítio inesperado | Desligada por omissão (`voice.enabled` falso); o áudio só vai para o serviço cujo endereço está nas definições (o endereço é validado e mudar de anfitrião apaga o token); o painel não executa nenhuma ordem por si e não há palavra de ativação: é premir para falar |
 | Uma sirene que ninguém ouve | Uma única fila de prioridade (sirene, alarme, voz, confirmação, aviso); a sirene repete-se enquanto houver alarmes críticos por reconhecer (`audio.siren_repeat_s` 30, de 10 a 600, 0 = sem repetições; `audio.siren_max_repeats` 10) e o volume crítico nunca desce de `audio.critical_min_volume` (40 %) |
 
-O firmware foi compilado uma vez e nunca correu numa placa: o ecrã, o tátil, o som e a ligação ao servidor estão escritos a partir dos documentos do fabricante, à espera do primeiro arranque. Leia [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
+O firmware arranca numa placa real; o ecrã, o tátil, o som e a ligação ao servidor estão escritos a partir dos documentos do fabricante e ainda não foram confirmados nela. Leia [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
       "interfaces": r"""| Parte | O que define |
 |---|---|
 | ARMOR-SERVER | `GET /api/v1/panel/summary` a cada `server.poll_s` (3 s, de 1 a 60) só enquanto o canal em direto está em baixo, e o WebSocket `/api/v1/panel/events` enquanto `server.live_events` for verdadeiro (predefinição): o resumo chega quando mudam o modo, os alarmes, os nós ou a energia; o utilizador próprio do painel tem o papel `panel` |
@@ -1425,10 +1425,10 @@ O `check_font_glyphs.py` verifica que os tipos de letra têm todos os glifos das
       "structure": structure("pt", "ARMOR-NODE-HMI"),
       "roadmap": r"""**Limites conhecidos hoje**
 
-* O firmware foi compilado uma vez (ESP-IDF 5.5.5), mas a compilação não é verificada pela integração contínua e nunca funcionou numa placa.
+* O firmware arranca numa placa real, mas a integração contínua não verifica a sua compilação.
 * A troca com o servidor e com o serviço de voz ARMOR-VOICE-AI é testada contra simulações; é premir para falar, mais uma palavra de ativação opcional (desligada por defeito) testada apenas contra simulações, e o número do desafio de voz aparece no ecrã.
-* A página web correu contra uma simulação num navegador real; o ecrã, o toque e o som foram escritos a partir dos documentos do fabricante e esperam a primeira ligação.
-* O firmware não funcionou na placa: nada funcionou ainda em equipamentos reais.
+* A página web corre contra um substituto num navegador real; o ecrã, o toque e o som estão escritos a partir da documentação do fabricante e não estão confirmados na placa.
+* O firmware arranca numa placa real; nada mais foi confirmado em equipamentos reais.
 * O código de configuração, o limite de acessos, o PIN Bluetooth, o tratamento da coação e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.
 * As verificações de hash e de assinatura passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.
 * As mensagens são validadas contra os esquemas partilhados do ARMOR-COMMON; a ligação ao servidor e ao serviço de voz não foi experimentada a partir de uma placa.

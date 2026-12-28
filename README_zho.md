@@ -104,7 +104,7 @@ ARMOR-DOCS 是家族的记忆：架构、安全基线和能力矩阵都在这里
 |---|---|
 | 发布私有内容 | `publication_check.py` 只读 git（已跟踪文件与历史，从不读被忽略的文件），且从不打印密钥。BLOCK：私钥、公网 IP 地址、个人邮箱、被跟踪的 `secrets/` 或 `.env`、带共同作者或 AI 尾注的提交、作者不是项目作者的提交；REVIEW：看起来像明文密码或令牌的行；出现任何 BLOCK 时退出码为 1 |
 | 带残留物的历史 | `clean_history.py` 生成仓库的可发布副本，只有项目作者提交的一个提交 |
-| 声称超过已证实的内容 | `docs/CAPABILITY_MATRIX.md` 分三级（Simulated、Local、Verified），另有 None、Absent 和 Local-not-activated；只有 Verified 行接触过硬件（日常使用的 CM5 测试台） |
+| 声称超过已证实的内容 | `docs/CAPABILITY_MATRIX.md` 分三级（Simulated、Local、Verified），另有 None、Absent 和 Local-not-activated；只有 Verified 行接触过硬件（CM5 测试台） |
 | README 与项目说法不一致 | 每个 README 的版本和成熟度都从其自己的清单读取；每次推送都会检查 README、横幅图和目录是否最新，以及注册表中的每个仓库是否都有状态表 |
 
 家族的安全文档是 [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md)（VLAN 设计、代码强制执行的内容和仍缺少的部分）和 [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)。这里的任何内容都不能证明不存在密钥。
@@ -229,7 +229,7 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - 电气节点：电表、电网读数的消息和切换规则
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - 报警节点与面板：防区、布防、延时、警笛和 PIN，可配合服务器也可独立使用
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - 触摸面板：壁挂屏幕上的系统状态、布防与确认，以及语音助手的所在
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太阳能触摸屏：按 ARMOR-SERVER 掌握的情况显示电池和逆变器（可在真实电路板上运行；网络更新尚未在板上试过）
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - 太阳能触摸屏：按 ARMOR-SERVER 掌握的情况显示电池和逆变器（可在真实电路板上运行）
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - 本地网络：其设备、互联网以及变化
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - 中央协调器：遥测、报警、设备、太阳能读数和摄像头
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - 网页控制台：摄像头、雷达、报警、太阳能以及 2D/3D 场地设计器
