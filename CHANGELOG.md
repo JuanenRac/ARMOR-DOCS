@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **More of the family has been tried on the bench:** the capability matrix and the README sources record a node set up from a phone over Bluetooth, orders from Studio and the health report, a signed update on a radar node, a PI30 5 kW inverter, the reset of a battery's counters, the solar node on an ESP32-S3-ETH, the printed enclosures, the updater and the deployment checks.
 - Capability matrix: removed test counts that no longer matched the repositories; the Firebase push row and the last-will and signature rows now agree with the rest of the page.
 
 - **What has been proven on real hardware:** the READMEs of the family and the capability matrix are brought in line with the bench: solar node and screen, radar, the boot of the alarm, electrical and wall-panel nodes, the services of the CM5, push notices and the Wear OS watch.

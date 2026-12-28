@@ -20,7 +20,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': 'The signature check and the evidence log are tested on the host; there has been no independent review.',
                    'updates': "The installs it makes need `git` and each repository's own build tools on the machine.",
                    'docs': 'Eight languages and the changelog are up to date.'},
-        'honest': 'The manifest discovery, the version comparison, the signature check, the staged install and update with its lock, journal, backups and rollback, the '
+        'honest': 'The updater has been used on the bench. The manifest discovery, the version comparison, the signature check, the staged install and update with its lock, journal, backups and rollback, the '
                   'evidence log and the eight-language interface tables are tested ({{fact:tests:ARMOR-UPDATER}} tests), and the Qt Quick shell has been run on Windows. It has not been run '
                   "against every repository of the family end to end, and the installs it makes need `git` and each repository's own build tools on the machine.",
         'bullets': ['**Discovery, no fixed list:** a local folder joins the moment it carries a valid `armor.project.json` declaring `ecosystem: "A.R.M.O.R."`; '
@@ -57,7 +57,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': 'La comprobación de la firma y el registro de evidencias están probados en el host; no ha habido una revisión independiente.',
                    'updates': 'Las instalaciones que hace necesitan `git` y las herramientas de compilación propias de cada repositorio en la máquina.',
                    'docs': 'Ocho idiomas y el historial de cambios están al día.'},
-        'honest': 'El descubrimiento por manifiesto, la comparación de versiones, la comprobación de firma, la instalación y actualización por etapas con su bloqueo, su '
+        'honest': 'El actualizador se ha usado en el banco. El descubrimiento por manifiesto, la comparación de versiones, la comprobación de firma, la instalación y actualización por etapas con su bloqueo, su '
                   'diario, sus copias y su vuelta atrás, el registro de evidencias y las tablas de la interfaz en ocho idiomas están probados ({{fact:tests:ARMOR-UPDATER}} tests), y la interfaz '
                   'Qt Quick se ha ejecutado en Windows. No se ha ejecutado contra todos los repositorios de la familia de principio a fin, y las instalaciones que hace '
                   'necesitan `git` y las herramientas de compilación de cada repositorio en la máquina.',
@@ -98,7 +98,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': "La vérification de la signature et le journal de preuves sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.",
                    'updates': "Les installations qu'il fait demandent `git` et les outils de compilation propres à chaque dépôt sur la machine.",
                    'docs': 'Huit langues et le journal des modifications sont à jour.'},
-        'honest': "La découverte par manifeste, la comparaison des versions, la vérification de signature, l'installation et la mise à jour par étapes avec leur verrou, "
+        'honest': "L'outil de mise à jour a été utilisé sur le banc. La découverte par manifeste, la comparaison des versions, la vérification de signature, l'installation et la mise à jour par étapes avec leur verrou, "
                   "leur journal, leurs sauvegardes et leur retour arrière, le journal de preuves et les tables de l'interface en huit langues sont testés ({{fact:tests:ARMOR-UPDATER}} tests), "
                   "et l'interface Qt Quick a tourné sous Windows. Elle n'a pas été exécutée de bout en bout sur chaque dépôt de la famille, et les installations qu'elle "
                   'fait exigent `git` et les outils de compilation de chaque dépôt sur la machine.',
@@ -138,7 +138,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': "Il controllo della firma e il registro delle prove sono testati sull'host; non c'è stata una revisione indipendente.",
                    'updates': 'Le installazioni che esegue richiedono `git` e gli strumenti di compilazione propri di ciascun repository sulla macchina.',
                    'docs': 'Otto lingue e il registro delle modifiche sono aggiornati.'},
-        'honest': "La scoperta per manifesto, il confronto delle versioni, il controllo della firma, l'installazione e l'aggiornamento a tappe con il loro blocco, il "
+        'honest': "L'aggiornatore è stato usato al banco. La scoperta per manifesto, il confronto delle versioni, il controllo della firma, l'installazione e l'aggiornamento a tappe con il loro blocco, il "
                   "loro diario, le copie e il ritorno indietro, il registro delle prove e le tabelle dell'interfaccia in otto lingue sono testati ({{fact:tests:ARMOR-UPDATER}} test), e "
                   "l'interfaccia Qt Quick è stata eseguita su Windows. Non è stata eseguita su ogni repository della famiglia da cima a fondo, e le installazioni che fa "
                   'richiedono `git` e gli strumenti di compilazione di ciascun repository sulla macchina.',
@@ -178,7 +178,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': 'Die Signaturprüfung und das Beweisprotokoll sind auf dem Host getestet; es gab keine unabhängige Prüfung.',
                    'updates': 'Die Installationen, die er vornimmt, brauchen `git` und die eigenen Build-Werkzeuge jedes Repositorys auf dem Rechner.',
                    'docs': 'Acht Sprachen und das Änderungsprotokoll sind aktuell.'},
-        'honest': 'Die Manifest-Erkennung, der Versionsvergleich, die Signaturprüfung, die gestufte Installation und Aktualisierung mit Sperre, Journal, Sicherungen und '
+        'honest': 'Der Updater wurde auf dem Prüfstand benutzt. Die Manifest-Erkennung, der Versionsvergleich, die Signaturprüfung, die gestufte Installation und Aktualisierung mit Sperre, Journal, Sicherungen und '
                   'Rückkehr, das Nachweisprotokoll und die Oberflächentabellen in acht Sprachen sind getestet ({{fact:tests:ARMOR-UPDATER}} Tests), und die Qt-Quick-Oberfläche lief unter '
                   'Windows. Sie wurde nicht gegen jedes Repository der Familie von Anfang bis Ende ausgeführt, und die Installationen brauchen `git` und die '
                   'Build-Werkzeuge jedes Repositorys auf dem Rechner.',
@@ -218,7 +218,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': '签名检查和证据日志已在主机上测试；没有经过独立审查。',
                    'updates': '它所做的安装需要机器上有 `git` 以及每个仓库自己的构建工具。',
                    'docs': '八种语言和更新日志均为最新。'},
-        'honest': '清单发现、版本比较、签名检查、带锁、日志、备份和回退的分阶段安装与更新、证据日志以及八种语言的界面表格都已测试（{{fact:tests:ARMOR-UPDATER}} 个测试），Qt Quick 界面已在 Windows 上运行过。它没有对家族中的每个仓库从头到尾运行过，它所做的安装需要机器上有 `git` 和各仓库自己的构建工具。',
+        'honest': '更新器已在台架上使用过。清单发现、版本比较、签名检查、带锁、日志、备份和回退的分阶段安装与更新、证据日志以及八种语言的界面表格都已测试（{{fact:tests:ARMOR-UPDATER}} 个测试），Qt Quick 界面已在 Windows 上运行过。它没有对家族中的每个仓库从头到尾运行过，它所做的安装需要机器上有 `git` 和各仓库自己的构建工具。',
         'bullets': ['**无固定列表的发现：**本地文件夹只要带有声明 `ecosystem: "A.R.M.O.R."` 的有效 `armor.project.json` 就会加入；远程则以同样方式检查账户的每个公开仓库。`GITHUB_TOKEN` 是可选的：它只是提高 GitHub 每小时 60 '
                     '次请求的限制。',
                     '**安装和更新，从不原地进行：**新项目和更新都先在独立的暂存克隆中构建并验证，构建成功后才升级——两次有日志的重命名，被替换的检出保存在 '
@@ -241,7 +241,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': '署名の確認と証拠ログはホストでテスト済みです。独立したレビューはありません。',
                    'updates': '実行するインストールには、マシンに `git` と各リポジトリ固有のビルドツールが必要です。',
                    'docs': '8 言語と変更履歴は最新です。'},
-        'honest': 'マニフェストによる検出、バージョン比較、署名の確認、ロック・ジャーナル・バックアップ・ロールバックを備えた段階的なインストールと更新、証跡ログ、8 言語のインターフェース表はテスト済みです（{{fact:tests:ARMOR-UPDATER}} 件のテスト）。Qt Quick のシェルは Windows '
+        'honest': 'アップデーターはベンチで使いました。マニフェストによる検出、バージョン比較、署名の確認、ロック・ジャーナル・バックアップ・ロールバックを備えた段階的なインストールと更新、証跡ログ、8 言語のインターフェース表はテスト済みです（{{fact:tests:ARMOR-UPDATER}} 件のテスト）。Qt Quick のシェルは Windows '
                   'で実行されました。ファミリーのすべてのリポジトリに対して端から端まで実行したわけではなく、行うインストールにはマシンに `git` と各リポジトリ自身のビルドツールが必要です。',
         'bullets': ['**固定リストのない検出：**ローカルのフォルダーは、`ecosystem: "A.R.M.O.R."` を宣言する有効な `armor.project.json` を持った時点で加わります。リモートでは、アカウントのすべての公開リポジトリが同じ方法で調べられます。`GITHUB_TOKEN` '
                     'は任意で、GitHub の 1 時間 60 リクエストの上限を上げるだけです。',
@@ -268,7 +268,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Detects, installs and updates every
                    'security': 'A verificação da assinatura e o registo de provas estão testados no anfitrião; não houve revisão independente.',
                    'updates': 'As instalações que faz precisam de `git` e das ferramentas de compilação próprias de cada repositório na máquina.',
                    'docs': 'Oito idiomas e o registo de alterações estão atualizados.'},
-        'honest': 'A descoberta por manifesto, a comparação de versões, a verificação de assinatura, a instalação e a atualização por etapas com o seu bloqueio, diário, '
+        'honest': 'O atualizador já foi usado na bancada. A descoberta por manifesto, a comparação de versões, a verificação de assinatura, a instalação e a atualização por etapas com o seu bloqueio, diário, '
                   'cópias e volta atrás, o registo de evidências e as tabelas da interface em oito idiomas estão testados ({{fact:tests:ARMOR-UPDATER}} testes), e a interface Qt Quick correu no '
                   'Windows. Não foi executada contra todos os repositórios da família de ponta a ponta, e as instalações que faz precisam de `git` e das ferramentas de '
                   'compilação de cada repositório na máquina.',

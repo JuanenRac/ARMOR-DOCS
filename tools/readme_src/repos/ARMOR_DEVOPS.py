@@ -17,7 +17,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'It runs the CM5 test bench; nothing has run on the Jetson.',
                    'updates': 'Updates of the components from GitHub, through Studio, have been done on the CM5 test bench.',
                    'docs': 'Eight languages and the changelog are up to date.'},
-        'honest': 'The CM5 bench installer has been run on a real CM5 that hosts other software, which stayed healthy, and the bench runs with the server, Studio, the network node, the observation and voice services, the broker and the two helpers below; updates of its components from GitHub (through Studio) have been done on it. The Docker Compose topology and its optional TLS profile have been built and run for real with Docker Engine in WSL (`scripts/test_compose.sh`), but **not on the Jetson**. The backup and restore scripts have a passing round-trip test, and the two helpers have their own tests. What is **not** proven: a clean install on a machine that has never seen the project, and the whole Docker topology on its target.',
+        'honest': 'On that bench the broker over TLS, the rollback of an update, the host firewall and the LAN certificate have been tried. The CM5 bench installer has been run on a real CM5 that hosts other software, which stayed healthy, and the bench runs with the server, Studio, the network node, the observation and voice services, the broker and the two helpers below; updates of its components from GitHub (through Studio) have been done on it. The Docker Compose topology and its optional TLS profile have been built and run for real with Docker Engine in WSL (`scripts/test_compose.sh`), but **not on the Jetson**. The backup and restore scripts have a passing round-trip test, and the two helpers have their own tests. What is **not** proven: a clean install on a machine that has never seen the project, and the whole Docker topology on its target.',
         'bullets': ['**CM5 test bench:** `scripts/deploy_cm5.sh` builds in a clean copy, sends one archive and runs `scripts/install_cm5.sh`, which creates its own '
                     'user, its own directory and systemd units on their own ports for the server and Studio, and, with options, the MQTT broker, the network node, the '
                     'observation service, the voice gateway, the administration agent, the maintenance helper and the daily backup. It never touches what else the '
@@ -78,7 +78,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'Ejecuta el banco de pruebas CM5; nada ha corrido en el Jetson.',
                    'updates': 'Las actualizaciones de los componentes desde GitHub, a través de Studio, se han hecho en el banco de pruebas CM5.',
                    'docs': 'Ocho idiomas y el historial de cambios están al día.'},
-        'honest': 'El instalador del banco de la CM5 se ha ejecutado en una CM5 real que aloja otro software, que siguió sano, y el banco corre con el '
+        'honest': 'En ese banco se han probado el broker con TLS, la vuelta atrás de una actualización, el cortafuegos del equipo y el certificado LAN. El instalador del banco de la CM5 se ha ejecutado en una CM5 real que aloja otro software, que siguió sano, y el banco corre con el '
                   'servidor, Studio, el nodo de red, los servicios de observación y de voz, el broker y los dos ayudantes de abajo; en él se han hecho actualizaciones '
                   'de sus componentes desde GitHub (a través de Studio). La topología Docker Compose y su perfil TLS opcional se han construido y ejecutado de verdad '
                   'con Docker Engine en WSL (`scripts/test_compose.sh`), pero **no en la Jetson**. Los scripts de copia de seguridad y restauración tienen una prueba de '
@@ -147,7 +147,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': "Il fait tourner le banc d'essai CM5 ; rien n'a tourné sur le Jetson.",
                    'updates': "Les mises à jour des composants depuis GitHub, via Studio, ont été faites sur le banc d'essai CM5.",
                    'docs': 'Huit langues et le journal des modifications sont à jour.'},
-        'honest': "L'installateur du banc CM5 a été exécuté sur un vrai CM5 qui héberge d'autres logiciels, restés sains, et le banc fonctionne avec "
+        'honest': "Sur ce banc, le broker en TLS, le retour arrière d’une mise à jour, le pare-feu de la machine et le certificat LAN ont été essayés. L'installateur du banc CM5 a été exécuté sur un vrai CM5 qui héberge d'autres logiciels, restés sains, et le banc fonctionne avec "
                   "le serveur, Studio, le nœud réseau, les services d'observation et de voix, le broker et les deux assistants ci-dessous ; des mises à jour de ses "
                   'composants depuis GitHub (via Studio) y ont été faites. La topologie Docker Compose et son profil TLS facultatif ont été construits et exécutés pour '
                   'de vrai avec Docker Engine dans WSL (`scripts/test_compose.sh`), mais **pas sur le Jetson**. Les scripts de sauvegarde et de restauration ont un test '
@@ -218,7 +218,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'Esegue il banco di prova CM5; nulla è girato sul Jetson.',
                    'updates': 'Gli aggiornamenti dei componenti da GitHub, tramite Studio, sono stati eseguiti sul banco di prova CM5.',
                    'docs': 'Otto lingue e il registro delle modifiche sono aggiornati.'},
-        'honest': "L'installatore del banco CM5 è stato eseguito su una vera CM5 che ospita altro software, rimasto sano, e il banco funziona con il "
+        'honest': "Su quel banco sono stati provati il broker con TLS, il ritorno indietro di un aggiornamento, il firewall della macchina e il certificato LAN. L'installatore del banco CM5 è stato eseguito su una vera CM5 che ospita altro software, rimasto sano, e il banco funziona con il "
                   'server, Studio, il nodo di rete, i servizi di osservazione e di voce, il broker e i due assistenti qui sotto; vi sono stati fatti aggiornamenti dei '
                   'suoi componenti da GitHub (tramite Studio). La topologia Docker Compose e il suo profilo TLS opzionale sono stati costruiti ed eseguiti davvero con '
                   'Docker Engine in WSL (`scripts/test_compose.sh`), ma **non sul Jetson**. Gli script di backup e ripristino hanno un test di andata e ritorno che '
@@ -287,7 +287,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'Er betreibt den CM5-Prüfstand; auf dem Jetson lief noch nichts.',
                    'updates': 'Aktualisierungen der Komponenten von GitHub über Studio wurden auf dem CM5-Prüfstand durchgeführt.',
                    'docs': 'Acht Sprachen und das Änderungsprotokoll sind aktuell.'},
-        'honest': 'Der Installer des CM5-Testaufbaus wurde auf einem echten CM5 ausgeführt, der andere Software beherbergt und gesund blieb, und der Aufbau läuft '
+        'honest': 'Auf diesem Prüfstand wurden der Broker über TLS, das Zurückrollen einer Aktualisierung, die Firewall des Rechners und das LAN-Zertifikat erprobt. Der Installer des CM5-Testaufbaus wurde auf einem echten CM5 ausgeführt, der andere Software beherbergt und gesund blieb, und der Aufbau läuft '
                   'mit dem Server, Studio, dem Netzwerkknoten, den Beobachtungs- und Sprachdiensten, dem Broker und den zwei Helfern unten; Updates '
                   'seiner Komponenten von GitHub (über Studio) wurden darauf durchgeführt. Die Docker-Compose-Topologie und ihr optionales TLS-Profil wurden mit Docker '
                   'Engine in WSL wirklich gebaut und ausgeführt (`scripts/test_compose.sh`), aber **nicht auf dem Jetson**. Die Sicherungs- und '
@@ -355,7 +355,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': '它运行 CM5 测试台；尚未在 Jetson 上运行任何内容。',
                    'updates': '已在 CM5 测试台上通过 Studio 完成了从 GitHub 更新各组件。',
                    'docs': '八种语言和更新日志均为最新。'},
-        'honest': 'CM5 测试台的安装程序已在一台托管其他软件的真实 CM5 上运行过，其他软件保持正常，测试台运行着服务器、Studio、网络节点、观察和语音服务、代理以及下面两个助手；其组件已通过 Studio 从 GitHub 更新过。Docker Compose 拓扑及其可选的 TLS 配置已在 WSL '
+        'honest': '在该台架上已试过代理的 TLS、更新回退、主机防火墙和局域网证书。CM5 测试台的安装程序已在一台托管其他软件的真实 CM5 上运行过，其他软件保持正常，测试台运行着服务器、Studio、网络节点、观察和语音服务、代理以及下面两个助手；其组件已通过 Studio 从 GitHub 更新过。Docker Compose 拓扑及其可选的 TLS 配置已在 WSL '
                   '的 Docker Engine 中真实构建并运行（`scripts/test_compose.sh`），但**没有在 Jetson 上**。备份和恢复脚本有通过的往返测试，两个助手有自己的测试。**尚未**证明的是：在从未见过该项目的机器上全新安装，以及整个 Docker 拓扑在目标设备上运行。',
         'bullets': ['**CM5 测试台：**`scripts/deploy_cm5.sh` 在干净副本中构建，发送一个归档并运行 `scripts/install_cm5.sh`，它为服务器和 Studio 创建自己的用户、自己的目录和使用独立端口的 systemd 单元，并可通过选项加入 MQTT '
                     '代理、网络节点、观察服务、语音网关、管理代理、维护助手和每日备份。它从不触碰机器上运行的其他东西。',
@@ -394,7 +394,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'CM5 テストベンチを運用しています。Jetson では何も動かしていません。',
                    'updates': 'GitHub からのコンポーネントの更新は、Studio 経由で CM5 テストベンチ上で実施済みです。',
                    'docs': '8 言語と変更履歴は最新です。'},
-        'honest': 'CM5 ベンチのインストーラーは、他のソフトウェアも載っている実際の CM5 で実行され（それらは正常なまま）、ベンチはサーバー、Studio、ネットワークノード、観察・音声サービス、ブローカー、下記の 2 つのヘルパーとともに動いており、コンポーネントの GitHub '
+        'honest': 'このベンチでは、ブローカーの TLS、更新のロールバック、ホストのファイアウォール、LAN 証明書を試しました。CM5 ベンチのインストーラーは、他のソフトウェアも載っている実際の CM5 で実行され（それらは正常なまま）、ベンチはサーバー、Studio、ネットワークノード、観察・音声サービス、ブローカー、下記の 2 つのヘルパーとともに動いており、コンポーネントの GitHub '
                   'からのアップデート（Studio 経由）も行われています。Docker Compose の構成とオプションの TLS プロファイルは WSL 上の Docker Engine で実際にビルド・実行されています（`scripts/test_compose.sh`）が、**Jetson '
                   '上ではありません**。バックアップと復元のスクリプトには合格する往復テストがあり、2 つのヘルパーにも独自のテストがあります。**証明されていないもの：**このプロジェクトを一度も見たことがないマシンでのクリーンインストールと、Docker 構成全体の対象機での動作。',
         'bullets': ['**CM5 テストベンチ：**`scripts/deploy_cm5.sh` はクリーンなコピーでビルドし、アーカイブを 1 つ送って `scripts/install_cm5.sh` を実行します。これはサーバーと Studio のために専用ユーザー、専用ディレクトリ、専用ポートの '
@@ -440,7 +440,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'hardware': 'Executa a bancada CM5; nada correu no Jetson.',
                    'updates': 'As atualizações dos componentes a partir do GitHub, através do Studio, foram feitas na bancada de testes CM5.',
                    'docs': 'Oito idiomas e o registo de alterações estão atualizados.'},
-        'honest': 'O instalador da bancada do CM5 foi executado num CM5 real que aloja outro software, que se manteve saudável, e a bancada corre com o '
+        'honest': 'Nessa bancada foram testados o broker com TLS, a reversão de uma atualização, a firewall da máquina e o certificado LAN. O instalador da bancada do CM5 foi executado num CM5 real que aloja outro software, que se manteve saudável, e a bancada corre com o '
                   'servidor, o Studio, o nó de rede, os serviços de observação e de voz, o broker e os dois assistentes abaixo; nela foram feitas atualizações dos seus '
                   'componentes a partir do GitHub (através do Studio). A topologia Docker Compose e o seu perfil TLS opcional foram construídos e executados a sério com '
                   'o Docker Engine no WSL (`scripts/test_compose.sh`), mas **não no Jetson**. Os scripts de cópia de segurança e restauro têm um teste de ida e volta '
