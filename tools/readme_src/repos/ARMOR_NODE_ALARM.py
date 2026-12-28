@@ -26,7 +26,7 @@ FACTS = {
     ],
     [
       "hardware",
-      "red",
+      "orange",
     ],
     [
       "security",
@@ -76,7 +76,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Alarm node and panel: the zones, the arming, the delays, the siren and the PIN of the house's alarm, with the firmware of the node and the rules tested on a computer (nothing has run on a board)",
-    "honest": "What exists is the **core of the alarm** (what a zone is, how a wired loop read by the ADC becomes a state, the panel's rules: arming, delays, the alarm, the siren, the PIN with lockout) and the **firmware of the node** built on it (settings, web panel, messages with the server, the Zigbee radio's bridge, a Zigbee coordinator on the network, relays, Bluetooth, signed updates), which builds for both boards; the core, the settings, the messages and the panel in a real browser against a stand-in node are tested on a computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} test programs. **Nothing has run on a board or on a real installation, no zone has been wired and no siren connected, the node's own Zigbee conversation with a coordinator (local or on the network) is written and tested against a stand-in coordinator but has never run against a real coordinator or a real sensor, and this is not a certified alarm system.**",
+    "honest": "What exists is the **core of the alarm** (what a zone is, how a wired loop read by the ADC becomes a state, the panel's rules: arming, delays, the alarm, the siren, the PIN with lockout) and the **firmware of the node** built on it (settings, web panel, messages with the server, the Zigbee radio's bridge, a Zigbee coordinator on the network, relays, Bluetooth, signed updates), which builds for both boards; the core, the settings, the messages and the panel in a real browser against a stand-in node are tested on a computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} test programs. **The node boots on a real board. No zone has been wired and no siren connected, it has not run on a real installation, the node's own Zigbee conversation with a coordinator (local or on the network) is written and tested against a stand-in coordinator but has never run against a real coordinator or a real sensor, and this is not a certified alarm system.**",
     "glance": [
       [
         "Role",
@@ -100,7 +100,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "None yet: no board, zone, siren or Zigbee coordinator connected (host tests, the build and the panel in a browser only)",
+        "The node boots on a real board; no zone, siren or Zigbee coordinator connected",
       ],
       [
         "License",
@@ -112,7 +112,7 @@ TEXT = {
       "tests": "All checks of {{fact:ctest_cpp:ARMOR-NODE-ALARM}} host programs pass (`ctest`): the zones, the wired loops read by the ADC, the arming, delays, siren and PIN rules, the settings and the messages.",
       "protocols": "The node's own Zigbee conversation with a coordinator, local or on the network, is tested only against a stand-in coordinator; it has never met a real coordinator or sensor.",
       "ui": "The web panel is exercised in a real browser against a stand-in node, not on a board.",
-      "hardware": "No board built, no zone wired and no siren or Zigbee coordinator connected: nothing has run on a real installation.",
+      "hardware": "The node boots on a real board; no zone wired and no siren or Zigbee coordinator connected: nothing has run on a real installation.",
       "security": "The PIN with lockout, the set-up code, the login limit and the signed updates are tested on the host; there has been no independent review and this is not a certified alarm system.",
       "updates": "The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.",
       "writing": "The siren and the relays are driven by the alarm rules and tested against stand-ins; none has been connected to a real siren or relay.",
@@ -136,7 +136,7 @@ TEXT = {
 * **The plan:** a gateway on the electrical node's board (a Zigbee radio, wired zones, a siren relay) that works with ARMOR-SERVER and **keeps guarding when the server is away**: a panel takes the radio over from the server through the Zigbee bridge of ARMOR-NODE-ELECTRICAL. See [the design](docs/DESIGN.md) and [the failover](docs/FAILOVER.md).
 * **The node:** firmware for the ESP32-S3 (PoE Ethernet or Wi-Fi) with up to eight wired zones, the siren on a relay, the web panel of every node in eight languages, the Zigbee radio lent to Zigbee2MQTT, and the messages `armor/alarm/<node>/state|command|result`; the server may arm and disarm only when three independent switches allow it. See [the firmware](docs/NODE_FIRMWARE.md), [the messages](docs/ALARM_MESSAGES.md) and [the hardware](docs/HARDWARE.md).
 * **Taking the radio over:** after the server's Zigbee2MQTT has been away for a set time the node brings the coordinator up itself (ZNP), reads the sensors of the zones that name one (IAS Zone) and commands Zigbee sirens (IAS WD), and lets go the moment the client returns.
-* **Not yet:** a real coordinator or sensor, the hardware and any test on a real installation.
+* **Not yet:** a real coordinator or sensor and any test on a real installation.
 * **A restart does not disarm the house:** the mode, a running alarm and the zones left out are kept in flash and taken back at start; a cut or shorted loop is never left out; messages go through a queue (no deadlock with the broker) and the watchdog restarts the board if the task that reads the zones stops.
 * **Signed over-the-air updates:** the node installs from GitHub only an image whose SHA-256 matches and that carries a valid Ed25519 signature of the maintainer (the public key is in the firmware, the private one never leaves the maintainer); a file uploaded by hand by an administrator in the panel is still accepted. The pages and messages of the panel are in eight languages.
 * **Bluetooth pairing with a PIN:** the six-digit PIN is derived from the set-up code, printed on the USB console and shown to an administrator in the panel; the phone has to enter it before it may write the node's settings.
@@ -177,7 +177,7 @@ TEXT = {
 | An order from the server that nobody authorised | Arming, disarming and silencing from the server need THREE switches (the node setting, the broker's access list and `ARMOR_ALARM_COMMANDS=1` on the server), the server asks the user's PIN before sending a disarm or a silence, and all of it is off by default; the siren relay belongs to the alarm alone (the broker, the central and the panel cannot move it) |
 | Forged Zigbee messages | The topic `armor/alarm/<id>/zigbee` carries an HMAC-SHA256 over node, zone, state, battery and sequence with the panel's key (64 hex typed in the panel), and the sequence only goes up; the policy topic carries `config_hash`, `zone_feed` and its signature, each of which can be pinned on the node |
 
-This is not a certified alarm system ([docs/SAFETY.md](docs/SAFETY.md)): it is a home project and has never run on a board or in a real installation. If the server is gone the panel decides alone, and if the node or its radio also fails nobody is watching. Read [SECURITY.md](SECURITY.md) to report a vulnerability.""",
+This is not a certified alarm system ([docs/SAFETY.md](docs/SAFETY.md)): it is a home project: its board boots, but sensors, sirens and a real installation have not been tried. If the server is gone the panel decides alone, and if the node or its radio also fails nobody is watching. Read [SECURITY.md](SECURITY.md) to report a vulnerability.""",
       "interfaces": r"""| Part | What it sets |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (not retained: zones with id, name, kind, state and bypass, the phase), `/command`, `/result`, `/zigbee` and `/policy` (server to panel); `armor/device/<id>/<relay>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -239,7 +239,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
 
 * The node's own Zigbee conversation with a coordinator, local or on the network, is tested only against a stand-in coordinator; it has never met a real coordinator or sensor.
 * The web panel is exercised in a real browser against a stand-in node, not on a board.
-* No board built, no zone wired and no siren or Zigbee coordinator connected: nothing has run on a real installation.
+* The node boots on a real board; no zone wired and no siren or Zigbee coordinator connected: nothing has run on a real installation.
 * The PIN with lockout, the set-up code, the login limit and the signed updates are tested on the host; there has been no independent review and this is not a certified alarm system.
 * The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.
 * The siren and the relays are driven by the alarm rules and tested against stand-ins; none has been connected to a real siren or relay.
@@ -251,7 +251,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
   },
   "es": {
     "tagline": "Nodo y central de alarma: las zonas, el armado, los retardos, la sirena y el PIN de la alarma de la casa, con el firmware del nodo y las reglas probadas en un ordenador (nada ha corrido en una placa)",
-    "honest": "Lo que existe es el **núcleo de la alarma** (qué es una zona, cómo un bucle cableado leído por el ADC se convierte en un estado, las reglas de la central: armado, retardos, la alarma, la sirena, el PIN con bloqueo) y el **firmware del nodo** construido sobre él (ajustes, panel web, mensajes con el servidor, el puente de la radio Zigbee, un coordinador Zigbee en la red, relés, Bluetooth, actualizaciones firmadas), que compila para las dos placas; el núcleo, los ajustes, los mensajes y el panel en un navegador real contra un nodo de pega se prueban en un ordenador en {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de test. **Nada ha corrido en una placa ni en una instalación real, no se ha cableado ninguna zona ni conectado ninguna sirena, la conversación Zigbee del propio nodo con un coordinador (local o en la red) está escrita y probada contra un coordinador de pega pero nunca ha corrido contra un coordinador ni un sensor reales, y esto no es un sistema de alarma certificado.**",
+    "honest": "Lo que existe es el **núcleo de la alarma** (qué es una zona, cómo un bucle cableado leído por el ADC se convierte en un estado, las reglas de la central: armado, retardos, la alarma, la sirena, el PIN con bloqueo) y el **firmware del nodo** construido sobre él (ajustes, panel web, mensajes con el servidor, el puente de la radio Zigbee, un coordinador Zigbee en la red, relés, Bluetooth, actualizaciones firmadas), que compila para las dos placas; el núcleo, los ajustes, los mensajes y el panel en un navegador real contra un nodo de pega se prueban en un ordenador en {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de test. **El nodo arranca en una placa real. No se ha cableado ninguna zona ni conectado ninguna sirena, no ha corrido en una instalación real, la conversación Zigbee propia del nodo con un coordinador (local o en la red) está escrita y probada contra un coordinador de sustitución pero nunca ha corrido contra un coordinador ni un sensor reales, y este no es un sistema de alarma certificado.**",
     "glance": [
       [
         "Función",
@@ -275,7 +275,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
       ],
       [
         "En hardware real",
-        "Ninguno todavía: ninguna placa, zona, sirena ni coordinador Zigbee conectados (solo tests en ordenador, la compilación y el panel en un navegador)",
+        "El nodo arranca en una placa real; sin zona, sirena ni coordinador Zigbee conectados",
       ],
       [
         "Licencia",
@@ -287,7 +287,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
       "tests": "Pasan todas las comprobaciones de {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de host (`ctest`): las zonas, los lazos cableados leídos por el ADC, las reglas de armado, retardos, sirena y PIN, los ajustes y los mensajes.",
       "protocols": "La conversación Zigbee del propio nodo con un coordinador, local o en la red, solo se ha probado contra un coordinador simulado; nunca se ha encontrado con un coordinador o un sensor reales.",
       "ui": "El panel web se ha ejercitado en un navegador real contra un nodo simulado, no en una placa.",
-      "hardware": "Ninguna placa construida, ninguna zona cableada y ninguna sirena o coordinador Zigbee conectados: nada ha funcionado en una instalación real.",
+      "hardware": "El nodo arranca en una placa real; no hay zonas cableadas ni sirena o coordinador Zigbee conectados: nada ha corrido en una instalación real.",
       "security": "El PIN con bloqueo, el código de configuración, el límite de accesos y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente y esto no es un sistema de alarma certificado.",
       "updates": "Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.",
       "writing": "La sirena y los relés los gobiernan las reglas de la alarma y se han probado contra simulaciones; ninguno se ha conectado a una sirena o un relé reales.",
@@ -311,7 +311,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
 * **El plan:** una pasarela en la placa del nodo eléctrico (radio Zigbee, zonas cableadas, relé de sirena) que trabaja con ARMOR-SERVER y **sigue vigilando cuando el servidor falta**: una central toma la radio al servidor por el puente Zigbee de ARMOR-NODE-ELECTRICAL. Véanse [el diseño](docs/DESIGN.md) y [el relevo](docs/FAILOVER.md).
 * **El nodo:** firmware para el ESP32-S3 (Ethernet PoE o Wi-Fi) con hasta ocho zonas cableadas, la sirena en un relé, el panel web de todos los nodos en ocho idiomas, la radio Zigbee prestada a Zigbee2MQTT y los mensajes `armor/alarm/<nodo>/state|command|result`; el servidor solo puede armar y desarmar si tres interruptores independientes lo permiten. Véanse [el firmware](docs/NODE_FIRMWARE.md), [los mensajes](docs/ALARM_MESSAGES.md) y [el hardware](docs/HARDWARE.md).
 * **Tomar la radio:** cuando Zigbee2MQTT del servidor lleva un tiempo ausente, el nodo levanta el coordinador por sí mismo (ZNP), lee los sensores de las zonas que nombran uno (IAS Zone) y manda a sirenas Zigbee (IAS WD), y lo suelta en cuanto vuelve el cliente.
-* **Todavía no:** un coordinador o sensor reales, el hardware y cualquier prueba en una instalación real.
+* **Todavía no:** un coordinador o sensor reales ni ninguna prueba en una instalación real.
 * **Un reinicio no desarma la casa:** el modo, una alarma en marcha y las zonas excluidas se guardan en la flash y se recuperan al arrancar; un lazo cortado o en cortocircuito nunca se excluye; los mensajes pasan por una cola (sin bloqueo mutuo con el broker) y el perro guardián reinicia la placa si se para la tarea que lee las zonas.
 * **Actualizaciones por aire firmadas:** el nodo solo instala desde GitHub una imagen cuyo SHA-256 coincide y que lleva una firma Ed25519 válida del responsable (la clave pública está en el firmware, la privada nunca sale del responsable); un archivo subido a mano por un administrador en el panel se sigue aceptando. Las páginas y mensajes del panel están en ocho idiomas.
 * **Emparejamiento Bluetooth con PIN:** el PIN de seis cifras se deriva del código de configuración, se imprime en la consola USB y se muestra a un administrador en el panel; el móvil tiene que escribirlo antes de poder cambiar los ajustes del nodo.
@@ -352,7 +352,7 @@ Most of the checks are exhaustive sweeps of the panel rules; the loops, the sire
 | Una orden del servidor que nadie autorizó | Armar, desarmar y silenciar desde el servidor exigen TRES interruptores (el ajuste del nodo, la lista de acceso del broker y `ARMOR_ALARM_COMMANDS=1` en el servidor), el servidor pide el PIN del usuario antes de enviar un desarme o un silencio, y todo está apagado por defecto; el relé de la sirena pertenece solo a la alarma (ni el broker, ni la central ni el panel pueden moverlo) |
 | Mensajes Zigbee falsos | El topic `armor/alarm/<id>/zigbee` lleva un HMAC-SHA256 sobre nodo, zona, estado, batería y secuencia con la clave de la central (64 hex tecleados en el panel), y la secuencia solo sube; el topic de política lleva `config_hash`, `zone_feed` y su firma, cada uno de los cuales se puede fijar en el nodo |
 
-No es un sistema de alarma certificado ([docs/SAFETY.md](docs/SAFETY.md)): es un proyecto doméstico y nunca ha corrido en una placa ni en una instalación real. Si falta el servidor la central decide sola, y si además falla el nodo o su radio nadie vigila. Lee [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
+No es un sistema de alarma certificado ([docs/SAFETY.md](docs/SAFETY.md)): es un proyecto doméstico: su placa arranca, pero no se han probado sensores, sirenas ni una instalación real. Si falta el servidor la central decide sola, y si además falla el nodo o su radio nadie vigila. Lee [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
       "interfaces": r"""| Parte | Qué define |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (no retenido: zonas con id, nombre, tipo, estado y exclusión, la fase), `/command`, `/result`, `/zigbee` y `/policy` (servidor a central); `armor/device/<id>/<relé>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -414,7 +414,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
 
 * La conversación Zigbee del propio nodo con un coordinador, local o en la red, solo se ha probado contra un coordinador simulado; nunca se ha encontrado con un coordinador o un sensor reales.
 * El panel web se ha ejercitado en un navegador real contra un nodo simulado, no en una placa.
-* Ninguna placa construida, ninguna zona cableada y ninguna sirena o coordinador Zigbee conectados: nada ha funcionado en una instalación real.
+* El nodo arranca en una placa real; no hay zonas cableadas ni sirena o coordinador Zigbee conectados: nada ha corrido en una instalación real.
 * El PIN con bloqueo, el código de configuración, el límite de accesos y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente y esto no es un sistema de alarma certificado.
 * Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.
 * La sirena y los relés los gobiernan las reglas de la alarma y se han probado contra simulaciones; ninguno se ha conectado a una sirena o un relé reales.
@@ -426,7 +426,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
   },
   "de": {
     "tagline": "Alarmknoten und Alarmzentrale: die Zonen, das Scharfschalten, die Verzögerungen, die Sirene und die PIN der Hausalarmanlage, mit der Firmware des Knotens und den auf einem Rechner getesteten Regeln (nichts lief auf einer Platine)",
-    "honest": "Es existiert der **Alarmkern** (was eine Zone ist, wie eine vom ADC gelesene verdrahtete Schleife zum Zustand wird, die Regeln der Zentrale: Scharfschalten, Verzögerungen, der Alarm, die Sirene, die PIN mit Sperre) und die darauf gebaute **Firmware des Knotens** (Einstellungen, Web-Panel, Nachrichten mit dem Server, die Brücke des Zigbee-Funkmoduls, ein Zigbee-Koordinator im Netzwerk, Relais, Bluetooth, signierte Updates), die für beide Platinen baut; der Kern, die Einstellungen, die Nachrichten und das Panel in einem echten Browser gegen einen Ersatzknoten werden auf einem Computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Testprogrammen getestet. **Nichts lief auf einer Platine oder einer echten Anlage, keine Zone wurde verdrahtet und keine Sirene angeschlossen, die Zigbee-Kommunikation des Knotens mit einem Koordinator (lokal oder im Netzwerk) ist geschrieben und gegen einen Ersatzkoordinator getestet, lief aber nie gegen einen echten Koordinator oder Sensor, und dies ist keine zertifizierte Alarmanlage.**",
+    "honest": "Es existiert der **Alarmkern** (was eine Zone ist, wie eine vom ADC gelesene verdrahtete Schleife zum Zustand wird, die Regeln der Zentrale: Scharfschalten, Verzögerungen, der Alarm, die Sirene, die PIN mit Sperre) und die darauf gebaute **Firmware des Knotens** (Einstellungen, Web-Panel, Nachrichten mit dem Server, die Brücke des Zigbee-Funkmoduls, ein Zigbee-Koordinator im Netzwerk, Relais, Bluetooth, signierte Updates), die für beide Platinen baut; der Kern, die Einstellungen, die Nachrichten und das Panel in einem echten Browser gegen einen Ersatzknoten werden auf einem Computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Testprogrammen getestet. **Der Knoten startet auf einer echten Platine. Keine Zone wurde verdrahtet und keine Sirene angeschlossen, er lief in keiner echten Installation, die eigene Zigbee-Kommunikation des Knotens mit einem Koordinator (lokal oder im Netz) ist geschrieben und gegen einen Ersatzkoordinator getestet, lief aber nie gegen einen echten Koordinator oder Sensor, und dies ist keine zertifizierte Alarmanlage.**",
     "glance": [
       [
         "Rolle",
@@ -450,7 +450,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
       ],
       [
         "Auf echter Hardware",
-        "Noch keiner: keine Platine, Zone, Sirene oder kein Zigbee-Koordinator angeschlossen (nur Computertests, der Build und das Panel im Browser)",
+        "Der Knoten startet auf einer echten Platine; keine Zone, Sirene oder Zigbee-Koordinator angeschlossen",
       ],
       [
         "Lizenz",
@@ -462,7 +462,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
       "tests": "Alle Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} Host-Programmen bestehen (`ctest`): die Zonen, die vom ADC gelesenen verdrahteten Schleifen, die Regeln für Scharfschalten, Verzögerungen, Sirene und PIN, die Einstellungen und die Nachrichten.",
       "protocols": "Die Zigbee-Kommunikation des Knotens selbst mit einem Koordinator, lokal oder im Netz, ist nur gegen einen nachgebildeten Koordinator getestet; sie ist nie auf einen echten Koordinator oder Sensor getroffen.",
       "ui": "Das Web-Panel wurde in einem echten Browser gegen einen nachgebildeten Knoten erprobt, nicht auf einer Platine.",
-      "hardware": "Keine Platine gebaut, keine Zone verdrahtet und weder Sirene noch Zigbee-Koordinator angeschlossen: Bisher lief nichts an einer echten Anlage.",
+      "hardware": "Der Knoten startet auf einer echten Platine; keine Zone verdrahtet und weder Sirene noch Zigbee-Koordinator angeschlossen: nichts lief in einer echten Installation.",
       "security": "Die PIN mit Sperre, der Einrichtungscode, die Anmeldebegrenzung und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung, und dies ist kein zertifiziertes Alarmsystem.",
       "updates": "Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.",
       "writing": "Die Sirene und die Relais werden von den Alarmregeln gesteuert und gegen Nachbildungen getestet; keines wurde an eine echte Sirene oder ein echtes Relais angeschlossen.",
@@ -486,7 +486,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
 * **Der Plan:** ein Gateway auf der Platine des Elektroknotens (Zigbee-Funk, verdrahtete Zonen, Sirenenrelais), das mit ARMOR-SERVER arbeitet und **weiter überwacht, wenn der Server fehlt**: eine Zentrale übernimmt das Funkmodul vom Server über die Zigbee-Brücke von ARMOR-NODE-ELECTRICAL. Siehe [den Entwurf](docs/DESIGN.md) und [die Übernahme](docs/FAILOVER.md).
 * **Der Knoten:** Firmware für den ESP32-S3 (PoE-Ethernet oder WLAN) mit bis zu acht verdrahteten Zonen, der Sirene an einem Relais, dem Webpanel aller Knoten in acht Sprachen, dem an Zigbee2MQTT verliehenen Zigbee-Funk und den Nachrichten `armor/alarm/<Knoten>/state|command|result`; der Server darf nur scharf- und unscharfschalten, wenn drei unabhängige Schalter es erlauben. Siehe [die Firmware](docs/NODE_FIRMWARE.md), [die Nachrichten](docs/ALARM_MESSAGES.md) und [die Hardware](docs/HARDWARE.md).
 * **Funkmodul übernehmen:** ist Zigbee2MQTT des Servers eine festgelegte Zeit weg, startet der Knoten den Koordinator selbst (ZNP), liest die Sensoren der Zonen, die einen nennen (IAS Zone), und steuert Zigbee-Sirenen (IAS WD); er gibt es frei, sobald der Client zurück ist.
-* **Noch nicht:** ein echter Koordinator oder Sensor, die Hardware und jeder Test an einer echten Anlage.
+* **Noch nicht:** ein echter Koordinator oder Sensor und jeder Test in einer echten Installation.
 * **Ein Neustart schaltet das Haus nicht unscharf:** Modus, ein laufender Alarm und die ausgeschlossenen Zonen werden im Flash gehalten und beim Start zurückgeholt; eine unterbrochene oder kurzgeschlossene Schleife wird nie ausgeschlossen; Nachrichten laufen über eine Warteschlange (kein Deadlock mit dem Broker), und der Watchdog startet die Platine neu, wenn die Aufgabe, die die Zonen liest, stehen bleibt.
 * **Signierte Over-the-Air-Updates:** der Knoten installiert von GitHub nur ein Abbild, dessen SHA-256 stimmt und das eine gültige Ed25519-Signatur des Betreuers trägt (der öffentliche Schlüssel steckt in der Firmware, der private verlässt den Betreuer nie); eine von einem Administrator im Panel von Hand hochgeladene Datei wird weiterhin akzeptiert. Seiten und Meldungen des Panels sind in acht Sprachen.
 * **Bluetooth-Kopplung mit PIN:** die sechsstellige PIN wird aus dem Einrichtungscode abgeleitet, auf der USB-Konsole ausgegeben und einem Administrator im Panel angezeigt; das Telefon muss sie eingeben, bevor es die Einstellungen des Knotens schreiben darf.
@@ -527,7 +527,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de la c
 | Ein Befehl vom Server, den niemand erlaubt hat | Scharf-, Unscharfschalten und Stummschalten vom Server brauchen DREI Schalter (die Knoteneinstellung, die Zugriffsliste des Brokers und `ARMOR_ALARM_COMMANDS=1` am Server), der Server fragt die PIN des Benutzers vor dem Senden eines Unscharf- oder Stummbefehls, und alles ist standardmäßig aus; das Sirenenrelais gehört allein dem Alarm (Broker, Zentrale und Panel können es nicht bewegen) |
 | Gefälschte Zigbee-Nachrichten | Das Topic `armor/alarm/<id>/zigbee` trägt einen HMAC-SHA256 über Knoten, Zone, Zustand, Batterie und Folgenummer mit dem Schlüssel der Zentrale (64 Hex, im Panel eingetippt), und die Folgenummer steigt nur; das Richtlinien-Topic trägt `config_hash`, `zone_feed` und seine Signatur, die jeweils am Knoten festgelegt werden können |
 
-Dies ist kein zertifiziertes Alarmsystem ([docs/SAFETY.md](docs/SAFETY.md)): Es ist ein Heimprojekt und lief nie auf einer Platine oder in einer echten Installation. Fehlt der Server, entscheidet die Zentrale allein, und fällt zusätzlich der Knoten oder sein Funkmodul aus, überwacht niemand. Lies [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
+Dies ist kein zertifiziertes Alarmsystem ([docs/SAFETY.md](docs/SAFETY.md)): Es ist ein Heimprojekt: Die Platine startet, aber Sensoren, Sirenen und eine echte Installation sind nicht erprobt. Fehlt der Server, entscheidet die Zentrale allein, und fällt zusätzlich der Knoten oder sein Funkmodul aus, überwacht niemand. Lies [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
       "interfaces": r"""| Teil | Was sie festlegt |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (nicht retained: Zonen mit ID, Name, Art, Zustand und Überbrückung, die Phase), `/command`, `/result`, `/zigbee` und `/policy` (Server zur Zentrale); `armor/device/<id>/<Relais>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -589,7 +589,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
 
 * Die Zigbee-Kommunikation des Knotens selbst mit einem Koordinator, lokal oder im Netz, ist nur gegen einen nachgebildeten Koordinator getestet; sie ist nie auf einen echten Koordinator oder Sensor getroffen.
 * Das Web-Panel wurde in einem echten Browser gegen einen nachgebildeten Knoten erprobt, nicht auf einer Platine.
-* Keine Platine gebaut, keine Zone verdrahtet und weder Sirene noch Zigbee-Koordinator angeschlossen: Bisher lief nichts an einer echten Anlage.
+* Der Knoten startet auf einer echten Platine; keine Zone verdrahtet und weder Sirene noch Zigbee-Koordinator angeschlossen: nichts lief in einer echten Installation.
 * Die PIN mit Sperre, der Einrichtungscode, die Anmeldebegrenzung und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung, und dies ist kein zertifiziertes Alarmsystem.
 * Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.
 * Die Sirene und die Relais werden von den Alarmregeln gesteuert und gegen Nachbildungen getestet; keines wurde an eine echte Sirene oder ein echtes Relais angeschlossen.
@@ -601,7 +601,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
   },
   "fr": {
     "tagline": "Nœud et centrale d'alarme : les zones, l'armement, les temporisations, la sirène et le code PIN de l'alarme de la maison, avec le firmware du nœud et les règles testées sur un ordinateur (rien n'a tourné sur une carte)",
-    "honest": "Ce qui existe, c'est le **cœur de l'alarme** (ce qu'est une zone, comment une boucle câblée lue par l'ADC devient un état, les règles de la centrale : armement, temporisations, l'alarme, la sirène, le PIN avec verrouillage) et le **firmware du nœud** construit dessus (réglages, panneau web, messages avec le serveur, le pont de la radio Zigbee, un coordinateur Zigbee sur le réseau, relais, Bluetooth, mises à jour signées), qui se compile pour les deux cartes ; le cœur, les réglages, les messages et le panneau dans un vrai navigateur contre un nœud factice sont testés sur un ordinateur dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes de test. **Rien n'a tourné sur une carte ni sur une installation réelle, aucune zone n'a été câblée ni aucune sirène connectée, la conversation Zigbee du nœud avec un coordinateur (local ou sur le réseau) est écrite et testée contre un coordinateur factice mais n'a jamais tourné contre un vrai coordinateur ni un vrai capteur, et ce n'est pas un système d'alarme certifié.**",
+    "honest": "Ce qui existe, c'est le **cœur de l'alarme** (ce qu'est une zone, comment une boucle câblée lue par l'ADC devient un état, les règles de la centrale : armement, temporisations, l'alarme, la sirène, le PIN avec verrouillage) et le **firmware du nœud** construit dessus (réglages, panneau web, messages avec le serveur, le pont de la radio Zigbee, un coordinateur Zigbee sur le réseau, relais, Bluetooth, mises à jour signées), qui se compile pour les deux cartes ; le cœur, les réglages, les messages et le panneau dans un vrai navigateur contre un nœud factice sont testés sur un ordinateur dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes de test. **Le nœud démarre sur une vraie carte. Aucune zone n'a été câblée et aucune sirène branchée, il n'a pas tourné dans une installation réelle, la conversation Zigbee propre du nœud avec un coordinateur (local ou sur le réseau) est écrite et testée contre un coordinateur de substitution mais n'a jamais tourné contre un vrai coordinateur ni un vrai capteur, et ce n'est pas un système d'alarme certifié.**",
     "glance": [
       [
         "Rôle",
@@ -625,7 +625,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
       ],
       [
         "Sur matériel réel",
-        "Aucun pour l'instant : ni carte, ni zone, ni sirène, ni coordinateur Zigbee connectés (seulement des tests sur ordinateur, la compilation et le panneau dans un navigateur)",
+        "Le nœud démarre sur une vraie carte ; aucune zone, sirène ni coordinateur Zigbee branché",
       ],
       [
         "Licence",
@@ -637,7 +637,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
       "tests": "Toutes les vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmes d'hôte réussissent (`ctest`) : les zones, les boucles câblées lues par le CAN, les règles d'armement, de temporisation, de sirène et de PIN, les réglages et les messages.",
       "protocols": "La conversation Zigbee du nœud lui-même avec un coordinateur, local ou sur le réseau, n'est testée que contre un coordinateur simulé ; elle n'a jamais rencontré un vrai coordinateur ni un vrai capteur.",
       "ui": "Le panneau web a été essayé dans un vrai navigateur contre un nœud simulé, pas sur une carte.",
-      "hardware": "Aucune carte construite, aucune zone câblée et ni sirène ni coordinateur Zigbee connectés : rien n'a tourné sur une installation réelle.",
+      "hardware": "Le nœud démarre sur une vraie carte ; aucune zone câblée, ni sirène ni coordinateur Zigbee branché : rien n'a tourné dans une installation réelle.",
       "security": "Le PIN avec verrouillage, le code de configuration, la limite de connexions et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante et ce n'est pas un système d'alarme certifié.",
       "updates": "Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.",
       "writing": "La sirène et les relais sont pilotés par les règles de l'alarme et testés contre des simulations ; aucun n'a été relié à une vraie sirène ou à un vrai relais.",
@@ -661,7 +661,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
 * **Le plan :** une passerelle sur la carte du nœud électrique (radio Zigbee, zones câblées, relais de sirène) qui travaille avec ARMOR-SERVER et **continue de surveiller quand le serveur est absent** : une centrale reprend la radio au serveur par le pont Zigbee d'ARMOR-NODE-ELECTRICAL. Voir [la conception](docs/DESIGN.md) et [la reprise](docs/FAILOVER.md).
 * **Le nœud :** firmware pour l'ESP32-S3 (Ethernet PoE ou Wi-Fi) avec jusqu'à huit zones câblées, la sirène sur un relais, le panneau web de tous les nœuds en huit langues, la radio Zigbee prêtée à Zigbee2MQTT et les messages `armor/alarm/<nœud>/state|command|result` ; le serveur ne peut armer et désarmer que si trois interrupteurs indépendants l'autorisent. Voir [le firmware](docs/NODE_FIRMWARE.md), [les messages](docs/ALARM_MESSAGES.md) et [le matériel](docs/HARDWARE.md).
 * **Prendre la radio :** quand Zigbee2MQTT du serveur est absent depuis un temps donné, le nœud démarre lui-même le coordinateur (ZNP), lit les capteurs des zones qui en nomment un (IAS Zone) et commande des sirènes Zigbee (IAS WD), et la rend dès que le client revient.
-* **Pas encore :** un vrai coordinateur ou capteur, le matériel et tout essai sur une installation réelle.
+* **Pas encore :** un vrai coordinateur ou capteur et tout essai dans une installation réelle.
 * **Un redémarrage ne désarme pas la maison :** le mode, une alarme en cours et les zones exclues sont gardés en flash et repris au démarrage ; une boucle coupée ou en court-circuit n'est jamais exclue ; les messages passent par une file (pas d'interblocage avec le broker) et le chien de garde redémarre la carte si la tâche qui lit les zones s'arrête.
 * **Mises à jour par radio signées :** le nœud n'installe depuis GitHub qu'une image dont le SHA-256 correspond et qui porte une signature Ed25519 valide du responsable (la clé publique est dans le firmware, la privée ne quitte jamais le responsable) ; un fichier envoyé à la main par un administrateur dans le panneau reste accepté. Les pages et messages du panneau sont en huit langues.
 * **Appairage Bluetooth avec un PIN :** le PIN à six chiffres est dérivé du code de configuration, imprimé sur la console USB et montré à un administrateur dans le panneau ; le téléphone doit le saisir avant de pouvoir écrire les réglages du nœud.
@@ -702,7 +702,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Panel-Regeln; Schleife
 | Un ordre du serveur que personne n'a autorisé | Armer, désarmer et faire taire depuis le serveur exigent TROIS interrupteurs (le réglage du nœud, la liste d'accès du broker et `ARMOR_ALARM_COMMANDS=1` sur le serveur), le serveur demande le PIN de l'utilisateur avant d'envoyer un désarmement ou un silence, et tout est désactivé par défaut ; le relais de la sirène appartient à l'alarme seule (ni le broker, ni la centrale, ni le panneau ne peuvent le bouger) |
 | Faux messages Zigbee | Le topic `armor/alarm/<id>/zigbee` porte un HMAC-SHA256 sur nœud, zone, état, batterie et séquence avec la clé de la centrale (64 hex saisis dans le panneau), et la séquence ne fait que monter ; le topic de politique porte `config_hash`, `zone_feed` et sa signature, chacun pouvant être fixé sur le nœud |
 
-Ce n'est pas un système d'alarme certifié ([docs/SAFETY.md](docs/SAFETY.md)) : c'est un projet domestique qui n'a jamais tourné sur une carte ni dans une vraie installation. Si le serveur est absent, la centrale décide seule, et si le nœud ou sa radio tombe aussi, personne ne surveille. Lisez [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
+Ce n'est pas un système d'alarme certifié ([docs/SAFETY.md](docs/SAFETY.md)) : c'est un projet domestique : sa carte démarre, mais les capteurs, les sirènes et une vraie installation n'ont pas été essayés. Si le serveur est absent, la centrale décide seule, et si le nœud ou sa radio tombe aussi, personne ne surveille. Lisez [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
       "interfaces": r"""| Partie | Ce qu'elle règle |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (non retenu : zones avec id, nom, type, état et exclusion, la phase), `/command`, `/result`, `/zigbee` et `/policy` (serveur vers centrale) ; `armor/device/<id>/<relais>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -764,7 +764,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
 
 * La conversation Zigbee du nœud lui-même avec un coordinateur, local ou sur le réseau, n'est testée que contre un coordinateur simulé ; elle n'a jamais rencontré un vrai coordinateur ni un vrai capteur.
 * Le panneau web a été essayé dans un vrai navigateur contre un nœud simulé, pas sur une carte.
-* Aucune carte construite, aucune zone câblée et ni sirène ni coordinateur Zigbee connectés : rien n'a tourné sur une installation réelle.
+* Le nœud démarre sur une vraie carte ; aucune zone câblée, ni sirène ni coordinateur Zigbee branché : rien n'a tourné dans une installation réelle.
 * Le PIN avec verrouillage, le code de configuration, la limite de connexions et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante et ce n'est pas un système d'alarme certifié.
 * Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.
 * La sirène et les relais sont pilotés par les règles de l'alarme et testés contre des simulations ; aucun n'a été relié à une vraie sirène ou à un vrai relais.
@@ -776,7 +776,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
   },
   "it": {
     "tagline": "Nodo e centrale d'allarme: le zone, l'inserimento, i ritardi, la sirena e il PIN dell'allarme di casa, con il firmware del nodo e le regole provate su un computer (nulla ha girato su una scheda)",
-    "honest": "Ciò che esiste è il **nucleo dell'allarme** (cos'è una zona, come un anello cablato letto dall'ADC diventa uno stato, le regole della centrale: inserimento, ritardi, l'allarme, la sirena, il PIN con blocco) e il **firmware del nodo** costruito su di esso (impostazioni, pannello web, messaggi con il server, il ponte della radio Zigbee, un coordinatore Zigbee in rete, relè, Bluetooth, aggiornamenti firmati), che si compila per entrambe le schede; il nucleo, le impostazioni, i messaggi e il pannello in un vero browser contro un nodo sostitutivo sono provati su un computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi di test. **Nulla ha girato su una scheda né su un impianto reale, nessuna zona è stata cablata né sirena collegata, la conversazione Zigbee del nodo con un coordinatore (locale o in rete) è scritta e provata contro un coordinatore sostitutivo ma non ha mai girato contro un coordinatore o un sensore reali, e questo non è un sistema d'allarme certificato.**",
+    "honest": "Ciò che esiste è il **nucleo dell'allarme** (cos'è una zona, come un anello cablato letto dall'ADC diventa uno stato, le regole della centrale: inserimento, ritardi, l'allarme, la sirena, il PIN con blocco) e il **firmware del nodo** costruito su di esso (impostazioni, pannello web, messaggi con il server, il ponte della radio Zigbee, un coordinatore Zigbee in rete, relè, Bluetooth, aggiornamenti firmati), che si compila per entrambe le schede; il nucleo, le impostazioni, i messaggi e il pannello in un vero browser contro un nodo sostitutivo sono provati su un computer in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi di test. **Il nodo si avvia su una scheda reale. Nessuna zona è stata cablata e nessuna sirena collegata, non ha funzionato in un impianto reale, la conversazione Zigbee propria del nodo con un coordinatore (locale o in rete) è scritta e provata contro un coordinatore di prova ma non ha mai funzionato con un coordinatore o un sensore reali, e questo non è un sistema d'allarme certificato.**",
     "glance": [
       [
         "Ruolo",
@@ -800,7 +800,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
       ],
       [
         "Su hardware reale",
-        "Ancora nessuno: nessuna scheda, zona, sirena o coordinatore Zigbee collegati (solo test su computer, la compilazione e il pannello in un browser)",
+        "Il nodo si avvia su una scheda reale; nessuna zona, sirena o coordinatore Zigbee collegato",
       ],
       [
         "Licenza",
@@ -812,7 +812,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
       "tests": "Superano tutti i controlli in {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programmi host (`ctest`): le zone, i circuiti cablati letti dall'ADC, le regole di inserimento, ritardi, sirena e PIN, le impostazioni e i messaggi.",
       "protocols": "La conversazione Zigbee del nodo stesso con un coordinatore, locale o in rete, è provata solo contro un coordinatore simulato; non ha mai incontrato un coordinatore o un sensore reali.",
       "ui": "Il pannello web è stato provato in un browser reale contro un nodo simulato, non su una scheda.",
-      "hardware": "Nessuna scheda costruita, nessuna zona cablata e nessuna sirena o coordinatore Zigbee collegati: nulla ha funzionato su un impianto reale.",
+      "hardware": "Il nodo si avvia su una scheda reale; nessuna zona cablata e nessuna sirena o coordinatore Zigbee collegato: nulla ha funzionato in un impianto reale.",
       "security": "Il PIN con blocco, il codice di configurazione, il limite di accessi e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente e non è un sistema di allarme certificato.",
       "updates": "I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.",
       "writing": "La sirena e i relè sono comandati dalle regole dell'allarme e provati contro simulazioni; nessuno è stato collegato a una sirena o a un relè reali.",
@@ -836,7 +836,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
 * **Il piano:** un gateway sulla scheda del nodo elettrico (radio Zigbee, zone cablate, relè della sirena) che lavora con ARMOR-SERVER e **continua a sorvegliare quando il server manca**: una centrale prende la radio al server tramite il ponte Zigbee di ARMOR-NODE-ELECTRICAL. Vedi [il progetto](docs/DESIGN.md) e [il passaggio di consegne](docs/FAILOVER.md).
 * **Il nodo:** firmware per l'ESP32-S3 (Ethernet PoE o Wi-Fi) con fino a otto zone cablate, la sirena su un relè, il pannello web di tutti i nodi in otto lingue, la radio Zigbee prestata a Zigbee2MQTT e i messaggi `armor/alarm/<nodo>/state|command|result`; il server può inserire e disinserire solo se tre interruttori indipendenti lo permettono. Vedi [il firmware](docs/NODE_FIRMWARE.md), [i messaggi](docs/ALARM_MESSAGES.md) e [l'hardware](docs/HARDWARE.md).
 * **Prendere la radio:** quando Zigbee2MQTT del server è assente da un certo tempo, il nodo avvia da sé il coordinatore (ZNP), legge i sensori delle zone che ne nominano uno (IAS Zone) e comanda sirene Zigbee (IAS WD), e la rilascia appena il client torna.
-* **Non ancora:** un coordinatore o sensore reali, l'hardware e qualsiasi prova su un impianto reale.
+* **Non ancora:** un coordinatore o sensore reali e qualsiasi prova in un impianto reale.
 * **Un riavvio non disinserisce la casa:** la modalità, un allarme in corso e le zone escluse vengono conservati nella flash e ripresi all'avvio; un anello tagliato o in cortocircuito non viene mai escluso; i messaggi passano da una coda (nessuno stallo con il broker) e il watchdog riavvia la scheda se si ferma il task che legge le zone.
 * **Aggiornamenti via etere firmati:** il nodo installa da GitHub solo un'immagine il cui SHA-256 coincide e che porta una firma Ed25519 valida del responsabile (la chiave pubblica è nel firmware, quella privata non lascia mai il responsabile); un file caricato a mano da un amministratore nel pannello resta accettato. Le pagine e i messaggi del pannello sono in otto lingue.
 * **Abbinamento Bluetooth con PIN:** il PIN a sei cifre deriva dal codice di configurazione, è stampato sulla console USB e mostrato a un amministratore nel pannello; il telefono deve inserirlo prima di poter scrivere le impostazioni del nodo.
@@ -877,7 +877,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de la ce
 | Un ordine del server che nessuno ha autorizzato | Inserire, disinserire e silenziare dal server richiedono TRE interruttori (l'impostazione del nodo, la lista di accesso del broker e `ARMOR_ALARM_COMMANDS=1` sul server), il server chiede il PIN dell'utente prima di inviare un disinserimento o un silenzio, e tutto è spento di default; il relè della sirena appartiene solo all'allarme (né il broker, né la centrale, né il pannello possono muoverlo) |
 | Messaggi Zigbee falsi | Il topic `armor/alarm/<id>/zigbee` porta un HMAC-SHA256 su nodo, zona, stato, batteria e sequenza con la chiave della centrale (64 hex digitati nel pannello), e la sequenza può solo salire; il topic della politica porta `config_hash`, `zone_feed` e la sua firma, ciascuno fissabile sul nodo |
 
-Non è un sistema di allarme certificato ([docs/SAFETY.md](docs/SAFETY.md)): è un progetto domestico e non è mai girato su una scheda né in un impianto reale. Se manca il server la centrale decide da sola, e se cade anche il nodo o la sua radio nessuno sorveglia. Leggi [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
+Non è un sistema di allarme certificato ([docs/SAFETY.md](docs/SAFETY.md)): è un progetto domestico: la sua scheda si avvia, ma sensori, sirene e un impianto reale non sono stati provati. Se manca il server la centrale decide da sola, e se cade anche il nodo o la sua radio nessuno sorveglia. Leggi [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
       "interfaces": r"""| Parte | Cosa imposta |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (non retained: zone con id, nome, tipo, stato ed esclusione, la fase), `/command`, `/result`, `/zigbee` e `/policy` (server verso centrale); `armor/device/<id>/<relè>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -939,7 +939,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
 
 * La conversazione Zigbee del nodo stesso con un coordinatore, locale o in rete, è provata solo contro un coordinatore simulato; non ha mai incontrato un coordinatore o un sensore reali.
 * Il pannello web è stato provato in un browser reale contro un nodo simulato, non su una scheda.
-* Nessuna scheda costruita, nessuna zona cablata e nessuna sirena o coordinatore Zigbee collegati: nulla ha funzionato su un impianto reale.
+* Il nodo si avvia su una scheda reale; nessuna zona cablata e nessuna sirena o coordinatore Zigbee collegato: nulla ha funzionato in un impianto reale.
 * Il PIN con blocco, il codice di configurazione, il limite di accessi e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente e non è un sistema di allarme certificato.
 * I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.
 * La sirena e i relè sono comandati dalle regole dell'allarme e provati contro simulazioni; nessuno è stato collegato a una sirena o a un relè reali.
@@ -951,7 +951,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
   },
   "ja": {
     "tagline": "警報ノードと警報盤：住宅の警報の警戒区域、警戒セット、遅延、サイレン、PIN を、ノードのファームウェアとコンピューターでテストしたルールを含みます（基板では動作していません）",
-    "honest": "存在するのは**警報のコア**（警戒区域とは何か、ADC が読む配線ループがどう状態になるか、警報盤のルール：警戒、遅延、警報、サイレン、ロックアウト付き PIN）と、その上に作られた**ノードのファームウェア**（設定、Web パネル、サーバーとのメッセージ、Zigbee 無線のブリッジ、ネットワーク上の Zigbee コーディネーター、リレー、Bluetooth、署名付きアップデート）で、両方の基板向けにビルドできます。コア、設定、メッセージ、実際のブラウザーでの代替ノードに対するパネルは、{{fact:ctest_cpp:ARMOR-NODE-ALARM}} つのテストプログラムで コンピューター上でテストされています。**基板上でも実際の設備でも何も動いたことはなく、警戒区域の配線もサイレンの接続もなく、ノード自身の Zigbee コーディネーター（ローカルまたはネットワーク上）との通信は書かれて代替コーディネーターに対してテストされていますが、実際のコーディネーターやセンサーに対して動いたことはなく、これは認証済みの警報システムではありません。**",
+    "honest": "存在するのは**警報のコア**（警戒区域とは何か、ADC が読む配線ループがどう状態になるか、警報盤のルール：警戒、遅延、警報、サイレン、ロックアウト付き PIN）と、その上に作られた**ノードのファームウェア**（設定、Web パネル、サーバーとのメッセージ、Zigbee 無線のブリッジ、ネットワーク上の Zigbee コーディネーター、リレー、Bluetooth、署名付きアップデート）で、両方の基板向けにビルドできます。**ノードは実際の基板で起動します。ゾーンの配線もサイレンの接続もしておらず、実際の設置環境では動作させていません。ノード独自の Zigbee コーディネーター（ローカルまたはネットワーク上）との通信は実装され、代役のコーディネーターで試験していますが、実物のコーディネーターやセンサーでは一度も動作させていません。また、認証された警報システムではありません。**基板上でも実際の設備でも何も動いたことはなく、警戒区域の配線もサイレンの接続もなく、ノード自身の Zigbee コーディネーター（ローカルまたはネットワーク上）との通信は書かれて代替コーディネーターに対してテストされていますが、実際のコーディネーターやセンサーに対して動いたことはなく、これは認証済みの警報システムではありません。**",
     "glance": [
       [
         "役割",
@@ -975,7 +975,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
       ],
       [
         "実機での確認",
-        "まだありません：基板、警戒区域、サイレン、Zigbee コーディネーターはいずれも未接続（コンピューター上のテスト、ビルド、ブラウザーでのパネルのみ）",
+        "ノードは実際の基板で起動。ゾーン、サイレン、Zigbee コーディネーターは未接続",
       ],
       [
         "ライセンス",
@@ -987,7 +987,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} のホストプログラムで すべてのチェックが通ります（`ctest`）：ゾーン、ADC で読む有線ループ、警戒・遅延・サイレン・PIN の規則、設定、メッセージ。",
       "protocols": "ノード自身のコーディネーター（ローカルまたはネットワーク上）との Zigbee のやり取りは、模擬のコーディネーターに対してのみテストしています。本物のコーディネーターやセンサーとはまだ接続していません。",
       "ui": "Web パネルは実ブラウザーで模擬ノードに対して試しており、ボード上では試していません。",
-      "hardware": "ボードは未製作で、ゾーンの配線もサイレンや Zigbee コーディネーターの接続もありません。実際の設備ではまだ何も動かしていません。",
+      "hardware": "ノードは実際の基板で起動します。ゾーンの配線はなく、サイレンも Zigbee コーディネーターも未接続で、実際の設置環境では何も動作させていません。",
       "security": "ロックアウト付きの PIN、設定コード、ログイン制限、署名付きアップデートはホストでテスト済みです。独立したレビューはなく、認証を受けた警報システムでもありません。",
       "updates": "ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。",
       "writing": "サイレンとリレーは警報の規則で駆動され、模擬に対してテストしています。本物のサイレンやリレーには接続していません。",
@@ -1011,7 +1011,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
 * **計画：** 電気ノードの基板上のゲートウェイ（Zigbee 無線、配線区域、サイレン用リレー）。ARMOR-SERVER と連携し、**サーバーが不在でも警戒を続けます**：警報盤が ARMOR-NODE-ELECTRICAL の Zigbee ブリッジ経由でサーバーから無線を引き継ぎます。[設計](docs/DESIGN.md)と[引き継ぎ](docs/FAILOVER.md)を参照。
 * **ノード：** ESP32-S3 用ファームウェア（PoE イーサネットまたは Wi-Fi）。最大 8 つの配線区域、リレーに接続したサイレン、全ノード共通の 8 言語の Web パネル、Zigbee2MQTT に貸し出す Zigbee 無線、そしてメッセージ `armor/alarm/<ノード>/state|command|result`。サーバーが警戒セット・解除できるのは、独立した 3 つのスイッチがすべて許可した場合だけです。[ファームウェア](docs/NODE_FIRMWARE.md)、[メッセージ](docs/ALARM_MESSAGES.md)、[ハードウェア](docs/HARDWARE.md)を参照。
 * **無線の引き継ぎ：** サーバーの Zigbee2MQTT が設定時間いないと、ノードが自分でコーディネーターを起動し（ZNP）、センサーを指定した区域を読み取り（IAS Zone）、Zigbee サイレンを制御し（IAS WD）、クライアントが戻った瞬間に手放します。
-* **まだ：** 実機のコーディネーターやセンサー、ハードウェア、実際の設備でのテスト。
+* **未対応：**実物のコーディネーターやセンサー、実際の設置環境での試験。
 * **再起動しても家の警戒は解除されません：** モード、進行中の警報、除外したゾーンはフラッシュに保存され、起動時に復元されます。断線や短絡したループは決して除外されません。メッセージはキューを通る（ブローカーとのデッドロックなし）ため、ゾーンを読むタスクが止まるとウォッチドッグが基板を再起動します。
 * **署名付きの無線アップデート：**ノードが GitHub からインストールするのは、SHA-256 が一致し、管理者の有効な Ed25519 署名を持つイメージだけです（公開鍵はファームウェア内、秘密鍵は管理者の手元から出ません）。管理者がパネルで手動アップロードしたファイルは引き続き受け付けます。パネルのページとメッセージは 8 言語です。
 * **PIN 付きの Bluetooth ペアリング：**6 桁の PIN は設定コードから導出され、USB コンソールに表示され、管理者にはパネルにも表示されます。スマートフォンはこれを入力して初めてノードの設定を書き込めます。
@@ -1052,7 +1052,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole della cen
 | 誰も許可していないサーバーからの命令 | サーバーからのアーム・ディスアーム・サイレンには 3 つのスイッチ（ノードの設定、ブローカーのアクセスリスト、サーバーの `ARMOR_ALARM_COMMANDS=1`）が必要で、サーバーはディスアームやサイレンの前にユーザーの PIN を求め、すべて初期はオフです。サイレンのリレーはアラームだけのもので、ブローカー、センター、パネルは動かせません |
 | 偽の Zigbee メッセージ | トピック `armor/alarm/<id>/zigbee` は、ノード・ゾーン・状態・電池・シーケンスに対するパネルの鍵（パネルに入力した 64 桁の 16 進数）による HMAC-SHA256 を運び、シーケンスは増えるだけです。ポリシーのトピックは `config_hash`、`zone_feed` とその署名を運び、それぞれノード側で固定できます |
 
-これは認証を受けた警報システムではありません（[docs/SAFETY.md](docs/SAFETY.md)）。家庭用プロジェクトで、基板でも実際の設置でも動いたことがありません。サーバーがなければパネルが単独で判断し、ノードやその無線も止まれば誰も見張っていません。脆弱性の報告は [SECURITY.md](SECURITY.md) を参照してください。""",
+これは認証を受けた警報システムではありません（[docs/SAFETY.md](docs/SAFETY.md)）。家庭用プロジェクトです。基板は起動しますが、センサー、サイレン、実際の設置は試していません。サーバーがなければパネルが単独で判断し、ノードやその無線も止まれば誰も見張っていません。脆弱性の報告は [SECURITY.md](SECURITY.md) を参照してください。""",
       "interfaces": r"""| 部分 | 設定内容 |
 |---|---|
 | MQTT | `armor/alarm/<id>/state`（保持なし：ID・名前・種類・状態・バイパスを持つゾーン、フェーズ）、`/command`、`/result`、`/zigbee`、`/policy`（サーバーからパネルへ）、`armor/device/<id>/<リレー>/{state,set}`、`armor/health/<id>`、`armor/control/<id>/...` |
@@ -1114,7 +1114,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 
 * ノード自身のコーディネーター（ローカルまたはネットワーク上）との Zigbee のやり取りは、模擬のコーディネーターに対してのみテストしています。本物のコーディネーターやセンサーとはまだ接続していません。
 * Web パネルは実ブラウザーで模擬ノードに対して試しており、ボード上では試していません。
-* ボードは未製作で、ゾーンの配線もサイレンや Zigbee コーディネーターの接続もありません。実際の設備ではまだ何も動かしていません。
+* ノードは実際の基板で起動します。ゾーンの配線はなく、サイレンも Zigbee コーディネーターも未接続で、実際の設置環境では何も動作させていません。
 * ロックアウト付きの PIN、設定コード、ログイン制限、署名付きアップデートはホストでテスト済みです。独立したレビューはなく、認証を受けた警報システムでもありません。
 * ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。
 * サイレンとリレーは警報の規則で駆動され、模擬に対してテストしています。本物のサイレンやリレーには接続していません。
@@ -1126,7 +1126,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
   },
   "zh": {
     "tagline": "报警节点与报警主机：住宅报警的防区、布防、延时、警笛和 PIN，含节点固件和在电脑上测试过的规则（没有在电路板上运行过）",
-    "honest": "目前存在的是**报警核心**（什么是防区、ADC 读取的有线回路如何变成状态、主机的规则：布防、延时、报警、警笛、带锁定的 PIN）以及建立在其上的**节点固件**（设置、网页面板、与服务器的消息、Zigbee 无线电的桥接、网络上的 Zigbee 协调器、继电器、蓝牙、签名更新），可为两种板子构建；核心、设置、消息以及在真实浏览器中对照替身节点的面板，在计算机上用 {{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个测试程序进行测试。**没有任何东西在板上或真实安装中运行过，没有接过任何防区，也没有连接过警笛；节点自己与协调器（本地或网络上）的 Zigbee 对话已编写并对照替身协调器测试，但从未对照真实的协调器或传感器运行，而且这不是经过认证的报警系统。**",
+    "honest": "目前存在的是**报警核心**（什么是防区、ADC 读取的有线回路如何变成状态、主机的规则：布防、延时、报警、警笛、带锁定的 PIN）以及建立在其上的**节点固件**（设置、网页面板、与服务器的消息、Zigbee 无线电的桥接、网络上的 Zigbee 协调器、继电器、蓝牙、签名更新），可为两种板子构建；核心、设置、消息以及在真实浏览器中对照替身节点的面板，在计算机上用 {{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个测试程序进行测试。****节点已能在真实电路板上启动。尚未接线任何防区，也未连接任何警号，没有在真实安装环境中运行过；节点自身与协调器（本地或网络上）的 Zigbee 通信已编写并对照替身协调器测试，但从未与真实协调器或传感器运行过；本产品不是经过认证的报警系统。**",
     "glance": [
       [
         "角色",
@@ -1150,7 +1150,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
       [
         "真实硬件",
-        "暂无：没有连接板子、防区、警笛或 Zigbee 协调器（仅有计算机测试、构建和浏览器中的面板）",
+        "节点可在真实电路板上启动；未连接防区、警号或 Zigbee 协调器",
       ],
       [
         "许可证",
@@ -1162,7 +1162,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-ALARM}} 个主机程序中的所有检查通过（`ctest`）：防区、由 ADC 读取的有线回路、布防、延时、警笛和 PIN 规则、设置和消息。",
       "protocols": "节点自身与协调器（本地或网络上）的 Zigbee 通信只对照模拟协调器测试过；从未遇到过真实的协调器或传感器。",
       "ui": "网页面板已在真实浏览器中对模拟节点测试过，尚未在板子上测试。",
-      "hardware": "尚未制作板子，没有接线的防区，也没有连接警笛或 Zigbee 协调器：还没有在真实的安装中运行过。",
+      "hardware": "节点可在真实电路板上启动；未接线任何防区，也未连接警号或 Zigbee 协调器：尚未在真实安装环境中运行。",
       "security": "带锁定的 PIN、设置码、登录限制和签名更新已在主机上测试；没有经过独立审查，这也不是经过认证的报警系统。",
       "updates": "哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。",
       "writing": "警笛和继电器由报警规则驱动，并对照模拟测试过；都没有连接到真实的警笛或继电器。",
@@ -1186,7 +1186,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 * **计划：** 在电气节点电路板上的网关（Zigbee 无线电、有线防区、警笛继电器），与 ARMOR-SERVER 配合，并在**服务器离线时继续守护**：主机通过 ARMOR-NODE-ELECTRICAL 的 Zigbee 桥接从服务器手中接管无线电。参见[设计](docs/DESIGN.md)和[接管](docs/FAILOVER.md)。
 * **节点：** ESP32-S3 固件（PoE 以太网或 Wi-Fi），最多八个有线防区，警笛接在继电器上，所有节点通用的八种语言网页面板，借给 Zigbee2MQTT 的 Zigbee 无线电，以及消息 `armor/alarm/<节点>/state|command|result`；只有三个相互独立的开关都允许时，服务器才能布防和撤防。参见[固件](docs/NODE_FIRMWARE.md)、[消息](docs/ALARM_MESSAGES.md)和[硬件](docs/HARDWARE.md)。
 * **接管无线电：** 服务器的 Zigbee2MQTT 缺席设定时间后，节点自行启动协调器（ZNP），读取指定了传感器的防区（IAS Zone）并控制 Zigbee 警笛（IAS WD），客户端一回来就交还。
-* **尚未完成：** 真实的协调器或传感器、硬件，以及在真实设施上的任何测试。
+* **尚未完成：**真实的协调器或传感器，以及任何真实安装环境中的测试。
 * **重启不会让房子撤防：** 模式、正在进行的报警和被旁路的防区保存在闪存中，启动时恢复；被剪断或短路的回路永远不会被旁路；消息经队列发送（与代理不会死锁），读取防区的任务停止时看门狗会重启开发板。
 * **签名的无线更新：**节点只会从 GitHub 安装 SHA-256 匹配且带有维护者有效 Ed25519 签名的镜像（公钥在固件中，私钥从不离开维护者）；管理员在面板中手动上传的文件仍然被接受。面板的页面和消息有八种语言。
 * **带 PIN 的蓝牙配对：**六位 PIN 由设置码派生，打印在 USB 控制台上并向管理员显示在面板中；手机必须输入它才能写入节点的设置。
@@ -1227,7 +1227,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | 无人授权的服务器命令 | 来自服务器的布防、撤防和静音需要三个开关（节点设置、代理的访问列表和服务器上的 `ARMOR_ALARM_COMMANDS=1`），服务器在发送撤防或静音前会询问用户的 PIN，且一切默认关闭；警笛继电器只属于报警本身（代理、中心和面板都无法驱动它） |
 | 伪造的 Zigbee 消息 | 主题 `armor/alarm/<id>/zigbee` 携带用面板密钥（在面板中输入的 64 位十六进制）对节点、区域、状态、电池和序号计算的 HMAC-SHA256，且序号只会增加；策略主题携带 `config_hash`、`zone_feed` 及其签名，每一项都可以在节点上固定 |
 
-这不是经过认证的报警系统（[docs/SAFETY.md](docs/SAFETY.md)）：它是家庭项目，从未在电路板或真实安装中运行过。服务器缺失时面板独自决策，若节点或其无线电也失效，则无人监视。报告漏洞请阅读 [SECURITY.md](SECURITY.md)。""",
+这不是经过认证的报警系统（[docs/SAFETY.md](docs/SAFETY.md)）：它是家庭项目：电路板可以启动，但传感器、警笛和真实安装尚未试过。服务器缺失时面板独自决策，若节点或其无线电也失效，则无人监视。报告漏洞请阅读 [SECURITY.md](SECURITY.md)。""",
       "interfaces": r"""| 部分 | 作用 |
 |---|---|
 | MQTT | `armor/alarm/<id>/state`（不保留：含 ID、名称、类型、状态和旁路的区域，以及阶段）、`/command`、`/result`、`/zigbee` 和 `/policy`（服务器到面板）；`armor/device/<id>/<继电器>/{state,set}`、`armor/health/<id>`、`armor/control/<id>/...` |
@@ -1289,7 +1289,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 
 * 节点自身与协调器（本地或网络上）的 Zigbee 通信只对照模拟协调器测试过；从未遇到过真实的协调器或传感器。
 * 网页面板已在真实浏览器中对模拟节点测试过，尚未在板子上测试。
-* 尚未制作板子，没有接线的防区，也没有连接警笛或 Zigbee 协调器：还没有在真实的安装中运行过。
+* 节点可在真实电路板上启动；未接线任何防区，也未连接警号或 Zigbee 协调器：尚未在真实安装环境中运行。
 * 带锁定的 PIN、设置码、登录限制和签名更新已在主机上测试；没有经过独立审查，这也不是经过认证的报警系统。
 * 哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。
 * 警笛和继电器由报警规则驱动，并对照模拟测试过；都没有连接到真实的警笛或继电器。
@@ -1301,7 +1301,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
   },
   "pt": {
     "tagline": "Nó e central de alarme: as zonas, a armação, os atrasos, a sirene e o PIN do alarme da casa, com o firmware do nó e as regras testadas num computador (nada correu numa placa)",
-    "honest": "O que existe é o **núcleo do alarme** (o que é uma zona, como um laço com fios lido pelo ADC se torna um estado, as regras da central: armar, atrasos, o alarme, a sirene, o PIN com bloqueio) e o **firmware do nó** construído sobre ele (definições, painel web, mensagens com o servidor, a ponte do rádio Zigbee, um coordenador Zigbee na rede, relés, Bluetooth, atualizações assinadas), que compila para as duas placas; o núcleo, as definições, as mensagens e o painel num navegador real contra um nó de substituição são testados num computador em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de teste. **Nada correu numa placa nem numa instalação real, nenhuma zona foi ligada com fios nem sirene ligada, a conversa Zigbee do próprio nó com um coordenador (local ou na rede) está escrita e testada contra um coordenador de substituição mas nunca correu contra um coordenador ou sensor reais, e isto não é um sistema de alarme certificado.**",
+    "honest": "O que existe é o **núcleo do alarme** (o que é uma zona, como um laço com fios lido pelo ADC se torna um estado, as regras da central: armar, atrasos, o alarme, a sirene, o PIN com bloqueio) e o **firmware do nó** construído sobre ele (definições, painel web, mensagens com o servidor, a ponte do rádio Zigbee, um coordenador Zigbee na rede, relés, Bluetooth, atualizações assinadas), que compila para as duas placas; o núcleo, as definições, as mensagens e o painel num navegador real contra um nó de substituição são testados num computador em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de teste. **O nó arranca numa placa real. Não se cablou nenhuma zona nem se ligou nenhuma sirene, não correu numa instalação real, a conversa Zigbee própria do nó com um coordenador (local ou na rede) está escrita e testada contra um coordenador de substituição, mas nunca correu contra um coordenador ou um sensor reais, e este não é um sistema de alarme certificado.**",
     "glance": [
       [
         "Função",
@@ -1325,7 +1325,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
       [
         "Em hardware real",
-        "Nenhum ainda: nenhuma placa, zona, sirene ou coordenador Zigbee ligados (só testes no computador, a compilação e o painel num navegador)",
+        "O nó arranca numa placa real; sem zona, sirene nem coordenador Zigbee ligados",
       ],
       [
         "Licença",
@@ -1337,7 +1337,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "tests": "Passam todas as verificações em {{fact:ctest_cpp:ARMOR-NODE-ALARM}} programas de anfitrião (`ctest`): as zonas, os laços cablados lidos pelo ADC, as regras de armar, atrasos, sirene e PIN, as definições e as mensagens.",
       "protocols": "A conversa Zigbee do próprio nó com um coordenador, local ou na rede, só foi testada contra um coordenador simulado; nunca encontrou um coordenador ou um sensor reais.",
       "ui": "O painel web foi exercitado num navegador real contra um nó simulado, não numa placa.",
-      "hardware": "Nenhuma placa construída, nenhuma zona cablada e nenhuma sirene ou coordenador Zigbee ligados: nada funcionou numa instalação real.",
+      "hardware": "O nó arranca numa placa real; sem zonas cabladas nem sirene ou coordenador Zigbee ligados: nada correu numa instalação real.",
       "security": "O PIN com bloqueio, o código de configuração, o limite de acessos e as atualizações assinadas estão testados no anfitrião; não houve revisão independente e este não é um sistema de alarme certificado.",
       "updates": "As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.",
       "writing": "A sirene e os relés são comandados pelas regras do alarme e testados contra simulações; nenhum foi ligado a uma sirene ou a um relé reais.",
@@ -1361,7 +1361,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 * **O plano:** uma ponte na placa do nó elétrico (um rádio Zigbee, zonas com fio, um relé de sirene) que funciona com o ARMOR-SERVER e **continua a vigiar quando o servidor está ausente**: uma central toma o rádio ao servidor através da ponte Zigbee do ARMOR-NODE-ELECTRICAL. Veja [o desenho](docs/DESIGN.md) e [a continuidade](docs/FAILOVER.md).
 * **O nó:** firmware para o ESP32-S3 (Ethernet PoE ou Wi-Fi) com até oito zonas com fio, a sirene num relé, o painel web de cada nó em oito idiomas, o rádio Zigbee emprestado ao Zigbee2MQTT, e as mensagens `armor/alarm/<node>/state|command|result`; o servidor só pode armar e desarmar quando três interruptores independentes o permitem. Veja [o firmware](docs/NODE_FIRMWARE.md), [as mensagens](docs/ALARM_MESSAGES.md) e [o hardware](docs/HARDWARE.md).
 * **Tomar o rádio:** depois de o Zigbee2MQTT do servidor ter estado ausente durante um tempo definido, o nó levanta ele próprio o coordenador (ZNP), lê os sensores das zonas que o nomeiam (IAS Zone) e comanda sirenes Zigbee (IAS WD), e larga-o assim que o cliente volta.
-* **Ainda não:** um coordenador ou sensor real, o hardware e qualquer teste numa instalação real.
+* **Ainda não:** um coordenador ou sensor reais nem qualquer ensaio numa instalação real.
 * **Um reinício não desarma a casa:** o modo, um alarme em curso e as zonas deixadas de fora guardam-se na flash e retomam-se no arranque; um laço cortado ou em curto-circuito nunca se deixa de fora; as mensagens passam por uma fila (sem bloqueio mútuo com o broker) e o cão de guarda reinicia a placa se a tarefa que lê as zonas parar.
 * **Atualizações pelo ar assinadas:** o nó só instala do GitHub uma imagem cujo SHA-256 coincide e que leva uma assinatura Ed25519 válida do responsável (a chave pública está no firmware, a privada nunca sai do responsável); um ficheiro carregado à mão por um administrador no painel continua a ser aceite. As páginas e mensagens do painel estão em oito idiomas.
 * **Emparelhamento Bluetooth com PIN:** o PIN de seis dígitos deriva do código de configuração, é impresso na consola USB e mostrado a um administrador no painel; o telemóvel tem de o introduzir antes de poder escrever as definições do nó.
@@ -1402,7 +1402,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 | Uma ordem do servidor que ninguém autorizou | Armar, desarmar e silenciar a partir do servidor exigem TRÊS interruptores (a definição do nó, a lista de acesso do broker e `ARMOR_ALARM_COMMANDS=1` no servidor), o servidor pede o PIN do utilizador antes de enviar um desarme ou um silêncio, e tudo está desligado por omissão; o relé da sirene pertence só ao alarme (nem o broker, nem a central nem o painel o podem mover) |
 | Mensagens Zigbee forjadas | O tópico `armor/alarm/<id>/zigbee` leva um HMAC-SHA256 sobre nó, zona, estado, bateria e sequência com a chave da central (64 hex digitados no painel), e a sequência só sobe; o tópico da política leva `config_hash`, `zone_feed` e a sua assinatura, cada um dos quais pode ser fixado no nó |
 
-Não é um sistema de alarme certificado ([docs/SAFETY.md](docs/SAFETY.md)): é um projeto doméstico e nunca correu numa placa nem numa instalação real. Se o servidor faltar a central decide sozinha, e se também falhar o nó ou o seu rádio ninguém vigia. Leia [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
+Não é um sistema de alarme certificado ([docs/SAFETY.md](docs/SAFETY.md)): é um projeto doméstico: a sua placa arranca, mas os sensores, as sirenes e uma instalação real não foram experimentados. Se o servidor faltar a central decide sozinha, e se também falhar o nó ou o seu rádio ninguém vigia. Leia [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
       "interfaces": r"""| Parte | O que define |
 |---|---|
 | MQTT | `armor/alarm/<id>/state` (não retido: zonas com id, nome, tipo, estado e exclusão, a fase), `/command`, `/result`, `/zigbee` e `/policy` (servidor para central); `armor/device/<id>/<relé>/{state,set}`, `armor/health/<id>`, `armor/control/<id>/...` |
@@ -1464,7 +1464,7 @@ A maior parte das verificações são varrimentos exaustivos das regras da centr
 
 * A conversa Zigbee do próprio nó com um coordenador, local ou na rede, só foi testada contra um coordenador simulado; nunca encontrou um coordenador ou um sensor reais.
 * O painel web foi exercitado num navegador real contra um nó simulado, não numa placa.
-* Nenhuma placa construída, nenhuma zona cablada e nenhuma sirene ou coordenador Zigbee ligados: nada funcionou numa instalação real.
+* O nó arranca numa placa real; sem zonas cabladas nem sirene ou coordenador Zigbee ligados: nada correu numa instalação real.
 * O PIN com bloqueio, o código de configuração, o limite de acessos e as atualizações assinadas estão testados no anfitrião; não houve revisão independente e este não é um sistema de alarme certificado.
 * As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.
 * A sirene e os relés são comandados pelas regras do alarme e testados contra simulações; nenhum foi ligado a uma sirene ou a um relé reais.

@@ -34,7 +34,7 @@ FACTS = {
     ],
     [
       "updates",
-      "orange",
+      "yellow",
     ],
     [
       "writing",
@@ -71,7 +71,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Solar gateway node: reads inverters and batteries through up to ten serial ports (ESP32-S3 firmware, its web panel and the protocol library)",
-    "honest": "The firmware builds in the ESP-IDF 5.5.5 container, its core (the settings, the exchange with each kind of equipment, the arithmetic of the emulated UART, the Bluetooth channel, the release and signature checks: 33,000+ checks in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} test programs) is tested on a computer with stand-in equipment, the messages it makes are accepted by ARMOR-COMMON and the panel was exercised in a browser against a stand-in node. **On a real board it has been tried only for this: reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel.** No inverter has been connected and nothing has been written to a battery; everything else, the inverter formats among it, is not confirmed on hardware. The ANT-BMS frames in its tests were captured by other people on their own units: this project has not read one itself.",
+    "honest": "The firmware builds in the ESP-IDF 5.5.5 container, its core (the settings, the exchange with each kind of equipment, the arithmetic of the emulated UART, the Bluetooth channel, the release and signature checks: 33,000+ checks in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} test programs) is tested on a computer with stand-in equipment, the messages it makes are accepted by ARMOR-COMMON and the panel was exercised in a browser against a stand-in node. **On a real board it has read Pylontech batteries through its ports and a 5 kW PI30 inverter over RS232, served Wi-Fi, MQTT and the web panel, run on the ESP32-S3-ETH board and been updated over the network, and the batteries are seen with all their cells in ARMOR-STUDIO and in the phone app.** Apart from resetting a battery's counters, ordered from the solar screen, nothing has been written to a battery; the rest is not confirmed on hardware. The ANT-BMS frames in its tests were captured by other people on their own units: this project has not read one itself.",
     "glance": [
       [
         "Role",
@@ -95,7 +95,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "Reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel. Inverters and writes to batteries: not tried. Evidence level: bench only (a board on the maintainer's bench); not proven in the field",
+        "Reading Pylontech batteries and a 5 kW PI30 inverter, Wi-Fi, the ESP32-S3-ETH board, MQTT, the web panel and an update over the network. Writes to batteries: only the counter reset. Evidence level: bench only (a board on the maintainer's bench); not proven in the field",
       ],
       [
         "License",
@@ -105,12 +105,12 @@ TEXT = {
     "status": {
       "software": "The firmware builds in the ESP-IDF 5.5.5 container for both boards (Wi-Fi and Ethernet).",
       "tests": "33,000+ checks in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} host programs pass (`ctest`): the settings, the exchange with each kind of equipment, the emulated UART, the Bluetooth channel and the release checks.",
-      "protocols": "The Voltronic, Pylontech and ANT-BMS frames, checksums and readings are checked against the documented frames and recorded samples; Pylontech batteries have been read on a board, a real inverter has not.",
+      "protocols": "The Voltronic, Pylontech and ANT-BMS frames, checksums and readings are checked against the documented frames and recorded samples; Pylontech batteries and an inverter have been read on a board.",
       "ui": "The web panel has been used on a board, and is also exercised in a browser against a mock of the node.",
-      "hardware": "Tried on a board: reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel. Inverters and writes to batteries have not been tried.",
+      "hardware": "Tried on a board: reading Pylontech batteries and a 5 kW PI30 inverter over RS232, Wi-Fi, the ESP32-S3-ETH board, MQTT, the web panel, the silent-port detection and an update over the network. The only write tried on a battery is the counter reset.",
       "security": "The set-up code, the login with a limit on wrong passwords, the Bluetooth PIN and the signed updates are tested on the host; there has been no independent review.",
-      "updates": "The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.",
-      "writing": "Writing to Pylontech batteries is off by default and has only been tested against a simulator.",
+      "updates": "The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the network has been done on a board.",
+      "writing": "Writing to Pylontech batteries is off by default; on a real battery only the reset of its counters has been tried, the rest only against a simulator.",
       "integration": "The messages of the node are validated against the shared schemas and conformance vectors of ARMOR-COMMON. Its MQTT client is played against a real Mosquitto in the tests, and MQTT has been tried on a board.",
       "docs": "Eight languages, the firmware guide, the wiring notes and the changelog are up to date.",
     },
@@ -130,7 +130,7 @@ TEXT = {
 * **Voltronic / MPP Solar inverters** (Axpert, PIP, InfiniSolar and clones), RS232 at 2400 baud: the frames and their CRC, and the readings `QPIGS` (grid, output, battery, PV, status bits), `QMOD` (mode), `QPIWS` (warnings and faults by name) and `QPIRI` (ratings). Only reading commands can be built: a setting changes how the house is fed. Three dialects, chosen on the port or found by it (*auto*): PI30, REVO (another `QPIGS`, checksum replies) and PI18 (`^P005GS`: InfiniSolar V, LV5048, SunGoldPower), read only.
 * **Other protocols, one catalogue:** Modbus inverters and chargers (EASun SMG II, SRNE), DALY, JBD and JK battery boards, Victron VE.Direct and the PI41 and PI34 variants of the Voltronic family, each a port type of its own ([protocols](docs/PROTOCOLS.md)). Written from the public documents and tried on a computer only. An inverter that never answers its mode or warnings is still read, and the raw view of a port shows what was sent and the last error. A Modbus port can also read a charge controller from a register table ("SRNE MPPT (register table)", off by default; not tried on a controller).
 * **Batteries over Modbus RTU, Seplos and Growatt:** PACE, DALY, JK and Seplos V3 batteries (functions 03 and 04 only, registers from public documents), Seplos 2.0 telemetry and Growatt inverters (input registers). The node only reads them; none of this equipment has been connected (simulator only).
-* **Probe a silent port:** a diagnosis launched from the panel that sweeps speeds, formats and polarities with reading questions only (never an order that writes), keeps every byte sent and received, and tells an echo from an answer and from silence. Not tried on a board.
+* **Probe a silent port:** a diagnosis launched from the panel that sweeps speeds, formats and polarities with reading questions only (never an order that writes), keeps every byte sent and received, and tells an echo from an answer and from silence. The silent-port detection has been tried on a board.
 * **Dyness B4850 / Turbo Energy in its Growatt mode (read only):** a battery with its DIP switches in the "Growatt SPF over RS485" mode ignores every Pylontech question, so the node has a driver of its own, `growatt-bms` (a variant of the Pylontech port: 9600 baud 8N1, addresses 1 to 16, Modbus RTU function `0x03` only; function `0x10` is never built). It reads the registers `0x0010` to `0x001F` and, when the battery answers them, `0x0020` to `0x002F`: state of charge, voltage, current, temperature, charge and discharge limits, capacity, cycles, state of health, status, error, warning and extended error words by name and the cell extremes, sent to the server, Studio and the screen in the same battery message as the other Pylontech batteries. The panel offers it as "Dyness B4850 / Turbo Energy (RS485, Growatt mode)" in the brand list and in the RS-485 profile (address 1, 9600 baud), and the port probe also asks the Growatt BMS questions (slaves 0 to 16, at 9600 and 19200 baud). The unit of the maximum charge current, the sign of the current and the bits of the state of health are readings of the public document that it does not settle. Tried only with the simulator, not on a battery: the test on a real battery is pending on the bench.
 * **Total silence says to swap A and B first:** when not one byte comes back in any combination (and no framing error), the probe cannot tell an RS-485 line with A and B swapped from a dead one, so its verdict ("This is wiring, not a protocol") lists the checks in this order: swap A and B (the most frequent cause), the RJ45 pins of the battery (Pylontech and Dyness: pin 1 = 485A, pin 2 = GND, pin 3 = 485B, as in the maker's manual), the address DIP switches, that the cable is on the battery's RS-485 port (not CAN or the link port), one battery only at first, and a restart of the battery after each change. The same text is in the probe record of the firmware, in the panel (eight languages) and in [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md); no protocol changes. Tested on a computer, not on a board.
 * **An unreadable port says why:** the *Ports* page tells whether only zeros arrive, the node's own question comes back, the bytes are unreadable (speed, level or polarity), another equipment writes readable text or a frame is never whole, with the speed, pins, polarity, byte count and last bytes; the console of a slave Pylontech battery is said so, and a module that does not answer its data sheet is marked on the *Readings* page. Tested on a computer; not tried on a board.
@@ -144,7 +144,7 @@ TEXT = {
 * **The base board with multiplexers (the *mux* profile):** three hardware UARTs, each behind a 74HC4052, serve up to eight ports in groups of 4, 2 and 2 that take turns on their line, each port with its own speed and polarity, and one LED per port through a 74HC595; the cells of a tall Pylontech stack can be read in rotation. For an inverter in the standard dialect, the **second PV input** (`QPIGS2`) and the **units of a parallel system** (`QPGS`) are optional readings. None of it has run on a board.
 * **Signed over-the-air updates:** the node installs from GitHub only an image whose SHA-256 matches and that carries a valid Ed25519 signature of the maintainer (the public key is in the firmware, the private one never leaves the maintainer); a file uploaded by hand by an administrator in the panel is still accepted. The pages and messages of the panel are in eight languages.
 * **Bluetooth pairing with a PIN:** the six-digit PIN is derived from the set-up code, printed on the USB console and shown to an administrator in the panel; the phone has to enter it before it may write the node's settings.
-* **Not yet:** the ANT-BMS's Bluetooth link (the node uses the cable, the more stable of the two) and a run with a real inverter and writes to a real battery.
+* **Not yet:** the ANT-BMS's Bluetooth link (the node uses the cable, the more stable of the two) and writes to a real battery other than the counter reset.
 * **Only the house may use the panel:** the panel answers the private network by default (or the networks its owner lists, such as a VPN), refuses a list that would lock out whoever saves it, counts wrong passwords for each person as well as each address, and works behind the server's proxy so that it can be reached from outside the house without publishing the node.
 * **Unknown is not none:** a REVO inverter has no warning query, so its message carries `warnings_known: false` and Studio shows the warnings as unknown instead of "none".
 * **Optional encrypted link to the broker (TLS):** off by default, so the node talks plain MQTT as before. A switch and a box for the certificate of the installation's own authority (PEM, at most 2 KB) in the Broker page make it connect with `mqtts://`, trust that authority only and check that the broker's certificate was made for the address it reached; anything that is not one PEM certificate is refused. Covered by host tests; the handshake has not been run on a board yet.
@@ -181,7 +181,7 @@ TEXT = {
 | Writing to an inverter or an ANT-BMS | The write commands of an inverter (a setting changes how the house is fed) and of an ANT-BMS (it can disconnect a battery under load) cannot even be built |
 | Absurd numbers shown as real | A value beyond what is possible is held at the limit of the contract and named in `clamped`, so the server shows it as not real; a REVO inverter has no warning query, so its message says `warnings_known: false` instead of claiming no warnings |
 
-No frame has been read from a real inverter (Pylontech batteries have been read on a board); the formats are written from public documents and from memory, and the ANT-BMS frames of the tests were captured by other people. Read [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) and [SECURITY.md](SECURITY.md).""",
+A 5 kW PI30 inverter and Pylontech batteries have been read on a board, the other inverter dialects have not; the formats are written from public documents and from memory, and the ANT-BMS frames of the tests were captured by other people. Read [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) and [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Part | What it sets |
 |---|---|
 | MQTT | `armor/solar/<node>/<device>/state` (one message per inverter or battery stack, kind `inverter` or `battery` of the ARMOR-COMMON contract), `armor/solar/<node>/maintenance/{command,result}`, `armor/health/<node>` (last will), `armor/control/<id>/{command,result,maintenance}` and `armor/control/all/command` |
@@ -240,21 +240,21 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       "structure": structure("en", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Known limits today**
 
-* The Voltronic, Pylontech and ANT-BMS frames, checksums and readings are checked against the documented frames and recorded samples; Pylontech batteries have been read on a board, a real inverter has not.
+* The Voltronic, Pylontech and ANT-BMS frames, checksums and readings are checked against the documented frames and recorded samples; Pylontech batteries and an inverter have been read on a board.
 * The web panel has been used on a board, and is also exercised in a browser against a mock of the node.
-* Tried on a board: reading Pylontech batteries through its ports, Wi-Fi, MQTT and the web panel. Inverters and writes to batteries have not been tried.
+* Tried on a board: reading Pylontech batteries and a 5 kW PI30 inverter over RS232, Wi-Fi, the ESP32-S3-ETH board, MQTT, the web panel, the silent-port detection and an update over the network. The only write tried on a battery is the counter reset.
 * The set-up code, the login with a limit on wrong passwords, the Bluetooth PIN and the signed updates are tested on the host; there has been no independent review.
-* The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.
-* Writing to Pylontech batteries is off by default and has only been tested against a simulator.
+* The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the network has been done on a board.
+* Writing to Pylontech batteries is off by default; on a real battery only the reset of its counters has been tried, the rest only against a simulator.
 
 **Next**
 
-* Try the node with a real inverter, then the Bluetooth link of the ANT-BMS (the cable is used today), the update over the air and the writes to a battery.""",
+* Try the other inverter dialects, the Bluetooth link of the ANT-BMS (the cable is used today), banks of three or four packs and the other writes to a battery.""",
     },
   },
   "es": {
     "tagline": "Nodo pasarela solar: lee inversores y baterías por hasta diez puertos serie (firmware para ESP32-S3, su panel web y la biblioteca de protocolos)",
-    "honest": "El firmware compila en el contenedor ESP-IDF 5.5.5, su núcleo (los ajustes, el intercambio con cada tipo de equipo, la aritmética de la UART emulada, el canal Bluetooth, las comprobaciones de versión y firma: 33.000+ comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de test) se prueba en un ordenador con equipos de pega, los mensajes que hace los acepta ARMOR-COMMON y el panel se ejercitó en un navegador contra un nodo de pega. **En una placa real solo se ha probado esto: la lectura de baterías Pylontech por sus puertos, el Wi-Fi, MQTT y el panel web.** No se ha conectado ningún inversor ni se ha escrito nada en una batería; todo lo demás, incluidos los formatos de los inversores, no está confirmado en hardware. Las tramas ANT-BMS de sus tests las capturaron otras personas en sus propias unidades: este proyecto no ha leído ninguna por sí mismo.",
+    "honest": "El firmware compila en el contenedor ESP-IDF 5.5.5, su núcleo (los ajustes, el intercambio con cada tipo de equipo, la aritmética de la UART emulada, el canal Bluetooth, las comprobaciones de versión y firma: 33.000+ comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de test) se prueba en un ordenador con equipos de pega, los mensajes que hace los acepta ARMOR-COMMON y el panel se ejercitó en un navegador contra un nodo de pega. **En una placa real ha leído baterías Pylontech por sus puertos y un inversor PI30 de 5 kW por RS232, ha servido Wi-Fi, MQTT y el panel web, ha funcionado en la placa ESP32-S3-ETH y se ha actualizado por red, y las baterías se ven con todas sus celdas en ARMOR-STUDIO y en la app del móvil.** Salvo el reinicio de los contadores de una batería, ordenado desde la pantalla solar, no se ha escrito nada en ninguna batería; el resto no está confirmado en hardware. Las tramas ANT-BMS de sus tests las capturaron otras personas en sus propias unidades: este proyecto no ha leído ninguna por sí mismo.",
     "glance": [
       [
         "Función",
@@ -278,7 +278,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
       ],
       [
         "En hardware real",
-        "Lectura de baterías Pylontech por sus puertos, Wi-Fi, MQTT y panel web. Inversores y escrituras en baterías: sin probar. Nivel de evidencia: solo banco (una placa en el banco del mantenedor); no probado en campo",
+        "Lectura de baterías Pylontech y de un inversor PI30 de 5 kW, Wi-Fi, la placa ESP32-S3-ETH, MQTT, el panel web y una actualización por red. Escritura en baterías: solo el reinicio de contadores. Nivel de evidencia: solo banco (una placa en el banco del autor); no probado en campo",
       ],
       [
         "Licencia",
@@ -288,12 +288,12 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
     "status": {
       "software": "El firmware compila en el contenedor ESP-IDF 5.5.5 para las dos placas (Wi-Fi y Ethernet).",
       "tests": "Pasan 33.000+ comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de host (`ctest`): los ajustes, el intercambio con cada tipo de equipo, la UART emulada, el canal Bluetooth y las comprobaciones de versión.",
-      "protocols": "Las tramas, sumas de control y lecturas de Voltronic, Pylontech y ANT-BMS se comprueban contra las tramas documentadas y muestras grabadas; se han leído baterías Pylontech en una placa, un inversor real todavía no.",
+      "protocols": "Las tramas, sumas de comprobación y lecturas Voltronic, Pylontech y ANT-BMS se comprueban contra las tramas documentadas y muestras grabadas; en una placa se han leído baterías Pylontech y un inversor.",
       "ui": "El panel web se ha usado en una placa y además se ejercita en un navegador contra una simulación del nodo.",
-      "hardware": "Probado en una placa: la lectura de baterías Pylontech por sus puertos, el Wi-Fi, MQTT y el panel web. Los inversores y las escrituras en baterías no se han probado.",
+      "hardware": "Probado en una placa: lectura de baterías Pylontech y de un inversor PI30 de 5 kW por RS232, Wi-Fi, la placa ESP32-S3-ETH, MQTT, el panel web, la detección de puerto mudo y una actualización por red. La única escritura probada en una batería es el reinicio de contadores.",
       "security": "El código de configuración, el acceso con límite de contraseñas erróneas, el PIN Bluetooth y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.",
-      "updates": "Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.",
-      "writing": "La escritura en baterías Pylontech está desactivada por defecto y solo se ha probado contra un simulador.",
+      "updates": "Las comprobaciones de hash y firma Ed25519 y la lógica de vuelta atrás pasan en el ordenador; se ha hecho una actualización por red en una placa.",
+      "writing": "La escritura en baterías Pylontech está desactivada por defecto; en una batería real solo se ha probado el reinicio de sus contadores, el resto solo contra un simulador.",
       "integration": "Los mensajes del nodo se validan contra los esquemas compartidos y los vectores de conformidad de ARMOR-COMMON. Su cliente MQTT se prueba contra un Mosquitto real en los tests, y MQTT se ha probado en una placa.",
       "docs": "Ocho idiomas, la guía del firmware, las notas de cableado y el historial de cambios están al día.",
     },
@@ -313,7 +313,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
 * **Inversores Voltronic / MPP Solar** (Axpert, PIP, InfiniSolar y clones), RS232 a 2400 baudios: las tramas y su CRC, y las lecturas `QPIGS` (red, salida, batería, FV, bits de estado), `QMOD` (modo), `QPIWS` (avisos y averías por nombre) y `QPIRI` (valores nominales). Solo se pueden construir comandos de lectura: un ajuste cambia cómo se alimenta la casa. Tres dialectos, elegidos en el puerto o encontrados por él (*auto*): PI30, REVO (otro `QPIGS`, respuestas con suma de comprobación) y PI18 (`^P005GS`: InfiniSolar V, LV5048, SunGoldPower), solo lectura.
 * **Otros protocolos, un solo catálogo:** inversores y cargadores Modbus (EASun SMG II, SRNE), placas de batería DALY, JBD y JK, Victron VE.Direct y las variantes PI41 y PI34 de la familia Voltronic, cada uno con su tipo de puerto ([protocolos](docs/PROTOCOLS.md)). Escritos a partir de los documentos públicos y probados solo en un ordenador. Un inversor que nunca responde el modo o los avisos se lee igualmente, y la vista en crudo de un puerto muestra lo enviado y el último error. Un puerto Modbus también puede leer un regulador de carga a partir de una tabla de registros («SRNE MPPT (register table)», apagado por defecto; no probado en un regulador).
 * **Baterías por Modbus RTU, Seplos y Growatt:** baterías PACE, DALY, JK y Seplos V3 (solo funciones 03 y 04, registros de documentos públicos), telemetría Seplos 2.0 e inversores Growatt (registros de entrada). El nodo solo los lee; no se ha conectado ninguno de estos equipos (solo simulador).
-* **Sondeo de un puerto mudo:** un diagnóstico lanzado desde el panel que recorre velocidades, formatos y polaridades solo con consultas de lectura (nunca una orden que escriba), guarda cada byte enviado y recibido y distingue un eco de una respuesta y del silencio. No probado en una placa.
+* **Sondeo de un puerto mudo:** un diagnóstico lanzado desde el panel que recorre velocidades, formatos y polaridades solo con consultas de lectura (nunca una orden que escriba), guarda cada byte enviado y recibido y distingue un eco de una respuesta y del silencio. La detección de puerto mudo se ha probado en una placa.
 * **Dyness B4850 / Turbo Energy en su modo Growatt (solo lectura):** una batería con sus interruptores DIP en el modo "Growatt SPF over RS485" ignora toda pregunta Pylontech, así que el nodo tiene un controlador propio, `growatt-bms` (una variante del puerto Pylontech: 9600 baudios 8N1, direcciones de 1 a 16, solo la función `0x03` de Modbus RTU; la función `0x10` nunca se construye). Lee los registros `0x0010` a `0x001F` y, si la batería los responde, `0x0020` a `0x002F`: estado de carga, tensión, corriente, temperatura, límites de carga y descarga, capacidad, ciclos, estado de salud, estado, palabras de error, aviso y error ampliado por su nombre y los extremos de las celdas, que van al servidor, a Studio y a la pantalla en el mismo mensaje de batería que las demás baterías Pylontech. El panel lo ofrece como "Dyness B4850 / Turbo Energy (RS485, modo Growatt)" en la lista de marcas y en el perfil RS-485 (dirección 1, 9600 baudios), y el sondeo de puerto también hace las preguntas del BMS Growatt (esclavos 0 a 16, a 9600 y 19200 baudios). La unidad de la corriente máxima de carga, el signo de la corriente y los bits del estado de salud son lecturas del documento público, que no las aclara. Probado solo con el simulador, no en una batería: la prueba con una batería real queda pendiente de banco.
 * **El silencio total dice primero que se intercambien A y B:** cuando no vuelve ni un byte en ninguna combinación (y sin error de trama), el sondeo no distingue una línea RS-485 con A y B cambiadas de una muerta, así que su veredicto ("Esto es cableado, no un protocolo") lista las comprobaciones en este orden: intercambiar A y B (la causa más frecuente), los pines RJ45 de la batería (Pylontech y Dyness: pin 1 = 485A, pin 2 = GND, pin 3 = 485B, como en el manual del fabricante), los interruptores DIP de dirección, que el cable esté en el puerto RS-485 de la batería (no en el CAN ni en el de enlace), una sola batería al principio y reiniciar la batería tras cada cambio. El mismo texto está en el registro del sondeo del firmware, en el panel (ocho idiomas) y en [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md); no cambia ningún protocolo. Probado en un ordenador, no en una placa.
 * **Un puerto ilegible dice por qué:** la página *Puertos* indica si solo llegan ceros, si vuelve la propia pregunta del nodo, si los bytes son ilegibles (velocidad, nivel o polaridad), si otro equipo escribe texto legible o si nunca llega una trama entera, con la velocidad, los pines, la polaridad, el número de bytes y los últimos; se dice cuando es la consola de una batería Pylontech esclava, y un módulo que no responde a su ficha queda marcado en la página *Lecturas*. Probado en un ordenador; no en una placa.
@@ -327,7 +327,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
 * **La placa base con multiplexores (perfil *mux*):** tres UART de hardware, cada una detrás de un 74HC4052, atienden hasta ocho puertos en grupos de 4, 2 y 2 que se turnan en su línea, cada puerto con su propia velocidad y polaridad, y un LED por puerto a través de un 74HC595; las celdas de una pila Pylontech alta pueden leerse por turnos. Para un inversor en el dialecto estándar, la **segunda entrada fotovoltaica** (`QPIGS2`) y las **unidades de un sistema en paralelo** (`QPGS`) son lecturas opcionales. Nada de esto ha corrido en una placa.
 * **Actualizaciones por aire firmadas:** el nodo solo instala desde GitHub una imagen cuyo SHA-256 coincide y que lleva una firma Ed25519 válida del responsable (la clave pública está en el firmware, la privada nunca sale del responsable); un archivo subido a mano por un administrador en el panel se sigue aceptando. Las páginas y mensajes del panel están en ocho idiomas.
 * **Emparejamiento Bluetooth con PIN:** el PIN de seis cifras se deriva del código de configuración, se imprime en la consola USB y se muestra a un administrador en el panel; el móvil tiene que escribirlo antes de poder cambiar los ajustes del nodo.
-* **Todavía no:** el enlace Bluetooth del ANT-BMS (el nodo usa el cable, el más estable de los dos) y una prueba con un inversor real y escrituras en una batería real.
+* **Todavía no:** el enlace Bluetooth del ANT-BMS (el nodo usa el cable, el más estable de los dos) y escrituras en una batería real distintas del reinicio de contadores.
 * **Solo la casa puede usar el panel:** el panel responde por defecto a la red privada (o a las redes que su dueño indique, como una VPN), rechaza una lista que dejaría fuera a quien la guarda, cuenta las contraseñas erróneas por persona y por dirección, y funciona detrás del proxy del servidor para llegar a él desde fuera de casa sin publicar el nodo.
 * **Desconocido no es ninguno:** un inversor REVO no tiene consulta de avisos, así que su mensaje lleva `warnings_known: false` y Studio muestra los avisos como desconocidos en vez de "ninguno".
 * **Enlace cifrado opcional con el broker (TLS):** desactivado por defecto, así que el nodo habla MQTT sin cifrar como antes. Un interruptor y una caja para el certificado de la autoridad propia de la instalación (PEM, 2 KB como máximo) en la página Broker hacen que se conecte con `mqtts://`, confíe solo en esa autoridad y compruebe que el certificado del broker se hizo para la dirección a la que llegó; lo que no sea un único certificado PEM se rechaza. Cubierto con pruebas en el ordenador; el handshake aún no se ha ejecutado en una placa.
@@ -364,7 +364,7 @@ The host tests need any C++17 compiler (Linux, WSL, MSYS2); the web panel is als
 | Escribir en un inversor o un ANT-BMS | Los comandos de escritura de un inversor (un ajuste cambia cómo se alimenta la casa) y de un ANT-BMS (puede desconectar una batería bajo carga) ni siquiera se pueden construir |
 | Números absurdos mostrados como reales | Un valor imposible se retiene en el límite del contrato y se nombra en `clamped`, para que el servidor lo muestre como no real; un inversor REVO no tiene consulta de avisos, así que su mensaje dice `warnings_known: false` en vez de afirmar que no hay avisos |
 
-Ninguna trama se ha leído de un inversor real (sí se han leído baterías Pylontech en una placa); los formatos están escritos de documentos públicos y de memoria, y las tramas ANT-BMS de las pruebas las capturaron otras personas. Lee [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) y [SECURITY.md](SECURITY.md).""",
+En una placa se han leído un inversor PI30 de 5 kW y baterías Pylontech; los demás dialectos de inversor no; los formatos están escritos de documentos públicos y de memoria, y las tramas ANT-BMS de las pruebas las capturaron otras personas. Lee [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) y [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Parte | Qué define |
 |---|---|
 | MQTT | `armor/solar/<nodo>/<dispositivo>/state` (un mensaje por inversor o pila de baterías, tipo `inverter` o `battery` del contrato de ARMOR-COMMON), `armor/solar/<nodo>/maintenance/{command,result}`, `armor/health/<nodo>` (última voluntad), `armor/control/<id>/{command,result,maintenance}` y `armor/control/all/command` |
@@ -423,21 +423,21 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       "structure": structure("es", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Límites conocidos hoy**
 
-* Las tramas, sumas de control y lecturas de Voltronic, Pylontech y ANT-BMS se comprueban contra las tramas documentadas y muestras grabadas; se han leído baterías Pylontech en una placa, un inversor real todavía no.
+* Las tramas, sumas de comprobación y lecturas Voltronic, Pylontech y ANT-BMS se comprueban contra las tramas documentadas y muestras grabadas; en una placa se han leído baterías Pylontech y un inversor.
 * El panel web se ha usado en una placa y además se ejercita en un navegador contra una simulación del nodo.
-* Probado en una placa: la lectura de baterías Pylontech por sus puertos, el Wi-Fi, MQTT y el panel web. Los inversores y las escrituras en baterías no se han probado.
+* Probado en una placa: lectura de baterías Pylontech y de un inversor PI30 de 5 kW por RS232, Wi-Fi, la placa ESP32-S3-ETH, MQTT, el panel web, la detección de puerto mudo y una actualización por red. La única escritura probada en una batería es el reinicio de contadores.
 * El código de configuración, el acceso con límite de contraseñas erróneas, el PIN Bluetooth y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.
-* Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.
-* La escritura en baterías Pylontech está desactivada por defecto y solo se ha probado contra un simulador.
+* Las comprobaciones de hash y firma Ed25519 y la lógica de vuelta atrás pasan en el ordenador; se ha hecho una actualización por red en una placa.
+* La escritura en baterías Pylontech está desactivada por defecto; en una batería real solo se ha probado el reinicio de sus contadores, el resto solo contra un simulador.
 
 **Lo siguiente**
 
-* Probar el nodo con un inversor real, y luego el enlace Bluetooth del ANT-BMS (hoy se usa el cable), la actualización por aire y las escrituras a una batería.""",
+* Probar los demás dialectos de inversor, el enlace Bluetooth del ANT-BMS (hoy se usa el cable), bancos de tres o cuatro packs y las demás escrituras a una batería.""",
     },
   },
   "de": {
     "tagline": "Solar-Gateway-Knoten: liest Wechselrichter und Batterien über bis zu zehn serielle Ports (ESP32-S3-Firmware, sein Web-Panel und die Protokollbibliothek)",
-    "honest": "Die Firmware baut im ESP-IDF-5.5.5-Container, ihr Kern (die Einstellungen, der Austausch mit jeder Geräteart, die Arithmetik der emulierten UART, der Bluetooth-Kanal, die Versions- und Signaturprüfungen: 33.000+ Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} Testprogrammen) wird auf einem Computer mit Ersatzgeräten getestet, die von ihr erzeugten Nachrichten akzeptiert ARMOR-COMMON, und das Panel wurde in einem Browser gegen einen Ersatzknoten geprüft. **Auf einer echten Platine wurde nur dies erprobt: das Lesen von Pylontech-Batterien über ihre Ports, WLAN, MQTT und das Web-Panel.** Es wurde kein Wechselrichter angeschlossen und nichts auf eine Batterie geschrieben; alles andere, darunter die Wechselrichter-Formate, ist auf Hardware nicht bestätigt. Die ANT-BMS-Rahmen in den Tests wurden von anderen Personen an ihren eigenen Geräten aufgezeichnet: dieses Projekt hat selbst noch keinen gelesen.",
+    "honest": "Die Firmware baut im ESP-IDF-5.5.5-Container, ihr Kern (die Einstellungen, der Austausch mit jeder Geräteart, die Arithmetik der emulierten UART, der Bluetooth-Kanal, die Versions- und Signaturprüfungen: 33.000+ Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} Testprogrammen) wird auf einem Computer mit Ersatzgeräten getestet, die von ihr erzeugten Nachrichten akzeptiert ARMOR-COMMON, und das Panel wurde in einem Browser gegen einen Ersatzknoten geprüft. **Auf einer echten Platine hat er Pylontech-Batterien über seine Anschlüsse und einen 5-kW-PI30-Wechselrichter über RS232 gelesen, WLAN, MQTT und das Web-Panel bedient, lief auf der ESP32-S3-ETH-Platine und wurde über das Netz aktualisiert, und die Batterien sind mit allen Zellen in ARMOR-STUDIO und in der Handy-App zu sehen.** Abgesehen vom Zurücksetzen der Zähler einer Batterie, vom Solarbildschirm aus befohlen, wurde in keine Batterie etwas geschrieben; der Rest ist nicht auf Hardware bestätigt. Die ANT-BMS-Rahmen in den Tests wurden von anderen Personen an ihren eigenen Geräten aufgezeichnet: dieses Projekt hat selbst noch keinen gelesen.",
     "glance": [
       [
         "Rolle",
@@ -461,7 +461,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
       ],
       [
         "Auf echter Hardware",
-        "Lesen von Pylontech-Batterien über die Ports, WLAN, MQTT und Web-Panel. Wechselrichter und Schreiben auf Batterien: nicht erprobt. Nachweisstufe: nur Prüfstand (eine Platine auf dem Prüfstand des Betreuers); nicht im Feldeinsatz bewährt",
+        "Lesen von Pylontech-Batterien und eines 5-kW-PI30-Wechselrichters, WLAN, die ESP32-S3-ETH-Platine, MQTT, Web-Panel und ein Update über das Netz. Schreiben in Batterien: nur das Zurücksetzen der Zähler. Nachweisstufe: nur Prüfstand (eine Platine auf dem Tisch des Autors); im Feld nicht belegt",
       ],
       [
         "Lizenz",
@@ -471,12 +471,12 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
     "status": {
       "software": "Die Firmware wird im ESP-IDF-5.5.5-Container für beide Platinen (WLAN und Ethernet) gebaut.",
       "tests": "33.000+ Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} Host-Programmen bestehen (`ctest`): die Einstellungen, der Austausch mit jeder Geräteart, die emulierte UART, der Bluetooth-Kanal und die Versionsprüfungen.",
-      "protocols": "Die Telegramme, Prüfsummen und Messwerte von Voltronic, Pylontech und ANT-BMS werden gegen die dokumentierten Telegramme und aufgezeichnete Beispiele geprüft; Pylontech-Batterien wurden auf einer Platine gelesen, ein echter Wechselrichter noch nicht.",
+      "protocols": "Rahmen, Prüfsummen und Messwerte von Voltronic, Pylontech und ANT-BMS werden gegen die dokumentierten Rahmen und aufgezeichneten Beispiele geprüft; auf einer Platine wurden Pylontech-Batterien und ein Wechselrichter gelesen.",
       "ui": "Das Web-Panel wurde auf einer Platine benutzt und wird außerdem in einem Browser gegen eine Nachbildung des Knotens erprobt.",
-      "hardware": "Auf einer Platine erprobt: das Lesen von Pylontech-Batterien über ihre Ports, WLAN, MQTT und das Web-Panel. Wechselrichter und das Schreiben auf Batterien wurden nicht erprobt.",
+      "hardware": "Auf einer Platine erprobt: Lesen von Pylontech-Batterien und eines 5-kW-PI30-Wechselrichters über RS232, WLAN, die ESP32-S3-ETH-Platine, MQTT, Web-Panel, das Erkennen eines stummen Ports und ein Update über das Netz. Der einzige erprobte Schreibzugriff auf eine Batterie ist das Zurücksetzen der Zähler.",
       "security": "Der Einrichtungscode, die Anmeldung mit Begrenzung falscher Passwörter, die Bluetooth-PIN und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.",
-      "updates": "Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.",
-      "writing": "Das Schreiben auf Pylontech-Batterien ist standardmäßig aus und wurde nur gegen einen Simulator getestet.",
+      "updates": "Hash- und Ed25519-Signaturprüfung sowie die Rückfalllogik bestehen auf dem Host; auf einer Platine wurde ein Update über das Netz durchgeführt.",
+      "writing": "Das Schreiben auf Pylontech-Batterien ist standardmäßig aus; an einer echten Batterie wurde nur das Zurücksetzen ihrer Zähler erprobt, alles andere nur gegen einen Simulator.",
       "integration": "Die Nachrichten des Knotens werden gegen die gemeinsamen Schemas und Konformitätsvektoren von ARMOR-COMMON geprüft. Sein MQTT-Client wird in den Tests gegen einen echten Mosquitto gespielt, und MQTT wurde auf einer Platine erprobt.",
       "docs": "Acht Sprachen, die Firmware-Anleitung, die Verdrahtungshinweise und das Änderungsprotokoll sind aktuell.",
     },
@@ -496,7 +496,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
 * **Voltronic- / MPP-Solar-Wechselrichter** (Axpert, PIP, InfiniSolar und Klone), RS232 mit 2400 Baud: die Rahmen und ihre CRC sowie die Messwerte `QPIGS` (Netz, Ausgang, Batterie, PV, Statusbits), `QMOD` (Modus), `QPIWS` (Warnungen und Störungen mit Namen) und `QPIRI` (Nennwerte). Nur lesende Befehle lassen sich bauen: eine Einstellung ändert, wie das Haus versorgt wird. Drei Dialekte, am Port gewählt oder von ihm gefunden (*auto*): PI30, REVO (ein anderes `QPIGS`, Antworten mit Prüfsumme) und PI18 (`^P005GS`: InfiniSolar V, LV5048, SunGoldPower), nur lesend.
 * **Weitere Protokolle, ein Katalog:** Modbus-Wechselrichter und -Laderegler (EASun SMG II, SRNE), DALY-, JBD- und JK-Batterieplatinen, Victron VE.Direct und die Varianten PI41 und PI34 der Voltronic-Familie, jedes mit eigenem Porttyp ([Protokolle](docs/PROTOCOLS.md)). Nach den öffentlichen Dokumenten geschrieben und nur auf einem Rechner erprobt. Ein Wechselrichter, der Modus oder Warnungen nie beantwortet, wird trotzdem gelesen, und die Rohansicht eines Ports zeigt das Gesendete und den letzten Fehler. Ein Modbus-Port kann auch einen Laderegler aus einer Registertabelle lesen („SRNE MPPT (register table)“, standardmäßig aus; nicht an einem Regler erprobt).
 * **Batterien über Modbus RTU, Seplos und Growatt:** PACE-, DALY-, JK- und Seplos-V3-Batterien (nur Funktionen 03 und 04, Register aus öffentlichen Dokumenten), Seplos-2.0-Telemetrie und Growatt-Wechselrichter (Eingangsregister). Der Knoten liest sie nur; keines dieser Geräte wurde angeschlossen (nur Simulator).
-* **Einen stummen Port sondieren:** eine im Panel gestartete Diagnose, die Geschwindigkeiten, Formate und Polaritäten nur mit lesenden Anfragen durchgeht (nie ein schreibender Befehl), jedes gesendete und empfangene Byte festhält und Echo, Antwort und Stille unterscheidet. Nicht auf einer Platine erprobt.
+* **Einen stummen Port sondieren:** eine im Panel gestartete Diagnose, die Geschwindigkeiten, Formate und Polaritäten nur mit lesenden Anfragen durchgeht (nie ein schreibender Befehl), jedes gesendete und empfangene Byte festhält und Echo, Antwort und Stille unterscheidet. Das Erkennen eines stummen Ports wurde auf einer Platine erprobt.
 * **Dyness B4850 / Turbo Energy im Growatt-Modus (nur Lesen):** Eine Batterie mit den DIP-Schaltern im Modus "Growatt SPF over RS485" ignoriert jede Pylontech-Frage; der Knoten hat dafür einen eigenen Treiber, `growatt-bms` (eine Variante des Pylontech-Ports: 9600 Baud 8N1, Adressen 1 bis 16, nur Modbus-RTU-Funktion `0x03`; die Funktion `0x10` wird nie gebaut). Er liest die Register `0x0010` bis `0x001F` und, wenn die Batterie sie beantwortet, `0x0020` bis `0x002F`: Ladezustand, Spannung, Strom, Temperatur, Lade- und Entladegrenzen, Kapazität, Zyklen, Gesundheitszustand, Status, Fehler-, Warn- und erweitertes Fehlerwort mit Namen und die Zellextrema, die in derselben Batterienachricht wie bei den anderen Pylontech-Batterien an Server, Studio und Bildschirm gehen. Das Panel bietet ihn als "Dyness B4850 / Turbo Energy (RS485, Growatt-Modus)" in der Markenliste und im RS-485-Profil an (Adresse 1, 9600 Baud), und die Port-Sonde stellt auch die Fragen des Growatt-BMS (Slaves 0 bis 16, bei 9600 und 19200 Baud). Die Einheit des maximalen Ladestroms, das Vorzeichen des Stroms und die Bits des Gesundheitszustands sind Lesarten des öffentlichen Dokuments, das sie nicht klärt. Nur mit dem Simulator erprobt, nicht an einer Batterie: Der Test an einer echten Batterie steht noch am Prüfstand aus.
 * **Totale Stille sagt zuerst: A und B vertauschen:** Kommt in keiner Kombination auch nur ein Byte zurück (und kein Rahmenfehler), kann die Sonde eine RS-485-Leitung mit vertauschten A und B nicht von einer toten unterscheiden; ihr Urteil ("Das ist Verkabelung, kein Protokoll") listet die Prüfungen deshalb in dieser Reihenfolge: A und B vertauschen (die häufigste Ursache), die RJ45-Pins der Batterie (Pylontech und Dyness: Pin 1 = 485A, Pin 2 = GND, Pin 3 = 485B, wie im Handbuch des Herstellers), die DIP-Schalter der Adresse, dass das Kabel am RS-485-Port der Batterie steckt (nicht an CAN oder am Link-Port), zuerst nur eine Batterie und ein Neustart der Batterie nach jeder Änderung. Derselbe Text steht im Sondenprotokoll der Firmware, im Panel (acht Sprachen) und in [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md); kein Protokoll ändert sich. Am Rechner getestet, nicht auf einer Platine.
 * **Ein unlesbarer Port sagt, warum:** Die Seite *Anschlüsse* zeigt, ob nur Nullen ankommen, die eigene Anfrage des Knotens zurückkommt, die Bytes unlesbar sind (Geschwindigkeit, Pegel oder Polarität), ein anderes Gerät lesbaren Text schreibt oder nie ein ganzer Rahmen ankommt, mit Geschwindigkeit, Pins, Polarität, Anzahl und letzten Bytes; die Konsole einer Pylontech-Slave-Batterie wird als solche benannt, und ein Modul, das sein Datenblatt nicht beantwortet, ist auf der Seite *Messwerte* markiert. Am Computer getestet, nicht auf einer Platine.
@@ -510,7 +510,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
 * **Die Basisplatine mit Multiplexern (das *mux*-Profil):** drei Hardware-UARTs, je eines hinter einem 74HC4052, bedienen bis zu acht Ports in Gruppen zu 4, 2 und 2, die sich auf ihrer Leitung abwechseln, jeder Port mit eigener Geschwindigkeit und Polarität, und eine LED pro Port über ein 74HC595; die Zellen eines hohen Pylontech-Stapels lassen sich im Wechsel lesen. Für einen Wechselrichter im Standarddialekt sind der **zweite PV-Eingang** (`QPIGS2`) und die **Einheiten eines Parallelsystems** (`QPGS`) optionale Messungen. Nichts davon lief bisher auf einer Platine.
 * **Signierte Over-the-Air-Updates:** der Knoten installiert von GitHub nur ein Abbild, dessen SHA-256 stimmt und das eine gültige Ed25519-Signatur des Betreuers trägt (der öffentliche Schlüssel steckt in der Firmware, der private verlässt den Betreuer nie); eine von einem Administrator im Panel von Hand hochgeladene Datei wird weiterhin akzeptiert. Seiten und Meldungen des Panels sind in acht Sprachen.
 * **Bluetooth-Kopplung mit PIN:** die sechsstellige PIN wird aus dem Einrichtungscode abgeleitet, auf der USB-Konsole ausgegeben und einem Administrator im Panel angezeigt; das Telefon muss sie eingeben, bevor es die Einstellungen des Knotens schreiben darf.
-* **Noch nicht:** die Bluetooth-Verbindung des ANT-BMS (der Knoten nutzt das Kabel, das stabilere von beiden) und ein Lauf mit einem echten Wechselrichter und Schreibzugriffe auf eine echte Batterie.
+* **Noch nicht:** die Bluetooth-Verbindung des ANT-BMS (der Knoten nutzt das Kabel, das stabilere von beiden) und Schreibzugriffe auf eine echte Batterie außer dem Zurücksetzen der Zähler.
 * **Nur das Haus darf das Panel nutzen:** Das Panel antwortet standardmäßig dem privaten Netz (oder den Netzen, die der Besitzer nennt, etwa einem VPN), lehnt eine Liste ab, die den Speichernden aussperren würde, zählt falsche Passwörter je Person und je Adresse und funktioniert hinter dem Proxy des Servers, sodass man es von außerhalb des Hauses erreicht, ohne den Knoten zu veröffentlichen.
 * **Unbekannt ist nicht keine:** ein REVO-Wechselrichter hat keine Warnungsabfrage, deshalb trägt seine Nachricht `warnings_known: false` und Studio zeigt die Warnungen als unbekannt statt als "keine".
 * **Optionale verschlüsselte Verbindung zum Broker (TLS):** standardmäßig aus, der Knoten spricht also wie bisher unverschlüsseltes MQTT. Ein Schalter und ein Feld für das Zertifikat der eigenen Zertifizierungsstelle der Anlage (PEM, höchstens 2 KB) auf der Broker-Seite sorgen dafür, dass er sich mit `mqtts://` verbindet, nur dieser Stelle vertraut und prüft, ob das Zertifikat des Brokers für die erreichte Adresse ausgestellt wurde; alles, was nicht genau ein PEM-Zertifikat ist, wird abgelehnt. Durch Host-Tests abgedeckt; der Handshake wurde auf einer Platine noch nicht ausgeführt.
@@ -547,7 +547,7 @@ Las pruebas de host necesitan cualquier compilador C++17 (Linux, WSL, MSYS2); el
 | Schreiben auf einen Wechselrichter oder ein ANT-BMS | Die Schreibbefehle eines Wechselrichters (eine Einstellung ändert, wie das Haus versorgt wird) und eines ANT-BMS (es kann eine Batterie unter Last trennen) lassen sich nicht einmal bauen |
 | Absurde Zahlen als echt angezeigt | Ein unmöglicher Wert wird an der Grenze des Vertrags gehalten und in `clamped` benannt, damit der Server ihn als nicht echt zeigt; ein REVO-Wechselrichter hat keine Warnungsabfrage, daher sagt seine Nachricht `warnings_known: false`, statt keine Warnungen zu behaupten |
 
-Es wurde noch kein Frame von einem echten Wechselrichter gelesen (Pylontech-Batterien wurden auf einer Platine gelesen); die Formate sind aus öffentlichen Dokumenten und aus dem Gedächtnis geschrieben, und die ANT-BMS-Frames der Tests wurden von anderen aufgezeichnet. Lies [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) und [SECURITY.md](SECURITY.md).""",
+Ein 5-kW-PI30-Wechselrichter und Pylontech-Batterien wurden auf einer Platine gelesen, die anderen Wechselrichter-Dialekte nicht; die Formate sind aus öffentlichen Dokumenten und aus dem Gedächtnis geschrieben, und die ANT-BMS-Frames der Tests wurden von anderen aufgezeichnet. Lies [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) und [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Teil | Was sie festlegt |
 |---|---|
 | MQTT | `armor/solar/<Knoten>/<Gerät>/state` (eine Nachricht je Wechselrichter oder Batteriestapel, Art `inverter` oder `battery` des ARMOR-COMMON-Vertrags), `armor/solar/<Knoten>/maintenance/{command,result}`, `armor/health/<Knoten>` (Last Will), `armor/control/<id>/{command,result,maintenance}` und `armor/control/all/command` |
@@ -606,21 +606,21 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       "structure": structure("de", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Bekannte Grenzen heute**
 
-* Die Telegramme, Prüfsummen und Messwerte von Voltronic, Pylontech und ANT-BMS werden gegen die dokumentierten Telegramme und aufgezeichnete Beispiele geprüft; Pylontech-Batterien wurden auf einer Platine gelesen, ein echter Wechselrichter noch nicht.
+* Rahmen, Prüfsummen und Messwerte von Voltronic, Pylontech und ANT-BMS werden gegen die dokumentierten Rahmen und aufgezeichneten Beispiele geprüft; auf einer Platine wurden Pylontech-Batterien und ein Wechselrichter gelesen.
 * Das Web-Panel wurde auf einer Platine benutzt und wird außerdem in einem Browser gegen eine Nachbildung des Knotens erprobt.
-* Auf einer Platine erprobt: das Lesen von Pylontech-Batterien über ihre Ports, WLAN, MQTT und das Web-Panel. Wechselrichter und das Schreiben auf Batterien wurden nicht erprobt.
+* Auf einer Platine erprobt: Lesen von Pylontech-Batterien und eines 5-kW-PI30-Wechselrichters über RS232, WLAN, die ESP32-S3-ETH-Platine, MQTT, Web-Panel, das Erkennen eines stummen Ports und ein Update über das Netz. Der einzige erprobte Schreibzugriff auf eine Batterie ist das Zurücksetzen der Zähler.
 * Der Einrichtungscode, die Anmeldung mit Begrenzung falscher Passwörter, die Bluetooth-PIN und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.
-* Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.
-* Das Schreiben auf Pylontech-Batterien ist standardmäßig aus und wurde nur gegen einen Simulator getestet.
+* Hash- und Ed25519-Signaturprüfung sowie die Rückfalllogik bestehen auf dem Host; auf einer Platine wurde ein Update über das Netz durchgeführt.
+* Das Schreiben auf Pylontech-Batterien ist standardmäßig aus; an einer echten Batterie wurde nur das Zurücksetzen ihrer Zähler erprobt, alles andere nur gegen einen Simulator.
 
 **Als Nächstes**
 
-* Den Knoten mit einem echten Wechselrichter erproben, danach die Bluetooth-Verbindung des ANT-BMS (heute wird das Kabel genutzt), das Update über die Luft und die Schreibzugriffe auf eine Batterie.""",
+* Die anderen Wechselrichter-Dialekte, die Bluetooth-Verbindung des ANT-BMS (heute wird das Kabel genutzt), Verbünde aus drei oder vier Packs und die übrigen Schreibzugriffe auf eine Batterie erproben.""",
     },
   },
   "fr": {
     "tagline": "Nœud passerelle solaire : lit onduleurs et batteries par jusqu'à dix ports série (firmware ESP32-S3, son panneau web et la bibliothèque de protocoles)",
-    "honest": "Le firmware se compile dans le conteneur ESP-IDF 5.5.5, son cœur (les réglages, l'échange avec chaque type d'équipement, l'arithmétique de l'UART émulée, le canal Bluetooth, les contrôles de version et de signature : 33 000+ vérifications dans {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programmes de test) est testé sur un ordinateur avec des équipements factices, les messages qu'il produit sont acceptés par ARMOR-COMMON et le panneau a été exercé dans un navigateur contre un nœud factice. **Sur une vraie carte, seul ceci a été essayé : la lecture de batteries Pylontech par ses ports, le Wi-Fi, MQTT et le panneau web.** Aucun onduleur n'a été connecté et rien n'a été écrit sur une batterie ; tout le reste, dont les formats des onduleurs, n'est pas confirmé sur matériel. Les trames ANT-BMS de ses tests ont été capturées par d'autres personnes sur leurs propres unités : ce projet n'en a lu aucune lui-même.",
+    "honest": "Le firmware se compile dans le conteneur ESP-IDF 5.5.5, son cœur (les réglages, l'échange avec chaque type d'équipement, l'arithmétique de l'UART émulée, le canal Bluetooth, les contrôles de version et de signature : 33 000+ vérifications dans {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programmes de test) est testé sur un ordinateur avec des équipements factices, les messages qu'il produit sont acceptés par ARMOR-COMMON et le panneau a été exercé dans un navigateur contre un nœud factice. **Sur une vraie carte, il a lu des batteries Pylontech par ses ports et un onduleur PI30 de 5 kW en RS232, servi le Wi-Fi, le MQTT et le panneau web, fonctionné sur la carte ESP32-S3-ETH et été mis à jour par le réseau, et les batteries se voient avec toutes leurs cellules dans ARMOR-STUDIO et dans l'application du téléphone.** À part la remise à zéro des compteurs d'une batterie, ordonnée depuis l'écran solaire, rien n'a été écrit dans une batterie ; le reste n'est pas confirmé sur du matériel. Les trames ANT-BMS de ses tests ont été capturées par d'autres personnes sur leurs propres unités : ce projet n'en a lu aucune lui-même.",
     "glance": [
       [
         "Rôle",
@@ -644,7 +644,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
       ],
       [
         "Sur matériel réel",
-        "Lecture de batteries Pylontech par ses ports, Wi-Fi, MQTT et panneau web. Onduleurs et écritures sur les batteries : non essayés. Niveau de preuve : banc d'essai seulement (une carte sur le banc du mainteneur) ; non éprouvé sur le terrain",
+        "Lecture de batteries Pylontech et d'un onduleur PI30 de 5 kW, Wi-Fi, la carte ESP32-S3-ETH, MQTT, panneau web et une mise à jour par le réseau. Écriture dans les batteries : seulement la remise à zéro des compteurs. Niveau de preuve : banc seulement (une carte sur le banc de l'auteur) ; pas prouvé sur le terrain",
       ],
       [
         "Licence",
@@ -654,12 +654,12 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
     "status": {
       "software": "Le firmware compile dans le conteneur ESP-IDF 5.5.5 pour les deux cartes (Wi-Fi et Ethernet).",
       "tests": "33 000+ vérifications dans {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programmes d'hôte réussissent (`ctest`) : les réglages, l'échange avec chaque type d'équipement, l'UART émulée, le canal Bluetooth et les contrôles de version.",
-      "protocols": "Les trames, sommes de contrôle et lectures de Voltronic, Pylontech et ANT-BMS sont vérifiées par rapport aux trames documentées et à des échantillons enregistrés ; des batteries Pylontech ont été lues sur une carte, pas encore un vrai onduleur.",
+      "protocols": "Les trames, sommes de contrôle et mesures Voltronic, Pylontech et ANT-BMS sont vérifiées contre les trames documentées et des échantillons enregistrés ; des batteries Pylontech et un onduleur ont été lus sur une carte.",
       "ui": "Le panneau web a été utilisé sur une carte, et il est aussi exercé dans un navigateur contre une simulation du nœud.",
-      "hardware": "Essayé sur une carte : la lecture de batteries Pylontech par ses ports, le Wi-Fi, MQTT et le panneau web. Les onduleurs et les écritures sur les batteries n'ont pas été essayés.",
+      "hardware": "Essayé sur une carte : lecture de batteries Pylontech et d'un onduleur PI30 de 5 kW en RS232, Wi-Fi, la carte ESP32-S3-ETH, MQTT, panneau web, la détection d'un port muet et une mise à jour par le réseau. La seule écriture essayée sur une batterie est la remise à zéro des compteurs.",
       "security": "Le code de configuration, la connexion avec une limite de mots de passe erronés, le PIN Bluetooth et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.",
-      "updates": "Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.",
-      "writing": "L'écriture sur les batteries Pylontech est désactivée par défaut et n'a été testée que contre un simulateur.",
+      "updates": "Les contrôles d'empreinte et de signature Ed25519 et la logique de retour arrière passent sur l'hôte ; une mise à jour par le réseau a été faite sur une carte.",
+      "writing": "L'écriture sur les batteries Pylontech est désactivée par défaut ; sur une vraie batterie, seule la remise à zéro de ses compteurs a été essayée, le reste uniquement contre un simulateur.",
       "integration": "Les messages du nœud sont validés par rapport aux schémas partagés et aux vecteurs de conformité d'ARMOR-COMMON. Son client MQTT est joué contre un vrai Mosquitto dans les tests, et MQTT a été essayé sur une carte.",
       "docs": "Huit langues, le guide du firmware, les notes de câblage et le journal des modifications sont à jour.",
     },
@@ -679,7 +679,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
 * **Onduleurs Voltronic / MPP Solar** (Axpert, PIP, InfiniSolar et clones), RS232 à 2400 bauds : les trames et leur CRC, et les relevés `QPIGS` (réseau, sortie, batterie, PV, bits d'état), `QMOD` (mode), `QPIWS` (avertissements et pannes par nom) et `QPIRI` (valeurs nominales). Seules les commandes de lecture peuvent être construites : un réglage change la façon dont la maison est alimentée. Trois dialectes, choisis sur le port ou trouvés par lui (*auto*) : PI30, REVO (un autre `QPIGS`, réponses avec somme de contrôle) et PI18 (`^P005GS` : InfiniSolar V, LV5048, SunGoldPower), en lecture seule.
 * **Autres protocoles, un seul catalogue :** onduleurs et chargeurs Modbus (EASun SMG II, SRNE), cartes de batterie DALY, JBD et JK, Victron VE.Direct et les variantes PI41 et PI34 de la famille Voltronic, chacun avec son type de port ([protocoles](docs/PROTOCOLS.md)). Écrits d'après les documents publics et essayés seulement sur un ordinateur. Un onduleur qui ne répond jamais au mode ou aux avertissements est tout de même lu, et la vue brute d'un port montre ce qui a été envoyé et la dernière erreur. Un port Modbus peut aussi lire un régulateur de charge à partir d'une table de registres (« SRNE MPPT (register table) », désactivé par défaut ; non essayé sur un régulateur).
 * **Batteries en Modbus RTU, Seplos et Growatt :** batteries PACE, DALY, JK et Seplos V3 (fonctions 03 et 04 uniquement, registres issus de documents publics), télémétrie Seplos 2.0 et onduleurs Growatt (registres d'entrée). Le nœud ne fait que les lire ; aucun de ces équipements n'a été branché (simulateur uniquement).
-* **Sonder un port muet :** un diagnostic lancé depuis le panneau, qui parcourt vitesses, formats et polarités avec des questions de lecture seulement (jamais d'ordre d'écriture), garde chaque octet envoyé et reçu et distingue un écho d'une réponse et du silence. Pas essayé sur une carte.
+* **Sonder un port muet :** un diagnostic lancé depuis le panneau, qui parcourt vitesses, formats et polarités avec des questions de lecture seulement (jamais d'ordre d'écriture), garde chaque octet envoyé et reçu et distingue un écho d'une réponse et du silence. La détection d'un port muet a été essayée sur une carte.
 * **Dyness B4850 / Turbo Energy dans son mode Growatt (lecture seule) :** une batterie dont les interrupteurs DIP sont sur le mode "Growatt SPF over RS485" ignore toute question Pylontech ; le nœud a donc un pilote à lui, `growatt-bms` (une variante du port Pylontech : 9600 bauds 8N1, adresses 1 à 16, seulement la fonction `0x03` de Modbus RTU ; la fonction `0x10` n'est jamais construite). Il lit les registres `0x0010` à `0x001F` et, si la batterie y répond, `0x0020` à `0x002F` : état de charge, tension, courant, température, limites de charge et de décharge, capacité, cycles, état de santé, état, mots d'erreur, d'avertissement et d'erreur étendue par leur nom et les extrêmes des cellules, envoyés au serveur, à Studio et à l'écran dans le même message de batterie que les autres batteries Pylontech. Le panneau la propose comme "Dyness B4850 / Turbo Energy (RS485, mode Growatt)" dans la liste des marques et dans le profil RS-485 (adresse 1, 9600 bauds), et la sonde de port pose aussi les questions du BMS Growatt (esclaves 0 à 16, à 9600 et 19200 bauds). L'unité du courant de charge maximal, le signe du courant et les bits de l'état de santé sont des lectures du document public, qui ne les tranche pas. Essayé seulement avec le simulateur, pas sur une batterie : l'essai sur une vraie batterie reste à faire au banc.
 * **Le silence total dit d'abord d'inverser A et B :** quand pas un octet ne revient, quelle que soit la combinaison (et sans erreur de trame), la sonde ne peut pas distinguer une ligne RS-485 aux fils A et B inversés d'une ligne morte ; son verdict ("C'est du câblage, pas un protocole") liste donc les vérifications dans cet ordre : inverser A et B (la cause la plus fréquente), les broches RJ45 de la batterie (Pylontech et Dyness : broche 1 = 485A, broche 2 = GND, broche 3 = 485B, comme dans la notice du fabricant), les interrupteurs DIP d'adresse, que le câble soit sur le port RS-485 de la batterie (pas sur le CAN ni sur le port de liaison), une seule batterie au début, et un redémarrage de la batterie après chaque changement. Le même texte est dans le registre de la sonde du firmware, dans le panneau (huit langues) et dans [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md) ; aucun protocole ne change. Testé sur ordinateur, pas sur une carte.
 * **Un port illisible dit pourquoi :** la page *Ports* indique si seuls des zéros arrivent, si la question du nœud revient, si les octets sont illisibles (vitesse, niveau ou polarité), si un autre équipement écrit un texte lisible ou si aucune trame n'est jamais complète, avec la vitesse, les broches, la polarité, le nombre d'octets et les derniers ; la console d'une batterie Pylontech esclave est signalée comme telle, et un module qui ne répond pas à sa fiche est marqué sur la page *Lectures*. Testé sur ordinateur ; pas sur une carte.
@@ -693,7 +693,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
 * **La carte de base avec multiplexeurs (le profil *mux*) :** trois UART matériels, chacun derrière un 74HC4052, desservent jusqu'à huit ports en groupes de 4, 2 et 2 qui se relaient sur leur ligne, chaque port avec sa propre vitesse et sa propre polarité, et une LED par port via un 74HC595 ; les cellules d'une grande pile Pylontech peuvent être lues à tour de rôle. Pour un onduleur en dialecte standard, la **seconde entrée photovoltaïque** (`QPIGS2`) et les **unités d'un système en parallèle** (`QPGS`) sont des lectures facultatives. Rien de tout cela n'a tourné sur une carte.
 * **Mises à jour par radio signées :** le nœud n'installe depuis GitHub qu'une image dont le SHA-256 correspond et qui porte une signature Ed25519 valide du responsable (la clé publique est dans le firmware, la privée ne quitte jamais le responsable) ; un fichier envoyé à la main par un administrateur dans le panneau reste accepté. Les pages et messages du panneau sont en huit langues.
 * **Appairage Bluetooth avec un PIN :** le PIN à six chiffres est dérivé du code de configuration, imprimé sur la console USB et montré à un administrateur dans le panneau ; le téléphone doit le saisir avant de pouvoir écrire les réglages du nœud.
-* **Pas encore :** la liaison Bluetooth de l'ANT-BMS (le nœud utilise le câble, le plus stable des deux) et un essai avec un vrai onduleur et des écritures sur une vraie batterie.
+* **Pas encore :** la liaison Bluetooth de l'ANT-BMS (le nœud utilise le câble, le plus stable des deux) et des écritures sur une vraie batterie autres que la remise à zéro des compteurs.
 * **Seule la maison peut utiliser le panneau :** le panneau répond par défaut au réseau privé (ou aux réseaux que son propriétaire indique, comme un VPN), refuse une liste qui exclurait celui qui l'enregistre, compte les mauvais mots de passe par personne et par adresse, et fonctionne derrière le proxy du serveur pour être atteint depuis l'extérieur sans publier le nœud.
 * **Inconnu ne veut pas dire aucun :** un onduleur REVO n'a pas de requête d'avertissements, son message porte donc `warnings_known: false` et Studio affiche les avertissements comme inconnus et non comme "aucun".
 * **Liaison chiffrée facultative avec le broker (TLS) :** désactivée par défaut, le nœud parle donc MQTT non chiffré comme avant. Un interrupteur et une zone pour le certificat de l'autorité propre à l'installation (PEM, 2 Ko au plus) dans la page Broker lui font se connecter en `mqtts://`, ne faire confiance qu'à cette autorité et vérifier que le certificat du broker a été établi pour l'adresse atteinte ; ce qui n'est pas un seul certificat PEM est refusé. Couvert par des tests sur ordinateur ; la poignée de main n'a pas encore été exécutée sur une carte.
@@ -730,7 +730,7 @@ Die Host-Tests brauchen einen beliebigen C++17-Compiler (Linux, WSL, MSYS2); das
 | Écrire sur un onduleur ou un ANT-BMS | Les commandes d'écriture d'un onduleur (un réglage change l'alimentation de la maison) et d'un ANT-BMS (il peut déconnecter une batterie sous charge) ne peuvent même pas être construites |
 | Des nombres absurdes présentés comme réels | Une valeur impossible est retenue à la limite du contrat et nommée dans `clamped`, pour que le serveur l'affiche comme non réelle ; un onduleur REVO n'a pas de requête d'avertissements, son message dit donc `warnings_known: false` au lieu d'affirmer l'absence d'avertissements |
 
-Aucune trame n'a été lue d'un vrai onduleur (des batteries Pylontech ont été lues sur une carte) ; les formats sont écrits d'après des documents publics et de mémoire, et les trames ANT-BMS des tests ont été capturées par d'autres personnes. Lisez [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) et [SECURITY.md](SECURITY.md).""",
+Un onduleur PI30 de 5 kW et des batteries Pylontech ont été lus sur une carte, pas les autres dialectes d'onduleur ; les formats sont écrits d'après des documents publics et de mémoire, et les trames ANT-BMS des tests ont été capturées par d'autres personnes. Lisez [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) et [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Partie | Ce qu'elle règle |
 |---|---|
 | MQTT | `armor/solar/<nœud>/<appareil>/state` (un message par onduleur ou pile de batteries, type `inverter` ou `battery` du contrat d'ARMOR-COMMON), `armor/solar/<nœud>/maintenance/{command,result}`, `armor/health/<nœud>` (testament), `armor/control/<id>/{command,result,maintenance}` et `armor/control/all/command` |
@@ -789,21 +789,21 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       "structure": structure("fr", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Limites connues aujourd'hui**
 
-* Les trames, sommes de contrôle et lectures de Voltronic, Pylontech et ANT-BMS sont vérifiées par rapport aux trames documentées et à des échantillons enregistrés ; des batteries Pylontech ont été lues sur une carte, pas encore un vrai onduleur.
+* Les trames, sommes de contrôle et mesures Voltronic, Pylontech et ANT-BMS sont vérifiées contre les trames documentées et des échantillons enregistrés ; des batteries Pylontech et un onduleur ont été lus sur une carte.
 * Le panneau web a été utilisé sur une carte, et il est aussi exercé dans un navigateur contre une simulation du nœud.
-* Essayé sur une carte : la lecture de batteries Pylontech par ses ports, le Wi-Fi, MQTT et le panneau web. Les onduleurs et les écritures sur les batteries n'ont pas été essayés.
+* Essayé sur une carte : lecture de batteries Pylontech et d'un onduleur PI30 de 5 kW en RS232, Wi-Fi, la carte ESP32-S3-ETH, MQTT, panneau web, la détection d'un port muet et une mise à jour par le réseau. La seule écriture essayée sur une batterie est la remise à zéro des compteurs.
 * Le code de configuration, la connexion avec une limite de mots de passe erronés, le PIN Bluetooth et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.
-* Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.
-* L'écriture sur les batteries Pylontech est désactivée par défaut et n'a été testée que contre un simulateur.
+* Les contrôles d'empreinte et de signature Ed25519 et la logique de retour arrière passent sur l'hôte ; une mise à jour par le réseau a été faite sur une carte.
+* L'écriture sur les batteries Pylontech est désactivée par défaut ; sur une vraie batterie, seule la remise à zéro de ses compteurs a été essayée, le reste uniquement contre un simulateur.
 
 **Ensuite**
 
-* Essayer le nœud avec un vrai onduleur, puis le lien Bluetooth de l'ANT-BMS (le câble est utilisé aujourd'hui), la mise à jour par voie aérienne et les écritures vers une batterie.""",
+* Essayer les autres dialectes d'onduleur, le lien Bluetooth de l'ANT-BMS (le câble est utilisé aujourd'hui), des bancs de trois ou quatre packs et les autres écritures vers une batterie.""",
     },
   },
   "it": {
     "tagline": "Nodo gateway solare: legge inverter e batterie da fino a dieci porte seriali (firmware ESP32-S3, il suo pannello web e la libreria dei protocolli)",
-    "honest": "Il firmware si compila nel contenitore ESP-IDF 5.5.5, il suo nucleo (le impostazioni, lo scambio con ogni tipo di apparecchio, l'aritmetica dell'UART emulata, il canale Bluetooth, i controlli di versione e firma: 33.000+ controlli in 18 programmi di test) è provato su un computer con apparecchi sostitutivi, i messaggi che produce sono accettati da ARMOR-COMMON e il pannello è stato esercitato in un browser contro un nodo sostitutivo. **Su una scheda reale è stato provato solo questo: la lettura di batterie Pylontech dalle sue porte, il Wi-Fi, MQTT e il pannello web.** Nessun inverter è stato collegato e nulla è stato scritto su una batteria; tutto il resto, compresi i formati degli inverter, non è confermato su hardware. I frame ANT-BMS dei suoi test sono stati catturati da altre persone sulle loro unità: questo progetto non ne ha letto nessuno di persona.",
+    "honest": "Il firmware si compila nel contenitore ESP-IDF 5.5.5, il suo nucleo (le impostazioni, lo scambio con ogni tipo di apparecchio, l'aritmetica dell'UART emulata, il canale Bluetooth, i controlli di versione e firma: 33.000+ controlli in 18 programmi di test) è provato su un computer con apparecchi sostitutivi, i messaggi che produce sono accettati da ARMOR-COMMON e il pannello è stato esercitato in un browser contro un nodo sostitutivo. **Su una scheda reale ha letto batterie Pylontech dalle sue porte e un inverter PI30 da 5 kW via RS232, ha servito Wi-Fi, MQTT e il pannello web, ha girato sulla scheda ESP32-S3-ETH ed è stato aggiornato via rete, e le batterie si vedono con tutte le celle in ARMOR-STUDIO e nell'app del telefono.** A parte l'azzeramento dei contatori di una batteria, ordinato dallo schermo solare, non è stato scritto nulla in nessuna batteria; il resto non è confermato su hardware. I frame ANT-BMS dei suoi test sono stati catturati da altre persone sulle loro unità: questo progetto non ne ha letto nessuno di persona.",
     "glance": [
       [
         "Ruolo",
@@ -827,7 +827,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
       ],
       [
         "Su hardware reale",
-        "Lettura di batterie Pylontech dalle sue porte, Wi-Fi, MQTT e pannello web. Inverter e scritture sulle batterie: non provati. Livello di evidenza: solo banco (una scheda sul banco del manutentore); non provato sul campo",
+        "Lettura di batterie Pylontech e di un inverter PI30 da 5 kW, Wi-Fi, la scheda ESP32-S3-ETH, MQTT, pannello web e un aggiornamento via rete. Scrittura nelle batterie: solo l'azzeramento dei contatori. Livello di prova: solo banco (una scheda sul banco dell'autore); non provato sul campo",
       ],
       [
         "Licenza",
@@ -837,12 +837,12 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
     "status": {
       "software": "Il firmware compila nel contenitore ESP-IDF 5.5.5 per entrambe le schede (Wi-Fi ed Ethernet).",
       "tests": "Superano 33.000+ controlli in {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programmi host (`ctest`): le impostazioni, lo scambio con ogni tipo di apparecchiatura, la UART emulata, il canale Bluetooth e i controlli di versione.",
-      "protocols": "I frame, i checksum e le letture di Voltronic, Pylontech e ANT-BMS sono verificati contro i frame documentati e campioni registrati; batterie Pylontech sono state lette su una scheda, un inverter reale non ancora.",
+      "protocols": "Trame, checksum e letture Voltronic, Pylontech e ANT-BMS sono verificati contro le trame documentate e campioni registrati; su una scheda sono stati letti batterie Pylontech e un inverter.",
       "ui": "Il pannello web è stato usato su una scheda ed è anche esercitato in un browser contro una simulazione del nodo.",
-      "hardware": "Provato su una scheda: la lettura di batterie Pylontech dalle sue porte, il Wi-Fi, MQTT e il pannello web. Inverter e scritture sulle batterie non sono stati provati.",
+      "hardware": "Provato su una scheda: lettura di batterie Pylontech e di un inverter PI30 da 5 kW via RS232, Wi-Fi, la scheda ESP32-S3-ETH, MQTT, pannello web, il rilevamento di una porta muta e un aggiornamento via rete. L'unica scrittura provata su una batteria è l'azzeramento dei contatori.",
       "security": "Il codice di configurazione, l'accesso con limite di password errate, il PIN Bluetooth e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.",
-      "updates": "I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.",
-      "writing": "La scrittura sulle batterie Pylontech è disattivata per impostazione predefinita ed è stata provata solo contro un simulatore.",
+      "updates": "I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; su una scheda è stato fatto un aggiornamento via rete.",
+      "writing": "La scrittura sulle batterie Pylontech è disattivata per impostazione predefinita; su una batteria reale è stato provato solo l’azzeramento dei contatori, il resto solo contro un simulatore.",
       "integration": "I messaggi del nodo sono validati contro gli schemi condivisi e i vettori di conformità di ARMOR-COMMON. Il suo client MQTT viene provato contro un vero Mosquitto nei test, e MQTT è stato provato su una scheda.",
       "docs": "Otto lingue, la guida del firmware, le note di cablaggio e il registro delle modifiche sono aggiornati.",
     },
@@ -862,7 +862,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
 * **Inverter Voltronic / MPP Solar** (Axpert, PIP, InfiniSolar e cloni), RS232 a 2400 baud: i frame e il loro CRC, e le letture `QPIGS` (rete, uscita, batteria, FV, bit di stato), `QMOD` (modo), `QPIWS` (avvisi e guasti per nome) e `QPIRI` (valori nominali). Si possono costruire solo comandi di lettura: un'impostazione cambia come viene alimentata la casa. Tre dialetti, scelti sulla porta o trovati da essa (*auto*): PI30, REVO (un altro `QPIGS`, risposte con checksum) e PI18 (`^P005GS`: InfiniSolar V, LV5048, SunGoldPower), sola lettura.
 * **Altri protocolli, un solo catalogo:** inverter e regolatori Modbus (EASun SMG II, SRNE), schede batteria DALY, JBD e JK, Victron VE.Direct e le varianti PI41 e PI34 della famiglia Voltronic, ognuno con il proprio tipo di porta ([protocolli](docs/PROTOCOLS.md)). Scritti dai documenti pubblici e provati solo su un computer. Un inverter che non risponde mai al modo o agli avvisi viene comunque letto, e la vista grezza di una porta mostra ciò che è stato inviato e l'ultimo errore. Una porta Modbus può anche leggere un regolatore di carica da una tabella di registri («SRNE MPPT (register table)», spenta per difetto; non provata su un regolatore).
 * **Batterie su Modbus RTU, Seplos e Growatt:** batterie PACE, DALY, JK e Seplos V3 (solo funzioni 03 e 04, registri da documenti pubblici), telemetria Seplos 2.0 e inverter Growatt (registri di ingresso). Il nodo li legge soltanto; nessuno di questi apparecchi è stato collegato (solo simulatore).
-* **Sondare una porta muta:** una diagnosi avviata dal pannello che prova velocità, formati e polarità con sole domande di lettura (mai un ordine di scrittura), conserva ogni byte inviato e ricevuto e distingue un'eco da una risposta e dal silenzio. Non provato su una scheda.
+* **Sondare una porta muta:** una diagnosi avviata dal pannello che prova velocità, formati e polarità con sole domande di lettura (mai un ordine di scrittura), conserva ogni byte inviato e ricevuto e distingue un'eco da una risposta e dal silenzio. Il rilevamento di una porta muta è stato provato su una scheda.
 * **Dyness B4850 / Turbo Energy nella sua modalità Growatt (sola lettura):** una batteria con gli interruttori DIP sulla modalità "Growatt SPF over RS485" ignora ogni domanda Pylontech, quindi il nodo ha un driver proprio, `growatt-bms` (una variante della porta Pylontech: 9600 baud 8N1, indirizzi da 1 a 16, solo la funzione `0x03` di Modbus RTU; la funzione `0x10` non viene mai costruita). Legge i registri da `0x0010` a `0x001F` e, se la batteria risponde, da `0x0020` a `0x002F`: stato di carica, tensione, corrente, temperatura, limiti di carica e scarica, capacità, cicli, stato di salute, stato, parole di errore, avviso ed errore esteso per nome e gli estremi delle celle, inviati al server, a Studio e allo schermo nello stesso messaggio di batteria delle altre batterie Pylontech. Il pannello la offre come "Dyness B4850 / Turbo Energy (RS485, modalità Growatt)" nell'elenco delle marche e nel profilo RS-485 (indirizzo 1, 9600 baud), e la sonda della porta pone anche le domande del BMS Growatt (slave da 0 a 16, a 9600 e 19200 baud). L'unità della corrente massima di carica, il segno della corrente e i bit dello stato di salute sono letture del documento pubblico, che non le chiarisce. Provato solo con il simulatore, non su una batteria: la prova su una batteria vera resta da fare al banco.
 * **Il silenzio totale dice prima di scambiare A e B:** quando non torna nemmeno un byte in nessuna combinazione (e senza errore di trama), la sonda non distingue una linea RS-485 con A e B scambiati da una morta, quindi il suo verdetto ("Questo è cablaggio, non un protocollo") elenca le verifiche in quest'ordine: scambiare A e B (la causa più frequente), i pin RJ45 della batteria (Pylontech e Dyness: pin 1 = 485A, pin 2 = GND, pin 3 = 485B, come nel manuale del costruttore), gli interruttori DIP dell'indirizzo, che il cavo sia sulla porta RS-485 della batteria (non su CAN né sulla porta di collegamento), una sola batteria all'inizio e un riavvio della batteria dopo ogni modifica. Lo stesso testo è nel registro della sonda del firmware, nel pannello (otto lingue) e in [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md); nessun protocollo cambia. Provato su computer, non su una scheda.
 * **Una porta illeggibile dice perché:** la pagina *Porte* indica se arrivano solo zeri, se torna la domanda del nodo, se i byte sono illeggibili (velocità, livello o polarità), se un altro apparecchio scrive testo leggibile o se non arriva mai una trama intera, con velocità, pin, polarità, numero di byte e gli ultimi; la console di una batteria Pylontech slave è indicata come tale, e un modulo che non risponde alla sua scheda è segnato nella pagina *Letture*. Provato su computer; non su una scheda.
@@ -876,7 +876,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
 * **La scheda base con multiplexer (il profilo *mux*):** tre UART hardware, ciascuna dietro un 74HC4052, servono fino a otto porte in gruppi da 4, 2 e 2 che si alternano sulla loro linea, ogni porta con la propria velocità e polarità, e un LED per porta tramite un 74HC595; le celle di una pila Pylontech alta si possono leggere a rotazione. Per un inverter nel dialetto standard, il **secondo ingresso fotovoltaico** (`QPIGS2`) e le **unità di un sistema in parallelo** (`QPGS`) sono letture facoltative. Nulla di tutto ciò ha mai girato su una scheda.
 * **Aggiornamenti via etere firmati:** il nodo installa da GitHub solo un'immagine il cui SHA-256 coincide e che porta una firma Ed25519 valida del responsabile (la chiave pubblica è nel firmware, quella privata non lascia mai il responsabile); un file caricato a mano da un amministratore nel pannello resta accettato. Le pagine e i messaggi del pannello sono in otto lingue.
 * **Abbinamento Bluetooth con PIN:** il PIN a sei cifre deriva dal codice di configurazione, è stampato sulla console USB e mostrato a un amministratore nel pannello; il telefono deve inserirlo prima di poter scrivere le impostazioni del nodo.
-* **Non ancora:** il collegamento Bluetooth dell'ANT-BMS (il nodo usa il cavo, il più stabile dei due) e una prova con un vero inverter e scritture su una vera batteria.
+* **Non ancora:** il collegamento Bluetooth dell'ANT-BMS (il nodo usa il cavo, il più stabile dei due) e scritture su una vera batteria diverse dall'azzeramento dei contatori.
 * **Solo la casa può usare il pannello:** il pannello risponde per impostazione predefinita alla rete privata (o alle reti indicate dal proprietario, come una VPN), rifiuta un elenco che escluderebbe chi lo salva, conta le password errate per persona e per indirizzo e funziona dietro il proxy del server per essere raggiunto da fuori casa senza pubblicare il nodo.
 * **Sconosciuto non è nessuno:** un inverter REVO non ha una richiesta degli avvisi, quindi il suo messaggio porta `warnings_known: false` e Studio mostra gli avvisi come sconosciuti invece di "nessuno".
 * **Collegamento cifrato facoltativo con il broker (TLS):** disattivato per impostazione predefinita, quindi il nodo parla MQTT non cifrato come prima. Un interruttore e una casella per il certificato dell'autorità propria dell'installazione (PEM, al massimo 2 KB) nella pagina Broker lo fanno collegare con `mqtts://`, fidarsi solo di quell'autorità e verificare che il certificato del broker sia stato fatto per l'indirizzo raggiunto; ciò che non è un solo certificato PEM viene rifiutato. Coperto da test sul computer; l'handshake non è ancora stato eseguito su una scheda.
@@ -913,7 +913,7 @@ Les tests sur hôte demandent un compilateur C++17 quelconque (Linux, WSL, MSYS2
 | Scrivere su un inverter o un ANT-BMS | I comandi di scrittura di un inverter (un'impostazione cambia come è alimentata la casa) e di un ANT-BMS (può scollegare una batteria sotto carico) non si possono nemmeno costruire |
 | Numeri assurdi mostrati come reali | Un valore impossibile viene trattenuto al limite del contratto e nominato in `clamped`, così il server lo mostra come non reale; un inverter REVO non ha una richiesta di avvisi, quindi il suo messaggio dice `warnings_known: false` invece di affermare che non ci sono avvisi |
 
-Nessun frame è stato letto da un vero inverter (batterie Pylontech sono state lette su una scheda); i formati sono scritti da documenti pubblici e a memoria, e i frame ANT-BMS dei test sono stati catturati da altre persone. Leggi [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) e [SECURITY.md](SECURITY.md).""",
+Un inverter PI30 da 5 kW e batterie Pylontech sono stati letti su una scheda, gli altri dialetti di inverter no; i formati sono scritti da documenti pubblici e a memoria, e i frame ANT-BMS dei test sono stati catturati da altre persone. Leggi [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) e [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Parte | Cosa imposta |
 |---|---|
 | MQTT | `armor/solar/<nodo>/<dispositivo>/state` (un messaggio per inverter o pila di batterie, tipo `inverter` o `battery` del contratto di ARMOR-COMMON), `armor/solar/<nodo>/maintenance/{command,result}`, `armor/health/<nodo>` (last will), `armor/control/<id>/{command,result,maintenance}` e `armor/control/all/command` |
@@ -972,21 +972,21 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       "structure": structure("it", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Limiti noti oggi**
 
-* I frame, i checksum e le letture di Voltronic, Pylontech e ANT-BMS sono verificati contro i frame documentati e campioni registrati; batterie Pylontech sono state lette su una scheda, un inverter reale non ancora.
+* Trame, checksum e letture Voltronic, Pylontech e ANT-BMS sono verificati contro le trame documentate e campioni registrati; su una scheda sono stati letti batterie Pylontech e un inverter.
 * Il pannello web è stato usato su una scheda ed è anche esercitato in un browser contro una simulazione del nodo.
-* Provato su una scheda: la lettura di batterie Pylontech dalle sue porte, il Wi-Fi, MQTT e il pannello web. Inverter e scritture sulle batterie non sono stati provati.
+* Provato su una scheda: lettura di batterie Pylontech e di un inverter PI30 da 5 kW via RS232, Wi-Fi, la scheda ESP32-S3-ETH, MQTT, pannello web, il rilevamento di una porta muta e un aggiornamento via rete. L'unica scrittura provata su una batteria è l'azzeramento dei contatori.
 * Il codice di configurazione, l'accesso con limite di password errate, il PIN Bluetooth e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.
-* I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.
-* La scrittura sulle batterie Pylontech è disattivata per impostazione predefinita ed è stata provata solo contro un simulatore.
+* I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; su una scheda è stato fatto un aggiornamento via rete.
+* La scrittura sulle batterie Pylontech è disattivata per impostazione predefinita; su una batteria reale è stato provato solo l’azzeramento dei contatori, il resto solo contro un simulatore.
 
 **Prossimi passi**
 
-* Provare il nodo con un vero inverter, poi il collegamento Bluetooth dell'ANT-BMS (oggi si usa il cavo), l'aggiornamento via etere e le scritture su una batteria.""",
+* Provare gli altri dialetti di inverter, il collegamento Bluetooth dell'ANT-BMS (oggi si usa il cavo), banchi di tre o quattro pacchi e le altre scritture su una batteria.""",
     },
   },
   "ja": {
     "tagline": "太陽光ゲートウェイノード：最大 10 個のシリアルポートでインバーターとバッテリーを読み取る（ESP32-S3 ファームウェア、その Web パネル、プロトコルライブラリ）",
-    "honest": "ファームウェアは ESP-IDF 5.5.5 コンテナーでビルドでき、そのコア（設定、各種機器とのやり取り、エミュレートした UART の計算、Bluetooth チャネル、バージョンと署名の検査：{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} のテストプログラムで 33,000+ 項目）は代替機器を使ってコンピューター上でテストされ、生成するメッセージは ARMOR-COMMON に受け付けられ、パネルは代替ノードに対してブラウザーで動かしました。**実際の基板で試したのは次のことだけです：ポート経由の Pylontech バッテリーの読み取り、Wi-Fi、MQTT、Web パネル。**インバーターは接続しておらず、バッテリーへの書き込みもしていません。インバーターの形式を含むその他の部分は、実機では確認していません。テスト内の ANT-BMS フレームは他の人が自分の機器で取得したもので、このプロジェクト自身はまだ 1 つも読み取っていません。",
+    "honest": "ファームウェアは ESP-IDF 5.5.5 コンテナーでビルドでき、そのコア（設定、各種機器とのやり取り、エミュレートした UART の計算、Bluetooth チャネル、バージョンと署名の検査：{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} のテストプログラムで 33,000+ 項目）は代替機器を使ってコンピューター上でテストされ、生成するメッセージは ARMOR-COMMON に受け付けられ、パネルは代替ノードに対してブラウザーで動かしました。****実際の基板で、ポート経由の Pylontech バッテリーと 5 kW の PI30 インバーター（RS232）の読み取り、Wi-Fi、MQTT、Web パネル、ESP32-S3-ETH 基板での動作、ネットワーク経由の更新を行っており、バッテリーは ARMOR-STUDIO とスマホアプリで全セルを表示できます。**太陽光画面から指示するバッテリーのカウンターのリセット以外、バッテリーへの書き込みは行っていません。それ以外は実機で未確認です。インバーターの形式を含むその他の部分は、実機では確認していません。テスト内の ANT-BMS フレームは他の人が自分の機器で取得したもので、このプロジェクト自身はまだ 1 つも読み取っていません。",
     "glance": [
       [
         "役割",
@@ -1010,7 +1010,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
       ],
       [
         "実機での確認",
-        "ポート経由の Pylontech バッテリー読み取り、Wi-Fi、MQTT、Web パネル。インバーターとバッテリーへの書き込み：未検証。エビデンスの段階：ベンチのみ（メンテナーの作業台上の基板）。現場では未実証",
+        "Pylontech バッテリーと 5 kW の PI30 インバーターの読み取り、Wi-Fi、ESP32-S3-ETH 基板、MQTT、Web パネル、ネットワーク経由の更新。バッテリーへの書き込みはカウンターのリセットのみ。証拠レベル：ベンチのみ（作者の手元の基板）。現場では未実証",
       ],
       [
         "ライセンス",
@@ -1020,12 +1020,12 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
     "status": {
       "software": "ファームウェアは ESP-IDF 5.5.5 コンテナで両方のボード（Wi-Fi とイーサネット）向けにビルドできます。",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} のホストプログラムで 33,000+ 件のチェックが通ります（`ctest`）：設定、各種機器とのやり取り、エミュレートした UART、Bluetooth チャネル、バージョン確認。",
-      "protocols": "Voltronic、Pylontech、ANT-BMS のフレーム、チェックサム、読み取り値は、文書化されたフレームと記録したサンプルに対して検証済みです。Pylontech バッテリーは基板上で読み取りましたが、実際のインバーターとはまだ通信していません。",
+      "protocols": "Voltronic、Pylontech、ANT-BMS のフレーム、チェックサム、測定値は、文書化されたフレームと記録サンプルで確認しています。基板上で Pylontech バッテリーとインバーターを読み取っています。",
       "ui": "Web パネルは基板上で使用しており、ブラウザーでノードの模擬に対しても試しています。",
-      "hardware": "基板上で試したもの：ポート経由の Pylontech バッテリーの読み取り、Wi-Fi、MQTT、Web パネル。インバーターとバッテリーへの書き込みは試していません。",
+      "hardware": "基板で試験済み：Pylontech バッテリーと 5 kW の PI30 インバーター（RS232）の読み取り、Wi-Fi、ESP32-S3-ETH 基板、MQTT、Web パネル、応答のないポートの検出、ネットワーク経由の更新。バッテリーへの書き込みで試したのはカウンターのリセットだけです。",
       "security": "設定コード、誤ったパスワードの回数制限付きログイン、Bluetooth の PIN、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。",
-      "updates": "ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。",
-      "writing": "Pylontech バッテリーへの書き込みは既定でオフで、シミュレーターに対してのみテストしています。",
+      "updates": "ハッシュと Ed25519 署名の確認、ロールバックのロジックはホストで合格しており、基板でネットワーク経由の更新を行っています。",
+      "writing": "Pylontech バッテリーへの書き込みは既定でオフです。実機のバッテリーで試したのはカウンターのリセットだけで、ほかはシミュレーターに対してのみです。",
       "integration": "ノードのメッセージは ARMOR-COMMON の共有スキーマと適合ベクターに対して検証されています。MQTT クライアントはテストで本物の Mosquitto を相手に動かしており、MQTT は基板上でも試しました。",
       "docs": "8 言語、ファームウェアガイド、配線メモ、変更履歴は最新です。",
     },
@@ -1045,13 +1045,13 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 * **Voltronic / MPP Solar インバーター**（Axpert、PIP、InfiniSolar とその互換機）、RS232 2400 ボー：フレームとその CRC、および読み取り値 `QPIGS`（系統、出力、バッテリー、PV、状態ビット）、`QMOD`（モード）、`QPIWS`（名前付きの警告と故障）、`QPIRI`（定格）。組み立てられるのは読み取りコマンドだけです。設定は家への給電方法を変えてしまうからです。3 つの方言（ポートで選ぶか、ポート自身が見つけます＝*auto*）：PI30、REVO（別の配置の `QPIGS`、チェックサムで終わる応答）、PI18（`^P005GS`：InfiniSolar V、LV5048、SunGoldPower）。読み取り専用。
 * **その他のプロトコルと一つのカタログ:** Modbus のインバーター／充電器（EASun SMG II、SRNE）、DALY・JBD・JK のバッテリー基板、Victron VE.Direct、Voltronic 系の PI41・PI34。それぞれ専用のポート種類を持ちます（[プロトコル](docs/PROTOCOLS.md)）。公開資料に基づいて作成し、コンピューター上でのみ確認しています。モードや警告に一度も応答しないインバーターも読み取り、ポートの生データ表示には送信内容と直近のエラーが出ます。Modbus ポートはレジスタ表から充電コントローラーを読むこともできます（「SRNE MPPT (register table)」、既定は無効。実機コントローラーでは未検証）。
 * **Modbus RTU のバッテリー、Seplos、Growatt：** PACE、DALY、JK、Seplos V3 のバッテリー（ファンクション 03 と 04 のみ、公開文書のレジスター）、Seplos 2.0 のテレメトリ、Growatt インバーター（入力レジスター）。ノードは読み取るだけです。これらの機器は一台も接続していません（シミュレーターのみ）。
-* **応答のないポートの診断:** パネルから開始し、読み取りの問い合わせだけで速度・形式・極性を総当たりします（書き込み命令は送りません）。送受信した全バイトを記録し、エコー・応答・無応答を区別します。基板では未検証です。
+* **応答のないポートの診断:** パネルから開始し、読み取りの問い合わせだけで速度・形式・極性を総当たりします（書き込み命令は送りません）。送受信した全バイトを記録し、エコー・応答・無応答を区別します。応答のないポートの検出は基板で試験済みです。
 * **Growatt モードの Dyness B4850 / Turbo Energy（読み取り専用）：** DIP スイッチを「Growatt SPF over RS485」モードにしたバッテリーは Pylontech の問い合わせをすべて無視するため、ノードには専用のドライバー `growatt-bms` があります（Pylontech ポートの派生：9600 ボー 8N1、アドレス 1 から 16、Modbus RTU のファンクション `0x03` のみ。ファンクション `0x10` は決して組み立てません）。レジスタ `0x0010` から `0x001F` を読み、バッテリーが応答すれば `0x0020` から `0x002F` も読みます：充電状態、電圧、電流、温度、充放電の上限、容量、サイクル数、健全性、状態、エラー・警告・拡張エラーのワードを名前で、セルの最大最小値。他の Pylontech バッテリーと同じバッテリーメッセージでサーバー、Studio、画面に届きます。パネルでは「Dyness B4850 / Turbo Energy（RS485、Growatt モード）」としてメーカー一覧と RS-485 プロファイル（アドレス 1、9600 ボー）に表示され、ポート診断も Growatt BMS の問い合わせを行います（スレーブ 0 から 16、9600 と 19200 ボー）。最大充電電流の単位、電流の符号、健全性のビットは、公開文書が定めていないため解釈によるものです。シミュレータでのみ試験済みで、実際のバッテリーでは未試験です。実機バッテリーでの試験はベンチ待ちです。
 * **完全な無音のときは、まず A と B の入れ替えを案内します：** どの組み合わせでも 1 バイトも返らず（フレーミングエラーもない）、プローブは RS-485 の A と B を入れ替えた回線と断線した回線を区別できないため、判定（「これは配線の問題で、プロトコルではありません」）は次の順で確認項目を示します：A と B の入れ替え（最も多い原因）、バッテリーの RJ45 ピン（Pylontech と Dyness：ピン 1 = 485A、ピン 2 = GND、ピン 3 = 485B。メーカーのマニュアルのとおり）、アドレスの DIP スイッチ、ケーブルがバッテリーの RS-485 ポートに接続されていること（CAN やリンクポートではない）、最初は 1 台のバッテリーだけで試すこと、変更のたびにバッテリーを再起動すること。同じ文面がファームウェアのプローブ記録、パネル（8 言語）、[docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md) にあります。プロトコルの変更はありません。コンピューターで試験済みで、基板では未試験です。
 * **読めないポートは理由を示します：** *ポート*ページは、ゼロしか届かない、ノード自身の問い合わせが戻る、バイトが解読不能（速度・レベル・極性）、別の機器が読める文字列を送る、フレームが完結しない、のいずれかを、速度、ピン、極性、バイト数、最後のバイト列とともに表示します。Pylontech のスレーブ電池のコンソールはそう示し、仕様情報に応答しないモジュールは*測定値*ページに表示します。コンピューター上で試験済みで、基板では未試験です。
 * **終わらないWebリクエストを知らせます:** 同じリクエストが20秒続くと、その時点の内部メモリとともにログに記録し、パネルが応答しなくてもヘルス報告でサーバーに届きます。5秒以上かかったリクエストは警告になります。コンピューターで試験済み、基板では未確認です。
 * **バッテリーのしきい値とシステム全体の充電率:** セル電圧、セル間の差、温度のしきい値はノードの設定です（既定値 2.80／3.00／3.55／3.65 V、50／100 mV、0／50 °C）。システム全体の充電率は容量で重み付けし、容量を示さないスタックがある場合は値を出しません。
-* **Pylontech バッテリー**（US2000、US3000、US5000）：コンソールの `pwr` 表（各モジュールの電圧、電流、温度、充電状態）、`bat <n>`（各セルの電圧と温度）、`info <n>`（型式、残容量と満容量、サイクル数）を、総容量と総エネルギーを持つ 1 つのスタックとして要約し、2 つのチェックを持つ RS485 フレームも扱います。書式は公開されているコンソールの記憶から書いたもので、ファームウェアによって異なる可能性があります。列はヘッダーの名前で見つけます（Id 列、MosTempr、SysAlarm.St を持つ US5000 V2.3 の形式を含みます）。残りの充電量とバランス状態は `bat` から、型式・定格容量・サイクル数は `info` と `stat` から得て、1 回だけ問い合わせて 30 分間保持します。ポートを「RS485 frames」にすると（既定は無効）、スタック全体のアナログ値とマスターの充電制限値を RS485 で読み取ります（読み取り専用）。バッテリーや基板では未検証です。
+* **Pylontech バッテリー**（US2000、US3000、US5000）：コンソールの `pwr` 表（各モジュールの電圧、電流、温度、充電状態）、`bat <n>`（各セルの電圧と温度）、`info <n>`（型式、残容量と満容量、サイクル数）を、総容量と総エネルギーを持つ 1 つのスタックとして要約し、2 つのチェックを持つ RS485 フレームも扱います。書式は公開されているコンソールの記憶から書いたもので、ファームウェアによって異なる可能性があります。列はヘッダーの名前で見つけます（Id 列、MosTempr、SysAlarm.St を持つ US5000 V2.3 の形式を含みます）。残りの充電量とバランス状態は `bat` から、型式・定格容量・サイクル数は `info` と `stat` から得て、1 回だけ問い合わせて 30 分間保持します。ポートを「RS485 frames」にすると（既定は無効）、スタック全体のアナログ値とマスターの充電制限値を RS485 で読み取ります（読み取り専用）。バッテリーや応答のないポートの検出は基板で試験済みです。
 * **Pylontech モジュールが自分について伝える内容：** モデル、基板とソフトウェアのバージョン、セルと許容電流、寿命のカウンター（`stat`）、各セルの健康状態（`soh`、異常なものに印）、およびイベントログの最新項目を、保護名をコンソールが出力するとおりに表示します。コンソールは読み取り専用で、管理者はポートが受信した内容をテキストファイルとしてダウンロードできます。
 * **ノードのメッセージ**（`armor/solar/<ノード>/<デバイス>/state`、インバーターまたはバッテリースタックごとに 1 つ）。ARMOR-COMMON でスキーマと適合性ベクトルとともに定義され、各ポートが作るものはそれに照らして検査されます。
 * **ANT-BMS バッテリー**（自作バッテリーパック用の黒い基板、7S～32S）、3.3 V UART・19200 ボー：ファームウェアの 2 種類のプロトコルの両方に対応（ノードは一方で問い合わせ、答えがなければもう一方で問い合わせ、答えたほうを使い続けます）。セル、温度、充電状態、電流、容量、MOSFET とバランサーの状態を読み取り、実機 4 機種で採取されたフレームで検証しています。読み取り専用：書き込みコマンドは負荷のかかった電池を切断しかねません。ポートのページのボタンで BMS の型式、バージョン、保護とバランスの 56 の設定も読み取れます（新しいプロトコル、読み取り専用）。
@@ -1059,7 +1059,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 * **マルチプレクサ付きベース基板（*mux* プロファイル）：** 3 つのハードウェア UART が、それぞれ 74HC4052 を介して、最大 8 ポート（4・2・2 のグループ）を回線ごとに順番に受け持ちます。各ポートは独自の速度と極性を持ち、74HC595 でポートごとに LED が 1 つ付きます。背の高い Pylontech スタックのセルは順番に読めます。標準方言のインバーターでは、**2 つ目の PV 入力**（`QPIGS2`）と**並列システムのユニット**（`QPGS`）が任意の読み取りです。いずれも基板ではまだ動作していません。
 * **署名付きの無線アップデート：**ノードが GitHub からインストールするのは、SHA-256 が一致し、管理者の有効な Ed25519 署名を持つイメージだけです（公開鍵はファームウェア内、秘密鍵は管理者の手元から出ません）。管理者がパネルで手動アップロードしたファイルは引き続き受け付けます。パネルのページとメッセージは 8 言語です。
 * **PIN 付きの Bluetooth ペアリング：**6 桁の PIN は設定コードから導出され、USB コンソールに表示され、管理者にはパネルにも表示されます。スマートフォンはこれを入力して初めてノードの設定を書き込めます。
-* **まだ：** ANT-BMS の Bluetooth 接続（ノードは、より安定なケーブルを使います）、そして実際のインバーターでの動作確認と実際のバッテリーへの書き込み。
+* **まだ：** ANT-BMS の Bluetooth 接続（ノードは、より安定なケーブルを使います）、そしてカウンターのリセット以外の実際のバッテリーへの書き込み。
 * **パネルを使えるのは家だけ：**パネルは既定でプライベートネットワーク（または所有者が指定した VPN などのネットワーク）にだけ応答し、保存する本人を締め出す一覧は拒否します。誤ったパスワードは人ごと・アドレスごとに数え、サーバーのプロキシの背後でも動くので、ノードを公開せずに家の外から使えます。
 * **「不明」は「なし」ではありません：** REVO インバーターには警告の問い合わせがないため、メッセージに `warnings_known: false` が付き、Studio は警告を「なし」ではなく「不明」と表示します。
 * **ブローカーとの暗号化通信(TLS、任意):** 初期状態ではオフで、ノードはこれまでどおり暗号化なしの MQTT で通信します。ブローカーページのスイッチと、設備独自の認証局の証明書(PEM、最大 2 KB)の入力欄により、`mqtts://` で接続し、その認証局だけを信頼し、到達したアドレス向けに発行された証明書かを確認します。PEM 証明書 1 つでないものは拒否されます。ホストテストで検証済みで、ハンドシェイクはまだ基板では実行していません。
@@ -1096,7 +1096,7 @@ I test su host richiedono un qualsiasi compilatore C++17 (Linux, WSL, MSYS2); il
 | インバーターや ANT-BMS への書き込み | インバーター（設定で家への給電が変わる）と ANT-BMS（負荷中のバッテリーを切り離す恐れ）の書き込みコマンドは、組み立てることすらできません |
 | ありえない数値が実測値として表示される | ありえない値は契約の上限で止め、`clamped` に名前を載せるので、サーバーは実測でないものとして表示できます。REVO インバーターには警告の問い合わせがないため、メッセージは「警告なし」とは言わず `warnings_known: false` と伝えます |
 
-実際のインバーターからフレームを読んだことはありません（Pylontech バッテリーは基板上で読み取りました）。フォーマットは公開文書と記憶から書いたもので、テストの ANT-BMS フレームは他の人が取得したものです。[docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) と [SECURITY.md](SECURITY.md) を参照してください。""",
+5 kW の PI30 インバーターと Pylontech バッテリーは基板上で読み取りましたが、他のインバーター方言は読み取っていません。フォーマットは公開文書と記憶から書いたもので、テストの ANT-BMS フレームは他の人が取得したものです。[docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) と [SECURITY.md](SECURITY.md) を参照してください。""",
       "interfaces": r"""| 部分 | 設定内容 |
 |---|---|
 | MQTT | `armor/solar/<ノード>/<機器>/state`（インバーターまたはバッテリースタックごとに 1 メッセージ、ARMOR-COMMON のコントラクトの種別 `inverter` または `battery`）、`armor/solar/<ノード>/maintenance/{command,result}`、`armor/health/<ノード>`（遺言）、`armor/control/<id>/{command,result,maintenance}`、`armor/control/all/command` |
@@ -1155,21 +1155,21 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "structure": structure("ja", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**現時点の既知の制限**
 
-* Voltronic、Pylontech、ANT-BMS のフレーム、チェックサム、読み取り値は、文書化されたフレームと記録したサンプルに対して検証済みです。Pylontech バッテリーは基板上で読み取りましたが、実際のインバーターとはまだ通信していません。
+* Voltronic、Pylontech、ANT-BMS のフレーム、チェックサム、測定値は、文書化されたフレームと記録サンプルで確認しています。基板上で Pylontech バッテリーとインバーターを読み取っています。
 * Web パネルは基板上で使用しており、ブラウザーでノードの模擬に対しても試しています。
-* 基板上で試したもの：ポート経由の Pylontech バッテリーの読み取り、Wi-Fi、MQTT、Web パネル。インバーターとバッテリーへの書き込みは試していません。
+* 基板で試験済み：Pylontech バッテリーと 5 kW の PI30 インバーター（RS232）の読み取り、Wi-Fi、ESP32-S3-ETH 基板、MQTT、Web パネル、応答のないポートの検出、ネットワーク経由の更新。バッテリーへの書き込みで試したのはカウンターのリセットだけです。
 * 設定コード、誤ったパスワードの回数制限付きログイン、Bluetooth の PIN、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。
-* ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。
-* Pylontech バッテリーへの書き込みは既定でオフで、シミュレーターに対してのみテストしています。
+* ハッシュと Ed25519 署名の確認、ロールバックのロジックはホストで合格しており、基板でネットワーク経由の更新を行っています。
+* Pylontech バッテリーへの書き込みは既定でオフです。実機のバッテリーで試したのはカウンターのリセットだけで、ほかはシミュレーターに対してのみです。
 
 **今後**
 
-* 実際のインバーターでノードを試し、続いて ANT-BMS の Bluetooth 接続（現在はケーブルを使用）、OTA 更新、バッテリーへの書き込みを試す。""",
+* 他のインバーター方言、ANT-BMS の Bluetooth 接続（現在はケーブルを使用）、3〜4 パックのバンク、バッテリーへの他の書き込みを試す。""",
     },
   },
   "zh": {
     "tagline": "太阳能网关节点：通过最多十个串口读取逆变器和电池（ESP32-S3 固件、其网页面板和协议库）",
-    "honest": "固件可在 ESP-IDF 5.5.5 容器中构建，其核心（设置、与每种设备的交互、模拟 UART 的运算、蓝牙通道、版本和签名检查：{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} 个测试程序中的 33,000+ 项检查）在计算机上用替身设备测试，它生成的消息被 ARMOR-COMMON 接受，面板已在浏览器中对照替身节点验证。**在真实开发板上只试过这些：通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。**没有连接过任何逆变器，也没有向电池写入过任何内容；其余部分（包括逆变器协议格式）均未在硬件上确认。其测试中的 ANT-BMS 帧由其他人在自己的设备上捕获：本项目自己还没有读取过任何一帧。",
+    "honest": "固件可在 ESP-IDF 5.5.5 容器中构建，其核心（设置、与每种设备的交互、模拟 UART 的运算、蓝牙通道、版本和签名检查：{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} 个测试程序中的 33,000+ 项检查）在计算机上用替身设备测试，它生成的消息被 ARMOR-COMMON 接受，面板已在浏览器中对照替身节点验证。****在真实电路板上，它已通过端口读取 Pylontech 电池，并经 RS232 读取一台 5 kW 的 PI30 逆变器，提供了 Wi-Fi、MQTT 和网页面板，在 ESP32-S3-ETH 板上运行过，并通过网络完成过更新；电池的全部电芯可在 ARMOR-STUDIO 和手机应用中看到。**除从太阳能屏幕下令将电池计数器清零外，没有向任何电池写入过内容；其余部分尚未在硬件上确认。其测试中的 ANT-BMS 帧由其他人在自己的设备上捕获：本项目自己还没有读取过任何一帧。",
     "glance": [
       [
         "角色",
@@ -1193,7 +1193,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
       [
         "真实硬件",
-        "通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。逆变器和电池写入：未试过。证据等级：仅限试验台（维护者试验台上的一块板子）；未经现场验证",
+        "读取 Pylontech 电池和一台 5 kW 的 PI30 逆变器、Wi-Fi、ESP32-S3-ETH 板、MQTT、网页面板以及一次网络更新。电池写入：仅计数器清零。证据级别：仅台架（作者台架上的一块板）；未经现场验证",
       ],
       [
         "许可证",
@@ -1203,12 +1203,12 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
     "status": {
       "software": "固件可在 ESP-IDF 5.5.5 容器中为两块板（Wi-Fi 和以太网）构建。",
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-SOLAR}} 个主机程序中的 33,000+ 项检查通过（`ctest`）：设置、与各类设备的交换、模拟 UART、蓝牙通道和版本检查。",
-      "protocols": "Voltronic、Pylontech 和 ANT-BMS 的帧、校验和与读数已对照文档中的帧和录制的样本检查；已在开发板上读取过 Pylontech 电池，尚未与真实逆变器通信过。",
+      "protocols": "Voltronic、Pylontech 和 ANT-BMS 的帧、校验和与读数已对照文档中的帧和录制样本进行检查；已在电路板上读取过 Pylontech 电池和一台逆变器。",
       "ui": "网页面板已在开发板上使用过，也在浏览器中对节点的模拟进行测试。",
-      "hardware": "已在开发板上试过：通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。逆变器和电池写入尚未试过。",
+      "hardware": "已在电路板上试过：读取 Pylontech 电池和一台 5 kW 的 PI30 逆变器（RS232）、Wi-Fi、ESP32-S3-ETH 板、MQTT、网页面板、无应答端口检测以及一次网络更新。对电池试过的唯一写入是计数器清零。",
       "security": "设置码、限制错误密码次数的登录、蓝牙 PIN 和签名更新已在主机上测试；没有经过独立审查。",
-      "updates": "哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。",
-      "writing": "对 Pylontech 电池的写入默认关闭，只对照模拟器测试过。",
+      "updates": "哈希与 Ed25519 签名检查以及回滚逻辑在主机上通过；已在电路板上完成过一次网络更新。",
+      "writing": "对 Pylontech 电池的写入默认关闭；在真实电池上只试过计数器清零，其余只对照模拟器测试过。",
       "integration": "节点的消息已对照 ARMOR-COMMON 的共享模式和一致性向量验证。其 MQTT 客户端在测试中与真实的 Mosquitto 对接，MQTT 也已在开发板上试过。",
       "docs": "八种语言、固件指南、接线说明和更新日志均为最新。",
     },
@@ -1228,7 +1228,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 * **Voltronic / MPP Solar 逆变器**（Axpert、PIP、InfiniSolar 及其克隆），RS232 2400 波特：帧及其 CRC，以及读数 `QPIGS`（电网、输出、电池、光伏、状态位）、`QMOD`（模式）、`QPIWS`（按名称列出的警告和故障）和 `QPIRI`（额定值）。只能构造读取命令：设置会改变房屋的供电方式。三种方言，可在端口上选择或由端口自动找到（*auto*）：PI30、REVO（另一种 `QPIGS`，以校验和结尾的应答）和 PI18（`^P005GS`：InfiniSolar V、LV5048、SunGoldPower），仅读取。
 * **更多协议，统一目录：**Modbus 逆变器与充电器（EASun SMG II、SRNE）、DALY、JBD 和 JK 电池保护板、Victron VE.Direct，以及 Voltronic 系列的 PI41 和 PI34，各有自己的端口类型（[协议](docs/PROTOCOLS.md)）。依据公开文档编写，仅在计算机上试过。从不应答模式或告警的逆变器也能读取，端口的原始数据视图会显示发送内容和最后的错误。Modbus 端口还可按寄存器表读取充电控制器（“SRNE MPPT (register table)”，默认关闭；未在控制器上试验）。
 * **Modbus RTU 电池、Seplos 与 Growatt：**PACE、DALY、JK、Seplos V3 电池（仅功能码 03 和 04，寄存器取自公开文档）、Seplos 2.0 遥测和 Growatt 逆变器（输入寄存器）。节点只读取；这些设备均未实际连接过（仅模拟器）。
-* **探测无应答端口：**从面板启动的诊断，仅用读取查询遍历速率、格式和极性（绝不发送写入命令），记录发送和接收的每个字节，并区分回显、应答和无响应。尚未在板上试验。
+* **探测无应答端口：**从面板启动的诊断，仅用读取查询遍历速率、格式和极性（绝不发送写入命令），记录发送和接收的每个字节，并区分回显、应答和无响应。无应答端口检测已在板上试过。
 * **Growatt 模式的 Dyness B4850 / Turbo Energy（只读）：** DIP 开关设为“Growatt SPF over RS485”模式的电池会忽略所有 Pylontech 询问，因此节点有专门的驱动 `growatt-bms`（Pylontech 端口的变体：9600 波特 8N1，地址 1 到 16，只用 Modbus RTU 功能码 `0x03`；绝不构造功能码 `0x10`）。它读取寄存器 `0x0010` 到 `0x001F`，电池应答时再读 `0x0020` 到 `0x002F`：荷电状态、电压、电流、温度、充放电限值、容量、循环次数、健康状态、状态、按名称列出的错误、警告和扩展错误字，以及电芯的最大最小值，并通过与其他 Pylontech 电池相同的电池消息送到服务器、Studio 和屏幕。面板在品牌列表和 RS-485 配置中提供“Dyness B4850 / Turbo Energy（RS485，Growatt 模式）”（地址 1，9600 波特），端口探测也会发出 Growatt BMS 的询问（从站 0 到 16，9600 和 19200 波特）。最大充电电流的单位、电流的正负号和健康状态的位，是对公开文档的解读，文档本身并未明确。仅用模拟器试验过，未在电池上试验：真实电池上的试验仍待台架。
 * **完全无应答时，首先提示对调 A 和 B：** 任何组合下都收不到一个字节（也没有帧错误）时，探测无法区分 A、B 接反的 RS-485 线路和断开的线路，因此它的结论（“这是接线问题，不是协议问题”）按以下顺序列出检查项：对调 A 和 B（最常见的原因）、电池的 RJ45 引脚（Pylontech 和 Dyness：1 脚 = 485A，2 脚 = GND，3 脚 = 485B，与厂家手册一致）、地址拨码开关、电缆是否接在电池的 RS-485 口上（而不是 CAN 或级联口）、起初只接一块电池，以及每次改动后重启电池。固件的探测记录、面板（八种语言）和 [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md) 中是同一段文字；不改变任何协议。已在电脑上测试，未在电路板上试过。
 * **无法读取的端口会说明原因：** *端口*页面会指出是只收到零、节点自己的询问原样返回、字节无法辨认（速率、电平或极性）、其他设备发出可读文字，还是始终收不到完整帧，并给出速率、引脚、极性、字节数和最后几个字节；若接的是 Pylontech 从机电池的控制台会明确说明，不应答资料卡的模块在*读数*页面上标出。已在电脑上测试，未在电路板上试过。
@@ -1242,7 +1242,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 * **带多路复用器的底板（*mux* 配置）：** 三个硬件 UART，每个前面有一个 74HC4052，为最多八个端口（分为 4、2、2 三组）轮流使用各自的线路；每个端口有自己的速度和极性，并通过 74HC595 为每个端口提供一个指示灯；较高的 Pylontech 电池堆的电芯可以轮流读取。对标准方言的逆变器，**第二路光伏输入**（`QPIGS2`）和**并联系统的单元**（`QPGS`）是可选的读数。以上均未在电路板上运行过。
 * **签名的无线更新：**节点只会从 GitHub 安装 SHA-256 匹配且带有维护者有效 Ed25519 签名的镜像（公钥在固件中，私钥从不离开维护者）；管理员在面板中手动上传的文件仍然被接受。面板的页面和消息有八种语言。
 * **带 PIN 的蓝牙配对：**六位 PIN 由设置码派生，打印在 USB 控制台上并向管理员显示在面板中；手机必须输入它才能写入节点的设置。
-* **尚未完成：** ANT-BMS 的蓝牙连接（节点使用更稳定的线缆）、Android 标签页，以及用真实逆变器运行和对真实电池的写入。
+* **尚未完成：** ANT-BMS 的蓝牙连接（节点使用更稳定的线缆）、Android 标签页，以及除计数器清零外对真实电池的写入。
 * **只有家中才能使用面板：**面板默认只响应私有网络（或所有者列出的网络，如 VPN），拒绝会把保存者自己挡在外面的列表，按人和按地址统计错误密码，并可在服务器代理之后工作，从而无需公开节点就能在家外访问。
 * **未知不等于没有：** REVO 逆变器没有警告查询，因此其消息带有 `warnings_known: false`，Studio 会把警告显示为“未知”而不是“无”。
 * **可选的与代理加密连接(TLS):** 默认关闭,因此节点仍像以前一样使用未加密的 MQTT。代理页面中的一个开关和一个用于填写本安装自有证书颁发机构证书(PEM,最大 2 KB)的框,会让节点用 `mqtts://` 连接、只信任该机构,并检查代理证书是否为其所到达的地址而签发;不是单个 PEM 证书的内容会被拒绝。已有主机测试覆盖;握手尚未在电路板上运行。
@@ -1279,7 +1279,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 | 向逆变器或 ANT-BMS 写入 | 逆变器（设置会改变住宅的供电方式）和 ANT-BMS（可能在负载下断开电池）的写入命令甚至无法构造 |
 | 荒谬的数值被当作真实值显示 | 不可能的数值会被限制在合约上限并在 `clamped` 中列出，服务器据此将其显示为非真实值；REVO 逆变器没有告警查询，所以其消息写 `warnings_known: false`，而不是声称没有告警 |
 
-从未从真实逆变器读取过任何帧（Pylontech 电池已在开发板上读取过）；格式依据公开文档和记忆编写，测试中的 ANT-BMS 帧由他人捕获。请阅读 [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) 和 [SECURITY.md](SECURITY.md)。""",
+已在开发板上读取过一台 5 kW 的 PI30 逆变器和 Pylontech 电池，其他逆变器方言尚未读取过；格式依据公开文档和记忆编写，测试中的 ANT-BMS 帧由他人捕获。请阅读 [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) 和 [SECURITY.md](SECURITY.md)。""",
       "interfaces": r"""| 部分 | 作用 |
 |---|---|
 | MQTT | `armor/solar/<节点>/<设备>/state`（每个逆变器或电池组一条消息，类型为 ARMOR-COMMON 合约中的 `inverter` 或 `battery`）、`armor/solar/<节点>/maintenance/{command,result}`、`armor/health/<节点>`（遗嘱）、`armor/control/<id>/{command,result,maintenance}` 和 `armor/control/all/command` |
@@ -1338,21 +1338,21 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "structure": structure("zh", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**目前已知的限制**
 
-* Voltronic、Pylontech 和 ANT-BMS 的帧、校验和与读数已对照文档中的帧和录制的样本检查；已在开发板上读取过 Pylontech 电池，尚未与真实逆变器通信过。
+* Voltronic、Pylontech 和 ANT-BMS 的帧、校验和与读数已对照文档中的帧和录制样本进行检查；已在电路板上读取过 Pylontech 电池和一台逆变器。
 * 网页面板已在开发板上使用过，也在浏览器中对节点的模拟进行测试。
-* 已在开发板上试过：通过端口读取 Pylontech 电池、Wi-Fi、MQTT 和网页面板。逆变器和电池写入尚未试过。
+* 已在电路板上试过：读取 Pylontech 电池和一台 5 kW 的 PI30 逆变器（RS232）、Wi-Fi、ESP32-S3-ETH 板、MQTT、网页面板、无应答端口检测以及一次网络更新。对电池试过的唯一写入是计数器清零。
 * 设置码、限制错误密码次数的登录、蓝牙 PIN 和签名更新已在主机上测试；没有经过独立审查。
-* 哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。
-* 对 Pylontech 电池的写入默认关闭，只对照模拟器测试过。
+* 哈希与 Ed25519 签名检查以及回滚逻辑在主机上通过；已在电路板上完成过一次网络更新。
+* 对 Pylontech 电池的写入默认关闭；在真实电池上只试过计数器清零，其余只对照模拟器测试过。
 
 **下一步**
 
-* 用真实逆变器试验节点，然后试验 ANT-BMS 的蓝牙连接（目前使用线缆）、空中更新以及对电池的写入。""",
+* 试验其他逆变器方言、ANT-BMS 的蓝牙连接（目前使用线缆）、三到四个电池包的电池组以及对电池的其他写入。""",
     },
   },
   "pt": {
     "tagline": "Nó de ligação solar: lê inversores e baterias através de até dez portas série (firmware ESP32-S3, o seu painel web e a biblioteca de protocolos)",
-    "honest": "O firmware compila no contentor ESP-IDF 5.5.5, o seu núcleo (as definições, a troca com cada tipo de equipamento, a aritmética da UART emulada, o canal Bluetooth, as verificações de versão e assinatura: 33 000+ verificações em {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de teste) é testado num computador com equipamentos de substituição, as mensagens que produz são aceites pelo ARMOR-COMMON e o painel foi exercitado num navegador contra um nó de substituição. **Numa placa real só se experimentou isto: a leitura de baterias Pylontech pelas suas portas, o Wi-Fi, o MQTT e o painel web.** Nenhum inversor foi ligado e nada foi escrito numa bateria; tudo o resto, incluindo os formatos dos inversores, não está confirmado em hardware. As tramas ANT-BMS dos seus testes foram capturadas por outras pessoas nas suas próprias unidades: este projeto ainda não leu nenhuma por si.",
+    "honest": "O firmware compila no contentor ESP-IDF 5.5.5, o seu núcleo (as definições, a troca com cada tipo de equipamento, a aritmética da UART emulada, o canal Bluetooth, as verificações de versão e assinatura: 33 000+ verificações em {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de teste) é testado num computador com equipamentos de substituição, as mensagens que produz são aceites pelo ARMOR-COMMON e o painel foi exercitado num navegador contra um nó de substituição. **Numa placa real leu baterias Pylontech pelas suas portas e um inversor PI30 de 5 kW por RS232, serviu Wi-Fi, MQTT e o painel web, funcionou na placa ESP32-S3-ETH e foi atualizado pela rede, e as baterias veem-se com todas as células no ARMOR-STUDIO e na app do telemóvel.** Tirando a reposição a zero dos contadores de uma bateria, ordenada no ecrã solar, não se escreveu nada em nenhuma bateria; o resto não está confirmado em hardware. As tramas ANT-BMS dos seus testes foram capturadas por outras pessoas nas suas próprias unidades: este projeto ainda não leu nenhuma por si.",
     "glance": [
       [
         "Função",
@@ -1376,7 +1376,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
       [
         "Em hardware real",
-        "Leitura de baterias Pylontech pelas portas, Wi-Fi, MQTT e painel web. Inversores e escritas em baterias: por experimentar. Nível de evidência: só bancada (uma placa na bancada do mantenedor); não comprovado no terreno",
+        "Leitura de baterias Pylontech e de um inversor PI30 de 5 kW, Wi-Fi, a placa ESP32-S3-ETH, MQTT, painel web e uma atualização pela rede. Escrita nas baterias: apenas a reposição dos contadores. Nível de evidência: apenas bancada (uma placa na bancada do autor); não comprovado em campo",
       ],
       [
         "Licença",
@@ -1386,12 +1386,12 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
     "status": {
       "software": "O firmware compila no contentor ESP-IDF 5.5.5 para as duas placas (Wi-Fi e Ethernet).",
       "tests": "Passam 33.000+ verificações em {{fact:ctest_cpp:ARMOR-NODE-SOLAR}} programas de anfitrião (`ctest`): as definições, a troca com cada tipo de equipamento, a UART emulada, o canal Bluetooth e as verificações de versão.",
-      "protocols": "As tramas, somas de verificação e leituras de Voltronic, Pylontech e ANT-BMS são verificadas contra as tramas documentadas e amostras gravadas; já se leram baterias Pylontech numa placa, um inversor real ainda não.",
+      "protocols": "As tramas, somas de verificação e leituras Voltronic, Pylontech e ANT-BMS são verificadas contra as tramas documentadas e amostras gravadas; numa placa foram lidas baterias Pylontech e um inversor.",
       "ui": "O painel web foi usado numa placa e é também exercitado num navegador contra uma simulação do nó.",
-      "hardware": "Experimentado numa placa: a leitura de baterias Pylontech pelas suas portas, o Wi-Fi, o MQTT e o painel web. Os inversores e as escritas em baterias não foram experimentados.",
+      "hardware": "Testado numa placa: leitura de baterias Pylontech e de um inversor PI30 de 5 kW por RS232, Wi-Fi, a placa ESP32-S3-ETH, MQTT, painel web, a deteção de porta muda e uma atualização pela rede. A única escrita testada numa bateria é a reposição dos contadores.",
       "security": "O código de configuração, o acesso com limite de palavras-passe erradas, o PIN Bluetooth e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.",
-      "updates": "As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.",
-      "writing": "A escrita nas baterias Pylontech está desativada por predefinição e só foi testada contra um simulador.",
+      "updates": "As verificações de hash e assinatura Ed25519 e a lógica de reversão passam no host; foi feita uma atualização pela rede numa placa.",
+      "writing": "A escrita nas baterias Pylontech está desativada por predefinição; numa bateria real só se experimentou a reposição dos contadores, o resto apenas contra um simulador.",
       "integration": "As mensagens do nó são validadas contra os esquemas partilhados e os vetores de conformidade do ARMOR-COMMON. O seu cliente MQTT é exercitado contra um Mosquitto real nos testes, e o MQTT foi experimentado numa placa.",
       "docs": "Oito idiomas, o guia do firmware, as notas de cablagem e o registo de alterações estão atualizados.",
     },
@@ -1411,7 +1411,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 * **Inversores Voltronic / MPP Solar** (Axpert, PIP, InfiniSolar e clones), RS232 a 2400 baud: as tramas e o seu CRC, e as leituras `QPIGS` (rede, saída, bateria, FV, bits de estado), `QMOD` (modo), `QPIWS` (avisos e avarias por nome) e `QPIRI` (valores nominais). Só se podem construir comandos de leitura: uma definição muda a forma como a casa é alimentada. Três dialetos, escolhidos na porta ou encontrados por ela (*auto*): PI30, REVO (outro `QPIGS`, respostas com soma de controlo) e PI18 (`^P005GS`: InfiniSolar V, LV5048, SunGoldPower), só de leitura.
 * **Outros protocolos, um só catálogo:** inversores e carregadores Modbus (EASun SMG II, SRNE), placas de bateria DALY, JBD e JK, Victron VE.Direct e as variantes PI41 e PI34 da família Voltronic, cada um com o seu tipo de porta ([protocolos](docs/PROTOCOLS.md)). Escritos a partir dos documentos públicos e experimentados apenas num computador. Um inversor que nunca responde ao modo ou aos avisos é lido na mesma, e a vista em bruto de uma porta mostra o que foi enviado e o último erro. Uma porta Modbus também pode ler um controlador de carga a partir de uma tabela de registos («SRNE MPPT (register table)», desligado por omissão; não experimentado num controlador).
 * **Baterias por Modbus RTU, Seplos e Growatt:** baterias PACE, DALY, JK e Seplos V3 (apenas as funções 03 e 04, registos de documentos públicos), telemetria Seplos 2.0 e inversores Growatt (registos de entrada). O nó apenas os lê; nenhum destes equipamentos foi ligado (apenas simulador).
-* **Sondar uma porta muda:** um diagnóstico lançado no painel que percorre velocidades, formatos e polaridades só com perguntas de leitura (nunca uma ordem de escrita), guarda cada byte enviado e recebido e distingue um eco de uma resposta e do silêncio. Não experimentado numa placa.
+* **Sondar uma porta muda:** um diagnóstico lançado no painel que percorre velocidades, formatos e polaridades só com perguntas de leitura (nunca uma ordem de escrita), guarda cada byte enviado e recebido e distingue um eco de uma resposta e do silêncio. A deteção de porta muda foi experimentada numa placa.
 * **Dyness B4850 / Turbo Energy no seu modo Growatt (só leitura):** uma bateria com os interruptores DIP no modo "Growatt SPF over RS485" ignora toda a pergunta Pylontech, por isso o nó tem um controlador próprio, `growatt-bms` (uma variante da porta Pylontech: 9600 baud 8N1, endereços de 1 a 16, apenas a função `0x03` de Modbus RTU; a função `0x10` nunca é construída). Lê os registos `0x0010` a `0x001F` e, se a bateria os responder, `0x0020` a `0x002F`: estado de carga, tensão, corrente, temperatura, limites de carga e descarga, capacidade, ciclos, estado de saúde, estado, palavras de erro, aviso e erro alargado pelo nome e os extremos das células, enviados ao servidor, ao Studio e ao ecrã na mesma mensagem de bateria das outras baterias Pylontech. O painel oferece-o como "Dyness B4850 / Turbo Energy (RS485, modo Growatt)" na lista de marcas e no perfil RS-485 (endereço 1, 9600 baud), e a sonda de porta também faz as perguntas do BMS Growatt (escravos 0 a 16, a 9600 e 19200 baud). A unidade da corrente máxima de carga, o sinal da corrente e os bits do estado de saúde são leituras do documento público, que não as esclarece. Testado só com o simulador, não numa bateria: o teste com uma bateria real fica pendente de bancada.
 * **O silêncio total diz primeiro para trocar A e B:** quando não volta um único byte em nenhuma combinação (e sem erro de trama), a sonda não distingue uma linha RS-485 com A e B trocados de uma morta, por isso o seu veredicto ("Isto é cablagem, não um protocolo") lista as verificações por esta ordem: trocar A e B (a causa mais frequente), os pinos RJ45 da bateria (Pylontech e Dyness: pino 1 = 485A, pino 2 = GND, pino 3 = 485B, como no manual do fabricante), os interruptores DIP do endereço, que o cabo esteja na porta RS-485 da bateria (não na CAN nem na de ligação), uma só bateria no início e reiniciar a bateria depois de cada alteração. O mesmo texto está no registo da sonda do firmware, no painel (oito línguas) e em [docs/NODE_FIRMWARE.md](docs/NODE_FIRMWARE.md); nenhum protocolo muda. Testado num computador, não numa placa.
 * **Uma porta ilegível diz porquê:** a página *Portas* indica se só chegam zeros, se volta a própria pergunta do nó, se os bytes são ilegíveis (velocidade, nível ou polaridade), se outro equipamento escreve texto legível ou se nunca chega uma trama inteira, com a velocidade, os pinos, a polaridade, o número de bytes e os últimos; a consola de uma bateria Pylontech escrava é assinalada como tal, e um módulo que não responde à sua ficha fica marcado na página *Leituras*. Testado num computador; não numa placa.
@@ -1425,7 +1425,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 * **A placa base com multiplexadores (o perfil *mux*):** três UART de hardware, cada uma atrás de um 74HC4052, servem até oito portas em grupos de 4, 2 e 2 que se revezam na sua linha, cada porta com a sua própria velocidade e polaridade, e um LED por porta através de um 74HC595; as células de um conjunto Pylontech alto podem ler-se em rotação. Para um inversor no dialeto padrão, a **segunda entrada FV** (`QPIGS2`) e as **unidades de um sistema em paralelo** (`QPGS`) são leituras opcionais. Nada disto correu numa placa.
 * **Atualizações pelo ar assinadas:** o nó só instala do GitHub uma imagem cujo SHA-256 coincide e que leva uma assinatura Ed25519 válida do responsável (a chave pública está no firmware, a privada nunca sai do responsável); um ficheiro carregado à mão por um administrador no painel continua a ser aceite. As páginas e mensagens do painel estão em oito idiomas.
 * **Emparelhamento Bluetooth com PIN:** o PIN de seis dígitos deriva do código de configuração, é impresso na consola USB e mostrado a um administrador no painel; o telemóvel tem de o introduzir antes de poder escrever as definições do nó.
-* **Ainda não:** a ligação Bluetooth do ANT-BMS (o nó usa o cabo, o mais estável dos dois) e uma execução com um inversor real e escritas numa bateria real.
+* **Ainda não:** a ligação Bluetooth do ANT-BMS (o nó usa o cabo, o mais estável dos dois) e escritas numa bateria real além da reposição dos contadores.
 * **Só a casa pode usar o painel:** o painel responde por omissão à rede privada (ou às redes que o dono indicar, como uma VPN), recusa uma lista que deixaria de fora quem a guarda, conta as palavras-passe erradas por pessoa e por endereço e funciona atrás do proxy do servidor para ser alcançado de fora de casa sem publicar o nó.
 * **Desconhecido não é nenhum:** um inversor REVO não tem consulta de avisos, por isso a sua mensagem leva `warnings_known: false` e o Studio mostra os avisos como desconhecidos em vez de "nenhum".
 * **Ligação cifrada opcional ao broker (TLS):** desativada por predefinição, por isso o nó fala MQTT sem cifra como antes. Um interruptor e uma caixa para o certificado da autoridade própria da instalação (PEM, no máximo 2 KB) na página Broker fazem-no ligar-se com `mqtts://`, confiar só nessa autoridade e verificar que o certificado do broker foi feito para o endereço alcançado; o que não for um único certificado PEM é recusado. Coberto por testes no computador; o handshake ainda não foi executado numa placa.
@@ -1462,7 +1462,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 | Escrever num inversor ou num ANT-BMS | Os comandos de escrita de um inversor (uma definição muda como a casa é alimentada) e de um ANT-BMS (pode desligar uma bateria sob carga) nem sequer se podem construir |
 | Números absurdos mostrados como reais | Um valor impossível é retido no limite do contrato e nomeado em `clamped`, para o servidor o mostrar como não real; um inversor REVO não tem consulta de avisos, por isso a sua mensagem diz `warnings_known: false` em vez de afirmar que não há avisos |
 
-Nenhuma trama foi lida de um inversor real (já se leram baterias Pylontech numa placa); os formatos estão escritos a partir de documentos públicos e de memória, e as tramas ANT-BMS dos testes foram capturadas por outras pessoas. Leia [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) e [SECURITY.md](SECURITY.md).""",
+Numa placa já se leram um inversor PI30 de 5 kW e baterias Pylontech; os outros dialetos de inversor não; os formatos estão escritos a partir de documentos públicos e de memória, e as tramas ANT-BMS dos testes foram capturadas por outras pessoas. Leia [docs/BATTERY_MAINTENANCE.md](docs/BATTERY_MAINTENANCE.md) e [SECURITY.md](SECURITY.md).""",
       "interfaces": r"""| Parte | O que define |
 |---|---|
 | MQTT | `armor/solar/<nó>/<dispositivo>/state` (uma mensagem por inversor ou pilha de baterias, tipo `inverter` ou `battery` do contrato do ARMOR-COMMON), `armor/solar/<nó>/maintenance/{command,result}`, `armor/health/<nó>` (testamento), `armor/control/<id>/{command,result,maintenance}` e `armor/control/all/command` |
@@ -1521,16 +1521,16 @@ O `test_clock` só imprime `ok` e não tem contador; cada um dos outros programa
       "structure": structure("pt", "ARMOR-NODE-SOLAR"),
       "roadmap": r"""**Limites conhecidos hoje**
 
-* As tramas, somas de verificação e leituras de Voltronic, Pylontech e ANT-BMS são verificadas contra as tramas documentadas e amostras gravadas; já se leram baterias Pylontech numa placa, um inversor real ainda não.
+* As tramas, somas de verificação e leituras Voltronic, Pylontech e ANT-BMS são verificadas contra as tramas documentadas e amostras gravadas; numa placa foram lidas baterias Pylontech e um inversor.
 * O painel web foi usado numa placa e é também exercitado num navegador contra uma simulação do nó.
-* Experimentado numa placa: a leitura de baterias Pylontech pelas suas portas, o Wi-Fi, o MQTT e o painel web. Os inversores e as escritas em baterias não foram experimentados.
+* Testado numa placa: leitura de baterias Pylontech e de um inversor PI30 de 5 kW por RS232, Wi-Fi, a placa ESP32-S3-ETH, MQTT, painel web, a deteção de porta muda e uma atualização pela rede. A única escrita testada numa bateria é a reposição dos contadores.
 * O código de configuração, o acesso com limite de palavras-passe erradas, o PIN Bluetooth e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.
-* As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.
-* A escrita nas baterias Pylontech está desativada por predefinição e só foi testada contra um simulador.
+* As verificações de hash e assinatura Ed25519 e a lógica de reversão passam no host; foi feita uma atualização pela rede numa placa.
+* A escrita nas baterias Pylontech está desativada por predefinição; numa bateria real só se experimentou a reposição dos contadores, o resto apenas contra um simulador.
 
 **A seguir**
 
-* Experimentar o nó com um inversor real, e depois a ligação Bluetooth do ANT-BMS (hoje usa-se o cabo), a atualização pelo ar e as escritas numa bateria.""",
+* Experimentar os outros dialetos de inversor, a ligação Bluetooth do ANT-BMS (hoje usa-se o cabo), bancos de três ou quatro packs e as outras escritas numa bateria.""",
     },
   },
 }

@@ -104,7 +104,7 @@ ARMOR-DOCS es la memoria de la familia: es donde viven la arquitectura, la base 
 |---|---|
 | Publicar algo privado | `publication_check.py` solo lee git (ficheros versionados e historial, nunca los ignorados) y nunca imprime el secreto. BLOCK: una clave privada, una IP pública, un correo personal, un `secrets/` o `.env` versionado, un commit con coautor o cola de IA, un autor de commit distinto del del proyecto; REVIEW: una línea que parece una contraseña o token literal; sale con 1 ante cualquier BLOCK |
 | Un historial con restos | `clean_history.py` hace una copia publicable de un repositorio con un solo commit hecho por el autor del proyecto |
-| Afirmar más de lo probado | `docs/CAPABILITY_MATRIX.md` tiene tres niveles (Simulated, Local, Verified) más None, Absent y Local-not-activated; solo las filas Verified han tocado hardware (el banco de la CM5 en uso diario) |
+| Afirmar más de lo probado | `docs/CAPABILITY_MATRIX.md` tiene tres niveles (Simulated, Local, Verified) más None, Absent y Local-not-activated; solo las filas Verified han tocado hardware (el banco de la CM5) |
 | Un README que dice algo distinto del proyecto | La versión y la madurez de cada README se leen de su propio manifiesto; cada push comprueba que los README, los banners y el catálogo están al día y que cada repositorio del registro tiene su tabla de estado |
 
 Los documentos de seguridad de la familia son [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) (el diseño de VLAN, lo que el código hace cumplir y lo que aún falta) y [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Nada de esto prueba la ausencia de un secreto.
@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Límites conocidos hoy**
 
 * La matriz de capacidades es la verdad sobre lo que ha corrido: hasta que una fila diga Verified, no ha tocado hardware real.
-* Solo el nodo radar, el nodo solar, la pantalla táctil solar y el banco de la CM5 han corrido en hardware real.
+* El banco de la CM5, el nodo radar, el nodo solar y la pantalla táctil solar han funcionado en hardware real; los nodos de alarma, eléctrico y de pared solo han arrancado en una placa.
 * Sin revisión de seguridad independiente.
 
 **Lo siguiente**
@@ -229,7 +229,7 @@ El README y los textos existen en inglés, español, francés, italiano, alemán
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Nodo eléctrico: medidores, el mensaje de las lecturas de la red y las reglas de maniobra
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Nodo y panel de alarma: zonas, armado, retardos, sirena y PIN, con el servidor o sin él
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Panel táctil: el estado del sistema en una pantalla de pared, armar y reconocer, y el hogar del asistente de voz
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Pantalla táctil solar: las baterías y los inversores tal como los conoce ARMOR-SERVER (funciona en su placa real; la actualización por red no se ha probado en ella)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Pantalla táctil solar: las baterías y los inversores tal como los conoce ARMOR-SERVER (funciona en su placa real)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - La red local: sus dispositivos, internet y lo que cambia
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Coordinador central: telemetría, alarmas, dispositivos, lecturas solares y cámaras
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Consola web: cámaras, radar, alarmas, energía solar y el diseñador 2D/3D del emplazamiento

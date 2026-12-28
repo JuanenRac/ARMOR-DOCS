@@ -104,7 +104,7 @@ ARMOR-DOCS is the family's memory: it is where the architecture, the security ba
 |---|---|
 | Publishing something private | `publication_check.py` reads only git (tracked files and history, never ignored files) and never prints the secret. BLOCK: a private key, a public IP address, a personal e-mail address, a tracked `secrets/` or `.env`, a commit with a co-author or an AI trailer, a commit author other than the project's; REVIEW: a line that looks like a literal password or token; it exits 1 on any BLOCK |
 | A history with leftovers | `clean_history.py` makes a publishable copy of a repository with a single commit made by the project's author |
-| Claiming more than has been proven | `docs/CAPABILITY_MATRIX.md` has three levels (Simulated, Local, Verified) plus None, Absent and Local-not-activated; only the Verified rows have touched hardware (the CM5 test bench in daily use) |
+| Claiming more than has been proven | `docs/CAPABILITY_MATRIX.md` has three levels (Simulated, Local, Verified) plus None, Absent and Local-not-activated; only the Verified rows have touched hardware (the CM5 test bench) |
 | A README that says something else than the project | The version and the maturity of each README are read from its own manifest; every push checks that the READMEs, the banners and the catalogue are current and that every repository of the registry has its status table |
 
 The security documents of the family are [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) (the VLAN design, what the code enforces and what is still missing) and [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Nothing here proves the absence of a secret.
@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Known limits today**
 
 * The capability matrix is the truth about what has run: until a row says Verified, it has not touched real hardware.
-* Only the radar node, the solar node, the solar touch screen and the CM5 test bench have run on real hardware.
+* The CM5 test bench, the radar node, the solar node and the solar touch screen have worked on real hardware; the alarm, electrical and wall-panel nodes have only booted on a board.
 * No independent security review.
 
 **Next**
@@ -229,7 +229,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Electrical node: meters, the message of the network's readings and the rules for switching
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Alarm node and panel: zones, arming, delays, siren and PIN, with the server or without it
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Touch panel: the state of the system on a wall screen, arming and acknowledging, and the home of the voice assistant
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board; updates over the network not tried there)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - The local network: its devices, the internet and what changes
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Central coordinator: telemetry, alarms, devices, solar readings and cameras
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web console: cameras, radar, alarms, solar energy and the 2D/3D site designer

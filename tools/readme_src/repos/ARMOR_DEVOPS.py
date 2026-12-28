@@ -5,7 +5,7 @@ from readme_src._kit import CONTRIB, GL, LGS, LICENSE_VALUE, P, T, arch, code, s
 FACTS = {'emoji': '🚀',
  'layout': 'universal',
  'license_badge': 'License-GPL%203.0--or--later-blue',
- 'status': [['software', 'yellow'], ['tests', 'yellow'], ['hardware', 'orange'], ['updates', 'orange'], ['docs', 'green']],
+ 'status': [['software', 'yellow'], ['tests', 'yellow'], ['hardware', 'yellow'], ['updates', 'yellow'], ['docs', 'green']],
  'badges': [['Deploy', 'Docker%20Compose', '2496ed'], ['Bench', 'systemd', 'FFB020'], ['Tests', '{{fact:tests:ARMOR-DEVOPS}}', '00E5FF']]}
 
 # the sentences of the previous layout that the new one keeps (already written in the eight languages)
@@ -14,14 +14,10 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                                'never seen the project is not proven.',
                    'tests': 'The backup and restore scripts have a passing round-trip test, the two helpers have their own tests, and the Docker topology with its '
                             'optional TLS profile was built and run with Docker Engine in WSL; the whole topology has not run on its target.',
-                   'hardware': 'It runs the CM5 test bench in daily use; nothing has run on the Jetson.',
+                   'hardware': 'It runs the CM5 test bench; nothing has run on the Jetson.',
                    'updates': 'Updates of the components from GitHub, through Studio, have been done on the CM5 test bench.',
                    'docs': 'Eight languages and the changelog are up to date.'},
-        'honest': 'The CM5 bench installer has been run on a real CM5 that hosts other software, which stayed healthy, and the bench runs in daily use with the server, '
-                  'Studio, the network node, the observation and voice services, the broker and the two helpers below; updates of its components from GitHub (through '
-                  'Studio) have been done on it. The Docker Compose topology and its optional TLS profile have been built and run for real with Docker Engine in WSL '
-                  '(`scripts/test_compose.sh`), but **not on the Jetson**. The backup and restore scripts have a passing round-trip test, and the two helpers have their '
-                  'own tests. What is **not** proven: a clean install on a machine that has never seen the project, and the whole Docker topology on its target.',
+        'honest': 'On that bench the broker over TLS, the rollback of an update, the host firewall and the LAN certificate have been tried. The CM5 bench installer has been run on a real CM5 that hosts other software, which stayed healthy, and the bench runs with the server, Studio, the network node, the observation and voice services, the broker and the two helpers below; updates of its components from GitHub (through Studio) have been done on it. The Docker Compose topology and its optional TLS profile have been built and run for real with Docker Engine in WSL (`scripts/test_compose.sh`), but **not on the Jetson**. The backup and restore scripts have a passing round-trip test, and the two helpers have their own tests. What is **not** proven: a clean install on a machine that has never seen the project, and the whole Docker topology on its target.',
         'bullets': ['**CM5 test bench:** `scripts/deploy_cm5.sh` builds in a clean copy, sends one archive and runs `scripts/install_cm5.sh`, which creates its own '
                     'user, its own directory and systemd units on their own ports for the server and Studio, and, with options, the MQTT broker, the network node, the '
                     'observation service, the voice gateway, the administration agent, the maintenance helper and the daily backup. It never touches what else the '
@@ -72,17 +68,17 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                "voice services and the broker on the CM5 test bench, makes the packages of each release that [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)'s "
                '*Updates* tab installs from GitHub, and holds the two small helpers that let Studio update the installation and manage its services without ever running '
                'as root.',
-        'hardware': 'Runs the CM5 test bench in daily use, on a real CM5 that hosts other software; not yet on the Jetson'},
+        'hardware': 'Runs the CM5 test bench, on a real CM5 that hosts other software; not yet on the Jetson'},
  'es': {'tagline': 'Despliegue, el banco de pruebas de la CM5, sus actualizaciones desde GitHub y el mantenimiento de la instalación',
         'status': {'software': 'El instalador del banco CM5 se ha ejecutado en una CM5 real que aloja otro software, que siguió sano; una instalación limpia en una '
                                'máquina que nunca ha visto el proyecto no está probada.',
                    'tests': 'Los scripts de copia y restauración tienen una prueba de ida y vuelta que pasa, los dos ayudantes tienen sus propias pruebas, y la '
                             'topología Docker con su perfil TLS opcional se construyó y ejecutó con Docker Engine en WSL; la topología completa no ha funcionado en su '
                             'destino.',
-                   'hardware': 'Gestiona el banco de pruebas CM5 en uso diario; nada ha funcionado en la Jetson.',
+                   'hardware': 'Ejecuta el banco de pruebas CM5; nada ha corrido en el Jetson.',
                    'updates': 'Las actualizaciones de los componentes desde GitHub, a través de Studio, se han hecho en el banco de pruebas CM5.',
                    'docs': 'Ocho idiomas y el historial de cambios están al día.'},
-        'honest': 'El instalador del banco de la CM5 se ha ejecutado en una CM5 real que aloja otro software, que siguió sano, y el banco corre en uso diario con el '
+        'honest': 'En ese banco se han probado el broker con TLS, la vuelta atrás de una actualización, el cortafuegos del equipo y el certificado LAN. El instalador del banco de la CM5 se ha ejecutado en una CM5 real que aloja otro software, que siguió sano, y el banco corre con el '
                   'servidor, Studio, el nodo de red, los servicios de observación y de voz, el broker y los dos ayudantes de abajo; en él se han hecho actualizaciones '
                   'de sus componentes desde GitHub (a través de Studio). La topología Docker Compose y su perfil TLS opcional se han construido y ejecutado de verdad '
                   'con Docker Engine en WSL (`scripts/test_compose.sh`), pero **no en la Jetson**. Los scripts de copia de seguridad y restauración tienen una prueba de '
@@ -138,7 +134,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                'de voz y el broker en el banco de pruebas de la CM5, hace los paquetes de cada versión que la pestaña *Actualizaciones* de '
                '[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) instala desde GitHub, y guarda los dos pequeños ayudantes que dejan a Studio actualizar la '
                'instalación y gestionar sus servicios sin ejecutarse nunca como root.',
-        'hardware': 'Gobierna el banco de pruebas de la CM5 en uso diario, en una CM5 real que aloja otro software; aún no en la Jetson',
+        'hardware': 'Ejecuta el banco de pruebas CM5, en una CM5 real que aloja otro software; todavía no en el Jetson',
         'requirements': ['Docker Engine con Compose (para la topología de contenedores)',
                          'una CM5 o cualquier máquina basada en Debian accesible por SSH (para el banco de pruebas)',
                          'Bash, `ssh` y `tar` en la máquina que despliega']},
@@ -148,10 +144,10 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'tests': 'Les scripts de sauvegarde et de restauration ont un test aller-retour qui réussit, les deux assistants ont leurs propres tests, et la '
                             "topologie Docker avec son profil TLS optionnel a été construite et exécutée avec Docker Engine sous WSL ; la topologie complète n'a pas "
                             'tourné sur sa cible.',
-                   'hardware': "Il fait tourner le banc d'essai CM5 au quotidien ; rien n'a tourné sur le Jetson.",
+                   'hardware': "Il fait tourner le banc d'essai CM5 ; rien n'a tourné sur le Jetson.",
                    'updates': "Les mises à jour des composants depuis GitHub, via Studio, ont été faites sur le banc d'essai CM5.",
                    'docs': 'Huit langues et le journal des modifications sont à jour.'},
-        'honest': "L'installateur du banc CM5 a été exécuté sur un vrai CM5 qui héberge d'autres logiciels, restés sains, et le banc fonctionne en usage quotidien avec "
+        'honest': "Sur ce banc, le broker en TLS, le retour arrière d’une mise à jour, le pare-feu de la machine et le certificat LAN ont été essayés. L'installateur du banc CM5 a été exécuté sur un vrai CM5 qui héberge d'autres logiciels, restés sains, et le banc fonctionne avec "
                   "le serveur, Studio, le nœud réseau, les services d'observation et de voix, le broker et les deux assistants ci-dessous ; des mises à jour de ses "
                   'composants depuis GitHub (via Studio) y ont été faites. La topologie Docker Compose et son profil TLS facultatif ont été construits et exécutés pour '
                   'de vrai avec Docker Engine dans WSL (`scripts/test_compose.sh`), mais **pas sur le Jetson**. Les scripts de sauvegarde et de restauration ont un test '
@@ -209,7 +205,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                "d'observation et de voix et le broker sur le banc de test CM5, fait les paquets de chaque version que l'onglet *Mises à jour* "
                "d'[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) installe depuis GitHub, et garde les deux petits assistants qui permettent à Studio de "
                "mettre à jour l'installation et de gérer ses services sans jamais tourner en root.",
-        'hardware': "Fait tourner le banc de test CM5 en usage quotidien, sur un vrai CM5 qui héberge d'autres logiciels ; pas encore sur le Jetson",
+        'hardware': "Fait tourner le banc d'essai CM5, sur une vraie CM5 qui héberge d'autres logiciels ; pas encore sur le Jetson",
         'requirements': ['Docker Engine avec Compose (pour la topologie en conteneurs)',
                          "un CM5 ou toute machine basée sur Debian accessible en SSH (pour le banc d'essai)",
                          'Bash, `ssh` et `tar` sur la machine qui déploie']},
@@ -219,10 +215,10 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'tests': 'Gli script di backup e ripristino hanno un test di andata e ritorno che passa, i due assistenti hanno i propri test e la topologia Docker '
                             'con il profilo TLS opzionale è stata costruita ed eseguita con Docker Engine in WSL; la topologia completa non ha girato sulla sua '
                             'destinazione.',
-                   'hardware': 'Gestisce il banco di prova CM5 in uso quotidiano; nulla ha girato sulla Jetson.',
+                   'hardware': 'Esegue il banco di prova CM5; nulla è girato sul Jetson.',
                    'updates': 'Gli aggiornamenti dei componenti da GitHub, tramite Studio, sono stati eseguiti sul banco di prova CM5.',
                    'docs': 'Otto lingue e il registro delle modifiche sono aggiornati.'},
-        'honest': "L'installatore del banco CM5 è stato eseguito su una vera CM5 che ospita altro software, rimasto sano, e il banco funziona in uso quotidiano con il "
+        'honest': "Su quel banco sono stati provati il broker con TLS, il ritorno indietro di un aggiornamento, il firewall della macchina e il certificato LAN. L'installatore del banco CM5 è stato eseguito su una vera CM5 che ospita altro software, rimasto sano, e il banco funziona con il "
                   'server, Studio, il nodo di rete, i servizi di osservazione e di voce, il broker e i due assistenti qui sotto; vi sono stati fatti aggiornamenti dei '
                   'suoi componenti da GitHub (tramite Studio). La topologia Docker Compose e il suo profilo TLS opzionale sono stati costruiti ed eseguiti davvero con '
                   'Docker Engine in WSL (`scripts/test_compose.sh`), ma **non sul Jetson**. Gli script di backup e ripristino hanno un test di andata e ritorno che '
@@ -278,7 +274,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                'osservazione e di voce e il broker sul banco di prova CM5, fa i pacchetti di ogni versione che la scheda *Aggiornamenti* di '
                '[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) installa da GitHub, e tiene i due piccoli assistenti che permettono a Studio di aggiornare '
                "l'impianto e gestire i suoi servizi senza mai girare come root.",
-        'hardware': 'Governa il banco di prova CM5 in uso quotidiano, su una vera CM5 che ospita altro software; non ancora sul Jetson',
+        'hardware': 'Esegue il banco di prova CM5, su una CM5 reale che ospita altro software; non ancora sul Jetson',
         'requirements': ['Docker Engine con Compose (per la topologia a container)',
                          'un CM5 o qualsiasi macchina basata su Debian raggiungibile via SSH (per il banco di prova)',
                          'Bash, `ssh` e `tar` sulla macchina che distribuisce']},
@@ -288,11 +284,11 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                    'tests': 'Die Skripte für Sicherung und Wiederherstellung haben einen bestandenen Hin-und-zurück-Test, die beiden Helfer haben eigene Tests, und die '
                             'Docker-Topologie mit ihrem optionalen TLS-Profil wurde mit Docker Engine in WSL gebaut und ausgeführt; die gesamte Topologie lief nicht auf '
                             'ihrem Ziel.',
-                   'hardware': 'Er betreibt den CM5-Prüfstand im täglichen Einsatz; auf dem Jetson lief nichts.',
+                   'hardware': 'Er betreibt den CM5-Prüfstand; auf dem Jetson lief noch nichts.',
                    'updates': 'Aktualisierungen der Komponenten von GitHub über Studio wurden auf dem CM5-Prüfstand durchgeführt.',
                    'docs': 'Acht Sprachen und das Änderungsprotokoll sind aktuell.'},
-        'honest': 'Der Installer des CM5-Testaufbaus wurde auf einem echten CM5 ausgeführt, der andere Software beherbergt und gesund blieb, und der Aufbau läuft im '
-                  'täglichen Einsatz mit dem Server, Studio, dem Netzwerkknoten, den Beobachtungs- und Sprachdiensten, dem Broker und den zwei Helfern unten; Updates '
+        'honest': 'Auf diesem Prüfstand wurden der Broker über TLS, das Zurückrollen einer Aktualisierung, die Firewall des Rechners und das LAN-Zertifikat erprobt. Der Installer des CM5-Testaufbaus wurde auf einem echten CM5 ausgeführt, der andere Software beherbergt und gesund blieb, und der Aufbau läuft '
+                  'mit dem Server, Studio, dem Netzwerkknoten, den Beobachtungs- und Sprachdiensten, dem Broker und den zwei Helfern unten; Updates '
                   'seiner Komponenten von GitHub (über Studio) wurden darauf durchgeführt. Die Docker-Compose-Topologie und ihr optionales TLS-Profil wurden mit Docker '
                   'Engine in WSL wirklich gebaut und ausgeführt (`scripts/test_compose.sh`), aber **nicht auf dem Jetson**. Die Sicherungs- und '
                   'Wiederherstellungsskripte haben einen bestandenen Hin-und-zurück-Test, und die beiden Helfer haben eigene Tests. **Nicht** bewiesen: eine saubere '
@@ -349,17 +345,17 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                'Beobachtungs- und Sprachdienste und den Broker am CM5-Testaufbau, erstellt die Pakete jeder Version, die der Reiter *Updates* von '
                '[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) von GitHub installiert, und hält die zwei kleinen Helfer, mit denen Studio die Anlage '
                'aktualisieren und ihre Dienste verwalten kann, ohne je als Root zu laufen.',
-        'hardware': 'Betreibt den CM5-Testaufbau im täglichen Einsatz, auf einem echten CM5, der andere Software beherbergt; noch nicht auf dem Jetson',
+        'hardware': 'Betreibt den CM5-Prüfstand auf einer echten CM5 mit weiterer Software; noch nicht auf dem Jetson',
         'requirements': ['Docker Engine mit Compose (für die Container-Topologie)',
                          'ein CM5 oder ein beliebiger Debian-basierter Rechner per SSH erreichbar (für den Prüfstand)',
                          'Bash, `ssh` und `tar` auf dem Rechner, der ausrollt']},
  'zh': {'tagline': '部署、CM5 测试台、来自 GitHub 的更新以及安装的维护',
         'status': {'software': 'CM5 测试台安装程序已在一台承载其他软件的真实 CM5 上运行，其他软件保持正常；在从未接触过本项目的干净机器上安装尚未证明。',
                    'tests': '备份与恢复脚本有通过的往返测试，两个辅助程序有各自的测试，带可选 TLS 配置的 Docker 拓扑已在 WSL 的 Docker Engine 中构建并运行；完整拓扑尚未在目标设备上运行。',
-                   'hardware': '它在日常使用中运行 CM5 测试台；还没有在 Jetson 上运行过。',
+                   'hardware': '它运行 CM5 测试台；尚未在 Jetson 上运行任何内容。',
                    'updates': '已在 CM5 测试台上通过 Studio 完成了从 GitHub 更新各组件。',
                    'docs': '八种语言和更新日志均为最新。'},
-        'honest': 'CM5 测试台的安装程序已在一台托管其他软件的真实 CM5 上运行过，其他软件保持正常，测试台日常运行着服务器、Studio、网络节点、观察和语音服务、代理以及下面两个助手；其组件已通过 Studio 从 GitHub 更新过。Docker Compose 拓扑及其可选的 TLS 配置已在 WSL '
+        'honest': '在该台架上已试过代理的 TLS、更新回退、主机防火墙和局域网证书。CM5 测试台的安装程序已在一台托管其他软件的真实 CM5 上运行过，其他软件保持正常，测试台运行着服务器、Studio、网络节点、观察和语音服务、代理以及下面两个助手；其组件已通过 Studio 从 GitHub 更新过。Docker Compose 拓扑及其可选的 TLS 配置已在 WSL '
                   '的 Docker Engine 中真实构建并运行（`scripts/test_compose.sh`），但**没有在 Jetson 上**。备份和恢复脚本有通过的往返测试，两个助手有自己的测试。**尚未**证明的是：在从未见过该项目的机器上全新安装，以及整个 Docker 拓扑在目标设备上运行。',
         'bullets': ['**CM5 测试台：**`scripts/deploy_cm5.sh` 在干净副本中构建，发送一个归档并运行 `scripts/install_cm5.sh`，它为服务器和 Studio 创建自己的用户、自己的目录和使用独立端口的 systemd 单元，并可通过选项加入 MQTT '
                     '代理、网络节点、观察服务、语音网关、管理代理、维护助手和每日备份。它从不触碰机器上运行的其他东西。',
@@ -390,15 +386,15 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
         'note': '参见[部署边界](docs/DEPLOYMENT_BOUNDARY.md)。',
         'fit': 'ARMOR-DEVOPS 是其他一切到达机器并保持最新的途径。它在 CM5 测试台上安装服务器、Studio、网络节点、观察和语音服务以及代理，制作 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) 的*更新*标签页从 GitHub '
                '安装的每个版本的包，并保存两个小助手，让 Studio 可以在不以 root 运行的情况下更新安装并管理其服务。',
-        'hardware': '日常运行 CM5 测试台，在托管其他软件的真实 CM5 上；尚未在 Jetson 上',
+        'hardware': '在托管其他软件的真实 CM5 上运行 CM5 测试台；尚未在 Jetson 上运行',
         'requirements': ['带 Compose 的 Docker Engine（用于容器拓扑）', 'CM5 或任何可通过 SSH 访问的基于 Debian 的机器（用于测试台）', '执行部署的机器上需要 Bash、`ssh` 和 `tar`']},
  'ja': {'tagline': 'デプロイ、CM5 テストベンチ、GitHub からのアップデート、設備の保守',
         'status': {'software': 'CM5 ベンチのインストーラーは、他のソフトも動いている実機の CM5 で実行し、そちらは正常なままでした。このプロジェクトをまだ一度も入れていない新品の機器への導入は未確認です。',
                    'tests': 'バックアップと復元のスクリプトには通過する往復テストがあり、2 つの補助プログラムにも専用のテストがあります。オプションの TLS 構成を含む Docker 構成は WSL の Docker Engine でビルドして実行しましたが、構成全体を対象機器では動かしていません。',
-                   'hardware': 'CM5 テストベンチを日常的に動かしています。Jetson ではまだ何も動かしていません。',
+                   'hardware': 'CM5 テストベンチを運用しています。Jetson では何も動かしていません。',
                    'updates': 'GitHub からのコンポーネントの更新は、Studio 経由で CM5 テストベンチ上で実施済みです。',
                    'docs': '8 言語と変更履歴は最新です。'},
-        'honest': 'CM5 ベンチのインストーラーは、他のソフトウェアも載っている実際の CM5 で実行され（それらは正常なまま）、ベンチはサーバー、Studio、ネットワークノード、観察・音声サービス、ブローカー、下記の 2 つのヘルパーとともに日常的に動いており、コンポーネントの GitHub '
+        'honest': 'このベンチでは、ブローカーの TLS、更新のロールバック、ホストのファイアウォール、LAN 証明書を試しました。CM5 ベンチのインストーラーは、他のソフトウェアも載っている実際の CM5 で実行され（それらは正常なまま）、ベンチはサーバー、Studio、ネットワークノード、観察・音声サービス、ブローカー、下記の 2 つのヘルパーとともに動いており、コンポーネントの GitHub '
                   'からのアップデート（Studio 経由）も行われています。Docker Compose の構成とオプションの TLS プロファイルは WSL 上の Docker Engine で実際にビルド・実行されています（`scripts/test_compose.sh`）が、**Jetson '
                   '上ではありません**。バックアップと復元のスクリプトには合格する往復テストがあり、2 つのヘルパーにも独自のテストがあります。**証明されていないもの：**このプロジェクトを一度も見たことがないマシンでのクリーンインストールと、Docker 構成全体の対象機での動作。',
         'bullets': ['**CM5 テストベンチ：**`scripts/deploy_cm5.sh` はクリーンなコピーでビルドし、アーカイブを 1 つ送って `scripts/install_cm5.sh` を実行します。これはサーバーと Studio のために専用ユーザー、専用ディレクトリ、専用ポートの '
@@ -434,17 +430,17 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
         'fit': 'ARMOR-DEVOPS は、他のすべてがマシンに載り、最新に保たれる手段です。CM5 '
                'テストベンチにサーバー、Studio、ネットワークノード、観察・音声サービス、ブローカーをインストールし、[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) の*アップデート*タブが GitHub '
                'からインストールする各リリースのパッケージを作り、Studio が root で動くことなく設備を更新しサービスを管理できるようにする 2 つの小さなヘルパーを保持します。',
-        'hardware': '他のソフトウェアも載る実際の CM5 で CM5 テストベンチを日常的に運用。Jetson ではまだ',
+        'hardware': '他のソフトウェアも動く実機の CM5 で CM5 テストベンチを運用。Jetson では未対応',
         'requirements': ['Compose 付きの Docker Engine（コンテナ構成用）', 'CM5 または SSH で到達できる Debian 系のマシン（テストベンチ用）', 'デプロイを行うマシンの Bash、`ssh`、`tar`']},
  'pt': {'tagline': 'Implementação, a bancada de testes do CM5, as suas atualizações a partir do GitHub e a manutenção da instalação',
         'status': {'software': 'O instalador da bancada CM5 correu num CM5 real que aloja outro software, que se manteve saudável; uma instalação limpa numa máquina que '
                                'nunca viu o projeto não está provada.',
                    'tests': 'Os scripts de cópia de segurança e restauro têm um teste de ida e volta que passa, os dois auxiliares têm testes próprios, e a topologia '
                             'Docker com o seu perfil TLS opcional foi construída e executada com o Docker Engine no WSL; a topologia completa não correu no seu destino.',
-                   'hardware': 'Faz funcionar a bancada de testes CM5 em uso diário; nada funcionou no Jetson.',
+                   'hardware': 'Executa a bancada CM5; nada correu no Jetson.',
                    'updates': 'As atualizações dos componentes a partir do GitHub, através do Studio, foram feitas na bancada de testes CM5.',
                    'docs': 'Oito idiomas e o registo de alterações estão atualizados.'},
-        'honest': 'O instalador da bancada do CM5 foi executado num CM5 real que aloja outro software, que se manteve saudável, e a bancada corre em uso diário com o '
+        'honest': 'Nessa bancada foram testados o broker com TLS, a reversão de uma atualização, a firewall da máquina e o certificado LAN. O instalador da bancada do CM5 foi executado num CM5 real que aloja outro software, que se manteve saudável, e a bancada corre com o '
                   'servidor, o Studio, o nó de rede, os serviços de observação e de voz, o broker e os dois assistentes abaixo; nela foram feitas atualizações dos seus '
                   'componentes a partir do GitHub (através do Studio). A topologia Docker Compose e o seu perfil TLS opcional foram construídos e executados a sério com '
                   'o Docker Engine no WSL (`scripts/test_compose.sh`), mas **não no Jetson**. Os scripts de cópia de segurança e restauro têm um teste de ida e volta '
@@ -500,7 +496,7 @@ LEGACY = {'en': {'tagline': 'Deployment, the CM5 test bench, its updates from Gi
                'de voz e o broker na bancada de testes do CM5, faz os pacotes de cada versão que o separador *Atualizações* do '
                '[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) instala a partir do GitHub, e guarda os dois pequenos assistentes que deixam o Studio '
                'atualizar a instalação e gerir os seus serviços sem nunca correr como root.',
-        'hardware': 'Faz correr a bancada de testes do CM5 em uso diário, num CM5 real que aloja outro software; ainda não no Jetson',
+        'hardware': 'Executa a bancada CM5, numa CM5 real que aloja outro software; ainda não no Jetson',
         'requirements': ['Docker Engine com Compose (para a topologia de contentores)',
                          'um CM5 ou qualquer máquina baseada em Debian acessível por SSH (para a bancada de testes)',
                          'Bash, `ssh` e `tar` na máquina que faz a instalação']}}

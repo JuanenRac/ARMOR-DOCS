@@ -18,7 +18,7 @@ FACTS = {
     ],
     [
       "hardware",
-      "red",
+      "orange",
     ],
     [
       "security",
@@ -68,7 +68,7 @@ FACTS = {
 TEXT = {
  "en": {
    "tagline": "Offline voice intents in eight languages, with a confirmation the caller cannot forge",
-   "honest": "The intent rules, the eight languages, the signed confirmation tied to its speaker, the silence policy, the local service, the turn endpoint and the audit are real and tested ({{fact:tests:ARMOR-VOICE-AI}} tests), and the server asks the service on the CM5 test bench. **No speech recognition or synthesis engine is part of this repository**: `/v1/turn` runs the commands you configure for them, and none has been tried with a real microphone yet; the touch panel that is meant to carry the assistant has not run on a board.",
+   "honest": "The intent rules, the eight languages, the signed confirmation tied to its speaker, the silence policy, the local service, the turn endpoint and the audit are real and tested ({{fact:tests:ARMOR-VOICE-AI}} tests), and the server asks the service on the CM5 test bench. **No speech recognition or synthesis engine is part of this repository**: `/v1/turn` runs the commands you configure for them. The spoken orders of the solar touch screen have worked on the bench; the touch panel that is meant to carry the assistant boots, but its voice has not been tried.",
    "glance": [
      [
        "Role",
@@ -96,7 +96,7 @@ TEXT = {
      ],
      [
        "On real hardware",
-       "Running as a service on the CM5 test bench, asked by the server; no microphone or speech engine has been tried",
+       "Running as a service on the CM5 test bench, asked by the server; the spoken orders of the solar touch screen have worked there",
      ],
      [
        "License",
@@ -106,7 +106,7 @@ TEXT = {
    "status": {
      "software": "The intent rules, the local service and the turn endpoint run as a service on the CM5 test bench, but no speech recognition or synthesis engine is part of the repository: it runs the commands you configure for them.",
      "tests": "{{fact:tests:ARMOR-VOICE-AI}} tests pass (`python -m unittest discover -s tests`): the intent rules, the eight languages, the signed confirmation tied to its speaker, the silence policy, the local service, the turn endpoint and the audit.",
-     "hardware": "No microphone or speech engine has been tried, and the touch panel that is meant to carry the assistant has not run on a board.",
+     "hardware": "The spoken orders of the solar touch screen have worked on the bench; the touch panel that is meant to carry the assistant boots, but its voice has not been tried.",
      "security": "The confirmation is signed and tied to its speaker, and the audit is tested on the host; there has been no independent review.",
      "integration": "The server asks the service on the CM5 test bench; the voice flow with the touch panel has not run.",
      "ui": "The routes or messages it offers are documented and tested with a client; not every client has used them yet",
@@ -387,7 +387,7 @@ GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the 
      "roadmap": r"""**Known limits today**
 
 * No speech engine ships with it, and none has been tried with a real microphone.
-* The touch panel that is meant to carry the assistant has not run on a board; the wake word detector is here but off by default and the panel does not call it yet, so it is push to talk.
+* The touch panel that is meant to carry the assistant boots, but its voice has not been tried; the wake word detector is here but off by default and the panel does not call it yet, so it is push to talk.
 * The turn does not say *which panel or which person* spoke: ARMOR-SERVER decides with the token it was given. Adding them to the request is a change of the contract between the server and the panel.
 * No independent security review.
 
@@ -400,7 +400,7 @@ GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the 
  },
  "es": {
    "tagline": "Intenciones de voz sin conexión en ocho idiomas, con una confirmación que quien llama no puede falsificar",
-   "honest": "Las reglas de intención, los ocho idiomas, la confirmación firmada ligada a quien habla, la política de silenciado, el servicio local, el punto de entrada de turnos y la auditoría son reales y están probados ({{fact:tests:ARMOR-VOICE-AI}} pruebas), y el servidor consulta al servicio en el banco de pruebas de la CM5. **Ningún motor de reconocimiento ni de síntesis de voz forma parte de este repositorio**: `/v1/turn` ejecuta los comandos que tú configures para ello, y ninguno se ha probado todavía con un micrófono real; el panel táctil que debe llevar al asistente no ha funcionado en una placa.",
+   "honest": "Las reglas de intención, los ocho idiomas, la confirmación firmada ligada a quien habla, la política de silenciado, el servicio local, el punto de entrada de turnos y la auditoría son reales y están probados ({{fact:tests:ARMOR-VOICE-AI}} pruebas), y el servidor consulta al servicio en el banco de pruebas de la CM5. **Ningún motor de reconocimiento ni de síntesis de voz forma parte de este repositorio**: `/v1/turn` ejecuta las órdenes que configures para ellos. Las órdenes habladas de la pantalla táctil solar han funcionado en el banco; el panel táctil que debe llevar el asistente arranca, pero su voz no se ha probado.",
    "glance": [
      [
        "Función",
@@ -428,7 +428,7 @@ GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the 
      ],
      [
        "En hardware real",
-       "Funciona como servicio en el banco de la CM5, consultado por el servidor; no se ha probado ningún micrófono ni motor de voz",
+       "Corre como servicio en el banco de pruebas CM5, consultado por el servidor; las órdenes habladas de la pantalla táctil solar han funcionado allí",
      ],
      [
        "Licencia",
@@ -438,7 +438,7 @@ GitHub Actions runs the A.R.M.O.R. baseline on every push and pull request: the 
    "status": {
      "software": "Las reglas de intención, el servicio local y el punto de entrada de turnos funcionan como servicio en el banco de la CM5, pero ningún motor de reconocimiento ni síntesis de voz forma parte del repositorio: ejecuta los comandos que configures para ello.",
      "tests": "Pasan {{fact:tests:ARMOR-VOICE-AI}} pruebas (`python -m unittest discover -s tests`): las reglas de intención, los ocho idiomas, la confirmación firmada ligada a quien habla, la política de silenciado, el servicio local, el punto de entrada de turnos y la auditoría.",
-     "hardware": "No se ha probado ningún micrófono ni motor de voz, y el panel táctil que debe llevar al asistente no ha funcionado en una placa.",
+     "hardware": "Las órdenes habladas de la pantalla táctil solar han funcionado en el banco; el panel táctil que debe llevar el asistente arranca, pero su voz no se ha probado.",
      "security": "La confirmación está firmada y ligada a quien habla, y la auditoría se prueba en el equipo anfitrión; no ha habido revisión independiente.",
      "integration": "El servidor consulta al servicio en el banco de la CM5; el flujo de voz con el panel táctil no ha funcionado.",
      "ui": "Las rutas o los mensajes que ofrece están documentados y probados con un cliente; aún no los han usado todos los clientes",
@@ -719,7 +719,7 @@ GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la val
      "roadmap": r"""**Límites conocidos hoy**
 
 * No incluye ningún motor de voz, y ninguno se ha probado con un micrófono real.
-* El panel táctil que debe llevar al asistente no ha funcionado en una placa; el detector de palabra de activación está aquí pero apagado por defecto y el panel aún no lo usa, así que es pulsar para hablar.
+* El panel táctil que debe llevar el asistente arranca, pero su voz no se ha probado; el detector de palabra de activación está aquí pero apagado por defecto y el panel todavía no lo llama, así que es pulsar para hablar.
 * El turno no dice *qué panel ni qué persona* habló: ARMOR-SERVER decide con el token que se le dio. Añadirlos a la petición es un cambio del contrato entre el servidor y el panel.
 * No hay revisión de seguridad independiente.
 
@@ -732,7 +732,7 @@ GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la val
  },
  "fr": {
    "tagline": "Intentions vocales hors ligne en huit langues, avec une confirmation que l'appelant ne peut pas falsifier",
-   "honest": "Les règles d'intention, les huit langues, la confirmation signée liée à son locuteur, la politique de mise en silence, le service local, le point d'entrée des tours et l'audit sont réels et testés ({{fact:tests:ARMOR-VOICE-AI}} tests), et le serveur interroge le service sur le banc d'essai CM5. **Aucun moteur de reconnaissance ni de synthèse vocale ne fait partie de ce dépôt** : `/v1/turn` exécute les commandes que vous configurez pour cela, et aucune n'a encore été essayée avec un vrai microphone ; le panneau tactile censé porter l'assistant n'a pas tourné sur une carte.",
+   "honest": "Les règles d'intention, les huit langues, la confirmation signée liée à son locuteur, la politique de mise en silence, le service local, le point d'entrée des tours et l'audit sont réels et testés ({{fact:tests:ARMOR-VOICE-AI}} tests), et le serveur interroge le service sur le banc d'essai CM5. **Aucun moteur de reconnaissance ou de synthèse vocale ne fait partie de ce dépôt** : `/v1/turn` exécute les commandes que vous configurez pour eux. Les ordres vocaux de l'écran tactile solaire ont fonctionné sur le banc ; le panneau tactile destiné à porter l'assistant démarre, mais sa voix n'a pas été essayée.",
    "glance": [
      [
        "Rôle",
@@ -760,7 +760,7 @@ GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la val
      ],
      [
        "Sur matériel réel",
-       "Fonctionne comme service sur le banc d'essai CM5, interrogé par le serveur ; aucun microphone ni moteur vocal n'a été essayé",
+       "Tourne en service sur le banc d'essai CM5, interrogé par le serveur ; les ordres vocaux de l'écran tactile solaire y ont fonctionné",
      ],
      [
        "Licence",
@@ -770,7 +770,7 @@ GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la val
    "status": {
      "software": "Les règles d'intention, le service local et le point d'entrée des tours tournent comme service sur le banc d'essai CM5, mais aucun moteur de reconnaissance ni de synthèse vocale ne fait partie du dépôt : il exécute les commandes que vous configurez pour cela.",
      "tests": "{{fact:tests:ARMOR-VOICE-AI}} tests réussissent (`python -m unittest discover -s tests`) : les règles d'intention, les huit langues, la confirmation signée liée à son locuteur, la politique de mise en silence, le service local, le point d'entrée des tours et l'audit.",
-     "hardware": "Aucun microphone ni moteur vocal n'a été essayé, et le panneau tactile censé porter l'assistant n'a pas tourné sur une carte.",
+     "hardware": "Les ordres vocaux de l'écran tactile solaire ont fonctionné sur le banc ; le panneau tactile destiné à porter l'assistant démarre, mais sa voix n'a pas été essayée.",
      "security": "La confirmation est signée et liée à son locuteur, et l'audit est testé sur la machine hôte ; il n'y a pas eu de revue indépendante.",
      "integration": "Le serveur interroge le service sur le banc d'essai CM5 ; le flux vocal avec le panneau tactile n'a pas tourné.",
      "ui": "Les routes ou les messages proposés sont documentés et testés avec un client ; tous les clients ne les ont pas encore utilisés",
@@ -1051,7 +1051,7 @@ GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la v
      "roadmap": r"""**Limites connues aujourd'hui**
 
 * Aucun moteur vocal n'est fourni, et aucun n'a été essayé avec un vrai microphone.
-* Le panneau tactile censé porter l'assistant n'a pas tourné sur une carte ; le détecteur de mot d'éveil est là mais éteint par défaut et le panneau ne l'utilise pas encore, c'est donc appuyer pour parler.
+* Le panneau tactile destiné à porter l'assistant démarre, mais sa voix n'a pas été essayée ; le détecteur de mot d'activation est là mais désactivé par défaut et le panneau ne l'appelle pas encore : on appuie pour parler.
 * Le tour ne dit pas *quel panneau ni quelle personne* a parlé : ARMOR-SERVER décide avec le jeton qu'il a reçu. Les ajouter à la requête est un changement du contrat entre le serveur et le panneau.
 * Pas de revue de sécurité indépendante.
 
@@ -1064,7 +1064,7 @@ GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la v
  },
  "it": {
    "tagline": "Intenti vocali offline in otto lingue, con una conferma che chi chiama non può falsificare",
-   "honest": "Le regole degli intenti, le otto lingue, la conferma firmata legata a chi parla, la politica di silenziamento, il servizio locale, l'endpoint dei turni e l'audit sono reali e testati ({{fact:tests:ARMOR-VOICE-AI}} test), e il server interroga il servizio sul banco di prova CM5. **Nessun motore di riconoscimento o di sintesi vocale fa parte di questo repository**: `/v1/turn` esegue i comandi che configuri per questo, e nessuno è stato ancora provato con un vero microfono; il pannello touch che dovrebbe ospitare l'assistente non ha ancora girato su una scheda.",
+   "honest": "Le regole degli intenti, le otto lingue, la conferma firmata legata a chi parla, la politica di silenziamento, il servizio locale, l'endpoint dei turni e l'audit sono reali e testati ({{fact:tests:ARMOR-VOICE-AI}} test), e il server interroga il servizio sul banco di prova CM5. **Nessun motore di riconoscimento o sintesi vocale fa parte di questo repository**: `/v1/turn` esegue i comandi che configuri per loro. Gli ordini vocali dello schermo touch solare hanno funzionato sul banco; il pannello touch destinato a ospitare l'assistente si avvia, ma la sua voce non è stata provata.",
    "glance": [
      [
        "Ruolo",
@@ -1092,7 +1092,7 @@ GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la v
      ],
      [
        "Su hardware reale",
-       "Gira come servizio sul banco di prova CM5, interrogato dal server; nessun microfono né motore vocale è stato provato",
+       "Gira come servizio sul banco di prova CM5, interrogato dal server; lì hanno funzionato gli ordini vocali dello schermo touch solare",
      ],
      [
        "Licenza",
@@ -1102,7 +1102,7 @@ GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la v
    "status": {
      "software": "Le regole degli intenti, il servizio locale e l'endpoint dei turni girano come servizio sul banco di prova CM5, ma nessun motore di riconoscimento o di sintesi vocale fa parte del repository: esegue i comandi che configuri per questo.",
      "tests": "Superano {{fact:tests:ARMOR-VOICE-AI}} test (`python -m unittest discover -s tests`): le regole degli intenti, le otto lingue, la conferma firmata legata a chi parla, la politica di silenziamento, il servizio locale, l'endpoint dei turni e l'audit.",
-     "hardware": "Nessun microfono né motore vocale è stato provato, e il pannello touch che dovrebbe ospitare l'assistente non ha girato su una scheda.",
+     "hardware": "Gli ordini vocali dello schermo touch solare hanno funzionato sul banco; il pannello touch destinato a ospitare l'assistente si avvia, ma la sua voce non è stata provata.",
      "security": "La conferma è firmata e legata a chi parla, e l'audit è provato sull'host; non c'è stata una revisione indipendente.",
      "integration": "Il server interroga il servizio sul banco di prova CM5; il flusso vocale con il pannello touch non ha girato.",
      "ui": "Le rotte o i messaggi offerti sono documentati e provati con un client; non tutti i client li hanno ancora usati",
@@ -1383,7 +1383,7 @@ GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazi
      "roadmap": r"""**Limiti noti oggi**
 
 * Non include alcun motore vocale, e nessuno è stato provato con un vero microfono.
-* Il pannello touch che dovrebbe ospitare l'assistente non ha girato su una scheda; il rilevatore della parola di attivazione c'è ma è spento per impostazione predefinita e il pannello non lo usa ancora, quindi è premi per parlare.
+* Il pannello touch destinato a ospitare l'assistente si avvia, ma la sua voce non è stata provata; il rilevatore della parola di attivazione c'è ma è spento di default e il pannello non lo chiama ancora: si preme per parlare.
 * Il turno non dice *quale pannello o quale persona* ha parlato: ARMOR-SERVER decide con il token che gli è stato dato. Aggiungerli alla richiesta è una modifica del contratto tra il server e il pannello.
 * Nessuna revisione di sicurezza indipendente.
 
@@ -1396,7 +1396,7 @@ GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazi
  },
  "de": {
    "tagline": "Offline-Sprachabsichten in acht Sprachen, mit einer Bestätigung, die der Aufrufer nicht fälschen kann",
-   "honest": "Die Absichtsregeln, die acht Sprachen, die signierte, an ihren Sprecher gebundene Bestätigung, die Stummschaltungsrichtlinie, der lokale Dienst, der Turn-Endpunkt und das Audit sind real und getestet ({{fact:tests:ARMOR-VOICE-AI}} Tests), und der Server fragt den Dienst auf dem CM5-Prüfstand ab. **Keine Spracherkennungs- oder Sprachsynthese-Engine ist Teil dieses Repositorys**: `/v1/turn` führt die Befehle aus, die du dafür konfigurierst, und keiner davon wurde bisher mit einem echten Mikrofon ausprobiert; das Touch-Panel, das den Assistenten tragen soll, lief noch nicht auf einer Platine.",
+   "honest": "Die Absichtsregeln, die acht Sprachen, die signierte, an ihren Sprecher gebundene Bestätigung, die Stummschaltungsrichtlinie, der lokale Dienst, der Turn-Endpunkt und das Audit sind real und getestet ({{fact:tests:ARMOR-VOICE-AI}} Tests), und der Server fragt den Dienst auf dem CM5-Prüfstand ab. **Keine Spracherkennungs- oder Sprachsynthese-Engine gehört zu diesem Repository**: `/v1/turn` führt die Befehle aus, die du dafür einrichtest. Die Sprachbefehle des Solar-Touchscreens haben auf dem Prüfstand funktioniert; das Touchpanel, das den Assistenten tragen soll, startet, seine Sprache wurde aber nicht erprobt.",
    "glance": [
      [
        "Rolle",
@@ -1424,7 +1424,7 @@ GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazi
      ],
      [
        "Auf echter Hardware",
-       "Läuft als Dienst auf dem CM5-Prüfstand, vom Server abgefragt; kein Mikrofon und keine Sprach-Engine wurde ausprobiert",
+       "Läuft als Dienst auf dem CM5-Prüfstand und wird vom Server befragt; die Sprachbefehle des Solar-Touchscreens haben dort funktioniert",
      ],
      [
        "Lizenz",
@@ -1434,7 +1434,7 @@ GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazi
    "status": {
      "software": "Die Absichtsregeln, der lokale Dienst und der Turn-Endpunkt laufen als Dienst auf dem CM5-Prüfstand, aber keine Spracherkennungs- oder Sprachsynthese-Engine ist Teil des Repositorys: Es führt die Befehle aus, die du dafür konfigurierst.",
      "tests": "{{fact:tests:ARMOR-VOICE-AI}} Tests bestehen (`python -m unittest discover -s tests`): die Absichtsregeln, die acht Sprachen, die signierte, an ihren Sprecher gebundene Bestätigung, die Stummschaltungsrichtlinie, der lokale Dienst, der Turn-Endpunkt und das Audit.",
-     "hardware": "Kein Mikrofon und keine Sprach-Engine wurde ausprobiert, und das Touch-Panel, das den Assistenten tragen soll, lief nicht auf einer Platine.",
+     "hardware": "Die Sprachbefehle des Solar-Touchscreens haben auf dem Prüfstand funktioniert; das Touchpanel, das den Assistenten tragen soll, startet, seine Sprache wurde aber nicht erprobt.",
      "security": "Die Bestätigung ist signiert und an ihren Sprecher gebunden, und das Audit ist auf dem Host getestet; es gab keine unabhängige Prüfung.",
      "integration": "Der Server fragt den Dienst auf dem CM5-Prüfstand ab; der Sprachablauf mit dem Touch-Panel lief nicht.",
      "ui": "Die angebotenen Routen oder Nachrichten sind dokumentiert und mit einem Client getestet; noch nicht jeder Client hat sie benutzt",
@@ -1715,7 +1715,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
      "roadmap": r"""**Bekannte Grenzen heute**
 
 * Es wird keine Sprach-Engine mitgeliefert, und keine wurde mit einem echten Mikrofon ausprobiert.
-* Das Touch-Panel, das den Assistenten tragen soll, lief nicht auf einer Platine; der Aktivierungswort-Detektor ist vorhanden, aber standardmäßig aus, und das Panel ruft ihn noch nicht auf, also ist es Push-to-Talk.
+* Das Touchpanel, das den Assistenten tragen soll, startet, seine Sprache wurde aber nicht erprobt; der Aktivierungswort-Detektor ist vorhanden, aber standardmäßig aus, und das Panel ruft ihn noch nicht auf, es ist also Push-to-Talk.
 * Der Turn sagt nicht, *welches Panel oder welche Person* gesprochen hat: ARMOR-SERVER entscheidet mit dem Token, den es erhalten hat. Beides der Anfrage hinzuzufügen, ist eine Änderung des Vertrags zwischen Server und Panel.
 * Keine unabhängige Sicherheitsprüfung.
 
@@ -1728,7 +1728,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
  },
  "zh": {
    "tagline": "八种语言的离线语音意图，附带调用方无法伪造的确认",
-   "honest": "意图规则、八种语言、与说话人绑定的签名确认、静音策略、本地服务、轮次接口和审计都是真实的，并有测试覆盖（{{fact:tests:ARMOR-VOICE-AI}} 项测试），服务器在 CM5 测试台上会向该服务发起查询。**本仓库不包含任何语音识别或语音合成引擎**：`/v1/turn` 运行的是你为它们配置的命令，目前没有任何一个用真实麦克风试过；用来承载该助手的触摸面板还没有在板子上运行过。",
+   "honest": "意图规则、八种语言、与说话人绑定的签名确认、静音策略、本地服务、轮次接口和审计都是真实的，并有测试覆盖（{{fact:tests:ARMOR-VOICE-AI}} 项测试），服务器在 CM5 测试台上会向该服务发起查询。****本仓库不包含任何语音识别或语音合成引擎**：`/v1/turn` 运行你为它们配置的命令。太阳能触摸屏的语音指令已在台架上运行正常；计划承载助手的触摸面板可以启动，但其语音尚未试过。",
    "glance": [
      [
        "角色",
@@ -1756,7 +1756,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
      ],
      [
        "真实硬件",
-       "在 CM5 测试台上作为服务运行，由服务器查询；尚未试过任何麦克风或语音引擎",
+       "作为服务在 CM5 测试台上运行，由服务器调用；太阳能触摸屏的语音指令已在那里运行正常",
      ],
      [
        "许可证",
@@ -1766,7 +1766,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
    "status": {
      "software": "意图规则、本地服务和轮次接口在 CM5 测试台上作为服务运行，但本仓库不包含任何语音识别或语音合成引擎：它运行的是你为此配置的命令。",
      "tests": "{{fact:tests:ARMOR-VOICE-AI}} 项测试通过（`python -m unittest discover -s tests`）：意图规则、八种语言、与说话人绑定的签名确认、静音策略、本地服务、轮次接口和审计。",
-     "hardware": "没有试过任何麦克风或语音引擎，用来承载该助手的触摸面板也还没有在板子上运行过。",
+     "hardware": "太阳能触摸屏的语音指令已在台架上运行正常；计划承载助手的触摸面板可以启动，但其语音尚未试过。",
      "security": "确认经过签名并与说话人绑定，审计已在主机上测试；没有经过独立审查。",
      "integration": "服务器在 CM5 测试台上查询该服务；与触摸面板配合的语音流程尚未运行。",
      "ui": "提供的路由或消息已有文档，并用客户端测试过；尚未被所有客户端使用",
@@ -2047,7 +2047,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
      "roadmap": r"""**当前已知限制**
 
 * 没有随附任何语音引擎，也没有任何一个用真实麦克风试过。
-* 用来承载该助手的触摸面板还没有在板子上运行过；唤醒词检测器已经在这里，但默认关闭，面板还没有调用它，所以仍然是按键说话。
+* 计划承载助手的触摸面板可以启动，但其语音尚未试过；唤醒词检测器已具备但默认关闭，面板尚未调用它，因此采用按下说话的方式。
 * 轮次不会说明是*哪个面板或哪个人*在说话：ARMOR-SERVER 根据拿到的令牌做出决定。把它们加入请求属于服务器与面板之间约定的变更。
 * 没有独立的安全审查。
 
@@ -2060,7 +2060,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
  },
  "ja": {
    "tagline": "8 言語に対応したオフライン音声インテント。呼び出し側が偽造できない確認つき",
-   "honest": "インテントのルール、8 言語、話者に結び付いた署名付き確認、サイレンスのポリシー、ローカルサービス、ターンのエンドポイント、監査は実在し、テストされています（{{fact:tests:ARMOR-VOICE-AI}} 件のテスト）。サーバーは CM5 テストベンチ上でこのサービスに問い合わせます。**音声認識・音声合成のエンジンはこのリポジトリに含まれません**：`/v1/turn` は、あなたが設定したコマンドを実行します。そのどれも、実際のマイクではまだ試していません。アシスタントを載せる予定のタッチパネルは、ボード上ではまだ動いていません。",
+   "honest": "インテントのルール、8 言語、話者に結び付いた署名付き確認、サイレンスのポリシー、ローカルサービス、ターンのエンドポイント、監査は実在し、テストされています（{{fact:tests:ARMOR-VOICE-AI}} 件のテスト）。**音声認識や音声合成のエンジンはこのリポジトリに含まれません。**`/v1/turn` は、それら向けに設定したコマンドを実行します。太陽光タッチ画面の音声命令はベンチで動作しました。アシスタントを載せる予定のタッチパネルは起動しますが、音声は未試験です。音声認識・音声合成のエンジンはこのリポジトリに含まれません**：`/v1/turn` は、あなたが設定したコマンドを実行します。そのどれも、実際のマイクではまだ試していません。アシスタントを載せる予定のタッチパネルは、ボード上ではまだ動いていません。",
    "glance": [
      [
        "役割",
@@ -2088,7 +2088,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
      ],
      [
        "実機での確認",
-       "CM5 テストベンチでサービスとして動作し、サーバーから問い合わせを受けています。マイクや音声エンジンは試していません",
+       "CM5 テストベンチでサービスとして動作し、サーバーが問い合わせます。太陽光タッチ画面の音声命令はそこで動作しました",
      ],
      [
        "ライセンス",
@@ -2098,7 +2098,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
    "status": {
      "software": "インテントのルール、ローカルサービス、ターンのエンドポイントは CM5 テストベンチ上でサービスとして動作していますが、音声認識・音声合成のエンジンはリポジトリに含まれません。設定したコマンドを実行します。",
      "tests": "{{fact:tests:ARMOR-VOICE-AI}} 件のテストが通ります（`python -m unittest discover -s tests`）：インテントのルール、8 言語、話者に結び付いた署名付き確認、サイレンスのポリシー、ローカルサービス、ターンのエンドポイント、監査。",
-     "hardware": "マイクも音声エンジンも試しておらず、アシスタントを載せる予定のタッチパネルもボード上では動いていません。",
+     "hardware": "太陽光タッチ画面の音声命令はベンチで動作しました。アシスタントを載せる予定のタッチパネルは起動しますが、音声は未試験です。",
      "security": "確認は署名され話者に結び付いており、監査はホスト上でテストされています。独立したレビューはありません。",
      "integration": "サーバーは CM5 テストベンチ上でこのサービスに問い合わせます。タッチパネルとの音声フローはまだ動いていません。",
      "ui": "提供するルートやメッセージは文書化され、クライアントで試験済みです。すべてのクライアントがまだ使ったわけではありません",
@@ -2379,7 +2379,7 @@ GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベース�
      "roadmap": r"""**現時点の既知の制限**
 
 * 音声エンジンは同梱されておらず、実際のマイクでどれも試していません。
-* アシスタントを載せる予定のタッチパネルはボード上でまだ動いていません。ウェイクワードはなく、プッシュトゥトークです。
+* アシスタントを載せる予定のタッチパネルは起動しますが、音声は未試験です。ウェイクワード検出は用意されていますが初期設定はオフで、パネルはまだ呼び出さないため、押して話す方式です。
 * ターンは*どのパネルか、誰か*が話したかを伝えません。ARMOR-SERVER は渡されたトークンで判断します。これらをリクエストに加えるのは、サーバーとパネルの間のコントラクトの変更です。
 * 独立したセキュリティレビューはありません。
 
@@ -2392,7 +2392,7 @@ GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベース�
  },
  "pt": {
    "tagline": "Intenções de voz offline em oito idiomas, com uma confirmação que quem chama não consegue falsificar",
-   "honest": "As regras de intenção, os oito idiomas, a confirmação assinada ligada a quem fala, a política de silenciamento, o serviço local, o ponto de entrada de turnos e a auditoria são reais e estão testados ({{fact:tests:ARMOR-VOICE-AI}} testes), e o servidor consulta o serviço na bancada de testes do CM5. **Nenhum motor de reconhecimento ou de síntese de voz faz parte deste repositório**: o `/v1/turn` executa os comandos que configurar para isso, e nenhum foi ainda experimentado com um microfone real; o painel tátil que deverá acolher o assistente não funcionou numa placa.",
+   "honest": "As regras de intenção, os oito idiomas, a confirmação assinada ligada a quem fala, a política de silenciamento, o serviço local, o ponto de entrada de turnos e a auditoria são reais e estão testados ({{fact:tests:ARMOR-VOICE-AI}} testes), e o servidor consulta o serviço na bancada de testes do CM5. **Nenhum motor de reconhecimento ou de síntese de voz faz parte deste repositório**: `/v1/turn` executa os comandos que configurar para eles. As ordens faladas do ecrã tátil solar funcionaram na bancada; o painel tátil que deverá levar o assistente arranca, mas a sua voz não foi experimentada.",
    "glance": [
      [
        "Função",
@@ -2420,7 +2420,7 @@ GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベース�
      ],
      [
        "Em hardware real",
-       "Funciona como serviço na bancada do CM5, consultado pelo servidor; não se experimentou nenhum microfone nem motor de voz",
+       "Corre como serviço na bancada CM5, consultado pelo servidor; as ordens faladas do ecrã tátil solar funcionaram lá",
      ],
      [
        "Licença",
@@ -2430,7 +2430,7 @@ GitHub Actions は、push と pull request のたびに A.R.M.O.R. のベース�
    "status": {
      "software": "As regras de intenção, o serviço local e o ponto de entrada de turnos funcionam como serviço na bancada de testes do CM5, mas nenhum motor de reconhecimento ou de síntese de voz faz parte do repositório: executa os comandos que configurar para isso.",
      "tests": "Passam {{fact:tests:ARMOR-VOICE-AI}} testes (`python -m unittest discover -s tests`): as regras de intenção, os oito idiomas, a confirmação assinada ligada a quem fala, a política de silenciamento, o serviço local, o ponto de entrada de turnos e a auditoria.",
-     "hardware": "Não se experimentou nenhum microfone nem motor de voz, e o painel tátil que deverá acolher o assistente não funcionou numa placa.",
+     "hardware": "As ordens faladas do ecrã tátil solar funcionaram na bancada; o painel tátil que deverá levar o assistente arranca, mas a sua voz não foi experimentada.",
      "security": "A confirmação é assinada e ligada a quem fala, e a auditoria é testada no equipamento anfitrião; não houve revisão independente.",
      "integration": "O servidor consulta o serviço na bancada de testes do CM5; o fluxo de voz com o painel tátil não funcionou.",
      "ui": "As rotas ou mensagens que oferece estão documentadas e testadas com um cliente; ainda nem todos os clientes as usaram",
@@ -2711,7 +2711,7 @@ O GitHub Actions executa a base do A.R.M.O.R. em cada push e pull request: a val
      "roadmap": r"""**Limites conhecidos hoje**
 
 * Não inclui nenhum motor de voz, e nenhum foi experimentado com um microfone real.
-* O painel tátil que deverá acolher o assistente não funcionou numa placa; o detetor da palavra de ativação está cá mas desligado por omissão e o painel ainda não o usa, por isso é premir para falar.
+* O painel tátil que deverá levar o assistente arranca, mas a sua voz não foi experimentada; o detetor de palavra de ativação está cá, mas desligado por omissão, e o painel ainda não o chama: carrega-se para falar.
 * O turno não diz *que painel nem que pessoa* falou: o ARMOR-SERVER decide com o token que lhe foi dado. Acrescentá-los ao pedido é uma alteração do contrato entre o servidor e o painel.
 * Não há revisão de segurança independente.
 

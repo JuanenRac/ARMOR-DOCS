@@ -104,7 +104,7 @@ ARMOR-DOCS è la memoria della famiglia: è dove vivono l'architettura, la base 
 |---|---|
 | Pubblicare qualcosa di privato | `publication_check.py` legge solo git (file versionati e cronologia, mai gli ignorati) e non stampa mai il segreto. BLOCK: una chiave privata, un IP pubblico, un'e-mail personale, un `secrets/` o `.env` versionato, un commit con coautore o riga di IA, un autore di commit diverso da quello del progetto; REVIEW: una riga che sembra una password o un token in chiaro; esce con 1 a ogni BLOCK |
 | Una cronologia con residui | `clean_history.py` crea una copia pubblicabile di un repository con un solo commit fatto dall'autore del progetto |
-| Affermare più di quanto provato | `docs/CAPABILITY_MATRIX.md` ha tre livelli (Simulated, Local, Verified) più None, Absent e Local-not-activated; solo le righe Verified hanno toccato hardware (il banco di prova CM5 in uso quotidiano) |
+| Affermare più di quanto provato | `docs/CAPABILITY_MATRIX.md` ha tre livelli (Simulated, Local, Verified) più None, Absent e Local-not-activated; solo le righe Verified hanno toccato hardware (il banco di prova CM5) |
 | Un README che dice altro dal progetto | La versione e la maturità di ogni README si leggono dal suo manifesto; ogni push verifica che README, banner e catalogo siano aggiornati e che ogni repository del registro abbia la sua tabella di stato |
 
 I documenti di sicurezza della famiglia sono [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) (il progetto delle VLAN, cosa fa rispettare il codice e cosa manca ancora) e [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Nulla di questo prova l'assenza di un segreto.
@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Limiti noti oggi**
 
 * La matrice delle capacità dice la verità su ciò che è stato eseguito: finché una riga non dice Verified, non ha toccato hardware reale.
-* Solo il nodo radar, il nodo solare, lo schermo touch solare e il banco di prova CM5 hanno girato su hardware reale.
+* Il banco di prova CM5, il nodo radar, il nodo solare e lo schermo touch solare hanno funzionato su hardware reale; i nodi di allarme, elettrico e a parete si sono solo avviati su una scheda.
 * Nessuna revisione di sicurezza indipendente.
 
 **Prossimi passi**
@@ -229,7 +229,7 @@ Il README e i testi esistono in inglese, spagnolo, francese, italiano, tedesco, 
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Nodo elettrico: contatori, il messaggio delle letture della rete e le regole di manovra
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Nodo e centrale d'allarme: zone, inserimento, ritardi, sirena e PIN, con il server o senza
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Pannello touch: lo stato del sistema su uno schermo a parete, attivare e riconoscere gli allarmi, e la casa dell'assistente vocale
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Schermo touch solare: batterie e inverter come li conosce ARMOR-SERVER (funziona sulla sua scheda reale; l'aggiornamento via rete non è stato provato)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Schermo touch solare: batterie e inverter come li conosce ARMOR-SERVER (funziona sulla sua scheda reale)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - La rete locale: i suoi dispositivi, internet e ciò che cambia
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Coordinatore centrale: telemetria, allarmi, dispositivi, letture solari e telecamere
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Console web: telecamere, radar, allarmi, energia solare e progettista del sito 2D/3D

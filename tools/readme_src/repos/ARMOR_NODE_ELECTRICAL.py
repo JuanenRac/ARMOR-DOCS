@@ -26,7 +26,7 @@ FACTS = {
     ],
     [
       "hardware",
-      "red",
+      "orange",
     ],
     [
       "security",
@@ -75,8 +75,8 @@ FACTS = {
 
 TEXT = {
   "en": {
-    "tagline": "Electrical node: reads the voltages, currents, power and energy of the house's AC and DC network and holds the rules for switching it (host-tested core and a firmware that builds; it has never run on a board)",
-    "honest": "The core (the frames of the PZEM-004T v3 and PZEM-017 meters, the bus that asks them, the message of the node, the analogue inputs and the rules for switching: 390,369 checks in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} test programs, 375,039 of them on the switching rules) is tested on a computer with stand-in meters and contactors, and the messages it makes are accepted by ARMOR-COMMON. The firmware of the node (the settings, the serial line, the Meters and Readings pages of its panel, Bluetooth, signed updates) builds in the ESP-IDF 5.5.5 container for both boards. **It has never run on a board, nothing has been connected to a meter or a contactor, and nothing here switches anything.**",
+    "tagline": "Electrical node: reads the voltages, currents, power and energy of the house's AC and DC network and holds the rules for switching it (host-tested core and a firmware that boots on a real board; no meter or contactor connected yet)",
+    "honest": "The core (the frames of the PZEM-004T v3 and PZEM-017 meters, the bus that asks them, the message of the node, the analogue inputs and the rules for switching: 390,369 checks in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} test programs, 375,039 of them on the switching rules) is tested on a computer with stand-in meters and contactors, and the messages it makes are accepted by ARMOR-COMMON. The firmware of the node (the settings, the serial line, the Meters and Readings pages of its panel, Bluetooth, signed updates) builds in the ESP-IDF 5.5.5 container for both boards. **It boots on a real board; nothing has been connected to a meter or a contactor, and nothing here switches anything.**",
     "glance": [
       [
         "Role",
@@ -100,7 +100,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "None yet: no board built and no meter or contactor connected; nothing switches anything",
+        "The node boots on a real board; no meter or contactor connected; nothing switches anything",
       ],
       [
         "License",
@@ -112,7 +112,7 @@ TEXT = {
       "tests": "390,369 checks in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} host programs pass (`ctest`), 375,039 of them on the switching rules; the meters and contactors are stand-ins.",
       "protocols": "The PZEM-004T v3 and PZEM-017 frames and readings are checked against the documented frames and recorded samples; no meter has answered yet.",
       "ui": "The Meters and Readings pages of the web panel are exercised in a browser against a stand-in node, not on a board.",
-      "hardware": "No board built and no meter or contactor connected: nothing has run on real equipment yet.",
+      "hardware": "The node boots on a real board; no meter or contactor connected: nothing has been measured on real equipment yet.",
       "security": "The set-up code, the login with a limit on wrong passwords, the Bluetooth PIN and the signed updates are tested on the host; there has been no independent review.",
       "updates": "The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.",
       "writing": "The rules for switching contactors are tested only against stand-in contactors; nothing here has switched anything real.",
@@ -138,7 +138,7 @@ TEXT = {
 * **Configuration from a phone over Bluetooth,** the same channel as the radar node's: the ARMOR app finds the node as `ARMOR-XXXXXX` and sets its name, Wi-Fi, address, broker and Bluetooth mode with the panel's users and set-up code ([the protocol](docs/BLE_PROVISIONING.md)). It listens only while the node has no user, unless told otherwise. The radio side has never run on a board.
 * **Signed over-the-air updates:** the node installs from GitHub only an image whose SHA-256 matches and that carries a valid Ed25519 signature of the maintainer (the public key is in the firmware, the private one never leaves the maintainer); a file uploaded by hand by an administrator in the panel is still accepted. The pages and messages of the panel are in eight languages.
 * **Bluetooth pairing with a PIN:** the six-digit PIN is derived from the set-up code, printed on the USB console and shown to an administrator in the panel; the phone has to enter it before it may write the node's settings.
-* **Not yet:** the firmware running on a board, the hardware, any measurement of a real installation and any switching.
+* **Not yet:** any measurement of a real installation and any switching.
 * **Only the house may use the panel:** the panel answers the private network by default (or the networks its owner lists, such as a VPN), refuses a list that would lock out whoever saves it, counts wrong passwords for each person as well as each address, and works behind the server's proxy so that it can be reached from outside the house without publishing the node.
 * **Estimates say so:** a channel made from a current input carries `power_estimated`, so Studio and the server show its power as an estimate (apparent power from a current and a nominal voltage) and mark a grid figure that includes one.
 * **Optional encrypted link to the broker (TLS):** off by default, so the node talks plain MQTT as before. A switch and a box for the certificate of the installation's own authority (PEM, at most 2 KB) in the Broker page make it connect with `mqtts://`, trust that authority only and check that the broker's certificate was made for the address it reached; anything that is not one PEM certificate is refused. Covered by host tests; the handshake has not been run on a board yet.
@@ -239,7 +239,7 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
 
 * The PZEM-004T v3 and PZEM-017 frames and readings are checked against the documented frames and recorded samples; no meter has answered yet.
 * The Meters and Readings pages of the web panel are exercised in a browser against a stand-in node, not on a board.
-* No board built and no meter or contactor connected: nothing has run on real equipment yet.
+* The node boots on a real board; no meter or contactor connected: nothing has been measured on real equipment yet.
 * The set-up code, the login with a limit on wrong passwords, the Bluetooth PIN and the signed updates are tested on the host; there has been no independent review.
 * The hash and Ed25519 signature checks and the rollback logic pass on the host; an update over the air has never been run on a board.
 * The rules for switching contactors are tested only against stand-in contactors; nothing here has switched anything real.
@@ -250,8 +250,8 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
     },
   },
   "es": {
-    "tagline": "Nodo eléctrico: lee las tensiones, corrientes, potencia y energía de la red AC y DC de la casa y guarda las reglas para maniobrarla (núcleo probado en el PC y un firmware que compila; nunca ha corrido en una placa)",
-    "honest": "El núcleo (las tramas de los medidores PZEM-004T v3 y PZEM-017, el bus que los pregunta, el mensaje del nodo, las entradas analógicas y las reglas de conmutación: 390.369 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de test, 375.039 de ellas sobre las reglas de conmutación) se prueba en un ordenador con medidores y contactores de pega, y los mensajes que hace los acepta ARMOR-COMMON. El firmware del nodo (los ajustes, la línea serie, las páginas Medidores y Lecturas de su panel, Bluetooth, actualizaciones firmadas) compila en el contenedor ESP-IDF 5.5.5 para las dos placas. **Nunca ha corrido en una placa, no se ha conectado nada a un medidor ni a un contactor, y nada de aquí conmuta nada.**",
+    "tagline": "Nodo eléctrico: lee las tensiones, corrientes, potencia y energía de la red AC y DC de la casa y guarda las reglas para maniobrarla (núcleo probado en el PC y un firmware que arranca en una placa real; aún sin medidor ni contactor conectados)",
+    "honest": "El núcleo (las tramas de los medidores PZEM-004T v3 y PZEM-017, el bus que los pregunta, el mensaje del nodo, las entradas analógicas y las reglas de conmutación: 390.369 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de test, 375.039 de ellas sobre las reglas de conmutación) se prueba en un ordenador con medidores y contactores de pega, y los mensajes que hace los acepta ARMOR-COMMON. El firmware del nodo (los ajustes, la línea serie, las páginas Medidores y Lecturas de su panel, Bluetooth, actualizaciones firmadas) compila en el contenedor ESP-IDF 5.5.5 para las dos placas. **Arranca en una placa real; no se ha conectado nada a un medidor ni a un contactor, y nada de esto conmuta nada.**",
     "glance": [
       [
         "Función",
@@ -275,7 +275,7 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
       ],
       [
         "En hardware real",
-        "Ninguno todavía: ninguna placa montada ni medidor o contactor conectado; nada conmuta nada",
+        "El nodo arranca en una placa real; sin medidor ni contactor conectados; nada conmuta nada",
       ],
       [
         "Licencia",
@@ -287,7 +287,7 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
       "tests": "Pasan 390.369 comprobaciones en {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de host (`ctest`), 375.039 de ellas sobre las reglas de maniobra; los medidores y contactores son simulaciones.",
       "protocols": "Las tramas y lecturas de los PZEM-004T v3 y PZEM-017 se comprueban contra las tramas documentadas y muestras grabadas; ningún medidor ha respondido todavía.",
       "ui": "Las páginas de medidores y lecturas del panel web se han ejercitado en un navegador contra un nodo simulado, no en una placa.",
-      "hardware": "Ninguna placa construida ni medidor o contactor conectados: nada ha funcionado todavía con equipos reales.",
+      "hardware": "El nodo arranca en una placa real; sin medidor ni contactor conectados: todavía no se ha medido nada en equipos reales.",
       "security": "El código de configuración, el acceso con límite de contraseñas erróneas, el PIN Bluetooth y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.",
       "updates": "Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.",
       "writing": "Las reglas para maniobrar contactores solo se han probado contra contactores simulados; nada de aquí ha maniobrado nada real.",
@@ -313,7 +313,7 @@ Most of the checks are exhaustive sweeps of the switching rules (`test_switch_se
 * **Configuración desde el móvil por Bluetooth,** el mismo canal que el del nodo radar: la app ARMOR encuentra el nodo como `ARMOR-XXXXXX` y ajusta su nombre, Wi-Fi, dirección, broker y modo de Bluetooth con los usuarios y el código de puesta en marcha del panel ([el protocolo](docs/BLE_PROVISIONING.md)). Solo escucha mientras el nodo no tiene usuarios, salvo que se indique otra cosa. La parte de radio nunca ha corrido en una placa.
 * **Actualizaciones por aire firmadas:** el nodo solo instala desde GitHub una imagen cuyo SHA-256 coincide y que lleva una firma Ed25519 válida del responsable (la clave pública está en el firmware, la privada nunca sale del responsable); un archivo subido a mano por un administrador en el panel se sigue aceptando. Las páginas y mensajes del panel están en ocho idiomas.
 * **Emparejamiento Bluetooth con PIN:** el PIN de seis cifras se deriva del código de configuración, se imprime en la consola USB y se muestra a un administrador en el panel; el móvil tiene que escribirlo antes de poder cambiar los ajustes del nodo.
-* **Todavía no:** el firmware funcionando en una placa, el hardware, ninguna medida de una instalación real y ninguna maniobra.
+* **Todavía no:** ninguna medida de una instalación real ni ninguna conmutación.
 * **Solo la casa puede usar el panel:** el panel responde por defecto a la red privada (o a las redes que su dueño indique, como una VPN), rechaza una lista que dejaría fuera a quien la guarda, cuenta las contraseñas erróneas por persona y por dirección, y funciona detrás del proxy del servidor para llegar a él desde fuera de casa sin publicar el nodo.
 * **Las estimaciones lo dicen:** un canal hecho con una entrada de corriente lleva `power_estimated`, así que Studio y el servidor muestran su potencia como estimada (potencia aparente a partir de una corriente y una tensión nominal) y marcan una cifra de red que incluya una.
 * **Enlace cifrado opcional con el broker (TLS):** desactivado por defecto, así que el nodo habla MQTT sin cifrar como antes. Un interruptor y una caja para el certificado de la autoridad propia de la instalación (PEM, 2 KB como máximo) en la página Broker hacen que se conecte con `mqtts://`, confíe solo en esa autoridad y compruebe que el certificado del broker se hizo para la dirección a la que llegó; lo que no sea un único certificado PEM se rechaza. Cubierto con pruebas en el ordenador; el handshake aún no se ha ejecutado en una placa.
@@ -414,7 +414,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
 
 * Las tramas y lecturas de los PZEM-004T v3 y PZEM-017 se comprueban contra las tramas documentadas y muestras grabadas; ningún medidor ha respondido todavía.
 * Las páginas de medidores y lecturas del panel web se han ejercitado en un navegador contra un nodo simulado, no en una placa.
-* Ninguna placa construida ni medidor o contactor conectados: nada ha funcionado todavía con equipos reales.
+* El nodo arranca en una placa real; sin medidor ni contactor conectados: todavía no se ha medido nada en equipos reales.
 * El código de configuración, el acceso con límite de contraseñas erróneas, el PIN Bluetooth y las actualizaciones firmadas están probados en el host; no ha habido una revisión independiente.
 * Las comprobaciones de hash y de firma Ed25519 y la lógica de vuelta atrás pasan en el host; una actualización por aire nunca se ha ejecutado en una placa.
 * Las reglas para maniobrar contactores solo se han probado contra contactores simulados; nada de aquí ha maniobrado nada real.
@@ -425,8 +425,8 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
     },
   },
   "de": {
-    "tagline": "Elektroknoten: liest Spannungen, Ströme, Leistung und Energie des AC- und DC-Netzes des Hauses und hält die Regeln fürs Schalten (am Rechner getesteter Kern und eine Firmware, die baut; sie lief noch nie auf einer Platine)",
-    "honest": "Der Kern (die Rahmen der Zähler PZEM-004T v3 und PZEM-017, der Bus, der sie abfragt, die Nachricht des Knotens, die analogen Eingänge und die Schaltregeln: 390.369 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} Testprogrammen, davon 375.039 zu den Schaltregeln) wird auf einem Computer mit Ersatzzählern und -schützen getestet, und die von ihm erzeugten Nachrichten akzeptiert ARMOR-COMMON. Die Firmware des Knotens (die Einstellungen, die serielle Leitung, die Seiten Zähler und Messwerte seines Panels, Bluetooth, signierte Updates) baut im ESP-IDF-5.5.5-Container für beide Platinen. **Sie lief nie auf einer Platine, an keinen Zähler und kein Schütz wurde etwas angeschlossen, und nichts hier schaltet irgendetwas.**",
+    "tagline": "Elektroknoten: liest Spannungen, Ströme, Leistung und Energie des AC- und DC-Netzes des Hauses und hält die Regeln fürs Schalten (am Rechner getesteter Kern und eine Firmware, die auf einer echten Platine startet; noch kein Zähler oder Schütz angeschlossen)",
+    "honest": "Der Kern (die Rahmen der Zähler PZEM-004T v3 und PZEM-017, der Bus, der sie abfragt, die Nachricht des Knotens, die analogen Eingänge und die Schaltregeln: 390.369 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} Testprogrammen, davon 375.039 zu den Schaltregeln) wird auf einem Computer mit Ersatzzählern und -schützen getestet, und die von ihm erzeugten Nachrichten akzeptiert ARMOR-COMMON. Die Firmware des Knotens (die Einstellungen, die serielle Leitung, die Seiten Zähler und Messwerte seines Panels, Bluetooth, signierte Updates) baut im ESP-IDF-5.5.5-Container für beide Platinen. **Er startet auf einer echten Platine; nichts wurde an ein Messgerät oder ein Schütz angeschlossen, und nichts hier schaltet irgendetwas.**",
     "glance": [
       [
         "Rolle",
@@ -450,7 +450,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
       ],
       [
         "Auf echter Hardware",
-        "Noch keiner: keine Platine aufgebaut und kein Zähler oder Schütz angeschlossen; nichts schaltet irgendetwas",
+        "Der Knoten startet auf einer echten Platine; kein Messgerät oder Schütz angeschlossen; nichts schaltet etwas",
       ],
       [
         "Lizenz",
@@ -462,7 +462,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
       "tests": "390.369 Prüfungen in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} Host-Programmen bestehen (`ctest`), davon 375.039 zu den Schaltregeln; die Zähler und Schütze sind Nachbildungen.",
       "protocols": "Die Telegramme und Messwerte der PZEM-004T v3 und PZEM-017 werden gegen die dokumentierten Telegramme und aufgezeichnete Beispiele geprüft; noch hat kein Zähler geantwortet.",
       "ui": "Die Seiten für Zähler und Messwerte des Web-Panels wurden in einem Browser gegen einen nachgebildeten Knoten erprobt, nicht auf einer Platine.",
-      "hardware": "Keine Platine gebaut und kein Zähler oder Schütz angeschlossen: Bisher lief nichts auf echten Geräten.",
+      "hardware": "Der Knoten startet auf einer echten Platine; kein Messgerät oder Schütz angeschlossen: an echten Geräten wurde noch nichts gemessen.",
       "security": "Der Einrichtungscode, die Anmeldung mit Begrenzung falscher Passwörter, die Bluetooth-PIN und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.",
       "updates": "Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.",
       "writing": "Die Schaltregeln für Schütze sind nur gegen nachgebildete Schütze getestet; nichts hier hat bisher etwas Echtes geschaltet.",
@@ -488,7 +488,7 @@ La mayoría de las comprobaciones son barridos exhaustivos de las reglas de mani
 * **Konfiguration vom Handy über Bluetooth,** derselbe Kanal wie beim Radarknoten: Die ARMOR-App findet den Knoten als `ARMOR-XXXXXX` und stellt Name, WLAN, Adresse, Broker und Bluetooth-Modus mit den Benutzern und dem Einrichtungscode des Panels ein ([das Protokoll](docs/BLE_PROVISIONING.md)). Er lauscht nur, solange der Knoten keinen Benutzer hat, sofern nichts anderes eingestellt ist. Der Funkteil lief noch nie auf einer Platine.
 * **Signierte Over-the-Air-Updates:** der Knoten installiert von GitHub nur ein Abbild, dessen SHA-256 stimmt und das eine gültige Ed25519-Signatur des Betreuers trägt (der öffentliche Schlüssel steckt in der Firmware, der private verlässt den Betreuer nie); eine von einem Administrator im Panel von Hand hochgeladene Datei wird weiterhin akzeptiert. Seiten und Meldungen des Panels sind in acht Sprachen.
 * **Bluetooth-Kopplung mit PIN:** die sechsstellige PIN wird aus dem Einrichtungscode abgeleitet, auf der USB-Konsole ausgegeben und einem Administrator im Panel angezeigt; das Telefon muss sie eingeben, bevor es die Einstellungen des Knotens schreiben darf.
-* **Noch nicht:** die Firmware auf einer Platine, die Hardware, jede Messung einer echten Anlage und jedes Schalten.
+* **Noch nicht:** jede Messung an einer echten Installation und jedes Schalten.
 * **Nur das Haus darf das Panel nutzen:** Das Panel antwortet standardmäßig dem privaten Netz (oder den Netzen, die der Besitzer nennt, etwa einem VPN), lehnt eine Liste ab, die den Speichernden aussperren würde, zählt falsche Passwörter je Person und je Adresse und funktioniert hinter dem Proxy des Servers, sodass man es von außerhalb des Hauses erreicht, ohne den Knoten zu veröffentlichen.
 * **Schätzungen sagen es:** ein aus einem Stromeingang gebildeter Kanal trägt `power_estimated`; Studio und Server zeigen seine Leistung als Schätzung (Scheinleistung aus Strom und Nennspannung) und kennzeichnen einen Netzwert, der eine enthält.
 * **Optionale verschlüsselte Verbindung zum Broker (TLS):** standardmäßig aus, der Knoten spricht also wie bisher unverschlüsseltes MQTT. Ein Schalter und ein Feld für das Zertifikat der eigenen Zertifizierungsstelle der Anlage (PEM, höchstens 2 KB) auf der Broker-Seite sorgen dafür, dass er sich mit `mqtts://` verbindet, nur dieser Stelle vertraut und prüft, ob das Zertifikat des Brokers für die erreichte Adresse ausgestellt wurde; alles, was nicht genau ein PEM-Zertifikat ist, wird abgelehnt. Durch Host-Tests abgedeckt; der Handshake wurde auf einer Platine noch nicht ausgeführt.
@@ -589,7 +589,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
 
 * Die Telegramme und Messwerte der PZEM-004T v3 und PZEM-017 werden gegen die dokumentierten Telegramme und aufgezeichnete Beispiele geprüft; noch hat kein Zähler geantwortet.
 * Die Seiten für Zähler und Messwerte des Web-Panels wurden in einem Browser gegen einen nachgebildeten Knoten erprobt, nicht auf einer Platine.
-* Keine Platine gebaut und kein Zähler oder Schütz angeschlossen: Bisher lief nichts auf echten Geräten.
+* Der Knoten startet auf einer echten Platine; kein Messgerät oder Schütz angeschlossen: an echten Geräten wurde noch nichts gemessen.
 * Der Einrichtungscode, die Anmeldung mit Begrenzung falscher Passwörter, die Bluetooth-PIN und die signierten Aktualisierungen sind auf dem Host getestet; es gab keine unabhängige Prüfung.
 * Die Hash- und Ed25519-Signaturprüfungen und die Rückfalllogik bestehen auf dem Host; eine Aktualisierung über die Luft wurde nie auf einer Platine ausgeführt.
 * Die Schaltregeln für Schütze sind nur gegen nachgebildete Schütze getestet; nichts hier hat bisher etwas Echtes geschaltet.
@@ -600,8 +600,8 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
     },
   },
   "fr": {
-    "tagline": "Nœud électrique : lit les tensions, courants, puissance et énergie du réseau AC et DC de la maison et détient les règles pour le commander (cœur testé sur ordinateur et un firmware qui compile ; il n'a jamais tourné sur une carte)",
-    "honest": "Le cœur (les trames des compteurs PZEM-004T v3 et PZEM-017, le bus qui les interroge, le message du nœud, les entrées analogiques et les règles de commutation : 390 369 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programmes de test, dont 375 039 sur les règles de commutation) est testé sur un ordinateur avec des compteurs et contacteurs factices, et les messages qu'il produit sont acceptés par ARMOR-COMMON. Le firmware du nœud (les réglages, la ligne série, les pages Compteurs et Mesures de son panneau, Bluetooth, mises à jour signées) se compile dans le conteneur ESP-IDF 5.5.5 pour les deux cartes. **Il n'a jamais tourné sur une carte, rien n'a été connecté à un compteur ni à un contacteur, et rien ici ne commute quoi que ce soit.**",
+    "tagline": "Nœud électrique : lit les tensions, courants, puissance et énergie du réseau AC et DC de la maison et détient les règles pour le commander (cœur testé sur ordinateur et un firmware qui démarre sur une carte réelle ; aucun compteur ni contacteur raccordé pour l'instant)",
+    "honest": "Le cœur (les trames des compteurs PZEM-004T v3 et PZEM-017, le bus qui les interroge, le message du nœud, les entrées analogiques et les règles de commutation : 390 369 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programmes de test, dont 375 039 sur les règles de commutation) est testé sur un ordinateur avec des compteurs et contacteurs factices, et les messages qu'il produit sont acceptés par ARMOR-COMMON. Le firmware du nœud (les réglages, la ligne série, les pages Compteurs et Mesures de son panneau, Bluetooth, mises à jour signées) se compile dans le conteneur ESP-IDF 5.5.5 pour les deux cartes. **Il démarre sur une vraie carte ; rien n'a été branché à un compteur ni à un contacteur, et rien ici ne commute quoi que ce soit.**",
     "glance": [
       [
         "Rôle",
@@ -625,7 +625,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
       ],
       [
         "Sur matériel réel",
-        "Aucun pour l'instant : aucune carte montée ni compteur ou contacteur connecté ; rien ne commute quoi que ce soit",
+        "Le nœud démarre sur une vraie carte ; aucun compteur ni contacteur branché ; rien ne commute quoi que ce soit",
       ],
       [
         "Licence",
@@ -637,7 +637,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
       "tests": "390 369 vérifications dans {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programmes d'hôte réussissent (`ctest`), dont 375 039 sur les règles de manœuvre ; les compteurs et contacteurs sont des simulations.",
       "protocols": "Les trames et lectures des PZEM-004T v3 et PZEM-017 sont vérifiées par rapport aux trames documentées et à des échantillons enregistrés ; aucun compteur n'a encore répondu.",
       "ui": "Les pages des compteurs et des mesures du panneau web ont été essayées dans un navigateur contre un nœud simulé, pas sur une carte.",
-      "hardware": "Aucune carte construite ni compteur ou contacteur connectés : rien n'a encore tourné sur de vrais équipements.",
+      "hardware": "Le nœud démarre sur une vraie carte ; aucun compteur ni contacteur branché : rien n'a encore été mesuré sur du matériel réel.",
       "security": "Le code de configuration, la connexion avec une limite de mots de passe erronés, le PIN Bluetooth et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.",
       "updates": "Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.",
       "writing": "Les règles de manœuvre des contacteurs ne sont testées que contre des contacteurs simulés ; rien ici n'a encore commandé quoi que ce soit de réel.",
@@ -663,7 +663,7 @@ Die meisten Prüfungen sind erschöpfende Durchläufe der Schaltregeln (`test_sw
 * **Configuration depuis le téléphone en Bluetooth,** le même canal que celui du nœud radar : l'app ARMOR trouve le nœud sous le nom `ARMOR-XXXXXX` et règle son nom, son Wi-Fi, son adresse, son broker et son mode Bluetooth avec les utilisateurs et le code de mise en service du panneau ([le protocole](docs/BLE_PROVISIONING.md)). Il n'écoute que tant que le nœud n'a pas d'utilisateur, sauf réglage contraire. La partie radio n'a jamais tourné sur une carte.
 * **Mises à jour par radio signées :** le nœud n'installe depuis GitHub qu'une image dont le SHA-256 correspond et qui porte une signature Ed25519 valide du responsable (la clé publique est dans le firmware, la privée ne quitte jamais le responsable) ; un fichier envoyé à la main par un administrateur dans le panneau reste accepté. Les pages et messages du panneau sont en huit langues.
 * **Appairage Bluetooth avec un PIN :** le PIN à six chiffres est dérivé du code de configuration, imprimé sur la console USB et montré à un administrateur dans le panneau ; le téléphone doit le saisir avant de pouvoir écrire les réglages du nœud.
-* **Pas encore :** le firmware qui tourne sur une carte, le matériel, toute mesure d'une installation réelle et toute commutation.
+* **Pas encore :** toute mesure d'une installation réelle et toute commutation.
 * **Seule la maison peut utiliser le panneau :** le panneau répond par défaut au réseau privé (ou aux réseaux que son propriétaire indique, comme un VPN), refuse une liste qui exclurait celui qui l'enregistre, compte les mauvais mots de passe par personne et par adresse, et fonctionne derrière le proxy du serveur pour être atteint depuis l'extérieur sans publier le nœud.
 * **Les estimations le disent :** un canal fait à partir d'une entrée de courant porte `power_estimated` ; Studio et le serveur affichent sa puissance comme une estimation (puissance apparente à partir d'un courant et d'une tension nominale) et signalent une valeur réseau qui en contient une.
 * **Liaison chiffrée facultative avec le broker (TLS) :** désactivée par défaut, le nœud parle donc MQTT non chiffré comme avant. Un interrupteur et une zone pour le certificat de l'autorité propre à l'installation (PEM, 2 Ko au plus) dans la page Broker lui font se connecter en `mqtts://`, ne faire confiance qu'à cette autorité et vérifier que le certificat du broker a été établi pour l'adresse atteinte ; ce qui n'est pas un seul certificat PEM est refusé. Couvert par des tests sur ordinateur ; la poignée de main n'a pas encore été exécutée sur une carte.
@@ -764,7 +764,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
 
 * Les trames et lectures des PZEM-004T v3 et PZEM-017 sont vérifiées par rapport aux trames documentées et à des échantillons enregistrés ; aucun compteur n'a encore répondu.
 * Les pages des compteurs et des mesures du panneau web ont été essayées dans un navigateur contre un nœud simulé, pas sur une carte.
-* Aucune carte construite ni compteur ou contacteur connectés : rien n'a encore tourné sur de vrais équipements.
+* Le nœud démarre sur une vraie carte ; aucun compteur ni contacteur branché : rien n'a encore été mesuré sur du matériel réel.
 * Le code de configuration, la connexion avec une limite de mots de passe erronés, le PIN Bluetooth et les mises à jour signées sont testés sur l'hôte ; il n'y a pas eu de revue indépendante.
 * Les contrôles de hash et de signature Ed25519 et la logique de retour arrière réussissent sur l'hôte ; une mise à jour par voie hertzienne n'a jamais été exécutée sur une carte.
 * Les règles de manœuvre des contacteurs ne sont testées que contre des contacteurs simulés ; rien ici n'a encore commandé quoi que ce soit de réel.
@@ -775,8 +775,8 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
     },
   },
   "it": {
-    "tagline": "Nodo elettrico: legge tensioni, correnti, potenza ed energia della rete AC e DC della casa e custodisce le regole per manovrarla (nucleo testato sul PC e un firmware che compila; non ha mai girato su una scheda)",
-    "honest": "Il nucleo (i frame dei contatori PZEM-004T v3 e PZEM-017, il bus che li interroga, il messaggio del nodo, gli ingressi analogici e le regole di commutazione: 390.369 controlli in 19 programmi di test, 375.039 dei quali sulle regole di commutazione) è provato su un computer con contatori e contattori sostitutivi, e i messaggi che produce sono accettati da ARMOR-COMMON. Il firmware del nodo (le impostazioni, la linea seriale, le pagine Contatori e Letture del suo pannello, Bluetooth, aggiornamenti firmati) si compila nel contenitore ESP-IDF 5.5.5 per entrambe le schede. **Non ha mai girato su una scheda, nulla è stato collegato a un contatore o a un contattore, e nulla qui commuta niente.**",
+    "tagline": "Nodo elettrico: legge tensioni, correnti, potenza ed energia della rete AC e DC della casa e custodisce le regole per manovrarla (nucleo testato sul PC e un firmware che si avvia su una scheda reale; ancora nessun contatore o contattore collegato)",
+    "honest": "Il nucleo (i frame dei contatori PZEM-004T v3 e PZEM-017, il bus che li interroga, il messaggio del nodo, gli ingressi analogici e le regole di commutazione: 390.369 controlli in 19 programmi di test, 375.039 dei quali sulle regole di commutazione) è provato su un computer con contatori e contattori sostitutivi, e i messaggi che produce sono accettati da ARMOR-COMMON. Il firmware del nodo (le impostazioni, la linea seriale, le pagine Contatori e Letture del suo pannello, Bluetooth, aggiornamenti firmati) si compila nel contenitore ESP-IDF 5.5.5 per entrambe le schede. **Si avvia su una scheda reale; nulla è stato collegato a un misuratore o a un contattore e qui nulla commuta nulla.**",
     "glance": [
       [
         "Ruolo",
@@ -800,7 +800,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
       ],
       [
         "Su hardware reale",
-        "Ancora nessuno: nessuna scheda montata né contatore o contattore collegati; nulla commuta niente",
+        "Il nodo si avvia su una scheda reale; nessun misuratore o contattore collegato; nulla commuta nulla",
       ],
       [
         "Licenza",
@@ -812,7 +812,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
       "tests": "Superano 390.369 controlli in {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programmi host (`ctest`), 375.039 dei quali sulle regole di manovra; i contatori e i contattori sono simulazioni.",
       "protocols": "I frame e le letture dei PZEM-004T v3 e PZEM-017 sono verificati contro i frame documentati e campioni registrati; nessun contatore ha ancora risposto.",
       "ui": "Le pagine dei contatori e delle letture del pannello web sono state provate in un browser contro un nodo simulato, non su una scheda.",
-      "hardware": "Nessuna scheda costruita e nessun contatore o contattore collegati: nulla ha ancora funzionato su apparecchiature reali.",
+      "hardware": "Il nodo si avvia su una scheda reale; nessun misuratore o contattore collegato: non è ancora stato misurato nulla su apparecchi reali.",
       "security": "Il codice di configurazione, l'accesso con limite di password errate, il PIN Bluetooth e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.",
       "updates": "I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.",
       "writing": "Le regole di manovra dei contattori sono provate solo contro contattori simulati; nulla qui ha ancora comandato qualcosa di reale.",
@@ -838,7 +838,7 @@ La plupart des vérifications sont des balayages exhaustifs des règles de manœ
 * **Configurazione dal telefono via Bluetooth,** lo stesso canale del nodo radar: l'app ARMOR trova il nodo come `ARMOR-XXXXXX` e ne imposta nome, Wi-Fi, indirizzo, broker e modo Bluetooth con gli utenti e il codice di messa in servizio del pannello ([il protocollo](docs/BLE_PROVISIONING.md)). Ascolta solo finché il nodo non ha utenti, salvo diversa impostazione. La parte radio non ha mai girato su una scheda.
 * **Aggiornamenti via etere firmati:** il nodo installa da GitHub solo un'immagine il cui SHA-256 coincide e che porta una firma Ed25519 valida del responsabile (la chiave pubblica è nel firmware, quella privata non lascia mai il responsabile); un file caricato a mano da un amministratore nel pannello resta accettato. Le pagine e i messaggi del pannello sono in otto lingue.
 * **Abbinamento Bluetooth con PIN:** il PIN a sei cifre deriva dal codice di configurazione, è stampato sulla console USB e mostrato a un amministratore nel pannello; il telefono deve inserirlo prima di poter scrivere le impostazioni del nodo.
-* **Non ancora:** il firmware in funzione su una scheda, l'hardware, qualsiasi misura di un impianto reale e qualsiasi manovra.
+* **Non ancora:** qualsiasi misura di un impianto reale e qualsiasi commutazione.
 * **Solo la casa può usare il pannello:** il pannello risponde per impostazione predefinita alla rete privata (o alle reti indicate dal proprietario, come una VPN), rifiuta un elenco che escluderebbe chi lo salva, conta le password errate per persona e per indirizzo e funziona dietro il proxy del server per essere raggiunto da fuori casa senza pubblicare il nodo.
 * **Le stime lo dicono:** un canale ricavato da un ingresso di corrente porta `power_estimated`; Studio e il server mostrano la sua potenza come stima (potenza apparente da una corrente e una tensione nominale) e segnalano un valore di rete che ne include una.
 * **Collegamento cifrato facoltativo con il broker (TLS):** disattivato per impostazione predefinita, quindi il nodo parla MQTT non cifrato come prima. Un interruttore e una casella per il certificato dell'autorità propria dell'installazione (PEM, al massimo 2 KB) nella pagina Broker lo fanno collegare con `mqtts://`, fidarsi solo di quell'autorità e verificare che il certificato del broker sia stato fatto per l'indirizzo raggiunto; ciò che non è un solo certificato PEM viene rifiutato. Coperto da test sul computer; l'handshake non è ancora stato eseguito su una scheda.
@@ -939,7 +939,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
 
 * I frame e le letture dei PZEM-004T v3 e PZEM-017 sono verificati contro i frame documentati e campioni registrati; nessun contatore ha ancora risposto.
 * Le pagine dei contatori e delle letture del pannello web sono state provate in un browser contro un nodo simulato, non su una scheda.
-* Nessuna scheda costruita e nessun contatore o contattore collegati: nulla ha ancora funzionato su apparecchiature reali.
+* Il nodo si avvia su una scheda reale; nessun misuratore o contattore collegato: non è ancora stato misurato nulla su apparecchi reali.
 * Il codice di configurazione, l'accesso con limite di password errate, il PIN Bluetooth e gli aggiornamenti firmati sono testati sull'host; non c'è stata una revisione indipendente.
 * I controlli di hash e firma Ed25519 e la logica di ripristino passano sull'host; un aggiornamento via etere non è mai stato eseguito su una scheda.
 * Le regole di manovra dei contattori sono provate solo contro contattori simulati; nulla qui ha ancora comandato qualcosa di reale.
@@ -950,8 +950,8 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
     },
   },
   "ja": {
-    "tagline": "電気ノード：住宅の AC・DC ネットワークの電圧、電流、電力、エネルギーを読み取り、その開閉のルールを持ちます（PC でテスト済みのコアとビルドできるファームウェア。基板ではまだ動作していません）",
-    "honest": "コア（PZEM-004T v3 と PZEM-017 メーターのフレーム、それらに問い合わせるバス、ノードのメッセージ、アナログ入力、切り替えのルール：{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} のテストプログラムで 390,369 項目、うち 375,039 項目が切り替えルール）は代替メーターと接触器を使ってコンピューター上でテストされ、生成するメッセージは ARMOR-COMMON に受け付けられます。ノードのファームウェア（設定、シリアルライン、パネルのメーターと測定値のページ、Bluetooth、署名付きアップデート）は ESP-IDF 5.5.5 コンテナーで両方の基板向けにビルドできます。**基板上で動いたことはなく、メーターにも接触器にも何も接続されておらず、ここには何かを切り替えるものはありません。**",
+    "tagline": "電気ノード：住宅の AC・DC ネットワークの電圧、電流、電力、エネルギーを読み取り、その開閉のルールを持ちます（PC でテスト済みのコアと、実際の基板で起動するファームウェア。メーターやコンタクターはまだ未接続）",
+    "honest": "コア（PZEM-004T v3 と PZEM-017 メーターのフレーム、それらに問い合わせるバス、ノードのメッセージ、アナログ入力、切り替えのルール：{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} のテストプログラムで 390,369 項目、うち 375,039 項目が切り替えルール）は代替メーターと接触器を使ってコンピューター上でテストされ、生成するメッセージは ARMOR-COMMON に受け付けられます。ノードのファームウェア（設定、シリアルライン、パネルのメーターと測定値のページ、Bluetooth、署名付きアップデート）は ESP-IDF 5.5.5 コンテナーで両方の基板向けにビルドできます。****実際の基板で起動します。メーターやコンタクターには何も接続しておらず、ここでは何も切り替えません。**",
     "glance": [
       [
         "役割",
@@ -975,7 +975,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
       ],
       [
         "実機での確認",
-        "まだありません：基板は未製作で、メーターも接触器も未接続。何も切り替えません",
+        "ノードは実際の基板で起動。メーターやコンタクターは未接続で、何も切り替えない",
       ],
       [
         "ライセンス",
@@ -987,7 +987,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} のホストプログラムで 390,369 件のチェックが通ります（`ctest`）。そのうち 375,039 件は切り替え規則です。メーターとコンタクターは模擬です。",
       "protocols": "PZEM-004T v3 と PZEM-017 のフレームと読み取り値は、文書化されたフレームと記録したサンプルに対して検証済みです。実際のメーターはまだ応答していません。",
       "ui": "Web パネルのメーターと読み取り値のページは、ブラウザーで模擬ノードに対して試しており、ボード上では試していません。",
-      "hardware": "ボードは未製作で、メーターやコンタクターも接続していません。実機ではまだ何も動かしていません。",
+      "hardware": "ノードは実際の基板で起動します。メーターやコンタクターは未接続で、実際の機器ではまだ何も測定していません。",
       "security": "設定コード、誤ったパスワードの回数制限付きログイン、Bluetooth の PIN、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。",
       "updates": "ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。",
       "writing": "コンタクターの切り替え規則は模擬のコンタクターに対してのみテストしています。実機を切り替えたことはまだありません。",
@@ -1013,7 +1013,7 @@ La maggior parte delle verifiche sono scansioni esaustive delle regole di manovr
 * **スマートフォンから Bluetooth で設定：** レーダーノードと同じチャンネルです。ARMOR アプリがノードを `ARMOR-XXXXXX` として見つけ、パネルのユーザーとセットアップコードを使って、名前、Wi-Fi、アドレス、ブローカー、Bluetooth モードを設定します（[プロトコル](docs/BLE_PROVISIONING.md)）。設定を変えない限り、ノードにユーザーがいない間だけ待ち受けます。無線部分は基板ではまだ動作していません。
 * **署名付きの無線アップデート：**ノードが GitHub からインストールするのは、SHA-256 が一致し、管理者の有効な Ed25519 署名を持つイメージだけです（公開鍵はファームウェア内、秘密鍵は管理者の手元から出ません）。管理者がパネルで手動アップロードしたファイルは引き続き受け付けます。パネルのページとメッセージは 8 言語です。
 * **PIN 付きの Bluetooth ペアリング：**6 桁の PIN は設定コードから導出され、USB コンソールに表示され、管理者にはパネルにも表示されます。スマートフォンはこれを入力して初めてノードの設定を書き込めます。
-* **まだ：** 基板上で動作するファームウェア、ハードウェア、実際の設備での計測、そして開閉。
+* **未対応：**実際の設置環境の測定と、あらゆる切り替え。
 * **パネルを使えるのは家だけ：**パネルは既定でプライベートネットワーク（または所有者が指定した VPN などのネットワーク）にだけ応答し、保存する本人を締め出す一覧は拒否します。誤ったパスワードは人ごと・アドレスごとに数え、サーバーのプロキシの背後でも動くので、ノードを公開せずに家の外から使えます。
 * **推定値はそう示されます：** 電流入力から作られたチャンネルには `power_estimated` が付き、Studio とサーバーはその電力を推定値（電流と公称電圧からの皮相電力）として表示し、それを含む系統値にも印を付けます。
 * **ブローカーとの暗号化通信(TLS、任意):** 初期状態ではオフで、ノードはこれまでどおり暗号化なしの MQTT で通信します。ブローカーページのスイッチと、設備独自の認証局の証明書(PEM、最大 2 KB)の入力欄により、`mqtts://` で接続し、その認証局だけを信頼し、到達したアドレス向けに発行された証明書かを確認します。PEM 証明書 1 つでないものは拒否されます。ホストテストで検証済みで、ハンドシェイクはまだ基板では実行していません。
@@ -1114,7 +1114,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 
 * PZEM-004T v3 と PZEM-017 のフレームと読み取り値は、文書化されたフレームと記録したサンプルに対して検証済みです。実際のメーターはまだ応答していません。
 * Web パネルのメーターと読み取り値のページは、ブラウザーで模擬ノードに対して試しており、ボード上では試していません。
-* ボードは未製作で、メーターやコンタクターも接続していません。実機ではまだ何も動かしていません。
+* ノードは実際の基板で起動します。メーターやコンタクターは未接続で、実際の機器ではまだ何も測定していません。
 * 設定コード、誤ったパスワードの回数制限付きログイン、Bluetooth の PIN、署名付きアップデートはホストでテスト済みです。独立したレビューはまだありません。
 * ハッシュと Ed25519 署名の確認、ロールバックの処理はホストで通ります。無線アップデートはボード上で一度も実行していません。
 * コンタクターの切り替え規則は模擬のコンタクターに対してのみテストしています。実機を切り替えたことはまだありません。
@@ -1125,8 +1125,8 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
     },
   },
   "zh": {
-    "tagline": "电气节点：读取住宅交流和直流电网的电压、电流、功率和电能，并保存其开关规则（已在电脑上测试的核心和可编译的固件；尚未在电路板上运行过）",
-    "honest": "核心（PZEM-004T v3 和 PZEM-017 电表的帧、轮询它们的总线、节点的消息、模拟输入和切换规则：{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} 个测试程序中的 390,369 项检查，其中 375,039 项针对切换规则）在计算机上用替身电表和接触器测试，它生成的消息被 ARMOR-COMMON 接受。节点固件（设置、串行线路、面板的电表和读数页面、蓝牙、签名更新）可在 ESP-IDF 5.5.5 容器中为两种板子构建。**它从未在板上运行，没有连接任何电表或接触器，这里的任何东西都不会切换任何设备。**",
+    "tagline": "电气节点：读取住宅交流和直流电网的电压、电流、功率和电能，并保存其开关规则（已在电脑上测试的核心，固件可在真实电路板上启动；尚未连接电表或接触器）",
+    "honest": "核心（PZEM-004T v3 和 PZEM-017 电表的帧、轮询它们的总线、节点的消息、模拟输入和切换规则：{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} 个测试程序中的 390,369 项检查，其中 375,039 项针对切换规则）在计算机上用替身电表和接触器测试，它生成的消息被 ARMOR-COMMON 接受。节点固件（设置、串行线路、面板的电表和读数页面、蓝牙、签名更新）可在 ESP-IDF 5.5.5 容器中为两种板子构建。****它可在真实电路板上启动；尚未连接任何电表或接触器，这里也不会切换任何东西。**",
     "glance": [
       [
         "角色",
@@ -1150,7 +1150,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       ],
       [
         "真实硬件",
-        "暂无：没有制作板子，也没有连接电表或接触器；不会切换任何设备",
+        "节点可在真实电路板上启动；未连接电表或接触器；不切换任何东西",
       ],
       [
         "许可证",
@@ -1162,7 +1162,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
       "tests": "{{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} 个主机程序中的 390,369 项检查通过（`ctest`），其中 375,039 项针对切换规则；电表和接触器均为模拟。",
       "protocols": "PZEM-004T v3 和 PZEM-017 的帧与读数已对照文档中的帧和录制的样本检查；目前还没有电表响应过。",
       "ui": "网页面板的电表和读数页面已在浏览器中对模拟节点测试过，尚未在板子上测试。",
-      "hardware": "尚未制作板子，也没有连接电表或接触器：还没有在真实设备上运行过。",
+      "hardware": "节点可在真实电路板上启动；未连接电表或接触器：尚未在真实设备上测量过任何数据。",
       "security": "设置码、限制错误密码次数的登录、蓝牙 PIN 和签名更新已在主机上测试；没有经过独立审查。",
       "updates": "哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。",
       "writing": "切换接触器的规则只对照模拟接触器测试过；这里还没有切换过任何真实设备。",
@@ -1188,7 +1188,7 @@ Python の検査：8 言語のパネル文言、タスク、保存パス、ロ�
 * **通过蓝牙用手机配置：** 与雷达节点相同的通道。ARMOR 应用会以 `ARMOR-XXXXXX` 找到节点，并使用面板的用户和设置码来设置其名称、Wi-Fi、地址、代理和蓝牙模式（[协议](docs/BLE_PROVISIONING.md)）。除非另行设置，它只在节点还没有用户时监听。无线部分从未在电路板上运行过。
 * **签名的无线更新：**节点只会从 GitHub 安装 SHA-256 匹配且带有维护者有效 Ed25519 签名的镜像（公钥在固件中，私钥从不离开维护者）；管理员在面板中手动上传的文件仍然被接受。面板的页面和消息有八种语言。
 * **带 PIN 的蓝牙配对：**六位 PIN 由设置码派生，打印在 USB 控制台上并向管理员显示在面板中；手机必须输入它才能写入节点的设置。
-* **尚未完成：** 在电路板上运行的固件、硬件、对真实设施的任何测量以及任何开关操作。
+* **尚未完成：**对真实安装环境的任何测量以及任何切换操作。
 * **只有家中才能使用面板：**面板默认只响应私有网络（或所有者列出的网络，如 VPN），拒绝会把保存者自己挡在外面的列表，按人和按地址统计错误密码，并可在服务器代理之后工作，从而无需公开节点就能在家外访问。
 * **估算值会标明：** 由电流输入生成的通道带有 `power_estimated`，Studio 和服务器会把它的功率显示为估算值（由电流和额定电压得出的视在功率），并标记包含它的电网数值。
 * **可选的与代理加密连接(TLS):** 默认关闭,因此节点仍像以前一样使用未加密的 MQTT。代理页面中的一个开关和一个用于填写本安装自有证书颁发机构证书(PEM,最大 2 KB)的框,会让节点用 `mqtts://` 连接、只信任该机构,并检查代理证书是否为其所到达的地址而签发;不是单个 PEM 证书的内容会被拒绝。已有主机测试覆盖;握手尚未在电路板上运行。
@@ -1289,7 +1289,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 
 * PZEM-004T v3 和 PZEM-017 的帧与读数已对照文档中的帧和录制的样本检查；目前还没有电表响应过。
 * 网页面板的电表和读数页面已在浏览器中对模拟节点测试过，尚未在板子上测试。
-* 尚未制作板子，也没有连接电表或接触器：还没有在真实设备上运行过。
+* 节点可在真实电路板上启动；未连接电表或接触器：尚未在真实设备上测量过任何数据。
 * 设置码、限制错误密码次数的登录、蓝牙 PIN 和签名更新已在主机上测试；没有经过独立审查。
 * 哈希和 Ed25519 签名检查以及回滚逻辑在主机上通过；空中更新从未在板子上运行过。
 * 切换接触器的规则只对照模拟接触器测试过；这里还没有切换过任何真实设备。
@@ -1300,8 +1300,8 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
     },
   },
   "pt": {
-    "tagline": "Nó elétrico: lê as tensões, correntes, potência e energia da rede AC e DC da casa e guarda as regras para a comutar (núcleo testado em anfitrião e um firmware que compila; nunca correu numa placa)",
-    "honest": "O núcleo (as tramas dos contadores PZEM-004T v3 e PZEM-017, o barramento que os interroga, a mensagem do nó, as entradas analógicas e as regras de comutação: 390 369 verificações em {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de teste, 375 039 delas sobre as regras de comutação) é testado num computador com contadores e contactores de substituição, e as mensagens que produz são aceites pelo ARMOR-COMMON. O firmware do nó (as definições, a linha série, as páginas Contadores e Leituras do seu painel, Bluetooth, atualizações assinadas) compila no contentor ESP-IDF 5.5.5 para as duas placas. **Nunca correu numa placa, nada foi ligado a um contador nem a um contactor, e nada aqui comuta coisa alguma.**",
+    "tagline": "Nó elétrico: lê as tensões, correntes, potência e energia da rede AC e DC da casa e guarda as regras para a comutar (núcleo testado em anfitrião e um firmware que arranca numa placa real; ainda sem contador nem contactor ligados)",
+    "honest": "O núcleo (as tramas dos contadores PZEM-004T v3 e PZEM-017, o barramento que os interroga, a mensagem do nó, as entradas analógicas e as regras de comutação: 390 369 verificações em {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de teste, 375 039 delas sobre as regras de comutação) é testado num computador com contadores e contactores de substituição, e as mensagens que produz são aceites pelo ARMOR-COMMON. O firmware do nó (as definições, a linha série, as páginas Contadores e Leituras do seu painel, Bluetooth, atualizações assinadas) compila no contentor ESP-IDF 5.5.5 para as duas placas. **Arranca numa placa real; nada foi ligado a um contador ou a um contactor, e nada aqui comuta coisa alguma.**",
     "glance": [
       [
         "Função",
@@ -1325,7 +1325,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       ],
       [
         "Em hardware real",
-        "Nenhum ainda: nenhuma placa montada nem contador ou contactor ligados; nada comuta coisa alguma",
+        "O nó arranca numa placa real; sem contador nem contactor ligados; nada comuta coisa alguma",
       ],
       [
         "Licença",
@@ -1337,7 +1337,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
       "tests": "Passam 390.369 verificações em {{fact:ctest_cpp:ARMOR-NODE-ELECTRICAL}} programas de anfitrião (`ctest`), 375.039 delas sobre as regras de manobra; os contadores e contactores são simulações.",
       "protocols": "As tramas e leituras dos PZEM-004T v3 e PZEM-017 são verificadas contra as tramas documentadas e amostras gravadas; nenhum contador respondeu ainda.",
       "ui": "As páginas de contadores e leituras do painel web foram exercitadas num navegador contra um nó simulado, não numa placa.",
-      "hardware": "Nenhuma placa construída nem contador ou contactor ligados: nada funcionou ainda em equipamentos reais.",
+      "hardware": "O nó arranca numa placa real; sem contador nem contactor ligados: ainda não se mediu nada em equipamentos reais.",
       "security": "O código de configuração, o acesso com limite de palavras-passe erradas, o PIN Bluetooth e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.",
       "updates": "As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.",
       "writing": "As regras para manobrar contactores só foram testadas contra contactores simulados; nada aqui manobrou ainda nada real.",
@@ -1363,7 +1363,7 @@ Python 检查：八种语言的面板文字、任务、保存路径、受锁保�
 * **Configuração a partir de um telemóvel por Bluetooth,** o mesmo canal que o do nó de radar: a aplicação ARMOR encontra o nó como `ARMOR-XXXXXX` e define o seu nome, Wi-Fi, endereço, broker e modo Bluetooth com os utilizadores do painel e o código de configuração ([o protocolo](docs/BLE_PROVISIONING.md)). Só escuta enquanto o nó não tem utilizador, a menos que se diga o contrário. O lado de rádio nunca correu numa placa.
 * **Atualizações pelo ar assinadas:** o nó só instala do GitHub uma imagem cujo SHA-256 coincide e que leva uma assinatura Ed25519 válida do responsável (a chave pública está no firmware, a privada nunca sai do responsável); um ficheiro carregado à mão por um administrador no painel continua a ser aceite. As páginas e mensagens do painel estão em oito idiomas.
 * **Emparelhamento Bluetooth com PIN:** o PIN de seis dígitos deriva do código de configuração, é impresso na consola USB e mostrado a um administrador no painel; o telemóvel tem de o introduzir antes de poder escrever as definições do nó.
-* **Ainda não:** o firmware a correr numa placa, o hardware, qualquer medição de uma instalação real e qualquer comutação.
+* **Ainda não:** qualquer medição de uma instalação real e qualquer comutação.
 * **Só a casa pode usar o painel:** o painel responde por omissão à rede privada (ou às redes que o dono indicar, como uma VPN), recusa uma lista que deixaria de fora quem a guarda, conta as palavras-passe erradas por pessoa e por endereço e funciona atrás do proxy do servidor para ser alcançado de fora de casa sem publicar o nó.
 * **As estimativas dizem-no:** um canal feito a partir de uma entrada de corrente leva `power_estimated`, por isso o Studio e o servidor mostram a sua potência como estimada (potência aparente a partir de uma corrente e uma tensão nominal) e marcam um valor de rede que inclua uma.
 * **Ligação cifrada opcional ao broker (TLS):** desativada por predefinição, por isso o nó fala MQTT sem cifra como antes. Um interruptor e uma caixa para o certificado da autoridade própria da instalação (PEM, no máximo 2 KB) na página Broker fazem-no ligar-se com `mqtts://`, confiar só nessa autoridade e verificar que o certificado do broker foi feito para o endereço alcançado; o que não for um único certificado PEM é recusado. Coberto por testes no computador; o handshake ainda não foi executado numa placa.
@@ -1464,7 +1464,7 @@ A maior parte das verificações são varrimentos exaustivos das regras de manob
 
 * As tramas e leituras dos PZEM-004T v3 e PZEM-017 são verificadas contra as tramas documentadas e amostras gravadas; nenhum contador respondeu ainda.
 * As páginas de contadores e leituras do painel web foram exercitadas num navegador contra um nó simulado, não numa placa.
-* Nenhuma placa construída nem contador ou contactor ligados: nada funcionou ainda em equipamentos reais.
+* O nó arranca numa placa real; sem contador nem contactor ligados: ainda não se mediu nada em equipamentos reais.
 * O código de configuração, o acesso com limite de palavras-passe erradas, o PIN Bluetooth e as atualizações assinadas estão testados no anfitrião; não houve revisão independente.
 * As verificações de hash e de assinatura Ed25519 e a lógica de retrocesso passam no anfitrião; uma atualização pelo ar nunca foi executada numa placa.
 * As regras para manobrar contactores só foram testadas contra contactores simulados; nada aqui manobrou ainda nada real.

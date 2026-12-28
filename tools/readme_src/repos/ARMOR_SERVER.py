@@ -18,23 +18,16 @@ FACTS: dict[str, Any] = {'emoji': '🛡️',
 
 # the sentences of the previous layout that the new one keeps (already written in the eight languages)
 LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes, alarms, devices, energy, cameras, the local network and the upkeep of the installation',
-        'status': {'software': 'The routes, sessions, encryption and evidence rules run in daily use on the CM5 test bench.',
+        'status': {'software': 'The routes, sessions, encryption and evidence rules run on the CM5 test bench.',
                    'tests': '1683 tests pass (`npm test`), including a full HTTP integration suite against an isolated server and a check that every route is documented '
                             'in the OpenAPI file.',
-                   'protocols': 'The radar messages come from a real board; the solar, electrical, alarm-panel and touch-panel routes are tested with generated '
-                                'messages, and ONVIF has not met a real ONVIF camera.',
+                   'protocols': 'The radar and solar messages come from real boards; the electrical, alarm-panel and touch-panel routes are tested with generated messages; ONVIF has been used with real cameras.',
                    'hardware': 'It runs on the CM5 test bench with a real MQTT broker, real IP cameras (live video, snapshots, recordings, PTZ on the Hi3510 units) and '
                                'a real radar node; nothing has run on a Jetson.',
                    'security': 'The sessions, encryption, evidence and login rules are covered by tests; there has been no independent review.',
-                   'integration': 'Studio, the Android app and the voice and observation services use it every day on the bench; push through Firebase has never run '
-                                  'against a real Firebase project.',
+                   'integration': 'Studio, the Android app and the voice and observation services use it on the bench, and push notices have reached a phone.',
                    'docs': 'Eight languages, the route reference (OpenAPI and ROUTES), the environment and remote-access guides and the changelog are up to date.'},
-        'honest': 'Every route, session, encryption and evidence rule below is real and covered by tests (`npm test`: 1683 tests, including a full HTTP integration suite '
-                  'against an isolated server and a check that every route is documented in the OpenAPI file). It runs in daily use on the CM5 test bench with a real '
-                  'MQTT broker, the firmware of a real radar node on an ESP32-S3 board, real IP cameras (live video, snapshots, recordings, PTZ on the Hi3510 units), '
-                  'the Studio console, the Android app and the voice and observation services. What is **not** proven yet: ONVIF against a real ONVIF camera, any Jetson '
-                  'hardware, the solar, electrical, alarm-panel and touch-panel routes against real nodes (they are tested with generated messages'
-                  'exists) and push through Firebase against a real Firebase project.',
+        'honest': 'Every route, session, encryption and evidence rule below is real and covered by tests (`npm test`: 1683 tests, including a full HTTP integration suite against an isolated server and a check that every route is documented in the OpenAPI file). It runs on the CM5 test bench with a real MQTT broker, the firmware of a real radar node on an ESP32-S3 board, real solar batteries and an inverter read by a solar node, real IP cameras (live video, snapshots, recordings, PTZ on the Hi3510 units), the Studio console, the Android app (with push notices) and the voice and observation services. Real ONVIF cameras have been used with it. What is **not** proven yet: any Jetson hardware and the electrical, alarm-panel and touch-panel routes against real nodes (they are tested with generated messages).',
         'bullets': ['**Validated ingest:** HTTP and MQTT messages of every kind of node (radar, solar, electrical, alarm panel, network) are checked at the boundary by '
                     'the shared contract before they reach the state; a node may have its own token (derived from the shared one) and a strict mode accepts nothing '
                     'else.',
@@ -153,26 +146,18 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) turns speech into a closed list of commands; '
                '[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installs and updates all of it on the CM5. The server decides: nothing else arms, disarms or '
                'switches anything.',
-        'hardware': 'The CM5 test bench, in daily use: a real MQTT broker, real IP cameras, a real radar node on an ESP32-S3 board, Studio, the Android app and the '
-                    'voice and observation services against it'},
+        'hardware': 'The CM5 test bench: a real MQTT broker, real IP cameras, real radar and solar nodes, Studio, the Android app and the voice and observation services against it'},
  'es': {'tagline': 'Coordinador central de seguridad: nodos, alarmas, dispositivos, energía, cámaras, la red local y el mantenimiento de la instalación',
-        'status': {'software': 'Las rutas, sesiones, cifrado y reglas de evidencias funcionan a diario en el banco de pruebas CM5.',
+        'status': {'software': 'Las rutas, sesiones, cifrado y reglas de evidencias corren en el banco de pruebas CM5.',
                    'tests': 'Pasan 1683 pruebas (`npm test`), incluida una suite de integración HTTP completa contra un servidor aislado y una comprobación de que cada '
                             'ruta está documentada en el archivo OpenAPI.',
-                   'protocols': 'Los mensajes del radar vienen de una placa real; las rutas solar, eléctrica, de panel de alarma y de panel táctil se prueban con '
-                                'mensajes generados, y ONVIF no se ha probado con una cámara ONVIF real.',
+                   'protocols': 'Los mensajes de radar y solares vienen de placas reales; las rutas eléctricas, de centrales de alarma y del panel táctil se prueban con mensajes generados; ONVIF se ha usado con cámaras reales.',
                    'hardware': 'Funciona en el banco de pruebas CM5 con un broker MQTT real, cámaras IP reales (vídeo en vivo, capturas, grabaciones, PTZ en las '
                                'unidades Hi3510) y un nodo radar real; nada ha funcionado en una Jetson.',
                    'security': 'Las reglas de sesiones, cifrado, evidencias y acceso están cubiertas por pruebas; no ha habido una revisión independiente.',
-                   'integration': 'Studio, la app de Android y los servicios de voz y observación lo usan a diario en el banco; el push mediante Firebase nunca se ha '
-                                  'ejecutado contra un proyecto Firebase real.',
+                   'integration': 'Studio, la app de Android y los servicios de voz y observación lo usan en el banco, y los avisos push han llegado a un móvil.',
                    'docs': 'Ocho idiomas, la referencia de rutas (OpenAPI y ROUTES), las guías de entorno y de acceso remoto y el historial de cambios están al día.'},
-        'honest': 'Cada ruta, sesión, cifrado y regla de evidencias de abajo es real y está cubierta por tests (`npm test`: 1683 tests, con una suite completa de '
-                  'integración HTTP contra un servidor aislado y una comprobación de que cada ruta está documentada en el fichero OpenAPI). Funciona en uso diario en el '
-                  'banco de pruebas de la CM5 con un broker MQTT real, el firmware de un nodo radar real en una placa ESP32-S3, cámaras IP reales (vídeo en directo, '
-                  'capturas, grabaciones, PTZ en las unidades Hi3510), la consola Studio, la app Android y los servicios de voz y de observación. Lo que **todavía no** '
-                  'está probado: ONVIF con una cámara ONVIF real, cualquier hardware Jetson, las rutas solares, eléctricas, de centrales de alarma y de panel táctil con '
-                  'nodos reales (se prueban con mensajes generados) y el push por Firebase con un proyecto Firebase real.',
+        'honest': 'Cada ruta, sesión, cifrado y regla de evidencias de abajo es real y está cubierta por tests (`npm test`: 1683 tests, con una suite completa de integración HTTP contra un servidor aislado y una comprobación de que cada ruta está documentada en el fichero OpenAPI). Corre en el banco de pruebas CM5 con un broker MQTT real, el firmware de un nodo radar real en una placa ESP32-S3, baterías solares y un inversor reales leídos por un nodo solar, cámaras IP reales (vídeo en directo, capturas, grabaciones, PTZ en las Hi3510), la consola Studio, la app de Android (con avisos push) y los servicios de voz y observación. Se ha usado con cámaras ONVIF reales. Lo que **no** está probado todavía: cualquier hardware Jetson y las rutas eléctricas, de centrales de alarma y del panel táctil con nodos reales (se prueban con mensajes generados).',
         'bullets': ['**Entrada validada:** los mensajes HTTP y MQTT de cada tipo de nodo (radar, solar, eléctrico, central de alarma, red) se comprueban en la frontera '
                     'con el contrato compartido antes de llegar al estado; un nodo puede tener su propio token (derivado del compartido) y un modo estricto no acepta '
                     'otra cosa.',
@@ -299,29 +284,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) convierte la voz en una lista cerrada de comandos; '
                '[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) lo instala y actualiza todo en la CM5. El servidor decide: nada más arma, desarma ni acciona '
                'nada.',
-        'hardware': 'El banco de pruebas de la CM5, en uso diario: un broker MQTT real, cámaras IP reales, un nodo radar real en una placa ESP32-S3, Studio, la app '
-                    'Android y los servicios de voz y observación contra él',
+        'hardware': 'El banco de pruebas CM5: broker MQTT real, cámaras IP reales, nodos radar y solar reales, Studio, la app de Android y los servicios de voz y observación contra él',
         'requirements': ['Node.js 22+', 'FFmpeg (vídeo en directo y captura)', 'un broker MQTT (Mosquitto)']},
  'fr': {'tagline': "Coordinateur central de sécurité : nœuds, alarmes, appareils, énergie, caméras, réseau local et entretien de l'installation",
-        'status': {'software': "Les routes, les sessions, le chiffrement et les règles de preuves tournent au quotidien sur le banc d'essai CM5.",
+        'status': {'software': "Les routes, les sessions, le chiffrement et les règles de preuve tournent sur le banc d'essai CM5.",
                    'tests': "1683 tests réussissent (`npm test`), dont une suite d'intégration HTTP complète contre un serveur isolé et un contrôle que chaque route est "
                             'documentée dans le fichier OpenAPI.',
-                   'protocols': "Les messages du radar viennent d'une vraie carte ; les routes solaire, électrique, de centrale d'alarme et de panneau tactile sont "
-                                "testées avec des messages générés, et ONVIF n'a pas rencontré de vraie caméra ONVIF.",
+                   'protocols': "Les messages radar et solaires viennent de vraies cartes ; les routes électriques, des centrales d'alarme et du panneau tactile sont testées avec des messages générés ; ONVIF a été utilisé avec de vraies caméras.",
                    'hardware': "Il tourne sur le banc d'essai CM5 avec un vrai courtier MQTT, de vraies caméras IP (vidéo en direct, captures, enregistrements, PTZ sur "
                                "les unités Hi3510) et un vrai nœud radar ; rien n'a tourné sur un Jetson.",
                    'security': "Les règles de sessions, de chiffrement, de preuves et de connexion sont couvertes par des tests ; il n'y a pas eu de revue indépendante.",
-                   'integration': "Studio, l'application Android et les services de voix et d'observation l'utilisent chaque jour sur le banc ; le push via Firebase n'a "
-                                  'jamais tourné contre un vrai projet Firebase.',
+                   'integration': "Studio, l'application Android et les services de voix et d'observation l'utilisent sur le banc, et des notifications push sont arrivées sur un téléphone.",
                    'docs': "Huit langues, la référence des routes (OpenAPI et ROUTES), les guides d'environnement et d'accès à distance et le journal des modifications "
                            'sont à jour.'},
-        'honest': 'Chaque route, session, chiffrement et règle de preuves ci-dessous est réel et couvert par des tests (`npm test` : 1683 tests, dont une suite complète '
-                  "d'intégration HTTP contre un serveur isolé et une vérification que chaque route est documentée dans le fichier OpenAPI). Il fonctionne en usage "
-                  "quotidien sur le banc de test CM5 avec un vrai broker MQTT, le firmware d'un vrai nœud radar sur une carte ESP32-S3, de vraies caméras IP (vidéo en "
-                  "direct, captures, enregistrements, PTZ sur les unités Hi3510), la console Studio, l'application Android et les services de voix et d'observation. Ce "
-                  "qui n'est **pas** encore prouvé : ONVIF avec une vraie caméra ONVIF, tout matériel Jetson, les routes solaires, électriques, de centrales d'alarme et "
-                  'de panneau tactile avec de vrais nœuds (testées avec des messages générés) et le push via Firebase avec un vrai projet '
-                  'Firebase.',
+        'honest': "Chaque route, session, chiffrement et règle de preuves ci-dessous est réel et couvert par des tests (`npm test` : 1683 tests, dont une suite complète d'intégration HTTP contre un serveur isolé et une vérification que chaque route est documentée dans le fichier OpenAPI). Il tourne sur le banc d'essai CM5 avec un vrai broker MQTT, le firmware d'un vrai nœud radar sur une carte ESP32-S3, de vraies batteries solaires et un onduleur lus par un nœud solaire, de vraies caméras IP (vidéo en direct, captures, enregistrements, PTZ sur les Hi3510), la console Studio, l'application Android (avec les notifications push) et les services de voix et d'observation. Il a été utilisé avec de vraies caméras ONVIF. Ce qui n'est **pas** encore prouvé : tout matériel Jetson et les routes électriques, des centrales d'alarme et du panneau tactile avec de vrais nœuds (elles sont testées avec des messages générés).",
         'bullets': ["**Entrée validée :** les messages HTTP et MQTT de chaque type de nœud (radar, solaire, électrique, centrale d'alarme, réseau) sont vérifiés à la "
                     "frontière par le contrat partagé avant d'atteindre l'état ; un nœud peut avoir son propre jeton (dérivé du jeton partagé) et un mode strict "
                     "n'accepte rien d'autre.",
@@ -453,28 +429,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) transforme la parole en une liste fermée de commandes ; '
                "[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installe et met à jour tout cela sur la CM5. Le serveur décide : rien d'autre n'arme, ne "
                'désarme ni ne commute quoi que ce soit.',
-        'hardware': 'Le banc de test CM5, en usage quotidien : un vrai broker MQTT, de vraies caméras IP, un vrai nœud radar sur une carte ESP32-S3, Studio, '
-                    "l'application Android et les services de voix et d'observation contre lui",
+        'hardware': "Le banc d'essai CM5 : un vrai broker MQTT, de vraies caméras IP, de vrais nœuds radar et solaire, Studio, l'application Android et les services de voix et d'observation contre lui",
         'requirements': ['Node.js 22+', 'FFmpeg (vidéo en direct et capture)', 'un broker MQTT (Mosquitto)']},
  'it': {'tagline': "Coordinatore centrale di sicurezza: nodi, allarmi, dispositivi, energia, telecamere, rete locale e manutenzione dell'impianto",
-        'status': {'software': 'Le route, le sessioni, la cifratura e le regole delle prove girano ogni giorno sul banco di prova CM5.',
+        'status': {'software': 'Rotte, sessioni, cifratura e regole delle prove girano sul banco di prova CM5.',
                    'tests': 'Superano 1683 test (`npm test`), compresa una suite di integrazione HTTP completa contro un server isolato e un controllo che ogni rotta sia '
                             'documentata nel file OpenAPI.',
-                   'protocols': "I messaggi del radar vengono da una scheda reale; le rotte solare, elettrica, della centralina d'allarme e del pannello touch sono "
-                                'provate con messaggi generati, e ONVIF non ha incontrato una vera telecamera ONVIF.',
+                   'protocols': "I messaggi radar e solari arrivano da schede reali; le rotte elettriche, delle centrali d'allarme e del pannello touch sono provate con messaggi generati; ONVIF è stato usato con telecamere reali.",
                    'hardware': 'Gira sul banco di prova CM5 con un broker MQTT reale, telecamere IP reali (video dal vivo, istantanee, registrazioni, PTZ sulle unità '
                                'Hi3510) e un nodo radar reale; nulla ha girato su una Jetson.',
                    'security': "Le regole di sessioni, cifratura, prove e accesso sono coperte da test; non c'è stata una revisione indipendente.",
-                   'integration': "Studio, l'app Android e i servizi di voce e osservazione lo usano ogni giorno sul banco; il push tramite Firebase non è mai stato "
-                                  'eseguito contro un vero progetto Firebase.',
+                   'integration': "Studio, l'app Android e i servizi di voce e osservazione lo usano sul banco, e le notifiche push sono arrivate su un telefono.",
                    'docs': 'Otto lingue, il riferimento delle rotte (OpenAPI e ROUTES), le guide di ambiente e accesso remoto e il registro delle modifiche sono '
                            'aggiornati.'},
-        'honest': 'Ogni rotta, sessione, cifratura e regola delle prove qui sotto è reale e coperta da test (`npm test`: 1683 test, compresa una suite completa di '
-                  'integrazione HTTP contro un server isolato e un controllo che ogni rotta sia documentata nel file OpenAPI). Funziona in uso quotidiano sul banco di '
-                  'prova CM5 con un vero broker MQTT, il firmware di un vero nodo radar su una scheda ESP32-S3, vere telecamere IP (video dal vivo, istantanee, '
-                  "registrazioni, PTZ sulle unità Hi3510), la console Studio, l'app Android e i servizi di voce e di osservazione. Ciò che **non** è ancora provato: "
-                  "ONVIF con una vera telecamera ONVIF, qualsiasi hardware Jetson, le rotte solari, elettriche, delle centrali d'allarme e del pannello touch con nodi "
-                  'reali (si provano con messaggi generati) e il push tramite Firebase con un vero progetto Firebase.',
+        'honest': "Ogni rotta, sessione, cifratura e regola delle prove qui sotto è reale e coperta da test (`npm test`: 1683 test, compresa una suite completa di integrazione HTTP contro un server isolato e un controllo che ogni rotta sia documentata nel file OpenAPI). Gira sul banco di prova CM5 con un broker MQTT reale, il firmware di un vero nodo radar su una scheda ESP32-S3, batterie solari e un inverter reali letti da un nodo solare, telecamere IP reali (video dal vivo, istantanee, registrazioni, PTZ sulle Hi3510), la console Studio, l'app Android (con le notifiche push) e i servizi di voce e osservazione. È stato usato con vere telecamere ONVIF. Ciò che **non** è ancora provato: qualsiasi hardware Jetson e le rotte elettriche, delle centrali d'allarme e del pannello touch con nodi reali (sono provate con messaggi generati).",
         'bullets': ["**Ingresso validato:** i messaggi HTTP e MQTT di ogni tipo di nodo (radar, solare, elettrico, centrale d'allarme, rete) sono controllati al confine "
                     'dal contratto condiviso prima di arrivare allo stato; un nodo può avere il proprio token (derivato da quello condiviso) e una modalità rigorosa non '
                     'accetta altro.',
@@ -600,29 +568,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) trasforma la voce in un elenco chiuso di comandi; '
                "[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installa e aggiorna tutto sulla CM5. Il server decide: nient'altro inserisce, disinserisce o "
                'aziona qualcosa.',
-        'hardware': "Il banco di prova CM5, in uso quotidiano: un vero broker MQTT, vere telecamere IP, un vero nodo radar su una scheda ESP32-S3, Studio, l'app Android "
-                    'e i servizi di voce e osservazione contro di esso',
+        'hardware': "Il banco di prova CM5: broker MQTT reale, telecamere IP reali, nodi radar e solare reali, Studio, l'app Android e i servizi di voce e osservazione contro di esso",
         'requirements': ['Node.js 22+', 'FFmpeg (video in diretta e cattura)', 'un broker MQTT (Mosquitto)']},
  'de': {'tagline': 'Zentraler Sicherheitskoordinator: Knoten, Alarme, Geräte, Energie, Kameras, das lokale Netz und die Wartung der Anlage',
-        'status': {'software': 'Die Routen, Sitzungen, Verschlüsselung und Beweisregeln laufen täglich auf dem CM5-Prüfstand.',
+        'status': {'software': 'Routen, Sitzungen, Verschlüsselung und Beweisregeln laufen auf dem CM5-Prüfstand.',
                    'tests': '1683 Tests bestehen (`npm test`), darunter eine vollständige HTTP-Integrationssuite gegen einen isolierten Server und eine Prüfung, dass '
                             'jede Route in der OpenAPI-Datei dokumentiert ist.',
-                   'protocols': 'Die Radar-Nachrichten stammen von einer echten Platine; die Routen für Solar, Elektrik, Alarmzentrale und Touch-Panel sind mit '
-                                'erzeugten Nachrichten getestet, und ONVIF ist keiner echten ONVIF-Kamera begegnet.',
+                   'protocols': 'Radar- und Solarmeldungen kommen von echten Platinen; die Routen für Elektrik, Alarmzentralen und Touchpanel werden mit erzeugten Nachrichten getestet; ONVIF wurde mit echten Kameras genutzt.',
                    'hardware': 'Er läuft auf dem CM5-Prüfstand mit einem echten MQTT-Broker, echten IP-Kameras (Live-Video, Standbilder, Aufnahmen, PTZ an den '
                                'Hi3510-Geräten) und einem echten Radar-Knoten; auf einem Jetson lief nichts.',
                    'security': 'Die Regeln für Sitzungen, Verschlüsselung, Beweise und Anmeldung sind durch Tests abgedeckt; es gab keine unabhängige Prüfung.',
-                   'integration': 'Studio, die Android-App und die Sprach- und Beobachtungsdienste nutzen ihn täglich auf dem Prüfstand; Push über Firebase lief nie '
-                                  'gegen ein echtes Firebase-Projekt.',
+                   'integration': 'Studio, die Android-App sowie die Sprach- und Beobachtungsdienste nutzen ihn auf dem Prüfstand, und Push-Meldungen sind auf einem Handy angekommen.',
                    'docs': 'Acht Sprachen, die Routenreferenz (OpenAPI und ROUTES), die Anleitungen zu Umgebung und Fernzugriff und das Änderungsprotokoll sind '
                            'aktuell.'},
-        'honest': 'Jede Route, Sitzung, Verschlüsselung und Beweisregel unten ist real und durch Tests abgedeckt (`npm test`: 1683 Tests, darunter eine vollständige '
-                  'HTTP-Integrationssuite gegen einen isolierten Server und eine Prüfung, dass jede Route in der OpenAPI-Datei dokumentiert ist). Er läuft im täglichen '
-                  'Einsatz auf dem CM5-Testaufbau mit einem echten MQTT-Broker, der Firmware eines echten Radarknotens auf einer ESP32-S3-Platine, echten IP-Kameras '
-                  '(Livevideo, Schnappschüsse, Aufnahmen, PTZ an den Hi3510-Geräten), der Studio-Konsole, der Android-App sowie den Sprach- und Beobachtungsdiensten. '
-                  'Was **noch nicht** bewiesen ist: ONVIF mit einer echten ONVIF-Kamera, jegliche Jetson-Hardware, die Solar-, Elektro-, Alarmzentralen- und '
-                  'Touchpanel-Routen mit echten Knoten (sie werden mit erzeugten Nachrichten getestet) und Push über Firebase mit einem '
-                  'echten Firebase-Projekt.',
+        'honest': 'Jede Route, Sitzung, Verschlüsselung und Beweisregel unten ist real und durch Tests abgedeckt (`npm test`: 1683 Tests, darunter eine vollständige HTTP-Integrationssuite gegen einen isolierten Server und eine Prüfung, dass jede Route in der OpenAPI-Datei dokumentiert ist). Er läuft auf dem CM5-Prüfstand mit einem echten MQTT-Broker, der Firmware eines echten Radarknotens auf einer ESP32-S3-Platine, echten Solarbatterien und einem Wechselrichter, die ein Solarknoten liest, echten IP-Kameras (Livebild, Schnappschüsse, Aufnahmen, PTZ bei den Hi3510), der Studio-Konsole, der Android-App (mit Push-Meldungen) und den Sprach- und Beobachtungsdiensten. Mit echten ONVIF-Kameras wurde er genutzt. Noch **nicht** belegt: jede Jetson-Hardware und die Routen für Elektrik, Alarmzentralen und Touchpanel mit echten Knoten (sie werden mit erzeugten Nachrichten getestet).',
         'bullets': ['**Geprüfter Eingang:** HTTP- und MQTT-Nachrichten jeder Knotenart (Radar, Solar, Elektro, Alarmzentrale, Netzwerk) werden an der Grenze vom '
                     'gemeinsamen Vertrag geprüft, bevor sie den Zustand erreichen; ein Knoten kann ein eigenes Token haben (vom gemeinsamen abgeleitet), und ein '
                     'strenger Modus akzeptiert nichts anderes.',
@@ -752,20 +711,17 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) macht aus Sprache eine geschlossene Liste von Befehlen; '
                '[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installiert und aktualisiert alles auf dem CM5. Der Server entscheidet: nichts sonst schaltet '
                'scharf, unscharf oder irgendetwas.',
-        'hardware': 'Der CM5-Testaufbau im täglichen Einsatz: ein echter MQTT-Broker, echte IP-Kameras, ein echter Radarknoten auf einer ESP32-S3-Platine, Studio, die '
-                    'Android-App und die Sprach- und Beobachtungsdienste daran',
+        'hardware': 'Der CM5-Prüfstand: echter MQTT-Broker, echte IP-Kameras, echte Radar- und Solarknoten, Studio, die Android-App sowie die Sprach- und Beobachtungsdienste dagegen',
         'requirements': ['Node.js 22+', 'FFmpeg (Live-Video und Aufnahme)', 'ein MQTT-Broker (Mosquitto)']},
  'zh': {'tagline': '中央安全协调器：节点、报警、设备、能源、摄像头、本地网络和系统维护',
-        'status': {'software': '路由、会话、加密和证据规则每天都在 CM5 测试台上运行。',
+        'status': {'software': '路由、会话、加密和证据规则在 CM5 测试台上运行。',
                    'tests': '1683 项测试通过（`npm test`），包括针对隔离服务器的完整 HTTP 集成测试，以及检查每条路由都已写入 OpenAPI 文件。',
-                   'protocols': '雷达消息来自真实的板子；光伏、电气、报警面板和触摸面板的路由是用生成的消息测试的，ONVIF 也没有遇到过真正的 ONVIF 摄像头。',
+                   'protocols': '雷达和太阳能消息来自真实电路板；电气、报警主机和触摸面板路由用生成的消息测试；ONVIF 已与真实摄像头配合使用过。',
                    'hardware': '它在 CM5 测试台上运行，配有真实的 MQTT 代理、真实的 IP 摄像头（实时视频、截图、录像、Hi3510 机型的云台）和真实的雷达节点；还没有在 Jetson 上运行过。',
                    'security': '会话、加密、证据和登录规则均有测试覆盖；没有经过独立审查。',
-                   'integration': 'Studio、Android 应用以及语音和观察服务每天在测试台上使用它；通过 Firebase 的推送从未对真实的 Firebase 项目运行过。',
+                   'integration': 'Studio、Android 应用以及语音和观察服务在台架上使用它，推送通知已送达手机。',
                    'docs': '八种语言、路由参考（OpenAPI 和 ROUTES）、环境与远程访问指南以及更新日志均为最新。'},
-        'honest': '下面的每条路由、会话、加密和证据规则都是真实的，并有测试覆盖（`npm test`：1683 个测试，包括针对隔离服务器的完整 HTTP 集成测试套件，以及检查每条路由都已写入 OpenAPI 文件）。它在 CM5 测试台上日常运行，配有真实的 MQTT 代理、ESP32-S3 '
-                  '板上真实雷达节点的固件、真实的 IP 摄像头（实时视频、快照、录像、Hi3510 设备上的 PTZ）、Studio 控制台、Android 应用以及语音和观察服务。**尚未**证明的是：用真实 ONVIF 摄像头测试 ONVIF、任何 Jetson '
-                  '硬件、用真实节点测试太阳能、电气、报警主机和触摸屏的路由（它们用生成的消息测试），以及用真实 Firebase 项目测试 Firebase 推送。',
+        'honest': '下面的每条路由、会话、加密和证据规则都是真实的，并有测试覆盖（`npm test`：1683 个测试，包括针对隔离服务器的完整 HTTP 集成测试套件，以及检查每条路由都已写入 OpenAPI 文件）。它运行在 CM5 测试台上，配合真实的 MQTT 代理、ESP32-S3 板上真实雷达节点的固件、由太阳能节点读取的真实太阳能电池和逆变器、真实 IP 摄像头（实时视频、快照、录像、Hi3510 的云台）、Studio 控制台、Android 应用（含推送通知）以及语音和观察服务。已与真实的 ONVIF 摄像头配合使用过。尚**未**证实：任何 Jetson 硬件，以及电气、报警主机和触摸面板路由与真实节点的配合（它们用生成的消息测试）。',
         'bullets': ['**经过验证的接入：**每种节点（雷达、太阳能、电气、报警主机、网络）的 HTTP 和 MQTT 消息在到达状态之前，都由共享契约在边界处检查；节点可以有自己的令牌（由共享令牌派生），严格模式则不接受其他令牌。',
                     '**诚实的节点状态：**停止通信的节点在可配置的时间窗口后显示为*过期*和*离线*，绝不会用旧数据显示为在线；重新连接的节点从其返回时开始计时，而不是从旧消息算起。撤防会立即清除高级警报。',
                     '**摄像头网关：**加密的摄像头保险库、ONVIF / Hi3510 / PSIA 云台、RTSP 路径发现、每个摄像头一个共享的 FFmpeg 中继、快照和 MP4 '
@@ -832,20 +788,17 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 读取它并向它下达命令；[ARMOR-SERVER-AI](https://github.com/JuanenRac/ARMOR-SERVER-AI) '
                '把摄像头看到的与雷达对照权衡，只给出建议；[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) '
                '把语音变成封闭的命令列表；[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) 在 CM5 上安装并更新这一切。由服务器做决定：其他任何东西都不能布防、撤防或切换任何设备。',
-        'hardware': 'CM5 测试台的日常使用：真实的 MQTT 代理、真实的 IP 摄像头、ESP32-S3 板上的真实雷达节点，以及与之配合的 Studio、Android 应用和语音、观察服务',
+        'hardware': 'CM5 测试台：真实 MQTT 代理、真实 IP 摄像头、真实雷达与太阳能节点、Studio、Android 应用以及语音和观察服务',
         'requirements': ['Node.js 22+', 'FFmpeg（实时视频与抓取）', 'MQTT broker（Mosquitto）']},
  'ja': {'tagline': '中央セキュリティコーディネーター：ノード、警報、デバイス、エネルギー、カメラ、ローカルネットワーク、設備の保守',
-        'status': {'software': 'ルート、セッション、暗号化、証拠の規則は、CM5 テストベンチで毎日使われています。',
+        'status': {'software': 'ルート、セッション、暗号化、証拠の規則は CM5 テストベンチで動作しています。',
                    'tests': '1683 件のテストが通ります（`npm test`）。隔離したサーバーに対する HTTP 統合テスト一式と、すべてのルートが OpenAPI ファイルに記載されているかの確認を含みます。',
-                   'protocols': 'レーダーのメッセージは実機のボードから来ています。太陽光・電気・警報パネル・タッチパネルのルートは生成したメッセージでテストしており、ONVIF は本物の ONVIF カメラと接続していません。',
+                   'protocols': 'レーダーと太陽光のメッセージは実際の基板から届いています。電気・警報盤・タッチパネルのルートは生成したメッセージで試験しています。ONVIF は実際のカメラで使いました。',
                    'hardware': 'CM5 テストベンチで、実際の MQTT ブローカー、実際の IP カメラ（ライブ映像、スナップショット、録画、Hi3510 機の PTZ）、実際のレーダーノードとともに動作しています。Jetson ではまだ何も動かしていません。',
                    'security': 'セッション、暗号化、証拠、ログインの規則はテストでカバーされています。独立したレビューはありません。',
-                   'integration': 'Studio、Android アプリ、音声・観察サービスがテストベンチで毎日使っています。Firebase 経由のプッシュは、本物の Firebase プロジェクトに対して一度も実行していません。',
+                   'integration': 'Studio、Android アプリ、音声・監視サービスがベンチで利用しており、プッシュ通知はスマホに届いています。',
                    'docs': '8 言語、ルートのリファレンス（OpenAPI と ROUTES）、環境とリモートアクセスのガイド、変更履歴は最新です。'},
-        'honest': '以下のすべてのルート、セッション、暗号化、証拠のルールは実在し、テストでカバーされています（`npm test`：1683 件。隔離したサーバーに対する完全な HTTP 統合テストと、すべてのルートが OpenAPI ファイルに記載されていることの確認を含む）。CM5 '
-                  'テストベンチで日常的に動作しており、実際の MQTT ブローカー、ESP32-S3 基板上の実際のレーダーノードのファームウェア、実際の IP カメラ（ライブ映像、スナップショット、録画、Hi3510 機での PTZ）、Studio コンソール、Android '
-                  'アプリ、音声・観察サービスと組み合わせています。**まだ**証明されていないもの：実際の ONVIF カメラでの ONVIF、Jetson ハードウェア全般、実ノードでのソーラー・電気・警報盤・タッチパネルのルート（生成したメッセージでテスト）、実際の '
-                  'Firebase プロジェクトでの Firebase プッシュ。',
+        'honest': '以下のすべてのルート、セッション、暗号化、証拠のルールは実在し、テストでカバーされています（`npm test`：1683 件。隔離したサーバーに対する完全な HTTP 統合テストと、すべてのルートが OpenAPI ファイルに記載されていることの確認を含む）。CM5 テストベンチで、実際の MQTT ブローカー、ESP32-S3 基板の実レーダーノードのファームウェア、太陽光ノードが読み取る実際のバッテリーとインバーター、実際の IP カメラ（ライブ映像、静止画、録画、Hi3510 の PTZ）、Studio コンソール、Android アプリ（プッシュ通知対応）、音声・監視サービスと共に動作しています。実際の ONVIF カメラで使いました。まだ**実証していない**もの：あらゆる Jetson ハードウェア、実ノードでの電気・警報盤・タッチパネルのルート（生成したメッセージで試験しています）。',
         'bullets': ['**検証された受信：**あらゆる種類のノード（レーダー、ソーラー、電気、警報盤、ネットワーク）の HTTP・MQTT メッセージは、状態に届く前に共通のコントラクトで境界チェックされます。ノードは独自のトークン（共有トークンから導出）を持て、厳格モードではそれ以外を受け付けません。',
                     '**正直なノード状態：**通信が止まったノードは、設定可能な時間を過ぎると*古い*・*オフライン*と表示され、古いデータでオンラインと見せることはありません。再接続したノードは古いメッセージではなく復帰時点から数えます。警戒解除で高レベルの警報はすぐに消えます。',
                     '**カメラゲートウェイ：**暗号化したカメラの保管庫、ONVIF / Hi3510 / PSIA の PTZ、RTSP パスの探索、カメラごとに共有する FFmpeg リレー、スナップショットと MP4 '
@@ -925,27 +878,20 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                'はこれを読み取って指示を出し、[ARMOR-SERVER-AI](https://github.com/JuanenRac/ARMOR-SERVER-AI) '
                'はカメラの映像をレーダーと照らし合わせて推奨するだけ、[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) '
                'は音声を閉じたコマンドの一覧に変え、[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) はそのすべてを CM5 にインストール・更新します。決めるのはサーバーで、他の何も警戒・解除・切り替えを行いません。',
-        'hardware': 'CM5 テストベンチでの日常使用：実際の MQTT ブローカー、実際の IP カメラ、ESP32-S3 基板上の実際のレーダーノード、これに接続する Studio、Android アプリ、音声・観察サービス',
+        'hardware': 'CM5 テストベンチ：実際の MQTT ブローカー、実際の IP カメラ、実際のレーダーノードと太陽光ノード、Studio、Android アプリ、音声・監視サービス',
         'requirements': ['Node.js 22+', 'FFmpeg（ライブ映像とキャプチャ）', 'MQTT ブローカー（Mosquitto）']},
  'pt': {'tagline': 'Coordenador central de segurança: nós, alarmes, dispositivos, energia, câmaras, a rede local e a manutenção da instalação',
-        'status': {'software': 'As rotas, as sessões, a cifragem e as regras de provas funcionam todos os dias na bancada de testes CM5.',
+        'status': {'software': 'As rotas, sessões, cifragem e regras de provas correm na bancada CM5.',
                    'tests': 'Passam 1683 testes (`npm test`), incluindo uma bateria de integração HTTP completa contra um servidor isolado e uma verificação de que cada '
                             'rota está documentada no ficheiro OpenAPI.',
-                   'protocols': 'As mensagens do radar vêm de uma placa real; as rotas solar, elétrica, de painel de alarme e de painel tátil são testadas com mensagens '
-                                'geradas, e o ONVIF não encontrou uma câmara ONVIF real.',
+                   'protocols': 'As mensagens de radar e solares vêm de placas reais; as rotas elétricas, das centrais de alarme e do painel tátil são testadas com mensagens geradas; o ONVIF foi usado com câmaras reais.',
                    'hardware': 'Funciona na bancada de testes CM5 com um broker MQTT real, câmaras IP reais (vídeo em direto, capturas, gravações, PTZ nas unidades '
                                'Hi3510) e um nó radar real; nada funcionou num Jetson.',
                    'security': 'As regras de sessões, cifragem, provas e acesso estão cobertas por testes; não houve revisão independente.',
-                   'integration': 'O Studio, a app Android e os serviços de voz e observação usam-no todos os dias na bancada; o push através do Firebase nunca correu '
-                                  'contra um projeto Firebase real.',
+                   'integration': 'O Studio, a app Android e os serviços de voz e de observação usam-no na bancada, e as notificações push chegaram a um telemóvel.',
                    'docs': 'Oito idiomas, a referência das rotas (OpenAPI e ROUTES), os guias de ambiente e de acesso remoto e o registo de alterações estão '
                            'atualizados.'},
-        'honest': 'Cada rota, sessão, cifra e regra de provas abaixo é real e está coberta por testes (`npm test`: 1683 testes, incluindo um conjunto completo de '
-                  'integração HTTP contra um servidor isolado e uma verificação de que cada rota está documentada no ficheiro OpenAPI). Funciona em uso diário na '
-                  'bancada de testes do CM5 com um broker MQTT real, o firmware de um nó radar real numa placa ESP32-S3, câmaras IP reais (vídeo em direto, fotografias, '
-                  'gravações, PTZ nas unidades Hi3510), a consola Studio, a aplicação Android e os serviços de voz e de observação. O que **ainda não** está provado: '
-                  'ONVIF com uma câmara ONVIF real, qualquer hardware Jetson, as rotas solares, elétricas, de centrais de alarme e de painel tátil com nós reais '
-                  '(testam-se com mensagens geradas) e o push por Firebase com um projeto Firebase real.',
+        'honest': 'Cada rota, sessão, cifra e regra de provas abaixo é real e está coberta por testes (`npm test`: 1683 testes, incluindo um conjunto completo de integração HTTP contra um servidor isolado e uma verificação de que cada rota está documentada no ficheiro OpenAPI). Corre na bancada CM5 com um broker MQTT real, o firmware de um nó radar real numa placa ESP32-S3, baterias solares e um inversor reais lidos por um nó solar, câmaras IP reais (vídeo em direto, capturas, gravações, PTZ nas Hi3510), a consola Studio, a app Android (com notificações push) e os serviços de voz e de observação. Já foi usado com câmaras ONVIF reais. O que ainda **não** está comprovado: qualquer hardware Jetson e as rotas elétricas, das centrais de alarme e do painel tátil com nós reais (são testadas com mensagens geradas).',
         'bullets': ['**Entrada validada:** as mensagens HTTP e MQTT de cada tipo de nó (radar, solar, elétrico, central de alarme, rede) são verificadas na fronteira '
                     'pelo contrato partilhado antes de chegarem ao estado; um nó pode ter o seu próprio token (derivado do partilhado) e um modo estrito não aceita mais '
                     'nada.',
@@ -1068,8 +1014,7 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                '[ARMOR-VOICE-AI](https://github.com/JuanenRac/ARMOR-VOICE-AI) transforma a voz numa lista fechada de comandos; o '
                '[ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) instala e atualiza tudo isso no CM5. O servidor decide: mais nada arma, desarma ou aciona o '
                'que quer que seja.',
-        'hardware': 'A bancada de testes do CM5, em uso diário: um broker MQTT real, câmaras IP reais, um nó radar real numa placa ESP32-S3, o Studio, a aplicação '
-                    'Android e os serviços de voz e observação contra ele',
+        'hardware': 'A bancada CM5: broker MQTT real, câmaras IP reais, nós radar e solar reais, Studio, a app Android e os serviços de voz e de observação contra ela',
         'requirements': ['Node.js 22+', 'FFmpeg (vídeo em direto e captura)', 'um broker MQTT (Mosquitto)']}}
 
 # the text tree of docs/structure.json (make_structure.py --tree <language>); the repository's own check fails when it and the file disagree
@@ -1293,14 +1238,14 @@ TROUBLE = [
 ]
 
 ROADMAP = P(
-    "**Known limits today**\n\n* ONVIF has not met a real ONVIF camera, and nothing has run on a Jetson.\n* The solar, electrical, alarm-panel and touch-panel routes are tested with generated messagesexists.\n* Push through Firebase has never run against a real Firebase project.\n* The node control orders and native TLS with a public certificate have not run on a real node.\n* No independent security review.\n\n**Next**\n\n* Try ONVIF with a real camera and the routes of the other nodes with their boards.\n* Try the push through a real Firebase project.",
-    "**Límites conocidos hoy**\n\n* ONVIF no ha conocido una cámara ONVIF real, y nada ha corrido en una Jetson.\n* Las rutas solar, eléctrica, de panel de alarma y de panel táctil se prueban con mensajes generados.\n* El push por Firebase nunca ha corrido contra un proyecto Firebase real.\n* Las órdenes de control de nodos y el TLS nativo con certificado público no han corrido en un nodo real.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar ONVIF con una cámara real y las rutas de los demás nodos con sus placas.\n* Probar el push con un proyecto Firebase real.",
-    "**Bekannte Grenzen heute**\n\n* ONVIF ist keiner echten ONVIF-Kamera begegnet, und nichts lief auf einem Jetson.\n* Die Routen für Solar, Elektro, Alarmpanel und Touchpanel werden mit erzeugten Nachrichten getestet.\n* Push über Firebase lief nie gegen ein echtes Firebase-Projekt.\n* Die Steuerbefehle für Knoten und natives TLS mit öffentlichem Zertifikat liefen nicht auf einem echten Knoten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* ONVIF mit einer echten Kamera und die Routen der anderen Knoten mit ihren Platinen ausprobieren.\n* Push über ein echtes Firebase-Projekt ausprobieren.",
-    "**Limites connues aujourd'hui**\n\n* ONVIF n'a pas rencontré de vraie caméra ONVIF, et rien n'a tourné sur un Jetson.\n* Les routes solaire, électrique, tableau d'alarme et écran tactile sont testées avec des messages générés.\n* Le push via Firebase n'a jamais tourné contre un vrai projet Firebase.\n* Les ordres de contrôle des nœuds et le TLS natif avec certificat public n'ont pas tourné sur un vrai nœud.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer ONVIF avec une vraie caméra et les routes des autres nœuds avec leurs cartes.\n* Essayer le push avec un vrai projet Firebase.",
-    "**Limiti noti oggi**\n\n* ONVIF non ha incontrato una vera telecamera ONVIF e nulla ha girato su un Jetson.\n* Le rotte solare, elettrica, pannello allarme e pannello touch sono provate con messaggi generati.\n* Il push via Firebase non è mai stato provato con un vero progetto Firebase.\n* Gli ordini di controllo dei nodi e il TLS nativo con certificato pubblico non hanno girato su un nodo reale.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare ONVIF con una telecamera reale e le rotte degli altri nodi con le loro schede.\n* Provare il push con un vero progetto Firebase.",
-    "**現時点の既知の制限**\n\n* ONVIF は実際の ONVIF カメラに接続したことがなく、Jetson 上では何も動かしていません。\n* ソーラー、電気、アラームパネル、タッチパネルのルートは生成メッセージでテストしています。\n* Firebase 経由のプッシュは実際の Firebase プロジェクトで動かしたことがありません。\n* ノード制御オーダーと公開証明書でのネイティブ TLS は実機ノードで動かしていません。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 実際のカメラで ONVIF を、他のノードのルートを各基板で試す。\n* 実際の Firebase プロジェクトでプッシュを試す。",
-    "**当前已知限制**\n\n* ONVIF 从未接触过真实的 ONVIF 摄像头，也没有任何东西在 Jetson 上运行过。\n* 太阳能、电气、报警面板和触摸面板的路由用生成的消息测试。\n* 通过 Firebase 的推送从未对真实的 Firebase 项目运行过。\n* 节点控制指令以及使用公共证书的原生 TLS 没有在真实节点上运行过。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用真实摄像头试 ONVIF，并用其他节点的开发板试它们的路由。\n* 用真实的 Firebase 项目试推送。",
-    "**Limites conhecidos hoje**\n\n* O ONVIF nunca encontrou uma câmara ONVIF real, e nada correu num Jetson.\n* As rotas solar, elétrica, de painel de alarme e de painel tátil são testadas com mensagens geradas.\n* O push pelo Firebase nunca correu contra um projeto Firebase real.\n* As ordens de controlo dos nós e o TLS nativo com certificado público não correram num nó real.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar o ONVIF com uma câmara real e as rotas dos outros nós com as suas placas.\n* Experimentar o push com um projeto Firebase real.")
+    "**Known limits today**\n\n* Nothing has run on a Jetson.\n* The electrical, alarm-panel and touch-panel routes are tested with generated messages.\n* Push through Firebase needs a Firebase project of the installation's own.\n* Native TLS with a public certificate has not run on a real node.\n* No independent security review.\n\n**Next**\n\n* Try the routes of the other nodes with their boards.",
+    "**Límites conocidos hoy**\n\n* Nada ha corrido en una Jetson.\n* Las rutas eléctrica, de panel de alarma y de panel táctil se prueban con mensajes generados.\n* Los avisos push por Firebase necesitan un proyecto de Firebase propio de la instalación.\n* El TLS nativo con certificado público no ha corrido en un nodo real.\n* Sin revisión de seguridad independiente.\n\n**Lo siguiente**\n\n* Probar las rutas de los demás nodos con sus placas.",
+    "**Bekannte Grenzen heute**\n\n* Nichts lief auf einem Jetson.\n* Die Routen für Elektro, Alarmpanel und Touchpanel werden mit erzeugten Nachrichten getestet.\n* Push über Firebase braucht ein eigenes Firebase-Projekt der Installation.\n* Natives TLS mit öffentlichem Zertifikat lief nicht auf einem echten Knoten.\n* Keine unabhängige Sicherheitsprüfung.\n\n**Als Nächstes**\n\n* Die Routen der anderen Knoten mit ihren Platinen ausprobieren.",
+    "**Limites connues aujourd'hui**\n\n* Rien n'a tourné sur un Jetson.\n* Les routes électrique, tableau d'alarme et écran tactile sont testées avec des messages générés.\n* Les notifications push par Firebase demandent un projet Firebase propre à l'installation.\n* Le TLS natif avec certificat public n'a pas tourné sur un vrai nœud.\n* Pas de revue de sécurité indépendante.\n\n**Prochainement**\n\n* Essayer les routes des autres nœuds avec leurs cartes.",
+    "**Limiti noti oggi**\n\n* Nulla ha girato su un Jetson.\n* Le rotte elettrica, pannello allarme e pannello touch sono provate con messaggi generati.\n* Le notifiche push tramite Firebase richiedono un progetto Firebase proprio dell'installazione.\n* Il TLS nativo con certificato pubblico non ha girato su un nodo reale.\n* Nessuna revisione di sicurezza indipendente.\n\n**Prossimi passi**\n\n* Provare le rotte degli altri nodi con le loro schede.",
+    "**現時点の既知の制限**\n\n* Jetson 上では何も動かしていません。\n* 電気、アラームパネル、タッチパネルのルートは生成メッセージでテストしています。\n* Firebase 経由のプッシュ通知には、設置先独自の Firebase プロジェクトが必要です。\n* 公開証明書でのネイティブ TLS は実機ノードで動かしていません。\n* 第三者によるセキュリティレビューはありません。\n\n**今後**\n\n* 他のノードのルートを各基板で試す。",
+    "**当前已知限制**\n\n* 没有任何东西在 Jetson 上运行过。\n* 电气、报警面板和触摸面板的路由用生成的消息测试。\n* 通过 Firebase 推送需要安装方自己的 Firebase 项目。\n* 使用公共证书的原生 TLS 没有在真实节点上运行过。\n* 没有独立的安全审查。\n\n**下一步**\n\n* 用其他节点的开发板试它们的路由。",
+    "**Limites conhecidos hoje**\n\n* Nada correu num Jetson.\n* As rotas elétrica, de painel de alarme e de painel tátil são testadas com mensagens geradas.\n* As notificações push por Firebase precisam de um projeto Firebase próprio da instalação.\n* O TLS nativo com certificado público não correu num nó real.\n* Sem revisão de segurança independente.\n\n**A seguir**\n\n* Experimentar as rotas dos outros nós com as suas placas.")
 
 DOCS = [
     P("[Route table](docs/ROUTES.md): every route and who may call it (generated)", "[Tabla de rutas](docs/ROUTES.md): cada ruta y quién puede llamarla (generada)", "[Routentabelle](docs/ROUTES.md): jede Route und wer sie aufrufen darf (erzeugt)", "[Table des routes](docs/ROUTES.md) : chaque route et qui peut l'appeler (générée)", "[Tabella delle rotte](docs/ROUTES.md): ogni rotta e chi può chiamarla (generata)", "[ルート表](docs/ROUTES.md)：全ルートと呼び出せる主体（生成）", "[路由表](docs/ROUTES.md)：每条路由及可调用者（自动生成）", "[Tabela de rotas](docs/ROUTES.md): cada rota e quem a pode chamar (gerada)"),

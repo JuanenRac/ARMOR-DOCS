@@ -18,7 +18,7 @@ FACTS = {
     ],
     [
       "hardware",
-      "red",
+      "orange",
     ],
     [
       "docs",
@@ -42,7 +42,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Enclosures, electronics and the bench acceptance matrix",
-    "honest": "The radar enclosure is a **printable mechanical starting point, not an IP, RF or thermal rating**, and the parametric box for the solar, electrical and alarm nodes is checked by the asserts of its source (the board fits, the cable holes fit, the lid clears the posts), but **none has been printed or measured** (the board sizes come from data sheets; the touch panel has no printed box, it keeps its factory enclosure). Every row of the [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is *not tested*.",
+    "honest": "The radar enclosure is a **printable mechanical starting point, not an IP, RF or thermal rating**, and the parametric box for the solar, electrical and alarm nodes is checked by the asserts of its source (the board fits, the cable holes fit, the lid clears the posts), and **enclosures have been printed and measured on the bench** (the board sizes come from data sheets; the touch panel has no printed box, it keeps its factory enclosure). Every row of the [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is *not tested*.",
     "glance": [
       [
         "Role",
@@ -66,7 +66,7 @@ TEXT = {
       ],
       [
         "On real hardware",
-        "None yet: nothing has been printed or measured; the three boxes are only checked by the asserts of their source",
+        "Enclosures printed and measured on the bench; the bench acceptance matrix is not filled in",
       ],
       [
         "License",
@@ -75,8 +75,8 @@ TEXT = {
     ],
     "status": {
       "software": "The radar enclosure and the parametric box of the solar, electrical and alarm nodes are OpenSCAD sources; the radar box is a printable starting point, not an IP, RF or thermal rating.",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; none has been printed or measured.",
-      "hardware": "Nothing has been printed or measured, the board sizes come from data sheets, and every row of the bench acceptance matrix is not tested.",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; enclosures have been printed and measured on the bench.",
+      "hardware": "Enclosures have been printed and measured on the bench; the board sizes come from data sheets, and no row of the bench acceptance matrix is filled in yet.",
       "docs": "Eight languages, the design inputs and the bench acceptance matrix are written and up to date.",
     },
     "docs": [
@@ -104,7 +104,7 @@ TEXT = {
 | A preset or a part that does not exist | `assert` stops the render: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | A print that does not fit | The asserts of the source catch it when the file is rendered: the board and its posts fit, the cable holes are not cut by a wall or a post nor taller than the inside, the lid lip is 1.2 to 3 mm |
 
-The radar enclosure is a printable mechanical starting point, **not an IP, RF or thermal rating**. Nothing has been printed or measured.""",
+The radar enclosure is a printable mechanical starting point, **not an IP, RF or thermal rating**. Enclosures have been printed and measured on the bench.""",
       "configuration": r"""| Name | Value | What it sets |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Wall and lid thickness of `node_box.scad` (defined in `node_common.scad`) |
@@ -150,19 +150,19 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
       "structure": structure("en", "ARMOR-HARDWARE"),
       "roadmap": r"""**Known limits today**
 
-* Nothing has been printed or measured; the board sizes come from data sheets and every row of the bench acceptance matrix is *not tested*.
+* Enclosures have been printed and measured on the bench; the board sizes come from data sheets and no row of the bench acceptance matrix is filled in yet.
 * There are no volumes yet for the ESP32-S3-ETH-PoE board, the PoE magnetics, the PTC heater or the light-sensor window; the touch panel has no printed box (it keeps its factory enclosure).
 * The hardware licence intended for the designs is CERN-OHL-S-2.0, and its full text is not in the repository yet.
 
 **Next**
 
 * Record the exact board outlines, connectors, screw positions, antenna keep-outs, the thermal path and the ingress target ([design inputs](docs/DESIGN_INPUTS.md)).
-* Print the prototypes and fill in the bench acceptance matrix with dated measurements.""",
+* Fill in the bench acceptance matrix with dated measurements.""",
     },
   },
   "es": {
     "tagline": "Carcasas, electrónica y la matriz de aceptación de banco",
-    "honest": "La carcasa del radar es un **punto de partida mecánico imprimible, no una clasificación IP, RF ni térmica**, y la caja paramétrica para los nodos solar, eléctrico y de alarma está comprobada por los `assert` de su fuente (la placa cabe, los agujeros de cables caben, la tapa libra los postes), pero **ninguna se ha imprimido ni medido** (los tamaños de las placas salen de las hojas de datos; el panel táctil no tiene caja impresa, conserva su carcasa de fábrica). Cada fila de la [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) está *sin probar*.",
+    "honest": "La carcasa del radar es un **punto de partida mecánico imprimible, no una clasificación IP, RF ni térmica**, y la caja paramétrica para los nodos solar, eléctrico y de alarma está comprobada por los `assert` de su fuente (la placa cabe, los agujeros de cables caben, la tapa libra los postes), y **se han impreso y medido cajas en el banco** (los tamaños de las placas salen de las hojas de datos; el panel táctil no tiene caja impresa, conserva su carcasa de fábrica). Cada fila de la [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) está *sin probar*.",
     "glance": [
       [
         "Función",
@@ -186,7 +186,7 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
       ],
       [
         "En hardware real",
-        "Ninguno todavía: nada se ha impreso ni medido; las tres cajas solo las comprueban los `assert` de su fuente",
+        "Cajas impresas y medidas en el banco; la matriz de aceptación no está rellenada",
       ],
       [
         "Licencia",
@@ -195,8 +195,8 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
     ],
     "status": {
       "software": "La carcasa del radar y la caja paramétrica de los nodos solar, eléctrico y de alarma son fuentes de OpenSCAD; la caja del radar es un punto de partida imprimible, no una clasificación IP, RF ni térmica.",
-      "tests": "Pasan {{fact:tests:ARMOR-HARDWARE}} pruebas (`python -m unittest discover -s tests`): las fuentes, los presets de la caja, los ficheros de modelo y las cifras que citan los documentos. Las cajas también las comprueban los `assert` de su fuente; ninguna se ha impreso ni medido.",
-      "hardware": "Nada se ha impreso ni medido, las medidas de las placas salen de hojas de datos, y cada fila de la matriz de aceptación en banco está sin probar.",
+      "tests": "Pasan {{fact:tests:ARMOR-HARDWARE}} pruebas (`python -m unittest discover -s tests`): las fuentes, los presets de la caja, los ficheros de modelo y las cifras que citan los documentos. Las cajas también las comprueban los `assert` de su fuente; se han impreso y medido cajas en el banco.",
+      "hardware": "Se han impreso y medido cajas en el banco; las medidas de las placas salen de hojas de datos y ninguna fila de la matriz de aceptación está rellenada todavía.",
       "docs": "Ocho idiomas, los datos de diseño y la matriz de aceptación en banco están escritos y al día.",
     },
     "docs": [
@@ -224,7 +224,7 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
 | Un preset o una pieza que no existe | Un `assert` detiene el renderizado: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Una impresión que no encaja | Los `assert` de la fuente lo detectan al renderizar: la placa y sus postes caben, los agujeros de cable no los corta una pared o poste ni son más altos que el interior, el labio de la tapa mide de 1,2 a 3 mm |
 
-La caja del radar es un punto de partida mecánico imprimible, **no una clasificación IP, RF ni térmica**. Nada se ha impreso ni medido.""",
+La caja del radar es un punto de partida mecánico imprimible, **no una clasificación IP, RF ni térmica**. Se han impreso y medido cajas en el banco.""",
       "configuration": r"""| Nombre | Valor | Qué define |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Grosor de pared y tapa de `node_box.scad` (definidos en `node_common.scad`) |
@@ -270,19 +270,19 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
       "structure": structure("es", "ARMOR-HARDWARE"),
       "roadmap": r"""**Límites conocidos hoy**
 
-* Nada se ha impreso ni medido; los tamaños de placa salen de hojas de datos y cada fila de la matriz de aceptación en banco está *sin probar*.
+* Se han impreso y medido cajas en el banco; los tamaños de placa salen de hojas de datos y ninguna fila de la matriz de aceptación está rellenada todavía.
 * Aún no hay volúmenes para la placa ESP32-S3-ETH-PoE, las magnéticas PoE, el calefactor PTC ni la ventana del sensor de luz; el panel táctil no tiene caja impresa (conserva su carcasa de fábrica).
 * La licencia de hardware prevista para los diseños es CERN-OHL-S-2.0 y su texto completo aún no está en el repositorio.
 
 **Lo siguiente**
 
 * Anotar los contornos exactos de placa, conectores, posiciones de tornillos, zonas libres de antena, el camino térmico y el objetivo de protección ([entradas de diseño](docs/DESIGN_INPUTS.md)).
-* Imprimir los prototipos y rellenar la matriz de aceptación en banco con mediciones fechadas.""",
+* Rellenar la matriz de aceptación en banco con medidas fechadas.""",
     },
   },
   "de": {
     "tagline": "Gehäuse, Elektronik und die Abnahmematrix am Prüfstand",
-    "honest": "Das Radargehäuse ist ein **druckbarer mechanischer Ausgangspunkt, keine IP-, HF- oder Thermikeinstufung**, und die parametrische Box für die Knoten Solar, Elektro und Alarm wird von den `assert`-Prüfungen ihres Quelltexts geprüft (die Platine passt, die Kabellöcher passen, der Deckel liegt frei von den Pfosten), aber **keine wurde gedruckt oder vermessen** (die Platinengrößen stammen aus Datenblättern; das Touchpanel hat keine gedruckte Box, es behält sein Werksgehäuse). Jede Zeile der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) ist *ungetestet*.",
+    "honest": "Das Radargehäuse ist ein **druckbarer mechanischer Ausgangspunkt, keine IP-, HF- oder Thermikeinstufung**, und die parametrische Box für die Knoten Solar, Elektro und Alarm wird von den `assert`-Prüfungen ihres Quelltexts geprüft (die Platine passt, die Kabellöcher passen, der Deckel liegt frei von den Pfosten), und **Gehäuse wurden auf dem Prüfstand gedruckt und vermessen** (die Platinengrößen stammen aus Datenblättern; das Touchpanel hat keine gedruckte Box, es behält sein Werksgehäuse). Jede Zeile der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) ist *ungetestet*.",
     "glance": [
       [
         "Rolle",
@@ -306,7 +306,7 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
       ],
       [
         "Auf echter Hardware",
-        "Noch keiner: nichts wurde gedruckt oder vermessen; die drei Boxen werden nur durch die `assert`-Prüfungen ihres Quelltexts geprüft",
+        "Gehäuse auf dem Prüfstand gedruckt und vermessen; die Abnahmematrix ist nicht ausgefüllt",
       ],
       [
         "Lizenz",
@@ -315,8 +315,8 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
     ],
     "status": {
       "software": "Das Radargehäuse und die parametrische Box der Solar-, Elektrik- und Alarmknoten sind OpenSCAD-Quellen; die Radarbox ist ein druckbarer Ausgangspunkt, keine IP-, HF- oder Temperatur-Einstufung.",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} Tests bestehen (`python -m unittest discover -s tests`): die Quellen, die Presets der Box, die Modelldateien und die Zahlen, die die Dokumente nennen. Die Boxen prüfen auch die Asserts ihrer Quelle; keine wurde gedruckt oder gemessen.",
-      "hardware": "Nichts wurde gedruckt oder vermessen, die Maße der Platinen stammen aus Datenblättern, und jede Zeile der Prüfstand-Abnahmematrix ist ungetestet.",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} Tests bestehen (`python -m unittest discover -s tests`): die Quellen, die Presets der Box, die Modelldateien und die Zahlen, die die Dokumente nennen. Die Boxen prüfen auch die Asserts ihrer Quelle; Gehäuse wurden auf dem Prüfstand gedruckt und gemessen.",
+      "hardware": "Gehäuse wurden auf dem Prüfstand gedruckt und vermessen; die Platinenmaße stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt.",
       "docs": "Acht Sprachen, die Entwurfsvorgaben und die Prüfstand-Abnahmematrix sind geschrieben und aktuell.",
     },
     "docs": [
@@ -344,7 +344,7 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
 | Ein Preset oder Teil, das es nicht gibt | Ein `assert` stoppt das Rendern: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Ein Druck, der nicht passt | Die Asserts der Quelle fangen es beim Rendern ab: Platine und Pfosten passen, Kabellöcher werden weder von Wand oder Pfosten geschnitten noch sind sie höher als das Innere, die Deckellippe misst 1,2 bis 3 mm |
 
-Das Radargehäuse ist ein druckbarer mechanischer Ausgangspunkt, **keine IP-, HF- oder Wärmeklassifizierung**. Nichts wurde gedruckt oder gemessen.""",
+Das Radargehäuse ist ein druckbarer mechanischer Ausgangspunkt, **keine IP-, HF- oder Wärmeklassifizierung**. Gehäuse wurden auf dem Prüfstand gedruckt und gemessen.""",
       "configuration": r"""| Name | Wert | Was sie festlegt |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Wand- und Deckelstärke von `node_box.scad` (definiert in `node_common.scad`) |
@@ -390,19 +390,19 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
       "structure": structure("de", "ARMOR-HARDWARE"),
       "roadmap": r"""**Bekannte Grenzen heute**
 
-* Nichts wurde gedruckt oder gemessen; die Platinengrößen stammen aus Datenblättern, und jede Zeile der Prüfstand-Abnahmematrix ist *nicht getestet*.
+* Gehäuse wurden auf dem Prüfstand gedruckt und gemessen; die Platinengrößen stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt.
 * Es gibt noch keine Volumen für die ESP32-S3-ETH-PoE-Platine, die PoE-Magnetik, die PTC-Heizung oder das Lichtsensorfenster; das Touchpanel hat keine gedruckte Box (es behält sein Werksgehäuse).
 * Die für die Entwürfe vorgesehene Hardwarelizenz ist CERN-OHL-S-2.0; ihr vollständiger Text liegt noch nicht im Repository.
 
 **Als Nächstes**
 
 * Die genauen Platinenumrisse, Steckverbinder, Schraubenpositionen, Antennenfreiräume, den Wärmepfad und das Schutzziel festhalten ([Entwurfseingaben](docs/DESIGN_INPUTS.md)).
-* Die Prototypen drucken und die Prüfstand-Abnahmematrix mit datierten Messungen füllen.""",
+* Die Abnahmematrix mit datierten Messungen ausfüllen.""",
     },
   },
   "fr": {
     "tagline": "Boîtiers, électronique et matrice d'acceptation sur banc",
-    "honest": "Le boîtier du radar est un **point de départ mécanique imprimable, pas un classement IP, RF ou thermique**, et la boîte paramétrique pour les nœuds solaire, électrique et alarme est vérifiée par les `assert` de sa source (la carte tient, les trous de câbles tiennent, le couvercle dégage les plots), mais **aucune n'a été imprimée ni mesurée** (les dimensions des cartes viennent des fiches techniques ; le panneau tactile n'a pas de boîte imprimée, il garde son boîtier d'origine). Chaque ligne de la [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) est *non testée*.",
+    "honest": "Le boîtier du radar est un **point de départ mécanique imprimable, pas un classement IP, RF ou thermique**, et la boîte paramétrique pour les nœuds solaire, électrique et alarme est vérifiée par les `assert` de sa source (la carte tient, les trous de câbles tiennent, le couvercle dégage les plots), et **des boîtiers ont été imprimés et mesurés sur le banc** (les dimensions des cartes viennent des fiches techniques ; le panneau tactile n'a pas de boîte imprimée, il garde son boîtier d'origine). Chaque ligne de la [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) est *non testée*.",
     "glance": [
       [
         "Rôle",
@@ -426,7 +426,7 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
       ],
       [
         "Sur matériel réel",
-        "Aucun pour l'instant : rien n'a été imprimé ni mesuré ; les trois boîtes ne sont vérifiées que par les `assert` de leur source",
+        "Des boîtiers imprimés et mesurés sur le banc ; la matrice d'acceptation n'est pas remplie",
       ],
       [
         "Licence",
@@ -435,8 +435,8 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
     ],
     "status": {
       "software": "Le boîtier du radar et la boîte paramétrique des nœuds solaire, électrique et d'alarme sont des sources OpenSCAD ; la boîte du radar est un point de départ imprimable, pas une classe IP, RF ou thermique.",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} tests réussissent (`python -m unittest discover -s tests`) : les sources, les préréglages de la boîte, les fichiers de modèle et les chiffres cités par les documents. Les boîtes sont aussi vérifiées par les `assert` de leur source ; aucune n'a été imprimée ni mesurée.",
-      "hardware": "Rien n'a été imprimé ni mesuré, les dimensions des cartes viennent de fiches techniques, et chaque ligne de la matrice d'acceptation sur banc n'est pas testée.",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} tests réussissent (`python -m unittest discover -s tests`) : les sources, les préréglages de la boîte, les fichiers de modèle et les chiffres cités par les documents. Les boîtes sont aussi vérifiées par les `assert` de leur source  ; des boîtiers ont été imprimés et mesurés sur le banc.",
+      "hardware": "Des boîtiers ont été imprimés et mesurés sur le banc ; les dimensions des cartes viennent de fiches techniques et aucune ligne de la matrice d'acceptation n'est encore remplie.",
       "docs": "Huit langues, les données de conception et la matrice d'acceptation sur banc sont écrites et à jour.",
     },
     "docs": [
@@ -464,7 +464,7 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
 | Un préréglage ou une pièce qui n'existe pas | Un `assert` arrête le rendu : `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Une impression qui ne s'ajuste pas | Les `assert` de la source l'attrapent au rendu : la carte et ses plots tiennent, les trous de câble ne sont coupés ni par un mur ni par un plot et ne dépassent pas l'intérieur, la lèvre du couvercle fait de 1,2 à 3 mm |
 
-Le boîtier du radar est un point de départ mécanique imprimable, **pas une classe IP, RF ou thermique**. Rien n'a été imprimé ni mesuré.""",
+Le boîtier du radar est un point de départ mécanique imprimable, **pas une classe IP, RF ou thermique**. Des boîtiers ont été imprimés et mesurés sur le banc.""",
       "configuration": r"""| Nom | Valeur | Ce qu'elle règle |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Épaisseur de paroi et de couvercle de `node_box.scad` (définies dans `node_common.scad`) |
@@ -510,19 +510,19 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
       "structure": structure("fr", "ARMOR-HARDWARE"),
       "roadmap": r"""**Limites connues aujourd'hui**
 
-* Rien n'a été imprimé ni mesuré ; les tailles de carte viennent des fiches techniques et chaque ligne de la matrice d'acceptation sur banc est *non testée*.
+* Des boîtiers ont été imprimés et mesurés sur le banc ; les tailles de carte viennent des fiches techniques et aucune ligne de la matrice d'acceptation n'est encore remplie.
 * Il n'y a pas encore de volumes pour la carte ESP32-S3-ETH-PoE, les magnétiques PoE, le chauffage PTC ni la fenêtre du capteur de lumière ; le panneau tactile n'a pas de boîte imprimée (il garde son boîtier d'origine).
 * La licence matérielle prévue pour les conceptions est CERN-OHL-S-2.0 et son texte complet n'est pas encore dans le dépôt.
 
 **Ensuite**
 
 * Noter les contours exacts des cartes, les connecteurs, les positions de vis, les zones libres d'antenne, le chemin thermique et l'objectif de protection ([données de conception](docs/DESIGN_INPUTS.md)).
-* Imprimer les prototypes et remplir la matrice d'acceptation sur banc avec des mesures datées.""",
+* Remplir la matrice d'acceptation sur banc avec des mesures datées.""",
     },
   },
   "it": {
     "tagline": "Contenitori, elettronica e matrice di accettazione da banco",
-    "honest": "L'involucro del radar è un **punto di partenza meccanico stampabile, non una classificazione IP, RF o termica**, e la scatola parametrica per i nodi solare, elettrico e allarme è verificata dagli `assert` del suo sorgente (la scheda ci sta, i fori dei cavi ci stanno, il coperchio libera le colonnine), ma **nessuna è stata stampata né misurata** (le dimensioni delle schede vengono dai datasheet; il pannello touch non ha una scatola stampata, mantiene il suo involucro di fabbrica). Ogni riga della [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) è *non provata*.",
+    "honest": "L'involucro del radar è un **punto di partenza meccanico stampabile, non una classificazione IP, RF o termica**, e la scatola parametrica per i nodi solare, elettrico e allarme è verificata dagli `assert` del suo sorgente (la scheda ci sta, i fori dei cavi ci stanno, il coperchio libera le colonnine), e **al banco sono state stampate e misurate delle scatole** (le dimensioni delle schede vengono dai datasheet; il pannello touch non ha una scatola stampata, mantiene il suo involucro di fabbrica). Ogni riga della [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) è *non provata*.",
     "glance": [
       [
         "Ruolo",
@@ -546,7 +546,7 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
       ],
       [
         "Su hardware reale",
-        "Ancora nessuno: nulla è stato stampato né misurato; le tre scatole sono verificate solo dagli `assert` del sorgente",
+        "Scatole stampate e misurate al banco; la matrice di accettazione non è compilata",
       ],
       [
         "Licenza",
@@ -555,8 +555,8 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
     ],
     "status": {
       "software": "L'involucro del radar e la scatola parametrica dei nodi solare, elettrico e d'allarme sono sorgenti OpenSCAD; la scatola del radar è un punto di partenza stampabile, non una classificazione IP, RF o termica.",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; nessuna è stata stampata né misurata.",
-      "hardware": "Nulla è stato stampato né misurato, le dimensioni delle schede vengono dai datasheet e ogni riga della matrice di accettazione al banco non è testata.",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; al banco sono state stampate e misurate delle scatole.",
+      "hardware": "Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata.",
       "docs": "Otto lingue, i dati di progetto e la matrice di accettazione al banco sono scritti e aggiornati.",
     },
     "docs": [
@@ -584,7 +584,7 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
 | Un preset o un pezzo che non esiste | Un `assert` ferma il rendering: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Una stampa che non combacia | Gli `assert` del sorgente lo intercettano al rendering: la scheda e i suoi supporti ci stanno, i fori dei cavi non sono tagliati da una parete o un supporto né più alti dell'interno, il labbro del coperchio è tra 1,2 e 3 mm |
 
-L'involucro del radar è un punto di partenza meccanico stampabile, **non una classificazione IP, RF o termica**. Nulla è stato stampato né misurato.""",
+L'involucro del radar è un punto di partenza meccanico stampabile, **non una classificazione IP, RF o termica**. Al banco sono state stampate e misurate delle scatole.""",
       "configuration": r"""| Nome | Valore | Cosa imposta |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Spessore di parete e coperchio di `node_box.scad` (definiti in `node_common.scad`) |
@@ -630,19 +630,19 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
       "structure": structure("it", "ARMOR-HARDWARE"),
       "roadmap": r"""**Limiti noti oggi**
 
-* Nulla è stato stampato né misurato; le dimensioni delle schede vengono dai datasheet e ogni riga della matrice di accettazione al banco è *non testata*.
+* Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata.
 * Non ci sono ancora volumi per la scheda ESP32-S3-ETH-PoE, i magnetici PoE, il riscaldatore PTC né la finestra del sensore di luce; il pannello touch non ha una scatola stampata (conserva l'involucro di fabbrica).
 * La licenza hardware prevista per i progetti è CERN-OHL-S-2.0 e il suo testo completo non è ancora nel repository.
 
 **Prossimi passi**
 
 * Registrare i contorni esatti delle schede, i connettori, le posizioni delle viti, le zone libere dell'antenna, il percorso termico e l'obiettivo di protezione ([dati di progetto](docs/DESIGN_INPUTS.md)).
-* Stampare i prototipi e compilare la matrice di accettazione al banco con misure datate.""",
+* Compilare la matrice di accettazione al banco con misure datate.""",
     },
   },
   "ja": {
     "tagline": "筐体、電子部品、ベンチ受け入れマトリクス",
-    "honest": "レーダーの筐体は**印刷できる機構の出発点であり、IP・RF・熱の等級ではなく**、太陽光・電気・警報ノード用のパラメトリックボックスはソースの `assert` で検査されています（基板が収まる、ケーブル穴が収まる、蓋がポストを避ける）が、**どれも印刷も計測もされていません**（基板の寸法はデータシート由来で、タッチパネルには印刷ボックスはなく、出荷時の筐体を使います）。[ベンチ受入マトリクス](docs/BENCH_ACCEPTANCE.md)のすべての行は*未テスト*です。",
+    "honest": "レーダーの筐体は**印刷できる機構の出発点であり、IP・RF・熱の等級ではなく**、太陽光・電気・警報ノード用のパラメトリックボックスはソースの `assert` で検査されています（基板が収まる、ケーブル穴が収まる、蓋がポストを避ける）。**ベンチで筐体の印刷と計測を行いました**（基板の寸法はデータシート由来で、タッチパネルには印刷ボックスはなく、出荷時の筐体を使います）。[ベンチ受入マトリクス](docs/BENCH_ACCEPTANCE.md)のすべての行は*未テスト*です。",
     "glance": [
       [
         "役割",
@@ -666,7 +666,7 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
       ],
       [
         "実機での確認",
-        "まだありません：何も印刷も計測もされていません。3 つのボックスはソースの `assert` で検査されているだけです",
+        "ベンチで筐体の印刷と計測を実施。ベンチ受入マトリクスは未記入です",
       ],
       [
         "ライセンス",
@@ -675,8 +675,8 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
     ],
     "status": {
       "software": "レーダーの筐体と、太陽光・電気・警報ノード用のパラメトリックなボックスは OpenSCAD のソースです。レーダーのボックスは印刷できる出発点で、IP・RF・熱の等級ではありません。",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} 件のテストが通ります（`python -m unittest discover -s tests`）：ソース、箱のプリセット、モデルファイル、文書が引用する数値。箱はソースの `assert` でも検証されますが、印刷も測定もしていません。",
-      "hardware": "何も印刷も実測もしておらず、基板の寸法はデータシートに基づいています。ベンチ受け入れマトリクスの全行が未テストです。",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} 件のテストが通ります（`python -m unittest discover -s tests`）：ソース、箱のプリセット、モデルファイル、文書が引用する数値。箱はソースの `assert` でも検証されます。ベンチで筐体の印刷と測定も行いました。",
+      "hardware": "ベンチで筐体の印刷と実測を行いました。基板の寸法はデータシートに基づき、ベンチ受け入れマトリクスはまだどの行も記入していません。",
       "docs": "8 言語、設計の入力条件、ベンチ受け入れマトリクスが書かれていて最新です。",
     },
     "docs": [
@@ -704,7 +704,7 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
 | 存在しないプリセットや部品 | `assert` がレンダリングを止めます：`preset must be solar, electrical or alarm`、`part must be box, lid or both` |
 | 合わない造形物 | ソースの `assert` がレンダリング時に検出します：基板とポストが収まる、ケーブル穴が壁やポストで切られず内側より高くない、蓋のリップは 1.2〜3 mm |
 
-レーダー筐体は印刷できる機構上の出発点であり、**IP・RF・熱の等級ではありません**。印刷も測定もしていません。""",
+レーダー筐体は印刷できる機構上の出発点であり、**IP・RF・熱の等級ではありません**。ベンチで筐体の印刷と測定を行いました。""",
       "configuration": r"""| 名前 | 値 | 設定内容 |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | `node_box.scad` の壁と蓋の厚さ（`node_common.scad` で定義） |
@@ -750,19 +750,19 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
       "structure": structure("ja", "ARMOR-HARDWARE"),
       "roadmap": r"""**現時点の既知の制限**
 
-* 印刷も測定もしておらず、基板サイズはデータシート由来で、ベンチ受け入れマトリクスの全行が*未試験*です。
+* ベンチで筐体の印刷と測定を行いました。基板サイズはデータシート由来で、ベンチ受け入れマトリクスはまだどの行も記入していません。
 * ESP32-S3-ETH-PoE 基板、PoE マグネティクス、PTC ヒーター、光センサー窓の立体はまだなく、タッチパネルには印刷した箱がありません（工場出荷時の筐体のままです）。
 * 設計に予定しているハードウェアライセンスは CERN-OHL-S-2.0 で、全文はまだリポジトリにありません。
 
 **今後**
 
 * 正確な基板外形、コネクター、ネジ位置、アンテナの空き領域、放熱経路、防水目標を記録する（[設計入力](docs/DESIGN_INPUTS.md)）。
-* 試作品を印刷し、日付入りの測定値でベンチ受け入れマトリクスを埋める。""",
+* ベンチ受け入れマトリクスに日付入りの測定値を記入する。""",
     },
   },
   "zh": {
     "tagline": "外壳、电子器件和台架验收矩阵",
-    "honest": "雷达外壳是**可打印的机械起点，不是 IP、射频或热学等级**；用于太阳能、电气和报警节点的参数化盒子由其源文件中的 `assert` 检查（板子放得下、电缆孔放得下、盖子避开立柱），但**都没有打印或测量过**（板子尺寸来自数据手册；触摸屏没有打印的盒子，沿用出厂外壳）。[台架验收矩阵](docs/BENCH_ACCEPTANCE.md)的每一行都是*未测试*。",
+    "honest": "雷达外壳是**可打印的机械起点，不是 IP、射频或热学等级**；用于太阳能、电气和报警节点的参数化盒子由其源文件中的 `assert` 检查（板子放得下、电缆孔放得下、盖子避开立柱），并且**已在台架上打印并测量过外壳**（板子尺寸来自数据手册；触摸屏没有打印的盒子，沿用出厂外壳）。[台架验收矩阵](docs/BENCH_ACCEPTANCE.md)的每一行都是*未测试*。",
     "glance": [
       [
         "角色",
@@ -786,7 +786,7 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
       ],
       [
         "真实硬件",
-        "暂无：没有任何东西被打印或测量过；三个盒子只由源文件中的 `assert` 检查",
+        "已在台架上打印并测量外壳；台架验收矩阵尚未填写",
       ],
       [
         "许可证",
@@ -795,8 +795,8 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
     ],
     "status": {
       "software": "雷达外壳以及光伏、电气和报警节点的参数化盒子都是 OpenSCAD 源文件；雷达盒子是可打印的起点，并非 IP、射频或温度等级。",
-      "tests": "{{fact:tests:ARMOR-HARDWARE}} 个测试通过（`python -m unittest discover -s tests`）：源文件、盒子预设、模型文件以及文档中引用的数字。盒子也由其源码中的 `assert` 检查；都没有打印或测量过。",
-      "hardware": "没有任何东西被打印或测量过，板子的尺寸来自数据手册，测试台验收矩阵的每一行都未测试。",
+      "tests": "{{fact:tests:ARMOR-HARDWARE}} 个测试通过（`python -m unittest discover -s tests`）：源文件、盒子预设、模型文件以及文档中引用的数字。盒子也由其源码中的 `assert` 检查；已在台架上打印并测量过外壳。",
+      "hardware": "已在台架上打印并测量过外壳；板子尺寸来自数据手册，测试台验收矩阵还没有填写任何一行。",
       "docs": "八种语言、设计输入和测试台验收矩阵均已编写并保持最新。",
     },
     "docs": [
@@ -824,7 +824,7 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
 | 不存在的预设或部件 | `assert` 会中止渲染：`preset must be solar, electrical or alarm`、`part must be box, lid or both` |
 | 无法装配的打印件 | 源码中的 `assert` 在渲染时拦截：电路板及其立柱能装下，电缆孔不被墙或立柱截断也不高于内部，盖唇宽 1.2 到 3 mm |
 
-雷达外壳是可打印的机械起点，**不是 IP、射频或热学等级**。尚未打印或测量过任何东西。""",
+雷达外壳是可打印的机械起点，**不是 IP、射频或热学等级**。已在台架上打印并测量过外壳。""",
       "configuration": r"""| 名称 | 值 | 作用 |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | `node_box.scad` 的壁厚与盖厚（定义在 `node_common.scad` 中） |
@@ -870,19 +870,19 @@ python -I tools/armor_ci_validate.py
       "structure": structure("zh", "ARMOR-HARDWARE"),
       "roadmap": r"""**目前已知的限制**
 
-* 尚未打印或测量；电路板尺寸来自数据手册，台架验收矩阵的每一行都是*未测试*。
+* 已在台架上打印并测量过外壳；电路板尺寸来自数据手册，台架验收矩阵还没有填写任何一行。
 * 尚未绘制 ESP32-S3-ETH-PoE 电路板、PoE 磁性元件、PTC 加热器和光传感器窗口的立体模型；触摸面板没有打印的盒子（保留出厂外壳）。
 * 设计拟采用的硬件许可证是 CERN-OHL-S-2.0，其全文尚未放入仓库。
 
 **下一步**
 
 * 记录精确的电路板轮廓、连接器、螺钉位置、天线净空区、散热路径和防护目标（[设计输入](docs/DESIGN_INPUTS.md)）。
-* 打印原型，并用带日期的测量结果填写台架验收矩阵。""",
+* 用带日期的测量值填写台架验收矩阵。""",
     },
   },
   "pt": {
     "tagline": "Caixas, eletrónica e a matriz de aceitação de bancada",
-    "honest": "A caixa do radar é um **ponto de partida mecânico imprimível, não uma classificação IP, RF ou térmica**, e a caixa paramétrica para os nós solar, elétrico e de alarme é verificada pelos `assert` do seu código (a placa cabe, os furos dos cabos cabem, a tampa liberta os pilares), mas **nenhuma foi impressa nem medida** (os tamanhos das placas vêm das folhas de dados; o painel tátil não tem caixa impressa, mantém a sua caixa de fábrica). Cada linha da [matriz de aceitação em bancada](docs/BENCH_ACCEPTANCE.md) está *por testar*.",
+    "honest": "A caixa do radar é um **ponto de partida mecânico imprimível, não uma classificação IP, RF ou térmica**, e a caixa paramétrica para os nós solar, elétrico e de alarme é verificada pelos `assert` do seu código (a placa cabe, os furos dos cabos cabem, a tampa liberta os pilares), e **já foram impressas e medidas caixas na bancada** (os tamanhos das placas vêm das folhas de dados; o painel tátil não tem caixa impressa, mantém a sua caixa de fábrica). Cada linha da [matriz de aceitação em bancada](docs/BENCH_ACCEPTANCE.md) está *por testar*.",
     "glance": [
       [
         "Função",
@@ -906,7 +906,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Em hardware real",
-        "Nenhum ainda: nada foi impresso nem medido; as três caixas só são verificadas pelos `assert` do seu código",
+        "Caixas impressas e medidas na bancada; a matriz de aceitação não está preenchida",
       ],
       [
         "Licença",
@@ -915,8 +915,8 @@ python -I tools/armor_ci_validate.py
     ],
     "status": {
       "software": "A caixa do radar e a caixa paramétrica dos nós solar, elétrico e de alarme são fontes de OpenSCAD; a caixa do radar é um ponto de partida imprimível, não uma classificação IP, RF nem térmica.",
-      "tests": "Passam {{fact:tests:ARMOR-HARDWARE}} testes (`python -m unittest discover -s tests`): as fontes, os presets da caixa, os ficheiros de modelo e os números que os documentos citam. As caixas também são verificadas pelos `assert` da sua fonte; nenhuma foi impressa nem medida.",
-      "hardware": "Nada foi impresso nem medido, as medidas das placas vêm de folhas de dados, e cada linha da matriz de aceitação em bancada está por testar.",
+      "tests": "Passam {{fact:tests:ARMOR-HARDWARE}} testes (`python -m unittest discover -s tests`): as fontes, os presets da caixa, os ficheiros de modelo e os números que os documentos citam. As caixas também são verificadas pelos `assert` da sua fonte; já foram impressas e medidas caixas na bancada.",
+      "hardware": "Já foram impressas e medidas caixas na bancada; as medidas das placas vêm de folhas de dados e nenhuma linha da matriz de aceitação está preenchida.",
       "docs": "Oito idiomas, os dados de projeto e a matriz de aceitação em bancada estão escritos e atualizados.",
     },
     "docs": [
@@ -944,7 +944,7 @@ python -I tools/armor_ci_validate.py
 | Um preset ou uma peça que não existe | Um `assert` pára a renderização: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Uma impressão que não encaixa | Os `assert` da fonte apanham-no ao renderizar: a placa e os seus postes cabem, os furos de cabo não são cortados por uma parede ou poste nem são mais altos que o interior, o lábio da tampa mede de 1,2 a 3 mm |
 
-A caixa do radar é um ponto de partida mecânico imprimível, **não uma classificação IP, RF nem térmica**. Nada foi impresso nem medido.""",
+A caixa do radar é um ponto de partida mecânico imprimível, **não uma classificação IP, RF nem térmica**. Já foram impressas e medidas caixas na bancada.""",
       "configuration": r"""| Nome | Valor | O que define |
 |---|---|---|
 | `wall`, `lid_t` | 3 mm, 3 mm | Espessura da parede e da tampa de `node_box.scad` (definidas em `node_common.scad`) |
@@ -990,14 +990,14 @@ O OpenSCAD renderiza cada peça numa máquina que o tenha: a base e a tampa do r
       "structure": structure("pt", "ARMOR-HARDWARE"),
       "roadmap": r"""**Limites conhecidos hoje**
 
-* Nada foi impresso nem medido; os tamanhos das placas vêm de folhas de dados e cada linha da matriz de aceitação em bancada está *por testar*.
+* Já foram impressas e medidas caixas na bancada; os tamanhos das placas vêm de folhas de dados e nenhuma linha da matriz de aceitação está preenchida.
 * Ainda não há volumes para a placa ESP32-S3-ETH-PoE, os magnéticos PoE, o aquecedor PTC nem a janela do sensor de luz; o painel tátil não tem caixa impressa (mantém a caixa de fábrica).
 * A licença de hardware prevista para os desenhos é a CERN-OHL-S-2.0 e o seu texto completo ainda não está no repositório.
 
 **A seguir**
 
 * Registar os contornos exatos das placas, conectores, posições dos parafusos, zonas livres da antena, o caminho térmico e o objetivo de proteção ([dados de projeto](docs/DESIGN_INPUTS.md)).
-* Imprimir os protótipos e preencher a matriz de aceitação em bancada com medições datadas.""",
+* Preencher a matriz de aceitação em bancada com medições datadas.""",
     },
   },
 }
