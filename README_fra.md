@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Limites connues aujourd'hui**
 
 * La matrice des capacités dit la vérité sur ce qui a tourné : tant qu'une ligne ne dit pas Verified, elle n'a pas touché de vrai matériel.
-* Seuls le nœud radar et le banc d'essai CM5 ont tourné sur du vrai matériel.
+* Le banc d'essai CM5, le nœud radar, le nœud solaire et l'écran tactile solaire ont fonctionné sur du vrai matériel ; les nœuds d'alarme, électrique et mural ont seulement démarré sur une carte.
 * Pas de revue de sécurité indépendante.
 
 **Prochainement**

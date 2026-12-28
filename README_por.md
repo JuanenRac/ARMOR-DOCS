@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Limites conhecidos hoje**
 
 * A matriz de capacidades é a verdade sobre o que correu: até uma linha dizer Verified, não tocou em hardware real.
-* Só o nó de radar, o nó solar, o ecrã tátil solar e a bancada do CM5 correram em hardware real.
+* A bancada do CM5, o nó de radar, o nó solar e o ecrã tátil solar funcionaram em hardware real; os nós de alarme, elétrico e de parede apenas arrancaram numa placa.
 * Sem revisão de segurança independente.
 
 **A seguir**

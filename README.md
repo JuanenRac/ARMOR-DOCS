@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Known limits today**
 
 * The capability matrix is the truth about what has run: until a row says Verified, it has not touched real hardware.
-* Only the radar node, the solar node, the solar touch screen and the CM5 test bench have run on real hardware.
+* The CM5 test bench, the radar node, the solar node and the solar touch screen have worked on real hardware; the alarm, electrical and wall-panel nodes have only booted on a board.
 * No independent security review.
 
 **Next**

@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Bekannte Grenzen heute**
 
 * Die Fähigkeitsmatrix ist die Wahrheit darüber, was gelaufen ist: Solange eine Zeile nicht Verified sagt, hat sie keine echte Hardware berührt.
-* Nur der Radarknoten, der Solarknoten, der Solar-Touchscreen und der CM5-Prüfstand liefen auf echter Hardware.
+* Der CM5-Prüfstand, der Radarknoten, der Solarknoten und der Solar-Touchscreen haben auf echter Hardware gearbeitet; der Alarm-, der Elektro- und der Wandpanel-Knoten sind nur auf einer Platine gestartet.
 * Keine unabhängige Sicherheitsprüfung.
 
 **Als Nächstes**

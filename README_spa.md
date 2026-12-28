@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Límites conocidos hoy**
 
 * La matriz de capacidades es la verdad sobre lo que ha corrido: hasta que una fila diga Verified, no ha tocado hardware real.
-* Solo el nodo radar, el nodo solar, la pantalla táctil solar y el banco de la CM5 han corrido en hardware real.
+* El banco de la CM5, el nodo radar, el nodo solar y la pantalla táctil solar han funcionado en hardware real; los nodos de alarma, eléctrico y de pared solo han arrancado en una placa.
 * Sin revisión de seguridad independiente.
 
 **Lo siguiente**

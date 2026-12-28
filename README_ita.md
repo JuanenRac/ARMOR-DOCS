@@ -208,7 +208,7 @@ ARMOR-DOCS/
 **Limiti noti oggi**
 
 * La matrice delle capacità dice la verità su ciò che è stato eseguito: finché una riga non dice Verified, non ha toccato hardware reale.
-* Solo il nodo radar, il nodo solare, lo schermo touch solare e il banco di prova CM5 hanno girato su hardware reale.
+* Il banco di prova CM5, il nodo radar, il nodo solare e lo schermo touch solare hanno funzionato su hardware reale; i nodi di allarme, elettrico e a parete si sono solo avviati su una scheda.
 * Nessuna revisione di sicurezza indipendente.
 
 **Prossimi passi**
