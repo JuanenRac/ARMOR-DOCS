@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The setup code and the PIN shown as an example in `docs/SETUP_CODE.md` are made-up values.
 - **Sample data:** the tests and examples use invented names and addresses.
 - **Screenshots in the README:** pictures of this repository running on made-up sample data, with a caption in each of the eight languages.
 - **More of the family has been tried on the bench:** the capability matrix and the README sources record a node set up from a phone over Bluetooth, orders from Studio and the health report, a signed update on a radar node, a PI30 5 kW inverter, the reset of a battery's counters, the solar node on an ESP32-S3-ETH, the printed enclosures, the updater and the deployment checks.
