@@ -98,6 +98,22 @@ ARMOR-DOCS 是家族的记忆：架构、安全基线和能力矩阵都在这里
   <img src="images/architecture.svg" alt="ARMOR-DOCS architecture: what the tools read, the tools themselves and what they write in every repository" width="100%">
 </p>
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/site-home.png" alt="文档网站" width="100%">
+</p>
+
+<p align="center"><em>由公开文档生成的静态网站。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/site-rest-api.png" alt="REST API 页面" width="100%">
+</p>
+
+<p align="center"><em>由共享契约的 OpenAPI 文件生成的 REST API 页面。</em></p>
+
 ## 🔒 安全与防护
 
 | 威胁 | 防御 |

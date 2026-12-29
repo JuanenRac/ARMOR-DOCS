@@ -1,0 +1,50 @@
+{
+  "screens": [
+    {
+      "file": "site-home.png",
+      "alt": {
+        "en": "The documentation site",
+        "es": "El sitio de documentación",
+        "de": "Die Dokumentationsseite",
+        "fr": "Le site de documentation",
+        "it": "Il sito della documentazione",
+        "ja": "ドキュメントサイト",
+        "zh": "文档网站",
+        "pt": "O sítio de documentação"
+      },
+      "caption": {
+        "en": "The static site built from the public documents.",
+        "es": "El sitio estático generado a partir de los documentos públicos.",
+        "de": "Die statische Website, erzeugt aus den öffentlichen Dokumenten.",
+        "fr": "Le site statique généré à partir des documents publics.",
+        "it": "Il sito statico generato dai documenti pubblici.",
+        "ja": "公開ドキュメントから生成した静的サイト。",
+        "zh": "由公开文档生成的静态网站。",
+        "pt": "O sítio estático gerado a partir dos documentos públicos."
+      }
+    },
+    {
+      "file": "site-rest-api.png",
+      "alt": {
+        "en": "The REST API page",
+        "es": "La página de la API REST",
+        "de": "Die Seite der REST-API",
+        "fr": "La page de l'API REST",
+        "it": "La pagina dell'API REST",
+        "ja": "REST API のページ",
+        "zh": "REST API 页面",
+        "pt": "A página da API REST"
+      },
+      "caption": {
+        "en": "The REST API page, generated from the OpenAPI file of the shared contracts.",
+        "es": "La página de la API REST, generada a partir del fichero OpenAPI de los contratos compartidos.",
+        "de": "Die REST-API-Seite, erzeugt aus der OpenAPI-Datei der gemeinsamen Verträge.",
+        "fr": "La page de l'API REST, générée à partir du fichier OpenAPI des contrats partagés.",
+        "it": "La pagina dell'API REST, generata dal file OpenAPI dei contratti condivisi.",
+        "ja": "共有コントラクトの OpenAPI ファイルから生成した REST API ページ。",
+        "zh": "由共享契约的 OpenAPI 文件生成的 REST API 页面。",
+        "pt": "A página da API REST, gerada a partir do ficheiro OpenAPI dos contratos partilhados."
+      }
+    }
+  ]
+}

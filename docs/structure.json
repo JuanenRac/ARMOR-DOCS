@@ -272,14 +272,14 @@
     {
      "name": "images/",
      "desc": {
-      "en": "banner, icon and the family picture",
-      "es": "banner, icono y la imagen de la familia",
-      "de": "Banner, Symbol und das Familienbild",
-      "fr": "bannière, icône et image de la famille",
-      "it": "banner, icona e immagine della famiglia",
-      "ja": "バナー、アイコン、ファミリーの図",
-      "zh": "横幅图、图标与家族图",
-      "pt": "faixa, ícone e a imagem da família"
+      "en": "banner, icon, README pictures and screenshots",
+      "es": "banner, icono, imágenes y capturas del README",
+      "de": "Banner, Symbol, README-Bilder und Screenshots",
+      "fr": "bannière, icône, images et captures du README",
+      "it": "banner, icona, immagini e schermate",
+      "ja": "バナー、アイコン、画像、スクリーンショット",
+      "zh": "横幅图、图标、图片和屏幕截图",
+      "pt": "faixa, ícone, imagens e capturas do README"
      },
      "tree_desc": {
       "en": "banner, icon, the family picture and the pictures of this README",

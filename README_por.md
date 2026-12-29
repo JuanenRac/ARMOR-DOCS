@@ -98,6 +98,22 @@ O ARMOR-DOCS é a memória da família: é onde vivem a arquitetura, a base de s
   <img src="images/architecture.svg" alt="ARMOR-DOCS architecture: what the tools read, the tools themselves and what they write in every repository" width="100%">
 </p>
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/site-home.png" alt="O sítio de documentação" width="100%">
+</p>
+
+<p align="center"><em>O sítio estático gerado a partir dos documentos públicos.</em></p>
+
+<p align="center">
+  <img src="images/screenshots/site-rest-api.png" alt="A página da API REST" width="100%">
+</p>
+
+<p align="center"><em>A página da API REST, gerada a partir do ficheiro OpenAPI dos contratos partilhados.</em></p>
+
 ## 🔒 Segurança e proteção
 
 | Ameaça | Defesa |
