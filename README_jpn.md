@@ -98,6 +98,22 @@ ARMOR-DOCS はファミリーの記憶です。アーキテクチャ、セキュ
   <img src="images/architecture.svg" alt="ARMOR-DOCS architecture: what the tools read, the tools themselves and what they write in every repository" width="100%">
 </p>
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/site-home.png" alt="ドキュメントサイト" width="100%">
+</p>
+
+<p align="center"><em>公開ドキュメントから生成した静的サイト。</em></p>
+
+<p align="center">
+  <img src="images/screenshots/site-rest-api.png" alt="REST API のページ" width="100%">
+</p>
+
+<p align="center"><em>共有コントラクトの OpenAPI ファイルから生成した REST API ページ。</em></p>
+
 ## 🔒 セキュリティと安全
 
 | 脅威 | 防御 |
