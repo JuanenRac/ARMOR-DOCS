@@ -114,7 +114,7 @@ TEXT = {
     "contributing_first": "Before a pull request run `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py`: it must pass. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Sign in with the server's own login:** the addresses of the house (at home and away), user and password; the password creates an HttpOnly session; it is kept only if you tick **Remember me** (in the Keychain of this phone, never backed up). A **viewer** role only looks: every button that changes something is off.
+      "overview": r"""* **Sign in with the server's own login:** the addresses of the house (at home and away), user and password; the password creates an HttpOnly session and is never kept on the phone; with **Remember me** the user name alone is kept (in the Keychain of this phone, never backed up). A **viewer** role only looks: every button that changes something is off.
 * **Two addresses:** the private one on the home Wi-Fi, the one for away (a dynamic DNS name or the VPN) on mobile data; if one does not answer the other is tried, and the message says what failed.
 * **Lock with the phone:** Face ID, Touch ID or the passcode before arming, disarming, silencing a siren, unlocking and the other critical orders (on by default only with Face ID or Touch ID), and, if you turn it on, to open the app. Your administrator can require it, never lower what you chose; a phone with no passcode is never shut out and the locked screen always offers signing in with the password. Optionally (off by default, with a warning) the saved session is readable only while the phone is unlocked.
 * **Arm and disarm** after a check of what would be left blind or noisy, with the PIN to disarm; **alarms** to confirm, with a badge; the **alarm panels** (arm away or at home, disarm, silence the siren) and the **history**; **devices** with On / Off and a confirmation for circuits and critical ones.
@@ -144,7 +144,7 @@ TEXT = {
 </p>""",
       "security": r"""| Threat | Defence |
 |---|---|
-| The password on the phone | Kept only with *Remember me*, in the Keychain of this phone and never backed up; the session is an HttpOnly cookie of the server |
+| The password on the phone | Never kept: *Remember me* keeps the user name only, in the Keychain of this phone, never backed up; the session is an HttpOnly cookie of the server |
 | A critical order with the phone in other hands | Face ID, Touch ID or the passcode before arming, disarming, silencing a siren, unlocking and the other critical orders; the administrator can require it, never lower what you chose; a phone with no passcode is never shut out |
 | A changed or forged certificate | The key of the installation's certificate is remembered the first time or paired with the QR of Studio; if it changes the connection is refused and you are told |
 | The password sent in clear | Plain HTTP only for a private-network or loopback address (`NSAllowsLocalNetworking`); anything else needs https and the app refuses to send the password otherwise |
@@ -164,7 +164,7 @@ Permission texts (Face ID, local network, Bluetooth, camera, microphone and loca
 |---|---|---|
 | iOS | 16.0+ | Minimum version, set in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | To build the app / to run the tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | The version of the app, from `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | The version of the app, from `project.yml` |
 | `GoogleService-Info.plist` | for push | The installation's own file, never kept in the repository |
 | `pins_strict_chain` | on | Also require that the chain of the server leads to the very certificate kept when it was paired (signed link by link); a pairing made before it was kept still works, with a notice. A switch in the certificate pairing panel turns it off |
 | `scheme_memory` | on | Nothing is sent over plain http to a host that has answered over https; forgotten when the address is changed in the settings or the kept certificates are forgotten |
@@ -276,7 +276,7 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
     "contributing_first": "Antes de un pull request ejecuta `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py`: debe pasar. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Inicia sesión con el acceso del propio servidor:** las direcciones de la casa (en casa y fuera), usuario y contraseña; la contraseña crea una sesión HttpOnly; solo se guarda si marcas **Recordarme** (en el llavero de este teléfono, sin copia de seguridad). El rol **viewer** solo mira: todo botón que cambia algo queda apagado.
+      "overview": r"""* **Inicia sesión con el acceso del propio servidor:** las direcciones de la casa (en casa y fuera), usuario y contraseña; la contraseña crea una sesión HttpOnly y el teléfono nunca la guarda; con **Recordarme** solo se guarda el nombre de usuario (en el llavero de este teléfono, sin copia de seguridad). El rol **viewer** solo mira: todo botón que cambia algo queda apagado.
 * **Dos direcciones:** la privada en la wifi de casa y la de fuera (un nombre DNS dinámico o la VPN) con datos móviles; si una no responde se prueba la otra y el mensaje dice qué falla.
 * **Bloqueo con el teléfono:** Face ID, Touch ID o el código antes de armar, desarmar, silenciar una sirena, desbloquear y las demás órdenes críticas (activado por defecto solo con Face ID o Touch ID) y, si lo activas, para abrir la app. Tu administrador puede exigirlo, nunca bajar lo que elegiste; un teléfono sin código nunca se queda fuera y la pantalla de bloqueo siempre ofrece entrar con la contraseña. Opcionalmente (desactivado, con aviso) la sesión guardada solo se lee con el teléfono desbloqueado.
 * **Armar y desarmar** tras comprobar lo que quedaría ciego o ruidoso, con el PIN para desarmar; **alarmas** que confirmar, con contador; las **centrales de alarma** (armar fuera o en casa, desarmar, silenciar la sirena) y el **historial**; **dispositivos** con Encender / Apagar y confirmación para circuitos y críticos.
@@ -306,7 +306,7 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
 </p>""",
       "security": r"""| Amenaza | Defensa |
 |---|---|
-| La contraseña en el teléfono | Solo se guarda con *Recordarme*, en el Keychain de este teléfono y nunca en copias de seguridad; la sesión es una cookie HttpOnly del servidor |
+| La contraseña en el teléfono | Nunca se guarda: *Recordarme* guarda solo el nombre de usuario, en el Keychain de este teléfono, sin copias de seguridad; la sesión es una cookie HttpOnly del servidor |
 | Una orden crítica con el teléfono en otras manos | Face ID, Touch ID o el código antes de armar, desarmar, silenciar una sirena, desbloquear y otras órdenes críticas; el administrador puede exigirlo, nunca bajar lo que elegiste; un teléfono sin código nunca se queda fuera |
 | Un certificado cambiado o falsificado | Se recuerda la clave del certificado de la instalación la primera vez o se empareja con el QR de Studio; si cambia se rechaza la conexión y se te avisa |
 | La contraseña enviada en claro | HTTP plano solo para una dirección de red privada o loopback (`NSAllowsLocalNetworking`); lo demás exige https y la app se niega a enviar la contraseña de otro modo |
@@ -326,7 +326,7 @@ Los textos de permisos (Face ID, red local, Bluetooth, cámara, micrófono y ubi
 |---|---|---|
 | iOS | 16.0+ | Versión mínima, definida en `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar la app / para ejecutar las pruebas |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La versión de la app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | La versión de la app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | El fichero propio de la instalación, nunca guardado en el repositorio |
 | `pins_strict_chain` | on | Exigir además que la cadena del servidor lleve al mismo certificado guardado al emparejar (firmado eslabón a eslabón); un emparejamiento anterior a guardarlo sigue valiendo, con un aviso. Un interruptor del panel de emparejamiento de certificados lo apaga |
 | `scheme_memory` | activado | A un equipo que ya respondió por https no se le envía nada por http sin cifrar; se olvida al cambiar la dirección en los ajustes u olvidar los certificados guardados |
@@ -438,7 +438,7 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
     "contributing_first": "Führe vor einem Pull Request `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py` aus: Es muss bestehen. Siehe [CONTRIBUTING.md](CONTRIBUTING.md) und den [Verhaltenskodex](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Anmeldung mit dem Login des Servers:** die Adressen des Hauses (zu Hause und unterwegs), Benutzer und Passwort; das Passwort erzeugt eine HttpOnly-Sitzung; es wird nur gespeichert, wenn du **Angemeldet bleiben** ankreuzt (im Schlüsselbund dieses Telefons, nie im Backup). Die Rolle **viewer** schaut nur: jede Schaltfläche, die etwas ändert, ist aus.
+      "overview": r"""* **Anmeldung mit dem Login des Servers:** die Adressen des Hauses (zu Hause und unterwegs), Benutzer und Passwort; das Passwort erzeugt eine HttpOnly-Sitzung und wird nie auf dem Telefon gespeichert; mit **Angemeldet bleiben** wird nur der Benutzername gespeichert (im Schlüsselbund dieses Telefons, nie im Backup). Die Rolle **viewer** schaut nur: jede Schaltfläche, die etwas ändert, ist aus.
 * **Zwei Adressen:** die private im Heim-WLAN, die für unterwegs (ein dynamischer DNS-Name oder das VPN) mit Mobilfunkdaten; antwortet eine nicht, wird die andere versucht, und die Meldung sagt, was fehlschlägt.
 * **Sperre mit dem Telefon:** Face ID, Touch ID oder der Code vor Scharf- und Unscharfschalten, Sirene stummschalten, Entriegeln und den anderen kritischen Befehlen (standardmäßig nur mit Face ID oder Touch ID an) und, wenn du es einschaltest, zum Öffnen der App. Dein Administrator kann es verlangen, aber nie unter deine Wahl senken; ein Telefon ohne Code wird nie ausgesperrt, und der Sperrbildschirm bietet immer die Anmeldung mit dem Passwort an. Optional (aus, mit Warnung) ist die gespeicherte Sitzung nur bei entsperrtem Telefon lesbar.
 * **Scharf- und Unscharfschalten** nach einer Prüfung dessen, was blind oder laut bliebe, mit der PIN zum Unscharfschalten; **Alarme** zum Bestätigen, mit Zähler; die **Alarmzentralen** (scharf abwesend oder zu Hause, unscharf, Sirene stumm) und der **Verlauf**; **Geräte** mit Ein / Aus und Bestätigung für Stromkreise und kritische Geräte.
@@ -468,7 +468,7 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
 </p>""",
       "security": r"""| Bedrohung | Abwehr |
 |---|---|
-| Das Passwort auf dem Telefon | Nur mit *Angemeldet bleiben* gespeichert, im Keychain dieses Telefons und nie in Backups; die Sitzung ist ein HttpOnly-Cookie des Servers |
+| Das Passwort auf dem Telefon | Wird nie gespeichert: *Angemeldet bleiben* behält nur den Benutzernamen, im Keychain dieses Telefons und nie in Backups; die Sitzung ist ein HttpOnly-Cookie des Servers |
 | Ein kritischer Befehl mit dem Telefon in fremden Händen | Face ID, Touch ID oder der Code vor Scharfschalten, Unscharfschalten, Sirene stummschalten, Entriegeln und den anderen kritischen Befehlen; der Administrator kann es verlangen, nie senken, was du gewählt hast; ein Telefon ohne Code wird nie ausgesperrt |
 | Ein geändertes oder gefälschtes Zertifikat | Der Schlüssel des Installationszertifikats wird beim ersten Mal gemerkt oder mit dem QR von Studio gekoppelt; ändert er sich, wird die Verbindung verweigert und du wirst benachrichtigt |
 | Das Passwort im Klartext gesendet | Klartext-HTTP nur für eine Adresse im privaten Netz oder Loopback (`NSAllowsLocalNetworking`); alles andere braucht https, sonst weigert sich die App, das Passwort zu senden |
@@ -488,7 +488,7 @@ Die Berechtigungstexte (Face ID, lokales Netzwerk, Bluetooth, Kamera, Mikrofon u
 |---|---|---|
 | iOS | 16.0+ | Mindestversion, in `project.yml` festgelegt |
 | Xcode / Swift | 15+ / 5.9+ | Zum Bauen der App / zum Ausführen der Tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | Die Version der App, aus `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | Die Version der App, aus `project.yml` |
 | `GoogleService-Info.plist` | für Push | Die eigene Datei der Installation, nie im Repository |
 | `pins_strict_chain` | on | Zusätzlich verlangen, dass die Kette des Servers zu dem beim Koppeln gespeicherten Zertifikat führt (Glied für Glied signiert); eine Kopplung vor dem Speichern gilt weiter, mit Hinweis. Ein Schalter im Kopplungsbereich der Zertifikate schaltet es ab |
 | `scheme_memory` | ein | An einen Rechner, der über https geantwortet hat, geht nichts über unverschlüsseltes http; vergessen, wenn die Adresse in den Einstellungen geändert oder die gespeicherten Zertifikate vergessen werden |
@@ -600,7 +600,7 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
     "contributing_first": "Avant une pull request, lance `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py` : il doit réussir. Voir [CONTRIBUTING.md](CONTRIBUTING.md) et le [code de conduite](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Connexion avec l'identifiant du serveur lui-même :** les adresses de la maison (à la maison et à l'extérieur), utilisateur et mot de passe ; le mot de passe crée une session HttpOnly ; il n'est conservé que si tu coches **Se souvenir de moi** (dans le trousseau de ce téléphone, jamais sauvegardé). Le rôle **viewer** regarde seulement : tout bouton qui modifie quelque chose est désactivé.
+      "overview": r"""* **Connexion avec l'identifiant du serveur lui-même :** les adresses de la maison (à la maison et à l'extérieur), utilisateur et mot de passe ; le mot de passe crée une session HttpOnly et n'est jamais conservé sur le téléphone ; avec **Se souvenir de moi**, seul le nom d'utilisateur est conservé (dans le trousseau de ce téléphone, jamais sauvegardé). Le rôle **viewer** regarde seulement : tout bouton qui modifie quelque chose est désactivé.
 * **Deux adresses :** la privée sur le Wi-Fi de la maison, celle de l'extérieur (un nom DNS dynamique ou le VPN) avec les données mobiles ; si l'une ne répond pas, l'autre est essayée et le message dit ce qui échoue.
 * **Verrou du téléphone :** Face ID, Touch ID ou le code avant d'armer, de désarmer, de couper une sirène, de déverrouiller et les autres ordres critiques (activé par défaut seulement avec Face ID ou Touch ID) et, si tu l'actives, pour ouvrir l'app. Ton administrateur peut l'exiger, jamais baisser ce que tu as choisi ; un téléphone sans code n'est jamais bloqué et l'écran verrouillé propose toujours de se connecter avec le mot de passe. En option (désactivé, avec avertissement), la session enregistrée n'est lisible que téléphone déverrouillé.
 * **Armer et désarmer** après vérification de ce qui resterait aveugle ou bruyant, avec le PIN pour désarmer ; **alarmes** à acquitter, avec compteur ; les **centrales d'alarme** (armer absent ou présent, désarmer, couper la sirène) et l'**historique** ; **appareils** avec Marche / Arrêt et confirmation pour les circuits et les appareils critiques.
@@ -630,7 +630,7 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
 </p>""",
       "security": r"""| Menace | Défense |
 |---|---|
-| Le mot de passe sur le téléphone | Conservé seulement avec *Se souvenir de moi*, dans le Keychain de ce téléphone et jamais sauvegardé ; la session est un cookie HttpOnly du serveur |
+| Le mot de passe sur le téléphone | Jamais conservé : *Se souvenir de moi* ne garde que le nom d'utilisateur, dans le Keychain de ce téléphone, jamais sauvegardé ; la session est un cookie HttpOnly du serveur |
 | Un ordre critique avec le téléphone en d'autres mains | Face ID, Touch ID ou le code avant d'armer, désarmer, couper une sirène, déverrouiller et les autres ordres critiques ; l'administrateur peut l'exiger, jamais abaisser ton choix ; un téléphone sans code n'est jamais exclu |
 | Un certificat changé ou falsifié | La clé du certificat de l'installation est mémorisée la première fois ou appariée avec le QR de Studio ; si elle change, la connexion est refusée et tu es prévenu |
 | Le mot de passe envoyé en clair | HTTP en clair seulement pour une adresse de réseau privé ou loopback (`NSAllowsLocalNetworking`) ; tout le reste exige https, sinon l'app refuse d'envoyer le mot de passe |
@@ -650,7 +650,7 @@ Les textes d'autorisation (Face ID, réseau local, Bluetooth, caméra, microphon
 |---|---|---|
 | iOS | 16.0+ | Version minimale, définie dans `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Pour compiler l'app / pour lancer les tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La version de l'app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | La version de l'app, de `project.yml` |
 | `GoogleService-Info.plist` | pour le push | Le fichier propre à l'installation, jamais gardé dans le dépôt |
 | `pins_strict_chain` | on | Exiger aussi que la chaîne du serveur mène au certificat gardé lors de l'appairage (signée maillon par maillon) ; un appairage antérieur reste valable, avec un avis. Un interrupteur du panneau d'appairage des certificats le désactive |
 | `scheme_memory` | activé | Rien n'est envoyé en http non chiffré à un hôte qui a répondu en https ; oublié quand l'adresse change dans les réglages ou que les certificats gardés sont oubliés |
@@ -762,7 +762,7 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
     "contributing_first": "Prima di una pull request esegui `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py`: deve passare. Vedi [CONTRIBUTING.md](CONTRIBUTING.md) e il [codice di condotta](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Accedi con il login del server stesso:** gli indirizzi di casa (in casa e fuori), utente e password; la password crea una sessione HttpOnly; viene conservata solo se spunti **Ricordami** (nel portachiavi di questo telefono, mai nel backup). Il ruolo **viewer** guarda soltanto: ogni pulsante che cambia qualcosa è spento.
+      "overview": r"""* **Accedi con il login del server stesso:** gli indirizzi di casa (in casa e fuori), utente e password; la password crea una sessione HttpOnly e non viene mai conservata sul telefono; con **Ricordami** viene conservato solo il nome utente (nel portachiavi di questo telefono, mai nel backup). Il ruolo **viewer** guarda soltanto: ogni pulsante che cambia qualcosa è spento.
 * **Due indirizzi:** quello privato sul Wi-Fi di casa, quello per fuori (un nome DNS dinamico o la VPN) con i dati mobili; se uno non risponde si prova l'altro e il messaggio dice cosa non va.
 * **Blocco con il telefono:** Face ID, Touch ID o il codice prima di armare, disarmare, silenziare una sirena, sbloccare e gli altri ordini critici (attivo di default solo con Face ID o Touch ID) e, se lo attivi, per aprire l'app. Il tuo amministratore può imporlo, mai abbassare ciò che hai scelto; un telefono senza codice non resta mai fuori e la schermata di blocco offre sempre di accedere con la password. Facoltativamente (disattivato, con avviso) la sessione salvata è leggibile solo con il telefono sbloccato.
 * **Armare e disarmare** dopo il controllo di ciò che resterebbe cieco o rumoroso, con il PIN per disarmare; **allarmi** da confermare, con contatore; le **centrali di allarme** (armare fuori o in casa, disarmare, silenziare la sirena) e lo **storico**; **dispositivi** con Acceso / Spento e conferma per circuiti e critici.
@@ -792,7 +792,7 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
 </p>""",
       "security": r"""| Minaccia | Difesa |
 |---|---|
-| La password sul telefono | Salvata solo con *Ricordami*, nel Keychain di questo telefono e mai nei backup; la sessione è un cookie HttpOnly del server |
+| La password sul telefono | Mai salvata: *Ricordami* conserva solo il nome utente, nel Keychain di questo telefono e mai nei backup; la sessione è un cookie HttpOnly del server |
 | Un ordine critico con il telefono in altre mani | Face ID, Touch ID o il codice prima di inserire, disinserire, silenziare una sirena, sbloccare e gli altri ordini critici; l'amministratore può imporlo, mai abbassare la tua scelta; un telefono senza codice non resta mai escluso |
 | Un certificato cambiato o falsificato | La chiave del certificato dell'installazione viene ricordata la prima volta o associata con il QR di Studio; se cambia, la connessione è rifiutata e ne sei avvisato |
 | La password inviata in chiaro | HTTP in chiaro solo per un indirizzo di rete privata o loopback (`NSAllowsLocalNetworking`); tutto il resto richiede https, altrimenti l'app rifiuta di inviare la password |
@@ -812,7 +812,7 @@ I testi dei permessi (Face ID, rete locale, Bluetooth, fotocamera, microfono e p
 |---|---|---|
 | iOS | 16.0+ | Versione minima, definita in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Per compilare l'app / per eseguire i test |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La versione dell'app, da `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | La versione dell'app, da `project.yml` |
 | `GoogleService-Info.plist` | per il push | Il file proprio dell'installazione, mai conservato nel repository |
 | `pins_strict_chain` | on | Richiedere anche che la catena del server porti allo stesso certificato conservato all'abbinamento (firmato anello per anello); un abbinamento precedente resta valido, con un avviso. Un interruttore nel pannello di abbinamento dei certificati lo spegne |
 | `scheme_memory` | attivo | A un host che ha risposto in https non si invia nulla in http non cifrato; si dimentica quando si cambia l'indirizzo nelle impostazioni o si dimenticano i certificati salvati |
@@ -924,7 +924,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
     "contributing_first": "Pull Request の前に `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py` を実行してください。通る必要があります。[CONTRIBUTING.md](CONTRIBUTING.md) と[行動規範](CODE_OF_CONDUCT.md)を参照してください。",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **サーバー自身のログインでサインイン：** 家のアドレス（自宅と外出先）、ユーザー名、パスワード。パスワードは HttpOnly セッションを作り、**記憶**にチェックした場合のみ保存されます（この iPhone のキーチェーン内、バックアップなし）。**viewer** ロールは閲覧のみで、変更するボタンはすべて無効です。
+      "overview": r"""* **サーバー自身のログインでサインイン：** 家のアドレス（自宅と外出先）、ユーザー名、パスワード。パスワードは HttpOnly セッションを作り、電話には保存されません。**記憶**にチェックするとユーザー名だけが保存されます（この iPhone のキーチェーン内、バックアップなし）。**viewer** ロールは閲覧のみで、変更するボタンはすべて無効です。
 * **2 つのアドレス：** 自宅の Wi-Fi ではプライベートなアドレス、モバイルデータでは外出先用（ダイナミック DNS 名または VPN）。一方が応答しなければもう一方を試し、何が失敗したかを表示します。
 * **端末ロック：** 警戒、解除、サイレンの消音、解錠などの重要な操作の前に Face ID、Touch ID またはパスコードを要求します（既定では Face ID / Touch ID がある場合のみオン）。オンにするとアプリを開くときにも要求します。管理者は必須にできますが、あなたの選択を下げることはできません。パスコードのない iPhone が締め出されることはなく、ロック画面には常にパスワードでのサインインがあります。任意（既定でオフ、警告付き）：保存したセッションは iPhone のロック解除中のみ読めます。
 * **警戒と解除**：死角やノイズになる箇所を確認した上で行い、解除には PIN が必要です。確認すべき**警報**（バッジ付き）、**警報盤**（外出警戒・在宅警戒、解除、サイレン消音）と**履歴**、オン / オフできる**デバイス**（回路と重要機器は確認付き）。
@@ -954,7 +954,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 </p>""",
       "security": r"""| 脅威 | 対策 |
 |---|---|
-| 電話上のパスワード | *ログイン状態を保持* のときだけこの電話のキーチェーンに保存し、バックアップされません。セッションはサーバーの HttpOnly Cookie です |
+| 電話上のパスワード | 保存しません。*ログイン状態を保持* はユーザー名だけをこの電話のキーチェーンに保存し、バックアップされません。セッションはサーバーの HttpOnly Cookie です |
 | 電話が他人の手にあるときの重要な命令 | アーム、ディスアーム、サイレン停止、解錠などの重要な命令の前に Face ID、Touch ID またはパスコードを要求します。管理者は必須にできますが、選んだ水準を下げることはできません。パスコードのない電話が締め出されることはありません |
 | 変更または偽造された証明書 | 設置環境の証明書の鍵は初回に記憶するか Studio の QR でペアリングします。変わると接続を拒否して知らせます |
 | 平文で送られるパスワード | 平文 HTTP はプライベートネットワークまたはループバックのアドレスのみ（`NSAllowsLocalNetworking`）。それ以外は https が必要で、そうでなければアプリはパスワードを送りません |
@@ -974,7 +974,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 |---|---|---|
 | iOS | 16.0+ | 最低バージョン（`project.yml` で設定） |
 | Xcode / Swift | 15+ / 5.9+ | アプリのビルド／テスト実行用 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | アプリのバージョン（`project.yml` より） |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | アプリのバージョン（`project.yml` より） |
 | `GoogleService-Info.plist` | プッシュ用 | 設置環境ごとのファイル。リポジトリには置きません |
 | `pins_strict_chain` | on | サーバーのチェーンが、ペアリング時に保存した証明書そのものに（リンクごとの署名で）つながることも要求します。保存前のペアリングは通知付きで引き続き有効です。証明書ペアリングのパネルのスイッチでオフにできます |
 | `scheme_memory` | オン | https で応答したホストには暗号化されていない http で何も送りません。設定でアドレスを変更するか保存した証明書を消去すると忘れます |
@@ -1086,7 +1086,7 @@ python -I tools/armor_ci_validate.py
     "contributing_first": "提交 Pull Request 之前请运行 `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py`：必须通过。参见 [CONTRIBUTING.md](CONTRIBUTING.md) 和[行为准则](CODE_OF_CONDUCT.md)。",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **使用服务器自身的登录：** 家里的地址（在家与外出）、用户名和密码；密码创建 HttpOnly 会话；只有勾选**记住我**才会保存（存放在这部手机的钥匙串中，不会备份）。**viewer** 角色只能查看：所有会修改内容的按钮都会关闭。
+      "overview": r"""* **使用服务器自身的登录：** 家里的地址（在家与外出）、用户名和密码；密码创建 HttpOnly 会话，手机从不保存它；勾选**记住我**时只保存用户名（存放在这部手机的钥匙串中，不会备份）。**viewer** 角色只能查看：所有会修改内容的按钮都会关闭。
 * **两个地址：** 家中 Wi-Fi 使用内网地址，移动数据使用外出地址（动态 DNS 名称或 VPN）；其中一个没有响应时会尝试另一个，并提示哪里出了问题。
 * **手机锁：** 在布防、撤防、静音警笛、解锁及其他关键操作之前要求 Face ID、Touch ID 或密码（默认仅在手机有 Face ID 或 Touch ID 时开启），如果您开启，打开应用时也会要求。管理员可以强制要求，但不能降低您的选择；没有密码的手机永远不会被拒之门外，锁定界面始终提供用密码登录。可选（默认关闭，带警告）：仅在手机解锁时才能读取已保存的会话。
 * **布防与撤防**：先检查哪些部分会成为盲区或产生误报，撤防需要 PIN；待确认的**警报**及其角标；**报警主机**（外出布防或在家布防、撤防、警笛静音）和**历史记录**；带开/关的**设备**，对回路和关键设备需要确认。
@@ -1116,7 +1116,7 @@ python -I tools/armor_ci_validate.py
 </p>""",
       "security": r"""| 威胁 | 防御 |
 |---|---|
-| 手机上的密码 | 仅在勾选*记住我*时保存，存于本机钥匙串且绝不备份；会话是服务器的 HttpOnly Cookie |
+| 手机上的密码 | 从不保存：*记住我*只保存用户名，存于本机钥匙串且绝不备份；会话是服务器的 HttpOnly Cookie |
 | 手机落入他人之手时的关键操作 | 在布防、撤防、静音警笛、解锁等关键操作前要求 Face ID、Touch ID 或密码；管理员可以强制要求，但不能降低你的选择；没有密码的手机永远不会被拒之门外 |
 | 被更改或伪造的证书 | 首次记住安装环境证书的密钥，或用 Studio 的二维码配对；若发生变化，则拒绝连接并通知你 |
 | 以明文发送的密码 | 仅对私有网络或回环地址使用明文 HTTP（`NSAllowsLocalNetworking`）；其他情况需要 https，否则应用拒绝发送密码 |
@@ -1136,7 +1136,7 @@ python -I tools/armor_ci_validate.py
 |---|---|---|
 | iOS | 16.0+ | 最低版本，在 `project.yml` 中设置 |
 | Xcode / Swift | 15+ / 5.9+ | 用于构建应用／运行测试 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | 应用版本，来自 `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | 应用版本，来自 `project.yml` |
 | `GoogleService-Info.plist` | 用于推送 | 安装环境自己的文件，绝不保存在仓库中 |
 | `pins_strict_chain` | on | 还要求服务器证书链指向配对时保存的那张证书（逐级签名）；保存之前完成的配对仍然有效，并给出提示。可通过证书配对面板中的开关关闭 |
 | `scheme_memory` | 开启 | 不向已通过 https 应答过的主机发送任何未加密的 http 内容；在设置中更改地址或清除已保存的证书时忘记 |
@@ -1248,7 +1248,7 @@ python -I tools/armor_ci_validate.py
     "contributing_first": "Antes de um pull request, execute `swift test` and `python tools/ios_lint.py` and `python -I tools/armor_ci_validate.py`: tem de passar. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e o [código de conduta](CODE_OF_CONDUCT.md).",
     "languages_extra": "",
     "body": {
-      "overview": r"""* **Inicie sessão com o acesso do próprio servidor:** os endereços da casa (em casa e fora), utilizador e palavra-passe; a palavra-passe cria uma sessão HttpOnly; só é guardada se marcar **Lembrar-me** (na porta-chaves deste telemóvel, sem cópia de segurança). O papel **viewer** só olha: todo o botão que altera algo fica desligado.
+      "overview": r"""* **Inicie sessão com o acesso do próprio servidor:** os endereços da casa (em casa e fora), utilizador e palavra-passe; a palavra-passe cria uma sessão HttpOnly e o telemóvel nunca a guarda; com **Lembrar-me** só fica guardado o nome de utilizador (na porta-chaves deste telemóvel, sem cópia de segurança). O papel **viewer** só olha: todo o botão que altera algo fica desligado.
 * **Dois endereços:** o privado na Wi-Fi de casa e o de fora (um nome DNS dinâmico ou a VPN) com dados móveis; se um não responder tenta-se o outro e a mensagem diz o que falha.
 * **Bloqueio com o telemóvel:** Face ID, Touch ID ou o código antes de armar, desarmar, silenciar uma sirene, desbloquear e as outras ordens críticas (ativo por defeito só com Face ID ou Touch ID) e, se o ativares, para abrir a app. O administrador pode exigi-lo, nunca baixar o que escolheste; um telemóvel sem código nunca fica de fora e o ecrã de bloqueio oferece sempre entrar com a palavra-passe. Opcionalmente (desligado, com aviso) a sessão guardada só se lê com o telemóvel desbloqueado.
 * **Armar e desarmar** depois de verificar o que ficaria cego ou ruidoso, com o PIN para desarmar; **alarmes** a confirmar, com contador; as **centrais de alarme** (armar ausente ou em casa, desarmar, silenciar a sirene) e o **histórico**; **dispositivos** com Ligar / Desligar e confirmação para circuitos e críticos.
@@ -1278,7 +1278,7 @@ python -I tools/armor_ci_validate.py
 </p>""",
       "security": r"""| Ameaça | Defesa |
 |---|---|
-| A palavra-passe no telemóvel | Guardada só com *Lembrar-me*, no Keychain deste telemóvel e nunca em cópias de segurança; a sessão é um cookie HttpOnly do servidor |
+| A palavra-passe no telemóvel | Nunca guardada: *Lembrar-me* guarda só o nome de utilizador, no Keychain deste telemóvel e nunca em cópias de segurança; a sessão é um cookie HttpOnly do servidor |
 | Uma ordem crítica com o telemóvel noutras mãos | Face ID, Touch ID ou o código antes de armar, desarmar, silenciar uma sirene, desbloquear e as outras ordens críticas; o administrador pode exigi-lo, nunca baixar o que escolheste; um telemóvel sem código nunca fica de fora |
 | Um certificado alterado ou forjado | A chave do certificado da instalação é memorizada à primeira vez ou emparelhada com o QR do Studio; se mudar, a ligação é recusada e é avisado |
 | A palavra-passe enviada em claro | HTTP simples só para um endereço de rede privada ou loopback (`NSAllowsLocalNetworking`); tudo o resto exige https, senão a app recusa enviar a palavra-passe |
@@ -1298,7 +1298,7 @@ Os textos de permissões (Face ID, rede local, Bluetooth, câmara, microfone e l
 |---|---|---|
 | iOS | 16.0+ | Versão mínima, definida em `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar a app / para executar os testes |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | A versão da app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 13 | A versão da app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | O ficheiro próprio da instalação, nunca guardado no repositório |
 | `pins_strict_chain` | on | Exigir também que a cadeia do servidor leve ao mesmo certificado guardado no emparelhamento (assinado elo a elo); um emparelhamento anterior continua válido, com um aviso. Um interruptor do painel de emparelhamento de certificados desliga-o |
 | `scheme_memory` | ligado | Nada é enviado por http sem cifra a um anfitrião que já respondeu por https; esquecido quando o endereço muda nas definições ou os certificados guardados são esquecidos |
