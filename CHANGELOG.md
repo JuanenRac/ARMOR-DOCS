@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **README sources of the phone apps:** Android says that an alarm still waiting is announced however old it is; iOS lists every permission it asks for, what leaves the phone and its new tests.
+
 ## [0.8.3.4] - Catalogue and README sources of the new family versions
 
 ### Changed
