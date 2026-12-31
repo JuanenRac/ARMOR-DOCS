@@ -164,7 +164,7 @@ Permission texts (Face ID, local network) exist in all eight languages. Nothing 
 |---|---|---|
 | iOS | 16.0+ | Minimum version, set in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | To build the app / to run the tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | The version of the app, from `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | The version of the app, from `project.yml` |
 | `GoogleService-Info.plist` | for push | The installation's own file, never kept in the repository |
 | `pins_strict_chain` | on | Also require that the chain of the server leads to the very certificate kept when it was paired (signed link by link); a pairing made before it was kept still works, with a notice. A switch in the certificate pairing panel turns it off |
 | `scheme_memory` | on | Nothing is sent over plain http to a host that has answered over https; forgotten when the address is changed in the settings or the kept certificates are forgotten |
@@ -325,7 +325,7 @@ Los textos de permisos (Face ID, red local) existen en los ocho idiomas. Nada de
 |---|---|---|
 | iOS | 16.0+ | Versión mínima, definida en `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar la app / para ejecutar las pruebas |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La versión de la app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La versión de la app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | El fichero propio de la instalación, nunca guardado en el repositorio |
 | `pins_strict_chain` | on | Exigir además que la cadena del servidor lleve al mismo certificado guardado al emparejar (firmado eslabón a eslabón); un emparejamiento anterior a guardarlo sigue valiendo, con un aviso. Un interruptor del panel de emparejamiento de certificados lo apaga |
 | `scheme_memory` | activado | A un equipo que ya respondió por https no se le envía nada por http sin cifrar; se olvida al cambiar la dirección en los ajustes u olvidar los certificados guardados |
@@ -486,7 +486,7 @@ Die Berechtigungstexte (Face ID, lokales Netzwerk) gibt es in allen acht Sprache
 |---|---|---|
 | iOS | 16.0+ | Mindestversion, in `project.yml` festgelegt |
 | Xcode / Swift | 15+ / 5.9+ | Zum Bauen der App / zum Ausführen der Tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | Die Version der App, aus `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | Die Version der App, aus `project.yml` |
 | `GoogleService-Info.plist` | für Push | Die eigene Datei der Installation, nie im Repository |
 | `pins_strict_chain` | on | Zusätzlich verlangen, dass die Kette des Servers zu dem beim Koppeln gespeicherten Zertifikat führt (Glied für Glied signiert); eine Kopplung vor dem Speichern gilt weiter, mit Hinweis. Ein Schalter im Kopplungsbereich der Zertifikate schaltet es ab |
 | `scheme_memory` | ein | An einen Rechner, der über https geantwortet hat, geht nichts über unverschlüsseltes http; vergessen, wenn die Adresse in den Einstellungen geändert oder die gespeicherten Zertifikate vergessen werden |
@@ -647,7 +647,7 @@ Les textes d'autorisation (Face ID, réseau local) existent dans les huit langue
 |---|---|---|
 | iOS | 16.0+ | Version minimale, définie dans `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Pour compiler l'app / pour lancer les tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La version de l'app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La version de l'app, de `project.yml` |
 | `GoogleService-Info.plist` | pour le push | Le fichier propre à l'installation, jamais gardé dans le dépôt |
 | `pins_strict_chain` | on | Exiger aussi que la chaîne du serveur mène au certificat gardé lors de l'appairage (signée maillon par maillon) ; un appairage antérieur reste valable, avec un avis. Un interrupteur du panneau d'appairage des certificats le désactive |
 | `scheme_memory` | activé | Rien n'est envoyé en http non chiffré à un hôte qui a répondu en https ; oublié quand l'adresse change dans les réglages ou que les certificats gardés sont oubliés |
@@ -808,7 +808,7 @@ I testi dei permessi (Face ID, rete locale) esistono in tutte e otto le lingue. 
 |---|---|---|
 | iOS | 16.0+ | Versione minima, definita in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Per compilare l'app / per eseguire i test |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | La versione dell'app, da `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | La versione dell'app, da `project.yml` |
 | `GoogleService-Info.plist` | per il push | Il file proprio dell'installazione, mai conservato nel repository |
 | `pins_strict_chain` | on | Richiedere anche che la catena del server porti allo stesso certificato conservato all'abbinamento (firmato anello per anello); un abbinamento precedente resta valido, con un avviso. Un interruttore nel pannello di abbinamento dei certificati lo spegne |
 | `scheme_memory` | attivo | A un host che ha risposto in https non si invia nulla in http non cifrato; si dimentica quando si cambia l'indirizzo nelle impostazioni o si dimenticano i certificati salvati |
@@ -969,7 +969,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 |---|---|---|
 | iOS | 16.0+ | 最低バージョン（`project.yml` で設定） |
 | Xcode / Swift | 15+ / 5.9+ | アプリのビルド／テスト実行用 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | アプリのバージョン（`project.yml` より） |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | アプリのバージョン（`project.yml` より） |
 | `GoogleService-Info.plist` | プッシュ用 | 設置環境ごとのファイル。リポジトリには置きません |
 | `pins_strict_chain` | on | サーバーのチェーンが、ペアリング時に保存した証明書そのものに（リンクごとの署名で）つながることも要求します。保存前のペアリングは通知付きで引き続き有効です。証明書ペアリングのパネルのスイッチでオフにできます |
 | `scheme_memory` | オン | https で応答したホストには暗号化されていない http で何も送りません。設定でアドレスを変更するか保存した証明書を消去すると忘れます |
@@ -1130,7 +1130,7 @@ python -I tools/armor_ci_validate.py
 |---|---|---|
 | iOS | 16.0+ | 最低版本，在 `project.yml` 中设置 |
 | Xcode / Swift | 15+ / 5.9+ | 用于构建应用／运行测试 |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | 应用版本，来自 `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | 应用版本，来自 `project.yml` |
 | `GoogleService-Info.plist` | 用于推送 | 安装环境自己的文件，绝不保存在仓库中 |
 | `pins_strict_chain` | on | 还要求服务器证书链指向配对时保存的那张证书（逐级签名）；保存之前完成的配对仍然有效，并给出提示。可通过证书配对面板中的开关关闭 |
 | `scheme_memory` | 开启 | 不向已通过 https 应答过的主机发送任何未加密的 http 内容；在设置中更改地址或清除已保存的证书时忘记 |
@@ -1291,7 +1291,7 @@ Os textos de permissões (Face ID, rede local) existem nas oito línguas. Nada d
 |---|---|---|
 | iOS | 16.0+ | Versão mínima, definida em `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar a app / para executar os testes |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 7 | A versão da app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | {{fact:version:ARMOR-IOS-CONTROL}}, 11 | A versão da app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | O ficheiro próprio da instalação, nunca guardado no repositório |
 | `pins_strict_chain` | on | Exigir também que a cadeia do servidor leve ao mesmo certificado guardado no emparelhamento (assinado elo a elo); um emparelhamento anterior continua válido, com um aviso. Um interruptor do painel de emparelhamento de certificados desliga-o |
 | `scheme_memory` | ligado | Nada é enviado por http sem cifra a um anfitrião que já respondeu por https; esquecido quando o endereço muda nas definições ou os certificados guardados são esquecidos |

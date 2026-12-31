@@ -3,27 +3,27 @@
 <!-- catalog:begin -->
 | Repository | Version | Responsibility | Maturity |
 |---|---|---|---|
-| ARMOR-COMMON | 0.8.3.1 | Shared contracts and validation library | Established |
-| ARMOR-NODE-RADAR | 0.8.2.3 | ESP32-S3 PoE field-node firmware | Established |
-| ARMOR-NODE-SOLAR | 0.8.1.7 | Solar gateway node: the firmware that reads inverters and batteries through up to ten serial ports, its web panel and the protocol library | Functional |
-| ARMOR-NODE-ELECTRICAL | 0.6.9 | Electrical node: reads the voltages, currents, power and energy of the house's AC and DC network, and holds the rules for switching it | Functional |
-| ARMOR-NODE-ALARM | 0.6.8 | Alarm node and panel: the zones, the arming, the delays, the siren and the PIN of the house's alarm, with the server or without it | Functional |
-| ARMOR-NODE-HMI | 0.6.3 | Touch panel: shows the state of the system on a wall screen, arms, disarms and acknowledges from there, and is where the voice assistant will live | Functional |
+| ARMOR-COMMON | 0.8.3.2 | Shared contracts and validation library | Established |
+| ARMOR-NODE-RADAR | 0.8.2.4 | ESP32-S3 PoE field-node firmware | Established |
+| ARMOR-NODE-SOLAR | 0.8.1.8 | Solar gateway node: the firmware that reads inverters and batteries through up to ten serial ports, its web panel and the protocol library | Functional |
+| ARMOR-NODE-ELECTRICAL | 0.7.0 | Electrical node: reads the voltages, currents, power and energy of the house's AC and DC network, and holds the rules for switching it | Functional |
+| ARMOR-NODE-ALARM | 0.6.9 | Alarm node and panel: the zones, the arming, the delays, the siren and the PIN of the house's alarm, with the server or without it | Functional |
+| ARMOR-NODE-HMI | 0.6.4 | Touch panel: shows the state of the system on a wall screen, arms, disarms and acknowledges from there, and is where the voice assistant will live | Functional |
 | ARMOR-NODE-SOLAR-HMI | 0.3.6 | Solar touch screen: shows the batteries and the inverters of the installation from ARMOR-SERVER on a 7-inch wall screen | Functional |
-| ARMOR-NETWORK | 0.2.2 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
-| ARMOR-SERVER | 0.8.4.7 | Central event coordinator and web API | Established |
-| ARMOR-STUDIO | 0.8.4.8 | Web administration and calibration console | Established |
-| ARMOR-ANDROID-CONTROL | 0.8.2.1 | Android operator client | Established |
-| ARMOR-IOS-CONTROL | 0.1.6 | iPhone operator client | Scaffolding |
-| ARMOR-WATCH | 0.0.7 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
+| ARMOR-NETWORK | 0.2.3 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
+| ARMOR-SERVER | 0.8.4.9 | Central event coordinator and web API | Established |
+| ARMOR-STUDIO | 0.8.4.9 | Web administration and calibration console | Established |
+| ARMOR-ANDROID-CONTROL | 0.8.2.2 | Android operator client | Established |
+| ARMOR-IOS-CONTROL | 0.1.7 | iPhone operator client | Scaffolding |
+| ARMOR-WATCH | 0.0.8 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
 | ARMOR-SERVER-AI | 0.3.9 | Camera movement observation service (CM5 today, Jetson planned) | Established |
-| ARMOR-VISION | 0.2.2 | Camera zones, masks and detection rules | Functional |
-| ARMOR-VOICE-AI | 0.4.3 | Offline speech and intent gateway | Established |
+| ARMOR-VISION | 0.2.3 | Camera zones, masks and detection rules | Functional |
+| ARMOR-VOICE-AI | 0.4.4 | Offline speech and intent gateway | Established |
 | ARMOR-HARDWARE | 0.3.3 | Open hardware and parametric enclosure designs | Functional |
-| ARMOR-DEVOPS | 0.8.0.6 | Repeatable deployment and operations | Established |
-| ARMOR-SIMULATOR | 0.4.3 | Offline telemetry and environment simulator | Established |
-| ARMOR-UPDATER | 0.3.0 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
-| ARMOR-DOCS | 0.8.3.3 | System architecture and operator documentation | Established |
+| ARMOR-DEVOPS | 0.8.0.7 | Repeatable deployment and operations | Established |
+| ARMOR-SIMULATOR | 0.4.4 | Offline telemetry and environment simulator | Established |
+| ARMOR-UPDATER | 0.3.1 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
+| ARMOR-DOCS | 0.8.3.4 | System architecture and operator documentation | Established |
 <!-- catalog:end -->
 
 ## Dependency direction

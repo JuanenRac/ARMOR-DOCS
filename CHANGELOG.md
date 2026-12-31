@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.4] - Catalogue and README sources of the new family versions
+
 ### Changed
 
 - The setup code and the PIN shown as an example in `docs/SETUP_CODE.md` are made-up values.
@@ -11,10 +13,11 @@ All notable changes to this project are documented here.
 - **Screenshots in the README:** pictures of this repository running on made-up sample data, with a caption in each of the eight languages.
 - **More of the family has been tried on the bench:** the capability matrix and the README sources record a node set up from a phone over Bluetooth, orders from Studio and the health report, a signed update on a radar node, a PI30 5 kW inverter, the reset of a battery's counters, the solar node on an ESP32-S3-ETH, the printed enclosures, the updater and the deployment checks.
 - Capability matrix: removed test counts that no longer matched the repositories; the Firebase push row and the last-will and signature rows now agree with the rest of the page.
-
 - **What has been proven on real hardware:** the READMEs of the family and the capability matrix are brought in line with the bench: solar node and screen, radar, the boot of the alarm, electrical and wall-panel nodes, the services of the CM5, push notices and the Wear OS watch.
 - The project catalogue states ARMOR-NODE-SOLAR-HMI 0.3.6, ARMOR-ANDROID-CONTROL 0.8.2.1 and ARMOR-DOCS 0.8.3.3.
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red. The main workflow is generated again from the shared template.
+- The project catalogue, the README sources and the test count of ARMOR-SERVER are brought up to the new versions of the family.
+
 ## [0.8.3.3] - Refreshed catalogue, test counts and README sources
 
 - **The measured test counts are refreshed from the runners,** the figures `tools/doc_facts.py` follows: the Python suites of ARMOR-COMMON (819), ARMOR-DEVOPS (798), ARMOR-HARDWARE (200), ARMOR-SERVER-AI (275), ARMOR-SIMULATOR (498), ARMOR-UPDATER (1020), ARMOR-VISION (409), ARMOR-VOICE-AI (351), ARMOR-NETWORK (381), ARMOR-DOCS (627) and the Python checks of ARMOR-WATCH (96), ARMOR-ANDROID-CONTROL (23) and ARMOR-NODE-RADAR.
