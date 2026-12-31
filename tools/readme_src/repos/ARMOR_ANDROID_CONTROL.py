@@ -164,7 +164,7 @@ TEXT = {
 | A viewer changes something | The *viewer* role sees everything but every button that changes something is off (role tests) |
 | A wrong disarm PIN | The PIN goes to the server only when disarming; `wrong_pin`, `pin_locked`, `pin_not_set` and `elevation_required` are translated into plain words |
 | A fake update of the app | The SHA-256 of the signing certificates (history) of the installed app and of the candidate are compared before Android's installer is called; if they share none, it is said plainly |
-| An alarm the phone does not see | A foreground service (`AlarmWatcherService`) polls every 10 s, waits 15 s for the phone to unlock, backs off up to 60 s, says *unreachable* after 6 failures, survives a reboot; an alarm older than 15 minutes is not announced |
+| An alarm the phone does not see | A foreground service (`AlarmWatcherService`) polls every 10 s, waits 15 s for the phone to unlock, backs off up to 60 s, says *unreachable* after 6 failures, survives a reboot; an event older than 15 minutes is not announced, unless it is an alarm still waiting, told with its time |
 | A camera password on the phone | The cameras are seen through the server's stream: the app has no camera password and no RTSP address |
 
 ### Permissions
@@ -186,7 +186,7 @@ No independent security review. Read [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUND
 | JDK / Android SDK | 17+ / 37 | To build the app and run the tests |
 | `pins_strict_chain` | on | Also require that the chain of the server leads to the very certificate kept when it was paired (signed link by link); a pairing made before it was kept still works, with a notice. A switch in the certificate pairing panel turns it off |
 
-In the app (not in files): the language (the eight or following the phone), the two addresses, *Remember me*, the lock of the phone, the spoken alarm and the notifications, in *More > Settings*. Limits in the code: the watch polls every 10 s, backs off to 60 s and ignores alarms older than 15 minutes.""",
+In the app (not in files): the language (the eight or following the phone), the two addresses, *Remember me*, the lock of the phone, the spoken alarm and the notifications, in *More > Settings*. Limits in the code: the watch polls every 10 s, backs off to 60 s and ignores events older than 15 minutes, except alarms still active and unacknowledged.""",
       "quickstart": r"""**Requirements:** JDK 17+, the Android SDK (compile SDK 37), an Android 8.0+ phone (minSdk 26).
 
 ```powershell
@@ -333,7 +333,7 @@ python -I tools/armor_ci_validate.py
 | Un visor cambia algo | El rol *visor* lo ve todo pero todos los botones que cambian algo están apagados (pruebas de rol) |
 | Un PIN de desarmado incorrecto | El PIN solo se manda al servidor al desarmar; `wrong_pin`, `pin_locked`, `pin_not_set` y `elevation_required` se traducen a texto llano |
 | Una falsa actualización de la app | Se comparan los SHA-256 de los certificados de firma (historial) de la app instalada y del candidato antes de llamar al instalador de Android; si no comparten ninguno, se dice claramente |
-| Una alarma que el móvil no ve | Un servicio en primer plano (`AlarmWatcherService`) sondea cada 10 s, espera 15 s a que el móvil se desbloquee, retrocede hasta 60 s, dice *inalcanzable* tras 6 fallos y sobrevive al reinicio; una alarma de más de 15 minutos no se anuncia |
+| Una alarma que el móvil no ve | Un servicio en primer plano (`AlarmWatcherService`) sondea cada 10 s, espera 15 s a que el móvil se desbloquee, retrocede hasta 60 s, dice *inalcanzable* tras 6 fallos y sobrevive al reinicio; un suceso de más de 15 minutos no se anuncia, salvo una alarma que siga pendiente, que se dice con su hora |
 | Una contraseña de cámara en el móvil | Las cámaras se ven por el flujo del servidor: la app no tiene contraseña de cámara ni dirección RTSP |
 
 ### Permisos
@@ -355,7 +355,7 @@ No hay revisión de seguridad independiente. Lee [docs/CLIENT_BOUNDARY.md](docs/
 | JDK / Android SDK | 17+ / 37 | Para compilar la app y ejecutar las pruebas |
 | `pins_strict_chain` | on | Exigir además que la cadena del servidor lleve al mismo certificado guardado al emparejar (firmado eslabón a eslabón); un emparejamiento anterior a guardarlo sigue valiendo, con un aviso. Un interruptor del panel de emparejamiento de certificados lo apaga |
 
-En la app (no en ficheros): el idioma (los ocho o seguir al móvil), las dos direcciones, *Recordarme*, el bloqueo del móvil, la alarma hablada y las notificaciones, en *Más > Ajustes*. Límites en el código: la vigilancia sondea cada 10 s, retrocede hasta 60 s e ignora alarmas de más de 15 minutos.""",
+En la app (no en ficheros): el idioma (los ocho o seguir al móvil), las dos direcciones, *Recordarme*, el bloqueo del móvil, la alarma hablada y las notificaciones, en *Más > Ajustes*. Límites en el código: la vigilancia sondea cada 10 s, retrocede hasta 60 s e ignora sucesos de más de 15 minutos, salvo las alarmas activas sin confirmar.""",
       "quickstart": r"""**Requisitos:** JDK 17+, el SDK de Android (compile SDK 37), un móvil con Android 8.0+ (minSdk 26).
 
 ```powershell
@@ -502,7 +502,7 @@ python -I tools/armor_ci_validate.py
 | Ein Betrachter ändert etwas | Die Rolle *Betrachter* sieht alles, aber jede Schaltfläche, die etwas ändert, ist aus (Rollentests) |
 | Eine falsche Entschärfungs-PIN | Die PIN geht nur beim Unscharfschalten an den Server; `wrong_pin`, `pin_locked`, `pin_not_set` und `elevation_required` werden in einfache Worte übersetzt |
 | Ein gefälschtes App-Update | Die SHA-256 der Signaturzertifikate (Verlauf) der installierten App und des Kandidaten werden verglichen, bevor Androids Installer aufgerufen wird; teilen sie keines, wird es klar gesagt |
-| Ein Alarm, den das Telefon nicht sieht | Ein Vordergrunddienst (`AlarmWatcherService`) fragt alle 10 s ab, wartet 15 s auf das Entsperren, weicht bis 60 s zurück, meldet nach 6 Fehlern *nicht erreichbar* und überlebt einen Neustart; ein Alarm, der älter als 15 Minuten ist, wird nicht angekündigt |
+| Ein Alarm, den das Telefon nicht sieht | Ein Vordergrunddienst (`AlarmWatcherService`) fragt alle 10 s ab, wartet 15 s auf das Entsperren, weicht bis 60 s zurück, meldet nach 6 Fehlern *nicht erreichbar* und überlebt einen Neustart; ein Ereignis, das älter als 15 Minuten ist, wird nicht angekündigt, außer ein noch offener Alarm, der mit seiner Uhrzeit gemeldet wird |
 | Ein Kamerapasswort auf dem Telefon | Die Kameras werden über den Strom des Servers gesehen: Die App hat kein Kamerapasswort und keine RTSP-Adresse |
 
 ### Berechtigungen
@@ -524,7 +524,7 @@ Es gibt keine unabhängige Sicherheitsprüfung. Lies [docs/CLIENT_BOUNDARY.md](d
 | JDK / Android SDK | 17+ / 37 | Zum Bauen der App und Ausführen der Tests |
 | `pins_strict_chain` | on | Zusätzlich verlangen, dass die Kette des Servers zu dem beim Koppeln gespeicherten Zertifikat führt (Glied für Glied signiert); eine Kopplung vor dem Speichern gilt weiter, mit Hinweis. Ein Schalter im Kopplungsbereich der Zertifikate schaltet es ab |
 
-In der App (nicht in Dateien): die Sprache (die acht oder dem Telefon folgen), die zwei Adressen, *Angemeldet bleiben*, die Telefonsperre, der gesprochene Alarm und die Benachrichtigungen, unter *Mehr > Einstellungen*. Grenzen im Code: Die Überwachung fragt alle 10 s ab, weicht bis 60 s zurück und ignoriert Alarme, die älter als 15 Minuten sind.""",
+In der App (nicht in Dateien): die Sprache (die acht oder dem Telefon folgen), die zwei Adressen, *Angemeldet bleiben*, die Telefonsperre, der gesprochene Alarm und die Benachrichtigungen, unter *Mehr > Einstellungen*. Grenzen im Code: Die Überwachung fragt alle 10 s ab, weicht bis 60 s zurück und ignoriert Ereignisse, die älter als 15 Minuten sind, außer noch aktive, unbestätigte Alarme.""",
       "quickstart": r"""**Voraussetzungen:** JDK 17+, das Android SDK (compile SDK 37), ein Telefon mit Android 8.0+ (minSdk 26).
 
 ```powershell
@@ -671,7 +671,7 @@ python -I tools/armor_ci_validate.py
 | Un lecteur change quelque chose | Le rôle *lecteur* voit tout mais tout bouton qui change quelque chose est désactivé (tests de rôle) |
 | Un mauvais PIN de désarmement | Le PIN n'est envoyé au serveur que pour désarmer ; `wrong_pin`, `pin_locked`, `pin_not_set` et `elevation_required` sont traduits en mots simples |
 | Une fausse mise à jour de l'app | Les SHA-256 des certificats de signature (historique) de l'app installée et du candidat sont comparés avant d'appeler l'installateur d'Android ; s'ils n'en partagent aucun, c'est dit clairement |
-| Une alarme que le téléphone ne voit pas | Un service au premier plan (`AlarmWatcherService`) interroge toutes les 10 s, attend 15 s le déverrouillage, espace jusqu'à 60 s, dit *injoignable* après 6 échecs, survit au redémarrage ; une alarme de plus de 15 minutes n'est pas annoncée |
+| Une alarme que le téléphone ne voit pas | Un service au premier plan (`AlarmWatcherService`) interroge toutes les 10 s, attend 15 s le déverrouillage, espace jusqu'à 60 s, dit *injoignable* après 6 échecs, survit au redémarrage ; un événement de plus de 15 minutes n'est pas annoncé, sauf une alarme encore en attente, dite avec son heure |
 | Un mot de passe de caméra sur le téléphone | Les caméras se voient par le flux du serveur : l'app n'a ni mot de passe de caméra ni adresse RTSP |
 
 ### Autorisations
@@ -693,7 +693,7 @@ Il n'y a pas eu de revue de sécurité indépendante. Lis [docs/CLIENT_BOUNDARY.
 | JDK / Android SDK | 17+ / 37 | Pour compiler l'app et lancer les tests |
 | `pins_strict_chain` | on | Exiger aussi que la chaîne du serveur mène au certificat gardé lors de l'appairage (signée maillon par maillon) ; un appairage antérieur reste valable, avec un avis. Un interrupteur du panneau d'appairage des certificats le désactive |
 
-Dans l'app (pas dans des fichiers) : la langue (les huit ou suivre le téléphone), les deux adresses, *Se souvenir de moi*, le verrouillage du téléphone, l'alarme parlée et les notifications, dans *Plus > Réglages*. Limites dans le code : la surveillance interroge toutes les 10 s, s'espace jusqu'à 60 s et ignore les alarmes de plus de 15 minutes.""",
+Dans l'app (pas dans des fichiers) : la langue (les huit ou suivre le téléphone), les deux adresses, *Se souvenir de moi*, le verrouillage du téléphone, l'alarme parlée et les notifications, dans *Plus > Réglages*. Limites dans le code : la surveillance interroge toutes les 10 s, s'espace jusqu'à 60 s et ignore les événements de plus de 15 minutes, sauf les alarmes actives non acquittées.""",
       "quickstart": r"""**Prérequis:** JDK 17+, le SDK Android (compile SDK 37), un téléphone Android 8.0+ (minSdk 26).
 
 ```powershell
@@ -840,7 +840,7 @@ python -I tools/armor_ci_validate.py
 | Un visualizzatore cambia qualcosa | Il ruolo *visualizzatore* vede tutto ma ogni pulsante che cambia qualcosa è spento (test di ruolo) |
 | Un PIN di disinserimento errato | Il PIN va al server solo per disinserire; `wrong_pin`, `pin_locked`, `pin_not_set` ed `elevation_required` sono tradotti in parole semplici |
 | Un falso aggiornamento dell'app | Gli SHA-256 dei certificati di firma (storico) dell'app installata e del candidato sono confrontati prima di chiamare l'installer di Android; se non ne condividono nessuno, lo dice chiaramente |
-| Un allarme che il telefono non vede | Un servizio in primo piano (`AlarmWatcherService`) interroga ogni 10 s, attende 15 s lo sblocco, rallenta fino a 60 s, dice *irraggiungibile* dopo 6 errori, sopravvive al riavvio; un allarme più vecchio di 15 minuti non viene annunciato |
+| Un allarme che il telefono non vede | Un servizio in primo piano (`AlarmWatcherService`) interroga ogni 10 s, attende 15 s lo sblocco, rallenta fino a 60 s, dice *irraggiungibile* dopo 6 errori, sopravvive al riavvio; un evento più vecchio di 15 minuti non viene annunciato, salvo un allarme ancora in attesa, detto con la sua ora |
 | Una password di telecamera sul telefono | Le telecamere si vedono dal flusso del server: l'app non ha password di telecamera né indirizzo RTSP |
 
 ### Permessi
@@ -862,7 +862,7 @@ Non c'è stata una revisione di sicurezza indipendente. Leggi [docs/CLIENT_BOUND
 | JDK / Android SDK | 17+ / 37 | Per compilare l'app ed eseguire i test |
 | `pins_strict_chain` | on | Richiedere anche che la catena del server porti allo stesso certificato conservato all'abbinamento (firmato anello per anello); un abbinamento precedente resta valido, con un avviso. Un interruttore nel pannello di abbinamento dei certificati lo spegne |
 
-Nell'app (non nei file): la lingua (le otto o seguire il telefono), i due indirizzi, *Ricordami*, il blocco del telefono, l'allarme parlato e le notifiche, in *Altro > Impostazioni*. Limiti nel codice: la sorveglianza interroga ogni 10 s, rallenta fino a 60 s e ignora gli allarmi più vecchi di 15 minuti.""",
+Nell'app (non nei file): la lingua (le otto o seguire il telefono), i due indirizzi, *Ricordami*, il blocco del telefono, l'allarme parlato e le notifiche, in *Altro > Impostazioni*. Limiti nel codice: la sorveglianza interroga ogni 10 s, rallenta fino a 60 s e ignora gli eventi più vecchi di 15 minuti, salvo gli allarmi attivi non confermati.""",
       "quickstart": r"""**Requisiti:** JDK 17+, l'SDK Android (compile SDK 37), un telefono con Android 8.0+ (minSdk 26).
 
 ```powershell
@@ -1009,7 +1009,7 @@ python -I tools/armor_ci_validate.py
 | 閲覧者が何かを変更する | *閲覧者* ロールはすべて見られますが、何かを変えるボタンはすべて無効です（ロールのテストあり） |
 | 誤った解除 PIN | PIN は解除時にだけサーバーへ送られます。`wrong_pin`、`pin_locked`、`pin_not_set`、`elevation_required` は平易な言葉に翻訳されます |
 | 偽のアプリ更新 | Android のインストーラーを呼ぶ前に、インストール済みアプリと候補の署名証明書（履歴）の SHA-256 を比較します。共通するものがなければ、はっきりそう伝えます |
-| 電話が気づかないアラーム | フォアグラウンドサービス（`AlarmWatcherService`）が 10 秒ごとに問い合わせ、ロック解除を 15 秒待ち、最大 60 秒まで間隔を延ばし、6 回失敗で*到達不能*と表示し、再起動後も動きます。15 分より古いアラームは通知しません |
+| 電話が気づかないアラーム | フォアグラウンドサービス（`AlarmWatcherService`）が 10 秒ごとに問い合わせ、ロック解除を 15 秒待ち、最大 60 秒まで間隔を延ばし、6 回失敗で*到達不能*と表示し、再起動後も動きます。15 分より古いイベントは通知しません。ただし対応待ちのアラームは発生時刻を付けて通知します |
 | 電話上のカメラのパスワード | カメラはサーバーのストリーム経由で見ます。アプリにはカメラのパスワードも RTSP アドレスもありません |
 
 ### 権限
@@ -1031,7 +1031,7 @@ python -I tools/armor_ci_validate.py
 | JDK / Android SDK | 17+ / 37 | アプリのビルドとテストの実行用 |
 | `pins_strict_chain` | on | サーバーのチェーンが、ペアリング時に保存した証明書そのものに（リンクごとの署名で）つながることも要求します。保存前のペアリングは通知付きで引き続き有効です。証明書ペアリングのパネルのスイッチでオフにできます |
 
-アプリ内（ファイルではなく）：言語（8 言語または電話に従う）、2 つのアドレス、*ログイン状態を保持*、電話のロック、音声アラーム、通知は *その他 > 設定* にあります。コード内の制限：監視は 10 秒ごとに問い合わせ、最大 60 秒まで間隔を延ばし、15 分より古いアラームは無視します。""",
+アプリ内（ファイルではなく）：言語（8 言語または電話に従う）、2 つのアドレス、*ログイン状態を保持*、電話のロック、音声アラーム、通知は *その他 > 設定* にあります。コード内の制限：監視は 10 秒ごとに問い合わせ、最大 60 秒まで間隔を延ばし、15 分より古いイベントは無視します（有効で未確認のアラームを除く）。""",
       "quickstart": r"""**必要なもの:** JDK 17+、Android SDK（compile SDK 37）、Android 8.0+ の電話（minSdk 26）。
 
 ```powershell
@@ -1178,7 +1178,7 @@ python -I tools/armor_ci_validate.py
 | 查看者修改了内容 | *查看者*角色能看到一切，但所有会修改内容的按钮都被禁用（有角色测试） |
 | 错误的撤防 PIN | PIN 仅在撤防时发送给服务器；`wrong_pin`、`pin_locked`、`pin_not_set` 和 `elevation_required` 会被翻译成通俗文字 |
 | 伪造的应用更新 | 在调用 Android 安装程序之前，会比较已安装应用与候选版本的签名证书（历史）SHA-256；若没有任何共同项，会明确提示 |
-| 手机没看到的报警 | 前台服务（`AlarmWatcherService`）每 10 秒轮询一次，等待手机解锁 15 秒，退避最多 60 秒，失败 6 次后提示*无法连接*，重启后依然运行；超过 15 分钟的报警不会播报 |
+| 手机没看到的报警 | 前台服务（`AlarmWatcherService`）每 10 秒轮询一次，等待手机解锁 15 秒，退避最多 60 秒，失败 6 次后提示*无法连接*，重启后依然运行；超过 15 分钟的事件不会播报，但仍待处理的报警除外，会附带发生时间播报 |
 | 手机上的摄像头密码 | 摄像头通过服务器的视频流观看：应用没有摄像头密码，也没有 RTSP 地址 |
 
 ### 权限
@@ -1200,7 +1200,7 @@ python -I tools/armor_ci_validate.py
 | JDK / Android SDK | 17+ / 37 | 用于构建应用和运行测试 |
 | `pins_strict_chain` | on | 还要求服务器证书链指向配对时保存的那张证书（逐级签名）；保存之前完成的配对仍然有效，并给出提示。可通过证书配对面板中的开关关闭 |
 
-应用内（不在文件中）：语言（八种语言或跟随手机）、两个地址、*记住我*、手机锁、语音报警和通知，位于*更多 > 设置*。代码中的限制：监视每 10 秒轮询一次，最多退避到 60 秒，并忽略超过 15 分钟的报警。""",
+应用内（不在文件中）：语言（八种语言或跟随手机）、两个地址、*记住我*、手机锁、语音报警和通知，位于*更多 > 设置*。代码中的限制：监视每 10 秒轮询一次，最多退避到 60 秒，并忽略超过 15 分钟的事件，仍有效且未确认的报警除外。""",
       "quickstart": r"""**要求:** JDK 17+、Android SDK（compile SDK 37）、Android 8.0+ 手机（minSdk 26）。
 
 ```powershell
@@ -1347,7 +1347,7 @@ python -I tools/armor_ci_validate.py
 | Um visualizador altera algo | O papel *visualizador* vê tudo mas todos os botões que alteram algo estão desligados (testes de papel) |
 | Um PIN de desarmar errado | O PIN só vai para o servidor ao desarmar; `wrong_pin`, `pin_locked`, `pin_not_set` e `elevation_required` são traduzidos em palavras simples |
 | Uma atualização falsa da app | Os SHA-256 dos certificados de assinatura (histórico) da app instalada e do candidato são comparados antes de chamar o instalador do Android; se não partilharem nenhum, diz-se claramente |
-| Um alarme que o telemóvel não vê | Um serviço em primeiro plano (`AlarmWatcherService`) consulta a cada 10 s, espera 15 s pelo desbloqueio, recua até 60 s, diz *inacessível* após 6 falhas e sobrevive ao reinício; um alarme com mais de 15 minutos não é anunciado |
+| Um alarme que o telemóvel não vê | Um serviço em primeiro plano (`AlarmWatcherService`) consulta a cada 10 s, espera 15 s pelo desbloqueio, recua até 60 s, diz *inacessível* após 6 falhas e sobrevive ao reinício; um evento com mais de 15 minutos não é anunciado, salvo um alarme ainda pendente, dito com a sua hora |
 | Uma palavra-passe de câmara no telemóvel | As câmaras veem-se pelo fluxo do servidor: a app não tem palavra-passe de câmara nem endereço RTSP |
 
 ### Permissões
@@ -1369,7 +1369,7 @@ Não houve revisão de segurança independente. Lê [docs/CLIENT_BOUNDARY.md](do
 | JDK / Android SDK | 17+ / 37 | Para compilar a app e executar os testes |
 | `pins_strict_chain` | on | Exigir também que a cadeia do servidor leve ao mesmo certificado guardado no emparelhamento (assinado elo a elo); um emparelhamento anterior continua válido, com um aviso. Um interruptor do painel de emparelhamento de certificados desliga-o |
 
-Na app (não em ficheiros): a língua (as oito ou seguir o telemóvel), os dois endereços, *Lembrar-me*, o bloqueio do telemóvel, o alarme falado e as notificações, em *Mais > Definições*. Limites no código: a vigilância consulta a cada 10 s, recua até 60 s e ignora alarmes com mais de 15 minutos.""",
+Na app (não em ficheiros): a língua (as oito ou seguir o telemóvel), os dois endereços, *Lembrar-me*, o bloqueio do telemóvel, o alarme falado e as notificações, em *Mais > Definições*. Limites no código: a vigilância consulta a cada 10 s, recua até 60 s e ignora eventos com mais de 15 minutos, salvo os alarmes ativos por confirmar.""",
       "quickstart": r"""**Requisitos:** JDK 17+, o Android SDK (compile SDK 37), um telemóvel com Android 8.0+ (minSdk 26).
 
 ```powershell
