@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - **The README source of ARMOR-IOS-CONTROL says what "Remember me" keeps:** the user name only, never the password; in the eight languages, and the current build number.
+- **The project catalogue states the current versions:** ARMOR-ANDROID-CONTROL 0.8.2.3, ARMOR-IOS-CONTROL 0.1.9 and ARMOR-WATCH 0.0.9.
 - **README sources of the phone apps:** Android says that an alarm still waiting is announced however old it is; iOS lists every permission it asks for, what leaves the phone and its new tests.
 
 ## [0.8.3.4] - Catalogue and README sources of the new family versions
