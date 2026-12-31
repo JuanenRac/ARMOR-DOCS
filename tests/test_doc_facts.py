@@ -56,8 +56,12 @@ class FactTests(unittest.TestCase):
             "  add_test(NAME failover COMMAND ${Python3_EXECUTABLE} check.py $<TARGET_FILE:stand_in>)\n"
             "else()\n"
             "  add_test(NAME failover COMMAND ${Python3_EXECUTABLE} check.py)\n"
-            "endif()\n", encoding="utf-8")
-        self.assertEqual(doc_facts.value("ctest_cpp:ARMOR-NODE-X"), "2")
+            "endif()\n"
+            "foreach(name test_a test_b)\n"
+            "  add_executable(${name} ${name}.cpp)\n"
+            "  add_test(NAME ${name} COMMAND ${name})\n"
+            "endforeach()\n", encoding="utf-8")
+        self.assertEqual(doc_facts.value("ctest_cpp:ARMOR-NODE-X"), "4")
         self.assertEqual(doc_facts.value("ctest_python:ARMOR-NODE-X"), "2")   # the two branches of the if/else register one test
         with self.assertRaises(doc_facts.Unavailable):
             doc_facts.value("ctest_cpp:ARMOR-COMMON")   # no tests/CMakeLists.txt there
