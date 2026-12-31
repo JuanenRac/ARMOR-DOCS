@@ -464,7 +464,7 @@ FACTS["badges"] = [x for x in FACTS["badges"] if x[0] != "Tests"] + [["Tests", N
 
 
 def fix(s):
-    return s.replace("330", "111")
+    return s.replace("330", "{{fact:vectors:network}}")
 
 
 def L(lg, key):

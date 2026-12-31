@@ -45,7 +45,7 @@
         "unittest": 627
       },
       "kinds": {
-        "python": 627
+        "python": 617
       }
     },
     "ARMOR-HARDWARE": {
@@ -113,11 +113,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 763,
-        "unittest": 763
+        "tests": 777,
+        "unittest": 777
       },
       "kinds": {
-        "python": 1020
+        "python": 1039
       }
     },
     "ARMOR-VISION": {
@@ -150,12 +150,12 @@
       ],
       "fact_scan": {
         "kotlin_tests": 129,
-        "tests": 81,
-        "tests_all": 210,
-        "unittest": 81
+        "tests": 84,
+        "tests_all": 213,
+        "unittest": 84
       },
       "kinds": {
-        "python": 96
+        "python": 84
       }
     }
   },

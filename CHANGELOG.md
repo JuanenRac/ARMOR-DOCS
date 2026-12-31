@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Figures of the READMEs that had fallen behind:** the test counts of ARMOR-SERVER, ARMOR-DOCS, ARMOR-UPDATER and ARMOR-WATCH are the ones the runners print; the phone apps state the 86 server paths they call; the network message states its conformance vectors from the contract; the numbers of test files that nothing checked are gone.
+- **Node test programs registered in a CMake loop are counted one by one**, so the solar node and the solar screen state all their host programs.
+
 ### Changed
 
 - **The README source of ARMOR-IOS-CONTROL says what "Remember me" keeps:** the user name only, never the password; in the eight languages, and the current build number.

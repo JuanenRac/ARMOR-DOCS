@@ -204,11 +204,19 @@ def swift_tests(repository: str) -> int:
     return sum(len(re.findall(r"^\s*func test\w*\(", text, re.M)) for text in texts)
 
 
+def _unroll(loop: re.Match) -> str:
+    """The body of a CMake `foreach` over a plain list, written once per item."""
+    variable, items, body = loop.groups()
+    return "".join(body.replace("${" + variable + "}", item) for item in items.split())
+
+
 def _ctest(repository: str, python: bool) -> int:
     """The tests registered with CTest in tests/CMakeLists.txt, by name: the two branches of an if/else that register the same test count once."""
     text = _tracked(_repo(repository), "tests", ".txt").get("CMakeLists.txt")
     if text is None:
         raise Unavailable(f"{repository} has no tests/CMakeLists.txt")
+    # a test registered inside a loop, `foreach(name a b)` with `add_test(NAME ${name} ...)`, is one test per item
+    text = re.sub(r"^[ \t]*foreach\(\s*(\w+)\s+([^)$]*)\)(.*?)^[ \t]*endforeach\([^)]*\)", _unroll, text, flags=re.M | re.S)
     names: dict[str, bool] = {}
     for match in re.finditer(r"^\s*add_test\(\s*NAME\s+(\S+)\s+COMMAND\s+([^\n]*)$", text, re.M):
         names.setdefault(match.group(1), "Python3_EXECUTABLE" in match.group(2))

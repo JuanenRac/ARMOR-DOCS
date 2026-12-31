@@ -153,7 +153,7 @@ TEXT = {
 | The assistant arms or disarms by mistake | Written commands (the keyboard's microphone dictates), or a spoken order only if you switch it on (off by default); arming and disarming need a confirmation bound to you, behind the lock of the phone |
 
 Permission texts (Face ID, local network, Bluetooth, camera, microphone and location, "always" included) exist in all eight languages. Location is asked only for the reminder on leaving home; it does not leave the phone, except the word home or away when you turn on sharing your presence. Nothing here has run on an iPhone: Face ID, the Keychain and the certificate rules are untested on a device. Read [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) and [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""It is a client: it calls 81 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
+      "interfaces": r"""It is a client: it calls 86 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
 
 | Part | What it sets |
 |---|---|
@@ -315,7 +315,7 @@ The {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests run with fixtures of a real ser
 | El asistente arma o desarma por error | Órdenes escritas (el micrófono del teclado dicta) u orden hablada solo si la activas (apagada por defecto); armar y desarmar exigen una confirmación atada a ti, tras el bloqueo del teléfono |
 
 Los textos de permisos (Face ID, red local, Bluetooth, cámara, micrófono y ubicación, también «siempre») existen en los ocho idiomas. La ubicación solo se pide para el recordatorio al salir de casa; no sale del teléfono, salvo la palabra en casa o fuera si activas compartir tu presencia. Nada de esto ha corrido en un iPhone: Face ID, el Keychain y las reglas de certificado no se han probado en un dispositivo. Lee [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) y [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""Es un cliente: llama a 81 rutas de ARMOR-SERVER (`tools/ios_lint.py` las cuenta y comprueba que el cliente Android también las llama) y corta el flujo MJPEG de las cámaras con su propio intérprete (`MjpegParser.swift`).
+      "interfaces": r"""Es un cliente: llama a 86 rutas de ARMOR-SERVER (`tools/ios_lint.py` las cuenta y comprueba que el cliente Android también las llama) y corta el flujo MJPEG de las cámaras con su propio intérprete (`MjpegParser.swift`).
 
 | Parte | Qué define |
 |---|---|
@@ -477,7 +477,7 @@ Las {{fact:swift_tests:ARMOR-IOS-CONTROL}} pruebas usan datos de un servidor rea
 | Der Assistent schaltet versehentlich scharf oder unscharf | Geschriebene Befehle (das Mikrofon der Tastatur diktiert) oder ein gesprochener Befehl nur, wenn du ihn einschaltest (standardmäßig aus); Scharf- und Unscharfschalten brauchen eine an dich gebundene Bestätigung, hinter der Telefonsperre |
 
 Die Berechtigungstexte (Face ID, lokales Netzwerk, Bluetooth, Kamera, Mikrofon und Standort, auch „immer") gibt es in allen acht Sprachen. Der Standort wird nur für die Erinnerung beim Verlassen des Hauses verlangt; er verlässt das Telefon nicht, außer dem Wort zu Hause oder unterwegs, wenn du das Teilen deiner Anwesenheit einschaltest. Nichts davon lief auf einem iPhone: Face ID, der Keychain und die Zertifikatsregeln sind nicht auf einem Gerät getestet. Lies [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) und [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""Er ist ein Client: Er ruft 81 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
+      "interfaces": r"""Er ist ein Client: Er ruft 86 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
 
 | Teil | Was sie festlegt |
 |---|---|
@@ -639,7 +639,7 @@ Die {{fact:swift_tests:ARMOR-IOS-CONTROL}} Tests laufen mit Daten eines echten S
 | L'assistant arme ou désarme par erreur | Des ordres écrits (le micro du clavier dicte), ou un ordre parlé seulement si tu l'actives (désactivé par défaut) ; armer et désarmer exigent une confirmation liée à toi, derrière le verrouillage du téléphone |
 
 Les textes d'autorisation (Face ID, réseau local, Bluetooth, caméra, microphone et position, « toujours » compris) existent dans les huit langues. La position n'est demandée que pour le rappel en quittant la maison ; elle ne quitte pas le téléphone, sauf le mot à la maison ou dehors si tu actives le partage de ta présence. Rien de tout cela n'a tourné sur un iPhone : Face ID, le Keychain et les règles de certificat ne sont pas testés sur un appareil. Lis [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) et [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""C'est un client : il appelle 81 chemins d'ARMOR-SERVER (`tools/ios_lint.py` les compte et vérifie que le client Android les appelle aussi) et découpe le flux MJPEG des caméras avec son propre analyseur (`MjpegParser.swift`).
+      "interfaces": r"""C'est un client : il appelle 86 chemins d'ARMOR-SERVER (`tools/ios_lint.py` les compte et vérifie que le client Android les appelle aussi) et découpe le flux MJPEG des caméras avec son propre analyseur (`MjpegParser.swift`).
 
 | Partie | Ce qu'elle règle |
 |---|---|
@@ -801,7 +801,7 @@ Les {{fact:swift_tests:ARMOR-IOS-CONTROL}} tests utilisent des données d'un vra
 | L'assistente inserisce o disinserisce per errore | Comandi scritti (il microfono della tastiera detta), o un comando vocale solo se lo attivi (spento per impostazione predefinita); inserire e disinserire richiedono una conferma legata a te, dietro il blocco del telefono |
 
 I testi dei permessi (Face ID, rete locale, Bluetooth, fotocamera, microfono e posizione, anche "sempre") esistono in tutte e otto le lingue. La posizione è chiesta solo per il promemoria all'uscita di casa; non esce dal telefono, tranne la parola a casa o fuori se attivi la condivisione della presenza. Nulla di tutto ciò è girato su un iPhone: Face ID, il Keychain e le regole del certificato non sono testati su un dispositivo. Leggi [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) e [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""È un client: chiama 81 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
+      "interfaces": r"""È un client: chiama 86 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
 
 | Parte | Cosa imposta |
 |---|---|
@@ -963,7 +963,7 @@ I {{fact:swift_tests:ARMOR-IOS-CONTROL}} test usano dati di un server reale. `to
 | アシスタントが誤ってアーム・ディスアームする | 入力したコマンド（音声入力はキーボードのマイク）、または有効にした場合のみ音声コマンド（初期設定ではオフ）。アームとディスアームには、あなたに結び付いた確認が必要で、電話のロックの内側で行います |
 
 権限のテキスト（Face ID、ローカルネットワーク、Bluetooth、カメラ、マイク、位置情報（「常に」を含む））は 8 言語すべてにあります。位置情報は外出時のリマインダーのためだけに求められ、電話の外に出ません。ただし在宅状況の共有をオンにした場合は、在宅か外出かだけが送られます。ここにあるものは iPhone では一度も動いていません。Face ID、キーチェーン、証明書ルールは実機で未検証です。[docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) と [SECURITY.md](SECURITY.md) を参照してください。""",
-      "interfaces": r"""これはクライアントです。ARMOR-SERVER の 81 のパスを呼び出し（`tools/ios_lint.py` が数え、Android クライアントも呼ぶことを検査）、カメラの MJPEG ストリームを独自のパーサー（`MjpegParser.swift`）で切り出します。
+      "interfaces": r"""これはクライアントです。ARMOR-SERVER の 86 のパスを呼び出し（`tools/ios_lint.py` が数え、Android クライアントも呼ぶことを検査）、カメラの MJPEG ストリームを独自のパーサー（`MjpegParser.swift`）で切り出します。
 
 | 部分 | 設定内容 |
 |---|---|
@@ -1125,7 +1125,7 @@ python -I tools/armor_ci_validate.py
 | 助手误操作布防或撤防 | 文字命令（键盘麦克风负责听写），或仅在开启后（默认关闭）才可用的语音命令；布防和撤防需要与你绑定的确认，并位于手机锁之后 |
 
 权限文字（Face ID、本地网络、蓝牙、相机、麦克风和位置（含“始终”））有全部八种语言。位置仅用于离家提醒，不会离开手机；只有开启共享在家状态时，才会发送“在家”或“外出”。这里的一切都没有在 iPhone 上运行过：Face ID、钥匙串和证书规则都没有在真机上测试。请阅读 [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) 和 [SECURITY.md](SECURITY.md)。""",
-      "interfaces": r"""它是客户端：调用 ARMOR-SERVER 的 81 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
+      "interfaces": r"""它是客户端：调用 ARMOR-SERVER 的 86 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
 
 | 部分 | 作用 |
 |---|---|
@@ -1287,7 +1287,7 @@ python -I tools/armor_ci_validate.py
 | O assistente arma ou desarma por engano | Ordens escritas (o microfone do teclado dita) ou ordem falada só se a ativar (desligada por predefinição); armar e desarmar exigem uma confirmação ligada a si, atrás do bloqueio do telemóvel |
 
 Os textos de permissões (Face ID, rede local, Bluetooth, câmara, microfone e localização, incluindo "sempre") existem nas oito línguas. A localização só é pedida para o lembrete ao sair de casa; não sai do telefone, exceto a palavra em casa ou fora se ativar a partilha da sua presença. Nada disto correu num iPhone: o Face ID, o Keychain e as regras de certificado não foram testados num dispositivo. Leia [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) e [SECURITY.md](SECURITY.md).""",
-      "interfaces": r"""É um cliente: chama 81 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
+      "interfaces": r"""É um cliente: chama 86 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
 
 | Parte | O que define |
 |---|---|
