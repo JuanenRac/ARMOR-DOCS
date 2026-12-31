@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.5] - README figures and phone app sources brought up to date
+
 ### Fixed
 
 - **Figures of the READMEs that had fallen behind:** the test counts of ARMOR-SERVER, ARMOR-DOCS, ARMOR-UPDATER and ARMOR-WATCH are the ones the runners print; the phone apps state the 86 server paths they call; the network message states its conformance vectors from the contract; the numbers of test files that nothing checked are gone.
