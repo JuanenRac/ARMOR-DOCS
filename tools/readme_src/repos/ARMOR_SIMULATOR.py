@@ -67,7 +67,7 @@ TEXT = {
       ],
       [
         "Scenarios and faults",
-        "4 scenarios, 7 faults (3 break the contract on purpose)",
+        "5 scenarios, 7 faults (3 break the contract on purpose)",
       ],
       [
         "Runs on",
@@ -113,7 +113,6 @@ TEXT = {
 * **The energy meters over TCP:** `--meter-bus-port` plays the serial line of a PZEM-004T and a PZEM-017 (Modbus-RTU, read only, a bad CRC gets no answer, a write is refused) with the readings of `--electrical`, with a JSON file for the meters, thresholds and faults, so the code that reads the meters can be tried without one.
 * **Fake IP cameras over HTTP:** `--camera-port` plays IP cameras that answer their snapshot address with a grey PNG that changes like a scene (nothing moves, a person walks across, the light flickers, a night with noise, a waving tree), with an optional Basic or Digest login and faults on purpose (an error status, a body that is not a picture, an empty or oversize body, a late answer), so the code that fetches a camera's picture can be tried without a camera. It is read only, listens on the loopback and speaks no RTSP.
 * **The other nodes, several at once and a broker:** `--nodes` simulates up to eight radar nodes (with `--scenario relay` one walker passes from node to node), `--info`, `--alarm-node` and `--network-node` add the information of a node, an alarm panel and a network watcher, an alarm scenario can move people along a polyline at a set speed (`walk`), and `--mqtt-url` also publishes every message on a broker of this machine or a private network, so the MQTT road of the server is exercised too.
-* **The other nodes, several at once and a broker:** `--nodes` simulates up to eight radar nodes (with `--scenario relay` one walker passes from node to node), `--info`, `--alarm-node` and `--network-node` add the information of a node, an alarm panel and a network watcher, an alarm scenario can move people along a polyline at a set speed (`walk`), and `--mqtt-url` also publishes every message on a broker of this machine or a private network, so the MQTT road of the server is exercised too.
 * **The other nodes, several at once and a broker:** `--nodes` simulates up to eight radar nodes (with `--scenario relay` one walker passes from node to node), `--info`, `--alarm-node` and `--network-node` add the information of a node, an alarm panel and a network watcher, an alarm scenario can move people along a polyline at a set speed (`walk`), and `--mqtt-url` also publishes every message on a broker of this machine or a private network, so the MQTT road of the server is exercised too.""",
       "role": r"""ARMOR-SIMULATOR is how the rest of the family is tried without hardware: it plays the part of a radar node, a solar gateway or an electrical node and sends their messages to an [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), with faults you can repeat, so [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) and the phone app can be seen working with a house that does not exist. Every message it makes is checked against the contracts of [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON).
 
@@ -129,7 +128,7 @@ TEXT = {
 |---|---|
 | Sending to a strange destination | Only a plain http(s) origin is accepted (no path, no credentials); a 4xx stops the run, a 5xx or a network error is retried three times |
 | The token shows in the process list | `--ingest-token` is discouraged; use `ARMOR_INGEST_TOKEN` or `--ingest-token-file`; nothing writes the token anywhere |
-| A test reaches a real server by accident | Nothing is sent unless you give `--server-url` and a token; there is no broker client at all |
+| A test reaches a real server by accident | Nothing is sent unless you give `--server-url` or `--mqtt-url`, and only this machine is reached without `--allow-network` |
 | Messages that break the contract on purpose | `corrupt-lux`, `unknown-field` and `oversized-targets` need `--allow-invalid` and cannot be combined with `--validate` |
 | Hostile input on the command line | The node id must match `^[a-z0-9][a-z0-9_-]{0,63}$` and `--count` is 1 to 10 000 |
 
@@ -193,7 +192,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Known limits today**
 
 * The geometry is illustrative, not a model of the real LD2450 radar, and nothing has been compared with real hardware.
-* It speaks HTTP to a server only; publishing to an MQTT broker is deliberately not built in.
+* It delivers over HTTP and, with `--mqtt-url`, to an MQTT broker; another machine needs `--allow-network`.
 
 **Next**
 
@@ -218,7 +217,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Escenarios y averías",
-        "4 escenarios, 7 averías (3 rompen el contrato a propósito)",
+        "5 escenarios, 7 averías (3 rompen el contrato a propósito)",
       ],
       [
         "Funciona en",
@@ -264,7 +263,6 @@ python -I tools/armor_ci_validate.py
 * **Los contadores de energía por TCP:** `--meter-bus-port` reproduce la línea serie de un PZEM-004T y un PZEM-017 (Modbus-RTU, solo lectura, un CRC erróneo no recibe respuesta, una escritura se rechaza) con las lecturas de `--electrical`, con un fichero JSON para los contadores, umbrales y fallos, de modo que el código que lee los contadores se pueda probar sin uno.
 * **Cámaras IP falsas por HTTP:** `--camera-port` reproduce cámaras IP que responden en su dirección de imagen con un PNG gris que cambia como una escena (nada se mueve, una persona cruza, la luz parpadea, una noche con ruido, un árbol que se mece), con login Basic o Digest opcional y fallos a propósito (un estado de error, un cuerpo que no es una imagen, un cuerpo vacío o demasiado grande, una respuesta tardía), para probar el código que pide la imagen de una cámara sin cámara. Es de solo lectura, escucha en el bucle local y no habla RTSP.
 * **Los otros nodos, varios a la vez y un broker:** `--nodes` simula hasta ocho nodos de radar (con `--scenario relay` un caminante pasa de un nodo a otro), `--info`, `--alarm-node` y `--network-node` añaden la información de un nodo, una central de alarma y un vigilante de red, un escenario de alarma puede mover personas por una polilínea a una velocidad dada (`walk`), y `--mqtt-url` publica además cada mensaje en un broker de este equipo o de una red privada, de modo que también se ejercita la vía MQTT del servidor.
-* **Los otros nodos, varios a la vez y un broker:** `--nodes` simula hasta ocho nodos de radar (con `--scenario relay` un caminante pasa de un nodo a otro), `--info`, `--alarm-node` y `--network-node` añaden la información de un nodo, una central de alarma y un vigilante de red, un escenario de alarma puede mover personas por una polilínea a una velocidad dada (`walk`), y `--mqtt-url` publica además cada mensaje en un broker de este equipo o de una red privada, de modo que también se ejercita la vía MQTT del servidor.
 * **Los otros nodos, varios a la vez y un broker:** `--nodes` simula hasta ocho nodos de radar (con `--scenario relay` un caminante pasa de un nodo a otro), `--info`, `--alarm-node` y `--network-node` añaden la información de un nodo, una central de alarma y un vigilante de red, un escenario de alarma puede mover personas por una polilínea a una velocidad dada (`walk`), y `--mqtt-url` publica además cada mensaje en un broker de este equipo o de una red privada, de modo que también se ejercita la vía MQTT del servidor.""",
       "role": r"""ARMOR-SIMULATOR es cómo se prueba el resto de la familia sin hardware: hace de nodo radar, de pasarela solar o de nodo eléctrico y envía sus mensajes a un [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), con fallos que se pueden repetir, de modo que [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) y la app móvil se vean funcionando con una casa que no existe. Cada mensaje que hace se comprueba contra los contratos de [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON).
 
@@ -280,7 +278,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | Enviar a un destino extraño | Solo se acepta un origen http(s) plano (sin ruta ni credenciales); un 4xx detiene la ejecución, un 5xx o un error de red se reintenta tres veces |
 | El token se ve en la lista de procesos | `--ingest-token` se desaconseja; usa `ARMOR_INGEST_TOKEN` o `--ingest-token-file`; nada escribe el token en ningún sitio |
-| Una prueba llega a un servidor real por error | No se envía nada salvo que des `--server-url` y un token; no hay ningún cliente de broker |
+| Una prueba llega a un servidor real por error | No se envía nada salvo que des `--server-url` o `--mqtt-url`, y sin `--allow-network` solo se llega a esta máquina |
 | Mensajes que rompen el contrato a propósito | `corrupt-lux`, `unknown-field` y `oversized-targets` exigen `--allow-invalid` y no se combinan con `--validate` |
 | Entrada hostil en la línea de órdenes | El id del nodo debe cumplir `^[a-z0-9][a-z0-9_-]{0,63}$` y `--count` va de 1 a 10 000 |
 
@@ -344,7 +342,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Límites conocidos hoy**
 
 * La geometría es ilustrativa, no un modelo del radar LD2450 real, y nada se ha comparado con hardware real.
-* Solo habla HTTP con un servidor; publicar en un broker MQTT no está incluido a propósito.
+* Entrega por HTTP y, con `--mqtt-url`, a un broker MQTT; para otra máquina hace falta `--allow-network`.
 
 **Lo siguiente**
 
@@ -369,7 +367,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Szenarien und Fehler",
-        "4 Szenarien, 7 Fehler (3 brechen den Vertrag absichtlich)",
+        "5 Szenarien, 7 Fehler (3 brechen den Vertrag absichtlich)",
       ],
       [
         "Läuft auf",
@@ -415,7 +413,6 @@ python -I tools/armor_ci_validate.py
 * **Die Energiezähler über TCP:** `--meter-bus-port` spielt die serielle Leitung eines PZEM-004T und eines PZEM-017 (Modbus-RTU, nur lesend, bei falschem CRC keine Antwort, ein Schreibzugriff wird abgelehnt) mit den Messwerten von `--electrical`, mit einer JSON-Datei für Zähler, Schwellen und Fehler, damit der Code, der die Zähler liest, ohne Zähler erprobt werden kann.
 * **Falsche IP-Kameras über HTTP:** `--camera-port` spielt IP-Kameras, die unter ihrer Standbild-Adresse ein graues PNG liefern, das sich wie eine Szene ändert (nichts bewegt sich, eine Person läuft durchs Bild, das Licht flackert, eine Nacht mit Rauschen, ein wehender Baum), mit optionalem Basic- oder Digest-Login und absichtlichen Fehlern (ein Fehlerstatus, ein Inhalt, der kein Bild ist, ein leerer oder zu großer Inhalt, eine späte Antwort), damit der Code, der das Bild einer Kamera abruft, ohne Kamera erprobt werden kann. Nur lesend, hört auf der Loopback-Adresse und spricht kein RTSP.
 * **Die anderen Knoten, mehrere zugleich und ein Broker:** `--nodes` simuliert bis zu acht Radarknoten (mit `--scenario relay` geht ein Läufer von Knoten zu Knoten), `--info`, `--alarm-node` und `--network-node` fügen die Angaben eines Knotens, eine Alarmzentrale und einen Netzwächter hinzu, ein Alarmszenario kann Personen mit fester Geschwindigkeit entlang eines Polygonzugs bewegen (`walk`), und `--mqtt-url` veröffentlicht jede Nachricht zusätzlich auf einem Broker dieses Rechners oder eines privaten Netzes, sodass auch der MQTT-Weg des Servers geprüft wird.
-* **Die anderen Knoten, mehrere zugleich und ein Broker:** `--nodes` simuliert bis zu acht Radarknoten (mit `--scenario relay` geht ein Läufer von Knoten zu Knoten), `--info`, `--alarm-node` und `--network-node` fügen die Angaben eines Knotens, eine Alarmzentrale und einen Netzwächter hinzu, ein Alarmszenario kann Personen mit fester Geschwindigkeit entlang eines Polygonzugs bewegen (`walk`), und `--mqtt-url` veröffentlicht jede Nachricht zusätzlich auf einem Broker dieses Rechners oder eines privaten Netzes, sodass auch der MQTT-Weg des Servers geprüft wird.
 * **Die anderen Knoten, mehrere zugleich und ein Broker:** `--nodes` simuliert bis zu acht Radarknoten (mit `--scenario relay` geht ein Läufer von Knoten zu Knoten), `--info`, `--alarm-node` und `--network-node` fügen die Angaben eines Knotens, eine Alarmzentrale und einen Netzwächter hinzu, ein Alarmszenario kann Personen mit fester Geschwindigkeit entlang eines Polygonzugs bewegen (`walk`), und `--mqtt-url` veröffentlicht jede Nachricht zusätzlich auf einem Broker dieses Rechners oder eines privaten Netzes, sodass auch der MQTT-Weg des Servers geprüft wird.""",
       "role": r"""ARMOR-SIMULATOR ist die Art, den Rest der Familie ohne Hardware auszuprobieren: Er spielt die Rolle eines Radarknotens, eines Solar-Gateways oder eines Elektroknotens und sendet deren Nachrichten an einen [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), mit wiederholbaren Fehlern, sodass [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) und die Handy-App mit einem Haus, das es nicht gibt, arbeiten. Jede erzeugte Nachricht wird gegen die Verträge von [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON) geprüft.
 
@@ -431,7 +428,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | Senden an ein fremdes Ziel | Nur ein einfacher http(s)-Ursprung wird akzeptiert (ohne Pfad und Zugangsdaten); ein 4xx stoppt den Lauf, ein 5xx oder Netzfehler wird dreimal wiederholt |
 | Das Token erscheint in der Prozessliste | `--ingest-token` wird nicht empfohlen; nutze `ARMOR_INGEST_TOKEN` oder `--ingest-token-file`; nichts schreibt das Token irgendwohin |
-| Ein Test erreicht versehentlich einen echten Server | Es wird nichts gesendet, außer du gibst `--server-url` und ein Token an; es gibt gar keinen Broker-Client |
+| Ein Test erreicht versehentlich einen echten Server | Es wird nichts gesendet, außer du gibst `--server-url` oder `--mqtt-url` an, und ohne `--allow-network` wird nur dieser Rechner erreicht |
 | Absichtlich vertragsbrechende Nachrichten | `corrupt-lux`, `unknown-field` und `oversized-targets` brauchen `--allow-invalid` und sind nicht mit `--validate` kombinierbar |
 | Feindliche Eingabe auf der Kommandozeile | Die Knoten-ID muss `^[a-z0-9][a-z0-9_-]{0,63}$` erfüllen und `--count` liegt zwischen 1 und 10 000 |
 
@@ -495,7 +492,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Bekannte Grenzen heute**
 
 * Die Geometrie ist illustrativ, kein Modell des echten LD2450-Radars, und nichts wurde mit echter Hardware verglichen.
-* Er spricht nur HTTP mit einem Server; das Veröffentlichen an einen MQTT-Broker ist absichtlich nicht eingebaut.
+* Er liefert über HTTP und, mit `--mqtt-url`, an einen MQTT-Broker; für einen anderen Rechner ist `--allow-network` nötig.
 
 **Als Nächstes**
 
@@ -520,7 +517,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Scénarios et pannes",
-        "4 scénarios, 7 pannes (3 violent le contrat exprès)",
+        "5 scénarios, 7 pannes (3 violent le contrat exprès)",
       ],
       [
         "Fonctionne sur",
@@ -566,7 +563,6 @@ python -I tools/armor_ci_validate.py
 * **Les compteurs d'énergie sur TCP :** `--meter-bus-port` joue la ligne série d'un PZEM-004T et d'un PZEM-017 (Modbus-RTU, lecture seule, un CRC erroné n'obtient aucune réponse, une écriture est refusée) avec les mesures de `--electrical`, avec un fichier JSON pour les compteurs, les seuils et les pannes, afin que le code qui lit les compteurs puisse être essayé sans compteur.
 * **Fausses caméras IP sur HTTP :** `--camera-port` joue des caméras IP qui répondent à leur adresse d'image par un PNG gris qui change comme une scène (rien ne bouge, une personne traverse, la lumière vacille, une nuit avec du bruit, un arbre qui bouge), avec un login Basic ou Digest facultatif et des pannes voulues (un statut d'erreur, un contenu qui n'est pas une image, un contenu vide ou trop gros, une réponse tardive), pour essayer sans caméra le code qui demande l'image d'une caméra. Lecture seule, écoute sur la boucle locale et ne parle pas RTSP.
 * **Les autres nœuds, plusieurs à la fois et un broker :** `--nodes` simule jusqu'à huit nœuds radar (avec `--scenario relay` un marcheur passe d'un nœud à l'autre), `--info`, `--alarm-node` et `--network-node` ajoutent les informations d'un nœud, une centrale d'alarme et un surveillant de réseau, un scénario d'alarme peut déplacer des personnes le long d'une polyligne à une vitesse donnée (`walk`), et `--mqtt-url` publie aussi chaque message sur un broker de cette machine ou d'un réseau privé, de sorte que la voie MQTT du serveur est elle aussi exercée.
-* **Les autres nœuds, plusieurs à la fois et un broker :** `--nodes` simule jusqu'à huit nœuds radar (avec `--scenario relay` un marcheur passe d'un nœud à l'autre), `--info`, `--alarm-node` et `--network-node` ajoutent les informations d'un nœud, une centrale d'alarme et un surveillant de réseau, un scénario d'alarme peut déplacer des personnes le long d'une polyligne à une vitesse donnée (`walk`), et `--mqtt-url` publie aussi chaque message sur un broker de cette machine ou d'un réseau privé, de sorte que la voie MQTT du serveur est elle aussi exercée.
 * **Les autres nœuds, plusieurs à la fois et un broker :** `--nodes` simule jusqu'à huit nœuds radar (avec `--scenario relay` un marcheur passe d'un nœud à l'autre), `--info`, `--alarm-node` et `--network-node` ajoutent les informations d'un nœud, une centrale d'alarme et un surveillant de réseau, un scénario d'alarme peut déplacer des personnes le long d'une polyligne à une vitesse donnée (`walk`), et `--mqtt-url` publie aussi chaque message sur un broker de cette machine ou d'un réseau privé, de sorte que la voie MQTT du serveur est elle aussi exercée.""",
       "role": r"""ARMOR-SIMULATOR est la façon d'essayer le reste de la famille sans matériel : il joue le rôle d'un nœud radar, d'une passerelle solaire ou d'un nœud électrique et envoie leurs messages à un [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), avec des pannes répétables, pour que [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) et l'application mobile se voient fonctionner avec une maison qui n'existe pas. Chaque message qu'il fait est vérifié contre les contrats d'[ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON).
 
@@ -582,7 +578,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | Envoi vers une destination étrange | Seule une origine http(s) simple est acceptée (sans chemin ni identifiants) ; un 4xx arrête l'exécution, un 5xx ou une erreur réseau est retenté trois fois |
 | Le jeton apparaît dans la liste des processus | `--ingest-token` est déconseillé ; utilisez `ARMOR_INGEST_TOKEN` ou `--ingest-token-file` ; rien n'écrit le jeton nulle part |
-| Un test atteint un vrai serveur par erreur | Rien n'est envoyé sans `--server-url` et un jeton ; il n'y a aucun client de broker |
+| Un test atteint un vrai serveur par erreur | Rien n'est envoyé sans `--server-url` ou `--mqtt-url`, et sans `--allow-network` seule cette machine est atteinte |
 | Messages qui violent le contrat exprès | `corrupt-lux`, `unknown-field` et `oversized-targets` exigent `--allow-invalid` et ne se combinent pas avec `--validate` |
 | Entrée hostile en ligne de commande | L'identifiant du nœud doit respecter `^[a-z0-9][a-z0-9_-]{0,63}$` et `--count` va de 1 à 10 000 |
 
@@ -646,7 +642,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Limites connues aujourd'hui**
 
 * La géométrie est illustrative, pas un modèle du vrai radar LD2450, et rien n'a été comparé à du matériel réel.
-* Il ne parle que HTTP à un serveur ; la publication vers un broker MQTT n'est volontairement pas incluse.
+* Il livre par HTTP et, avec `--mqtt-url`, à un broker MQTT ; une autre machine demande `--allow-network`.
 
 **Ensuite**
 
@@ -671,7 +667,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Scenari e guasti",
-        "4 scenari, 7 guasti (3 violano il contratto di proposito)",
+        "5 scenari, 7 guasti (3 violano il contratto di proposito)",
       ],
       [
         "Gira su",
@@ -717,7 +713,6 @@ python -I tools/armor_ci_validate.py
 * **I contatori di energia su TCP:** `--meter-bus-port` riproduce la linea seriale di un PZEM-004T e di un PZEM-017 (Modbus-RTU, sola lettura, un CRC errato non riceve risposta, una scrittura viene rifiutata) con le letture di `--electrical`, con un file JSON per i contatori, le soglie e i guasti, così il codice che legge i contatori si può provare senza contatore.
 * **False telecamere IP su HTTP:** `--camera-port` riproduce telecamere IP che rispondono al loro indirizzo dell'immagine con un PNG grigio che cambia come una scena (nulla si muove, una persona attraversa, la luce lampeggia, una notte con rumore, un albero che oscilla), con login Basic o Digest facoltativo e guasti voluti (uno stato di errore, un contenuto che non è un'immagine, un contenuto vuoto o troppo grande, una risposta in ritardo), per provare senza telecamera il codice che chiede l'immagine di una telecamera. Sola lettura, ascolta sul loopback e non parla RTSP.
 * **Gli altri nodi, più di uno insieme e un broker:** `--nodes` simula fino a otto nodi radar (con `--scenario relay` un camminatore passa da un nodo all'altro), `--info`, `--alarm-node` e `--network-node` aggiungono le informazioni di un nodo, una centrale di allarme e un sorvegliante di rete, uno scenario di allarme può muovere persone lungo una poligonale a una velocità data (`walk`), e `--mqtt-url` pubblica inoltre ogni messaggio su un broker di questa macchina o di una rete privata, così viene provata anche la via MQTT del server.
-* **Gli altri nodi, più di uno insieme e un broker:** `--nodes` simula fino a otto nodi radar (con `--scenario relay` un camminatore passa da un nodo all'altro), `--info`, `--alarm-node` e `--network-node` aggiungono le informazioni di un nodo, una centrale di allarme e un sorvegliante di rete, uno scenario di allarme può muovere persone lungo una poligonale a una velocità data (`walk`), e `--mqtt-url` pubblica inoltre ogni messaggio su un broker di questa macchina o di una rete privata, così viene provata anche la via MQTT del server.
 * **Gli altri nodi, più di uno insieme e un broker:** `--nodes` simula fino a otto nodi radar (con `--scenario relay` un camminatore passa da un nodo all'altro), `--info`, `--alarm-node` e `--network-node` aggiungono le informazioni di un nodo, una centrale di allarme e un sorvegliante di rete, uno scenario di allarme può muovere persone lungo una poligonale a una velocità data (`walk`), e `--mqtt-url` pubblica inoltre ogni messaggio su un broker di questa macchina o di una rete privata, così viene provata anche la via MQTT del server.""",
       "role": r"""ARMOR-SIMULATOR è il modo per provare il resto della famiglia senza hardware: fa la parte di un nodo radar, di un gateway solare o di un nodo elettrico e invia i loro messaggi a un [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), con guasti ripetibili, così [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) e l'app mobile si vedono funzionare con una casa che non esiste. Ogni messaggio che produce è controllato contro i contratti di [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON).
 
@@ -733,7 +728,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | Invio a una destinazione strana | Si accetta solo un'origine http(s) semplice (senza percorso né credenziali); un 4xx ferma l'esecuzione, un 5xx o un errore di rete viene ritentato tre volte |
 | Il token compare nell'elenco dei processi | `--ingest-token` è sconsigliato; usa `ARMOR_INGEST_TOKEN` o `--ingest-token-file`; nulla scrive il token da nessuna parte |
-| Un test raggiunge per errore un server reale | Non si invia nulla senza `--server-url` e un token; non c'è alcun client di broker |
+| Un test raggiunge per errore un server reale | Non si invia nulla senza `--server-url` o `--mqtt-url`, e senza `--allow-network` si raggiunge solo questa macchina |
 | Messaggi che violano il contratto di proposito | `corrupt-lux`, `unknown-field` e `oversized-targets` richiedono `--allow-invalid` e non si combinano con `--validate` |
 | Input ostile sulla riga di comando | L'id del nodo deve rispettare `^[a-z0-9][a-z0-9_-]{0,63}$` e `--count` va da 1 a 10 000 |
 
@@ -797,7 +792,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Limiti noti oggi**
 
 * La geometria è illustrativa, non un modello del radar LD2450 reale, e nulla è stato confrontato con hardware reale.
-* Parla solo HTTP con un server; la pubblicazione su un broker MQTT non è inclusa di proposito.
+* Consegna via HTTP e, con `--mqtt-url`, a un broker MQTT; un'altra macchina richiede `--allow-network`.
 
 **Prossimi passi**
 
@@ -822,7 +817,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "シナリオと障害",
-        "シナリオ 4、障害 7（うち 3 は意図的にコントラクト違反）",
+        "シナリオ 5、障害 7（うち 3 は意図的にコントラクト違反）",
       ],
       [
         "動作環境",
@@ -868,7 +863,6 @@ python -I tools/armor_ci_validate.py
 * **TCP 経由のエネルギーメーター:** `--meter-bus-port` は PZEM-004T と PZEM-017 のシリアル回線を再現します（Modbus-RTU、読み取り専用、CRC が誤っていると応答なし、書き込みは拒否）。測定値は `--electrical` と同じで、メーター・しきい値・故障は JSON ファイルで指定でき、メーターなしでメーターを読むコードを試せます。
 * **HTTP の偽 IP カメラ:** `--camera-port` は、静止画アドレスにシーンのように変化するグレーの PNG（動かない、人が横切る、光がちらつく、ノイズのある夜、揺れる木）で応答する IP カメラを再現します。Basic または Digest ログインを任意で付けられ、故障も意図的に起こせます（エラーステータス、画像ではない本文、空または大きすぎる本文、遅い応答）。カメラなしでカメラの画像を取得するコードを試せます。読み取り専用で、ループバックで待ち受け、RTSP は話しません。
 * **ほかのノード、複数同時、ブローカー:** `--nodes` は最大8つのレーダーノードを模擬し（`--scenario relay` では歩行者がノードからノードへ移ります）、`--info`、`--alarm-node`、`--network-node` はノードの情報、警報パネル、ネットワーク監視を加え、警報シナリオでは人を折れ線に沿って一定の速度で動かせ（`walk`）、`--mqtt-url` はこのマシンまたはプライベートネットワーク上のブローカーにも全メッセージを公開するので、サーバーのMQTT経路も試せます。
-* **ほかのノード、複数同時、ブローカー:** `--nodes` は最大8つのレーダーノードを模擬し（`--scenario relay` では歩行者がノードからノードへ移ります）、`--info`、`--alarm-node`、`--network-node` はノードの情報、警報パネル、ネットワーク監視を加え、警報シナリオでは人を折れ線に沿って一定の速度で動かせ（`walk`）、`--mqtt-url` はこのマシンまたはプライベートネットワーク上のブローカーにも全メッセージを公開するので、サーバーのMQTT経路も試せます。
 * **ほかのノード、複数同時、ブローカー:** `--nodes` は最大8つのレーダーノードを模擬し（`--scenario relay` では歩行者がノードからノードへ移ります）、`--info`、`--alarm-node`、`--network-node` はノードの情報、警報パネル、ネットワーク監視を加え、警報シナリオでは人を折れ線に沿って一定の速度で動かせ（`walk`）、`--mqtt-url` はこのマシンまたはプライベートネットワーク上のブローカーにも全メッセージを公開するので、サーバーのMQTT経路も試せます。""",
       "role": r"""ARMOR-SIMULATOR は、ハードウェアなしでファミリーの他の部分を試す手段です。レーダーノード、ソーラーゲートウェイ、電気ノードの役を演じてそのメッセージを [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) に送り、再現できる故障も起こせるため、存在しない家で [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) とスマートフォンアプリが動く様子を見られます。生成するメッセージはすべて [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON) のコントラクトで検査されます。
 
@@ -884,7 +878,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | 不審な宛先への送信 | パスや認証情報のない単純な http(s) オリジンのみ受け付けます。4xx は実行を止め、5xx やネットワークエラーは 3 回再試行します |
 | トークンがプロセス一覧に表示される | `--ingest-token` は非推奨です。`ARMOR_INGEST_TOKEN` か `--ingest-token-file` を使ってください。トークンはどこにも書き込まれません |
-| テストが誤って本番サーバーに届く | `--server-url` とトークンを指定しない限り何も送信されません。ブローカークライアントは一切ありません |
+| テストが誤って本番サーバーに届く | `--server-url` か `--mqtt-url` を指定しない限り何も送信されず、`--allow-network` なしで届くのはこのマシンだけです |
 | 意図的にコントラクトを破るメッセージ | `corrupt-lux`、`unknown-field`、`oversized-targets` は `--allow-invalid` が必要で、`--validate` とは併用できません |
 | コマンドラインへの悪意ある入力 | ノード ID は `^[a-z0-9][a-z0-9_-]{0,63}$` に合致する必要があり、`--count` は 1〜10 000 です |
 
@@ -948,7 +942,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**現時点の既知の制限**
 
 * 配置は説明用で、実際の LD2450 レーダーのモデルではなく、実機との比較はしていません。
-* サーバーとは HTTP のみで通信し、MQTT ブローカーへの発行は意図的に組み込んでいません。
+* HTTP で配信し、`--mqtt-url` を指定すると MQTT ブローカーにも発行します。別のマシンには `--allow-network` が必要です。
 
 **今後**
 
@@ -973,7 +967,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "场景与故障",
-        "4 个场景、7 种故障（其中 3 种故意违反合约）",
+        "5 个场景、7 种故障（其中 3 种故意违反合约）",
       ],
       [
         "运行位置",
@@ -1019,7 +1013,6 @@ python -I tools/armor_ci_validate.py
 * **通过 TCP 的能量电表:** `--meter-bus-port` 模拟 PZEM-004T 与 PZEM-017 的串行线路（Modbus-RTU,只读,CRC 错误不应答,写入被拒绝）,读数与 `--electrical` 相同,电表、阈值和故障由 JSON 文件设定,无需电表即可测试读取电表的代码。
 * **通过 HTTP 的模拟 IP 摄像头:** `--camera-port` 模拟 IP 摄像头，在其快照地址上返回随场景变化的灰度 PNG（静止不动、有人走过、灯光闪烁、带噪声的夜晚、摇摆的树），可选 Basic 或 Digest 登录，并可故意制造故障（错误状态、不是图片的内容、空内容或过大内容、延迟应答），无需摄像头即可测试获取摄像头图像的代码。只读，监听回环地址，不支持 RTSP。
 * **其他节点、多节点同时运行与代理:** `--nodes` 最多模拟八个雷达节点(用 `--scenario relay` 时一名行人会从一个节点走到下一个),`--info`、`--alarm-node` 和 `--network-node` 分别加入节点信息、报警面板和网络监视器,报警场景可让人以设定速度沿折线移动(`walk`),`--mqtt-url` 还会把每条消息发布到本机或私有网络的代理上,因此服务器的 MQTT 路径也能得到测试。
-* **其他节点、多节点同时运行与代理:** `--nodes` 最多模拟八个雷达节点(用 `--scenario relay` 时一名行人会从一个节点走到下一个),`--info`、`--alarm-node` 和 `--network-node` 分别加入节点信息、报警面板和网络监视器,报警场景可让人以设定速度沿折线移动(`walk`),`--mqtt-url` 还会把每条消息发布到本机或私有网络的代理上,因此服务器的 MQTT 路径也能得到测试。
 * **其他节点、多节点同时运行与代理:** `--nodes` 最多模拟八个雷达节点(用 `--scenario relay` 时一名行人会从一个节点走到下一个),`--info`、`--alarm-node` 和 `--network-node` 分别加入节点信息、报警面板和网络监视器,报警场景可让人以设定速度沿折线移动(`walk`),`--mqtt-url` 还会把每条消息发布到本机或私有网络的代理上,因此服务器的 MQTT 路径也能得到测试。""",
       "role": r"""ARMOR-SIMULATOR 让家族的其他部分无需硬件就能试用：它扮演雷达节点、太阳能网关或电气节点，把它们的消息发给 [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)，故障可重复，这样就能看到 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) 和手机应用在一个并不存在的住宅上运行。它生成的每条消息都对照 [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON) 的契约检查。
 
@@ -1035,7 +1028,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | 发送到可疑目标 | 只接受不带路径和凭据的普通 http(s) 源；4xx 会停止运行，5xx 或网络错误会重试三次 |
 | 令牌出现在进程列表中 | 不建议使用 `--ingest-token`；请使用 `ARMOR_INGEST_TOKEN` 或 `--ingest-token-file`；令牌不会被写到任何地方 |
-| 测试意外连到真实服务器 | 除非提供 `--server-url` 和令牌，否则不会发送任何内容；根本没有代理客户端 |
+| 测试意外连到真实服务器 | 除非提供 `--server-url` 或 `--mqtt-url`，否则不会发送任何内容；不加 `--allow-network` 时只能到达本机 |
 | 故意违反合约的消息 | `corrupt-lux`、`unknown-field` 和 `oversized-targets` 需要 `--allow-invalid`，且不能与 `--validate` 同用 |
 | 命令行上的恶意输入 | 节点 ID 必须匹配 `^[a-z0-9][a-z0-9_-]{0,63}$`，`--count` 范围为 1 到 10 000 |
 
@@ -1099,7 +1092,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**目前已知的限制**
 
 * 几何仅作演示，不是真实 LD2450 雷达的模型，也没有与真实硬件对比过。
-* 只通过 HTTP 与服务器通信；刻意没有内置向 MQTT 代理发布。
+* 通过 HTTP 投递，指定 `--mqtt-url` 时也发布到 MQTT 代理；其他机器需要 `--allow-network`。
 
 **下一步**
 
@@ -1124,7 +1117,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Cenários e falhas",
-        "4 cenários, 7 falhas (3 violam o contrato de propósito)",
+        "5 cenários, 7 falhas (3 violam o contrato de propósito)",
       ],
       [
         "Funciona em",
@@ -1170,7 +1163,6 @@ python -I tools/armor_ci_validate.py
 * **Os contadores de energia por TCP:** `--meter-bus-port` reproduz a linha série de um PZEM-004T e de um PZEM-017 (Modbus-RTU, só de leitura, um CRC errado não recebe resposta, uma escrita é recusada) com as leituras de `--electrical`, com um ficheiro JSON para os contadores, limiares e falhas, para que o código que lê os contadores possa ser experimentado sem contador.
 * **Câmaras IP falsas por HTTP:** `--camera-port` reproduz câmaras IP que respondem no seu endereço de imagem com um PNG cinzento que muda como uma cena (nada se mexe, uma pessoa atravessa, a luz pisca, uma noite com ruído, uma árvore que baloiça), com login Basic ou Digest opcional e falhas propositadas (um estado de erro, um corpo que não é uma imagem, um corpo vazio ou grande demais, uma resposta tardia), para testar sem câmara o código que pede a imagem de uma câmara. Só de leitura, escuta no loopback e não fala RTSP.
 * **Os outros nós, vários ao mesmo tempo e um broker:** `--nodes` simula até oito nós de radar (com `--scenario relay` um caminhante passa de um nó para o seguinte), `--info`, `--alarm-node` e `--network-node` acrescentam a informação de um nó, uma central de alarme e um vigilante de rede, um cenário de alarme pode mover pessoas ao longo de uma poligonal a uma velocidade dada (`walk`), e `--mqtt-url` publica ainda cada mensagem num broker desta máquina ou de uma rede privada, de modo que também se exercita a via MQTT do servidor.
-* **Os outros nós, vários ao mesmo tempo e um broker:** `--nodes` simula até oito nós de radar (com `--scenario relay` um caminhante passa de um nó para o seguinte), `--info`, `--alarm-node` e `--network-node` acrescentam a informação de um nó, uma central de alarme e um vigilante de rede, um cenário de alarme pode mover pessoas ao longo de uma poligonal a uma velocidade dada (`walk`), e `--mqtt-url` publica ainda cada mensagem num broker desta máquina ou de uma rede privada, de modo que também se exercita a via MQTT do servidor.
 * **Os outros nós, vários ao mesmo tempo e um broker:** `--nodes` simula até oito nós de radar (com `--scenario relay` um caminhante passa de um nó para o seguinte), `--info`, `--alarm-node` e `--network-node` acrescentam a informação de um nó, uma central de alarme e um vigilante de rede, um cenário de alarme pode mover pessoas ao longo de uma poligonal a uma velocidade dada (`walk`), e `--mqtt-url` publica ainda cada mensagem num broker desta máquina ou de uma rede privada, de modo que também se exercita a via MQTT do servidor.""",
       "role": r"""O ARMOR-SIMULATOR é a forma de experimentar o resto da família sem hardware: faz de nó radar, de porta de ligação solar ou de nó elétrico e envia as suas mensagens para um [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER), com falhas repetíveis, para que o [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) e a aplicação móvel se vejam a funcionar com uma casa que não existe. Cada mensagem que faz é verificada contra os contratos do [ARMOR-COMMON](https://github.com/JuanenRac/ARMOR-COMMON).
 
@@ -1186,7 +1178,7 @@ python -I tools/armor_ci_validate.py
 |---|---|
 | Enviar para um destino estranho | Só se aceita uma origem http(s) simples (sem caminho nem credenciais); um 4xx pára a execução, um 5xx ou um erro de rede é repetido três vezes |
 | O token aparece na lista de processos | `--ingest-token` é desaconselhado; use `ARMOR_INGEST_TOKEN` ou `--ingest-token-file`; nada escreve o token em lado nenhum |
-| Um teste chega por engano a um servidor real | Nada é enviado sem `--server-url` e um token; não há nenhum cliente de broker |
+| Um teste chega por engano a um servidor real | Nada é enviado sem `--server-url` ou `--mqtt-url`, e sem `--allow-network` só se chega a esta máquina |
 | Mensagens que violam o contrato de propósito | `corrupt-lux`, `unknown-field` e `oversized-targets` exigem `--allow-invalid` e não se combinam com `--validate` |
 | Entrada hostil na linha de comandos | O id do nó tem de cumprir `^[a-z0-9][a-z0-9_-]{0,63}$` e `--count` vai de 1 a 10 000 |
 
@@ -1250,7 +1242,7 @@ python -I tools/armor_ci_validate.py
       "roadmap": r"""**Limites conhecidos hoje**
 
 * A geometria é ilustrativa, não um modelo do radar LD2450 real, e nada foi comparado com hardware real.
-* Só fala HTTP com um servidor; publicar num broker MQTT não está incluído de propósito.
+* Entrega por HTTP e, com `--mqtt-url`, a um broker MQTT; outra máquina exige `--allow-network`.
 
 **A seguir**
 

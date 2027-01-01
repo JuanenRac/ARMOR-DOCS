@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The README sources of ARMOR-VOICE-AI, ARMOR-SIMULATOR and ARMOR-SERVER-AI match their code in the eight languages: confirmations and the disarm PIN, the broker option and the network option, five scenarios, the four routes of the observation service and its new settings.
+
 - The README source of ARMOR-NETWORK no longer says the node tries factory logins (it tries only the one given, once), no longer lists the router counters as missing, and documents the router login options.
 - The README source of ARMOR-UPDATER says what the updater does today (signed releases by default, where previous versions are kept, refusals, install from a git bundle, new settings) in the eight languages, with its current test count.
 - The project catalogue lists ARMOR-STUDIO 0.8.5.0 and ARMOR-DEVOPS 0.8.0.8.

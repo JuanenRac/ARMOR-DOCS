@@ -207,9 +207,9 @@ sequenceDiagram
 | `network` | asks | The state of the network | no |
 | `time` | asks | The time | no |
 | `help` | asks | What can be said | no |
-| `silence` | acts | Silence (acknowledge) the alarms | only if the server's policy asks (see below) |
-| `lights_on` | acts | Turn the lights on | no |
-| `lights_off` | acts | Turn the lights off | no |
+| `silence` | acts | Silence (acknowledge) the alarms | yes, or what the server's policy asks (see below) |
+| `lights_on` | acts | Turn the lights on | yes |
+| `lights_off` | acts | Turn the lights off | yes |
 | `arm` | acts | Arm the perimeter | **yes** |
 | `disarm` | acts | Disarm the perimeter | **yes** |
 
@@ -539,9 +539,9 @@ sequenceDiagram
 | `network` | pregunta | El estado de la red | no |
 | `time` | pregunta | La hora | no |
 | `help` | pregunta | Qué se puede decir | no |
-| `silence` | actúa | Silenciar (reconocer) las alarmas | solo si la política del servidor lo pide (ver abajo) |
-| `lights_on` | actúa | Encender las luces | no |
-| `lights_off` | actúa | Apagar las luces | no |
+| `silence` | actúa | Silenciar (reconocer) las alarmas | sí, o lo que pida la política del servidor (ver abajo) |
+| `lights_on` | actúa | Encender las luces | sí |
+| `lights_off` | actúa | Apagar las luces | sí |
 | `arm` | actúa | Armar el perímetro | **sí** |
 | `disarm` | actúa | Desarmar el perímetro | **sí** |
 
@@ -713,7 +713,7 @@ GitHub Actions ejecuta la base de A.R.M.O.R. en cada push y pull request: la val
 | 501 `server_not_configured` | Falta la dirección o el token del servidor | Define `ARMOR_VOICE_SERVER_URL` y `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | El motor falló, agotó el tiempo o respondió demasiado (o un WAV de texto a voz que no es mono de 16 bits a 16 kHz) | Ejecútalo a mano con la misma entrada |
 | 504 `turn_too_slow` | El motor de voz tardó más de nueve segundos | Usa un modelo más rápido; no se ejecutó nada |
-| "Para desarmar hace falta tu PIN" | Desarmar nunca se hace por voz desde el panel | Usa la pantalla |
+| "Para desarmar hace falta tu PIN" | El servidor pide PIN para desarmar (`voice.disarm_pin_required` activada, o `alarm.disarm_pin` en `always`) | Usa la pantalla |
 | Un "sí" hablado no hace nada | No se recordaba la pregunta (tardó más de 12 s en hacerse, pasaron más de 30 s, o contestó otro panel) | Di de nuevo la orden |""",
      "structure": structure("es", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Límites conocidos hoy**
@@ -871,9 +871,9 @@ sequenceDiagram
 | `network` | interroge | L'état du réseau | non |
 | `time` | interroge | L'heure | non |
 | `help` | interroge | Ce qui peut être dit | non |
-| `silence` | agit | Mettre en silence (acquitter) les alarmes | seulement si la politique du serveur le demande (voir ci-dessous) |
-| `lights_on` | agit | Allumer les lumières | non |
-| `lights_off` | agit | Éteindre les lumières | non |
+| `silence` | agit | Mettre en silence (acquitter) les alarmes | oui, ou ce que demande la politique du serveur (voir ci-dessous) |
+| `lights_on` | agit | Allumer les lumières | oui |
+| `lights_off` | agit | Éteindre les lumières | oui |
 | `arm` | agit | Armer le périmètre | **oui** |
 | `disarm` | agit | Désarmer le périmètre | **oui** |
 
@@ -1045,7 +1045,7 @@ GitHub Actions exécute la base A.R.M.O.R. à chaque push et pull request : la v
 | 501 `server_not_configured` | Aucune adresse ni aucun jeton de serveur | Définissez `ARMOR_VOICE_SERVER_URL` et `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | Le moteur a échoué, dépassé le délai ou répondu trop (ou un WAV de synthèse vocale qui n'est pas mono 16 bits à 16 kHz) | Exécutez-le à la main avec la même entrée |
 | 504 `turn_too_slow` | Le moteur vocal a mis plus de neuf secondes | Utilisez un modèle plus rapide ; rien n'a été exécuté |
-| « Le désarmement exige votre PIN » | Le désarmement n'est jamais fait par la voix depuis le panneau | Utilisez l'écran |
+| « Le désarmement exige votre PIN » | Le serveur demande un PIN pour désarmer (`voice.disarm_pin_required` activée, ou `alarm.disarm_pin` sur `always`) | Utilisez l'écran |
 | Un « oui » prononcé ne fait rien | La question n'a pas été mémorisée (elle a mis plus de 12 s à être posée, plus de 30 s se sont écoulées, ou un autre panneau a répondu) | Redites la commande |""",
      "structure": structure("fr", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Limites connues aujourd'hui**
@@ -1203,9 +1203,9 @@ sequenceDiagram
 | `network` | interroga | Lo stato della rete | no |
 | `time` | interroga | L'ora | no |
 | `help` | interroga | Cosa si può dire | no |
-| `silence` | agisce | Silenziare (riconoscere) gli allarmi | solo se la politica del server lo richiede (vedi sotto) |
-| `lights_on` | agisce | Accendere le luci | no |
-| `lights_off` | agisce | Spegnere le luci | no |
+| `silence` | agisce | Silenziare (riconoscere) gli allarmi | sì, o ciò che richiede la politica del server (vedi sotto) |
+| `lights_on` | agisce | Accendere le luci | sì |
+| `lights_off` | agisce | Spegnere le luci | sì |
 | `arm` | agisce | Inserire il perimetro | **sì** |
 | `disarm` | agisce | Disinserire il perimetro | **sì** |
 
@@ -1377,7 +1377,7 @@ GitHub Actions esegue la base A.R.M.O.R. a ogni push e pull request: la validazi
 | 501 `server_not_configured` | Nessun indirizzo o token del server | Imposta `ARMOR_VOICE_SERVER_URL` e `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | Il motore ha fallito, è scaduto o ha risposto troppo (o un WAV di sintesi vocale che non è mono a 16 bit e 16 kHz) | Eseguilo a mano con lo stesso input |
 | 504 `turn_too_slow` | Il motore vocale ha impiegato più di nove secondi | Usa un modello più veloce; non è stato eseguito nulla |
-| «Per disinserire serve il tuo PIN» | Il disinserimento non avviene mai a voce dal pannello | Usa lo schermo |
+| «Per disinserire serve il tuo PIN» | Il server chiede un PIN per disinserire (`voice.disarm_pin_required` attiva, o `alarm.disarm_pin` su `always`) | Usa lo schermo |
 | Un «sì» pronunciato non fa nulla | La domanda non era stata ricordata (ci ha messo più di 12 s a essere posta, sono passati più di 30 s, o ha risposto un altro pannello) | Ripeti il comando |""",
      "structure": structure("it", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Limiti noti oggi**
@@ -1535,9 +1535,9 @@ sequenceDiagram
 | `network` | fragt ab | Der Zustand des Netzwerks | nein |
 | `time` | fragt ab | Die Uhrzeit | nein |
 | `help` | fragt ab | Was gesagt werden kann | nein |
-| `silence` | handelt | Die Alarme stummschalten (quittieren) | nur wenn die Richtlinie des Servers es verlangt (siehe unten) |
-| `lights_on` | handelt | Das Licht einschalten | nein |
-| `lights_off` | handelt | Das Licht ausschalten | nein |
+| `silence` | handelt | Die Alarme stummschalten (quittieren) | ja, oder was die Richtlinie des Servers verlangt (siehe unten) |
+| `lights_on` | handelt | Das Licht einschalten | ja |
+| `lights_off` | handelt | Das Licht ausschalten | ja |
 | `arm` | handelt | Den Perimeter scharf schalten | **ja** |
 | `disarm` | handelt | Den Perimeter unscharf schalten | **ja** |
 
@@ -1709,7 +1709,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
 | 501 `server_not_configured` | Keine Serveradresse oder kein Server-Token | Setze `ARMOR_VOICE_SERVER_URL` und `ARMOR_VOICE_SERVER_TOKEN` |
 | 502 `engine_failed` | Die Engine ist ausgefallen, hat das Zeitlimit überschritten oder zu viel geantwortet (oder eine TTS-WAV, die nicht 16 kHz 16-Bit-Mono ist) | Führe sie von Hand mit derselben Eingabe aus |
 | 504 `turn_too_slow` | Die Sprach-Engine brauchte mehr als neun Sekunden | Verwende ein schnelleres Modell; nichts wurde ausgeführt |
-| „Zum Unscharfschalten brauchst du deine PIN“ | Unscharfschalten geschieht nie per Sprache vom Panel aus | Nutze den Bildschirm |
+| „Zum Unscharfschalten brauchst du deine PIN“ | Der Server verlangt zum Unscharfschalten eine PIN (`voice.disarm_pin_required` an, oder `alarm.disarm_pin` auf `always`) | Nutze den Bildschirm |
 | Ein gesprochenes „Ja“ bewirkt nichts | Die Frage wurde nicht gemerkt (sie brauchte über 12 s, es vergingen mehr als 30 s, oder ein anderes Panel antwortete) | Sage den Befehl erneut |""",
      "structure": structure("de", "ARMOR-VOICE-AI"),
      "roadmap": r"""**Bekannte Grenzen heute**
@@ -1867,9 +1867,9 @@ sequenceDiagram
 | `network` | 查询 | 网络状态 | 否 |
 | `time` | 查询 | 时间 | 否 |
 | `help` | 查询 | 可以说什么 | 否 |
-| `silence` | 执行 | 静音（确认）报警 | 仅当服务器策略要求时（见下文） |
-| `lights_on` | 执行 | 开灯 | 否 |
-| `lights_off` | 执行 | 关灯 | 否 |
+| `silence` | 执行 | 静音（确认）报警 | 是，或按服务器策略的要求（见下文） |
+| `lights_on` | 执行 | 开灯 | 是 |
+| `lights_off` | 执行 | 关灯 | 是 |
 | `arm` | 执行 | 对周界布防 | **是** |
 | `disarm` | 执行 | 对周界撤防 | **是** |
 
@@ -2199,9 +2199,9 @@ sequenceDiagram
 | `network` | 問い合わせ | ネットワークの状態 | なし |
 | `time` | 問い合わせ | 時刻 | なし |
 | `help` | 問い合わせ | 言えること | なし |
-| `silence` | 操作 | 警報をサイレンス（確認応答）する | サーバーのポリシーが求める場合のみ（下記参照） |
-| `lights_on` | 操作 | 照明をつける | なし |
-| `lights_off` | 操作 | 照明を消す | なし |
+| `silence` | 操作 | 警報をサイレンス（確認応答）する | あり（サーバーのポリシーが求める方法。下記参照） |
+| `lights_on` | 操作 | 照明をつける | あり |
+| `lights_off` | 操作 | 照明を消す | あり |
 | `arm` | 操作 | 境界を警戒状態にする | **あり** |
 | `disarm` | 操作 | 境界の警戒を解除する | **あり** |
 
@@ -2531,9 +2531,9 @@ sequenceDiagram
 | `network` | consulta | O estado da rede | não |
 | `time` | consulta | A hora | não |
 | `help` | consulta | O que se pode dizer | não |
-| `silence` | atua | Silenciar (reconhecer) os alarmes | só se a política do servidor o pedir (ver abaixo) |
-| `lights_on` | atua | Ligar as luzes | não |
-| `lights_off` | atua | Desligar as luzes | não |
+| `silence` | atua | Silenciar (reconhecer) os alarmes | sim, ou o que a política do servidor pedir (ver abaixo) |
+| `lights_on` | atua | Ligar as luzes | sim |
+| `lights_off` | atua | Desligar as luzes | sim |
 | `arm` | atua | Armar o perímetro | **sim** |
 | `disarm` | atua | Desarmar o perímetro | **sim** |
 
