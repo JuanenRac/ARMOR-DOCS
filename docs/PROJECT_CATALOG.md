@@ -12,7 +12,7 @@
 | ARMOR-NODE-SOLAR-HMI | 0.3.6 | Solar touch screen: shows the batteries and the inverters of the installation from ARMOR-SERVER on a 7-inch wall screen | Functional |
 | ARMOR-NETWORK | 0.2.3 | Local network monitor: the devices on the house's network, the internet's state and what changes | Established |
 | ARMOR-SERVER | 0.8.4.9 | Central event coordinator and web API | Established |
-| ARMOR-STUDIO | 0.8.4.9 | Web administration and calibration console | Established |
+| ARMOR-STUDIO | 0.8.5.0 | Web administration and calibration console | Established |
 | ARMOR-ANDROID-CONTROL | 0.8.2.3 | Android operator client | Established |
 | ARMOR-IOS-CONTROL | 0.1.9 | iPhone operator client | Scaffolding |
 | ARMOR-WATCH | 0.0.9 | Minimal watch client: alarm notices and alarm confirmation | Scaffolding |
@@ -20,7 +20,7 @@
 | ARMOR-VISION | 0.2.3 | Camera zones, masks and detection rules | Functional |
 | ARMOR-VOICE-AI | 0.4.4 | Offline speech and intent gateway | Established |
 | ARMOR-HARDWARE | 0.3.3 | Open hardware and parametric enclosure designs | Functional |
-| ARMOR-DEVOPS | 0.8.0.7 | Repeatable deployment and operations | Established |
+| ARMOR-DEVOPS | 0.8.0.8 | Repeatable deployment and operations | Established |
 | ARMOR-SIMULATOR | 0.4.4 | Offline telemetry and environment simulator | Established |
 | ARMOR-UPDATER | 0.3.1 | Detects, installs and updates the A.R.M.O.R. ecosystem's repositories on the machine it runs on | Established |
 | ARMOR-DOCS | 0.8.3.5 | System architecture and operator documentation | Established |
