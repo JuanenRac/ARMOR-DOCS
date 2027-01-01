@@ -113,11 +113,11 @@
         "python"
       ],
       "fact_scan": {
-        "tests": 820,
-        "unittest": 820
+        "tests": 823,
+        "unittest": 823
       },
       "kinds": {
-        "python": 1131
+        "python": 1134
       }
     },
     "ARMOR-VISION": {
