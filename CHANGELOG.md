@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The README source of ARMOR-NETWORK no longer says the node tries factory logins (it tries only the one given, once), no longer lists the router counters as missing, and documents the router login options.
 - The README source of ARMOR-UPDATER says what the updater does today (signed releases by default, where previous versions are kept, refusals, install from a git bundle, new settings) in the eight languages, with its current test count.
 
 ## [0.8.3.5] - README figures and phone app sources brought up to date
