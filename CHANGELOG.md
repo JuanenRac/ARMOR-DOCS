@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The README source of ARMOR-NODE-SOLAR-HMI names its two battery orders in the eight languages, calls the third field of a slot label its address, and says how long a PIN session lasts.
 - The source of the server README says that the panels have their own origin by default, on the port of the server plus two, and the Japanese and Chinese texts list the two trusted-device settings.
 - The capability and interface pages count the shared test vectors there are now.
 
