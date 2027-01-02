@@ -210,7 +210,8 @@ def render_universal(name: str, language: str, data) -> str:
     badges.append(["Version", info["version"], "0f6cbd"])
     badges.append(["Maturity", info["maturity"], MATURITY_COLOR[info["maturity"]]])
     alts = ui["u_alts"]
-    badge_html = f'  <img src="https://img.shields.io/badge/{facts["license_badge"]}.svg" alt="{facts.get('license_alt') or alts['License']}">\n' + "\n".join(
+    license_alt = facts.get("license_alt") or alts["License"]
+    badge_html = f'  <img src="https://img.shields.io/badge/{facts["license_badge"]}.svg" alt="{license_alt}">\n' + "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value}-{color}.svg" alt="{alts.get(label, label)}">' for label, value, color in badges)
     bar = " |\n  ".join(f"{flag} <b>{title}</b>" if code == language else f'<a href="{file}">{flag} {title}</a>' for code, file, flag, title in LANGUAGES)
     emoji = facts["emoji"]
