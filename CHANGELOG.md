@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The source of the server README says that the panels have their own origin by default, on the port of the server plus two, and the Japanese and Chinese texts list the two trusted-device settings.
 - The capability and interface pages count the shared test vectors there are now.
 
 - The README sources of ARMOR-VOICE-AI, ARMOR-SIMULATOR and ARMOR-SERVER-AI match their code in the eight languages: confirmations and the disarm PIN, the broker option and the network option, five scenarios without a repeated paragraph, the four routes of the observation service and its new settings.
