@@ -55,7 +55,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Arming modes** (off until an administrator turns `alarm.arming_modes` on): away (everything defended, the armed of always), home and night (only the zones and sensors marked for each, none at the start), an exit and an entry delay per mode, an optional timetable, `GET` and `PUT /api/v1/alarm/modes` and the modes of `POST /api/v1/mode`. A mode with no zones assigned is refused unless confirmed; going to a mode that defends less asks for the PIN like a disarm; disarming always works. It changes no firmware and no node display. With `alarm.mode_panel_sync` on, choosing a mode also asks the alarm panels to arm with the profile that goes with it (away, stay, night); the state reports whether they confirmed, and a panel that does not is one alarm of the alarm centre (`mode_panel_sync_failed`). Arming by the control token and by voice is arming away, with the same sync.",
                     '**Alarm panels:** the state of the ARMOR-NODE-ALARM nodes, the **design of the alarm** kept with its versions, the **Zigbee devices tied to the '
                     'zones** (the server tells a panel how a zone is while it holds the radio) and arm / disarm commands to a panel (off unless '
-                    '`ARMOR_ALARM_COMMANDS=1`).',
+                    '`ARMOR_ALARM_COMMANDS=1`).'
+                    " With the system armed, a covered radar and jammed node Wi-Fi are also sent as notices, and disarming by voice asks for the PIN (as delivered).",
                     '**Local network:** what the ARMOR-NETWORK node reports (devices, internet, the public address and who gives it), orders for the node (sweep, ping, '
                     'ports, inspect a device with a login you give), names, hidden and watched devices, and logins that travel **sealed for the node alone**.',
                     "**Voice, observation and the nodes' upkeep:** written and spoken commands (a closed list, in eight languages, with a confirmation bound to the "
@@ -188,7 +189,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Modos de armado** (apagados hasta que un administrador active `alarm.arming_modes`): fuera (todo defendido, el armado de siempre), en casa y noche (solo las zonas y sensores marcados para cada uno, ninguno al empezar), un retardo de salida y otro de entrada por modo, un calendario opcional, `GET` y `PUT /api/v1/alarm/modes` y los modos de `POST /api/v1/mode`. Un modo sin zonas asignadas se rechaza salvo que se confirme; pasar a un modo que defiende menos pide el PIN como un desarmado; desarmar siempre funciona. No cambia ningún firmware ni pantalla de nodo. Con `alarm.mode_panel_sync` activado, al elegir un modo también se pide a los paneles de alarma que armen con el perfil correspondiente (fuera, en casa, noche); el estado dice si lo confirmaron, y un panel que no lo hace es una alarma del centro de alarmas (`mode_panel_sync_failed`). Armar con el token de control y por voz es armar fuera, con la misma sincronización.",
                     '**Centrales de alarma:** el estado de los nodos ARMOR-NODE-ALARM, el **diseño de la alarma** con sus versiones, los **dispositivos Zigbee atados a '
                     'las zonas** (el servidor le dice a una central cómo está una zona mientras él tiene la radio) y comandos de armar / desarmar a una central (apagado '
-                    'salvo `ARMOR_ALARM_COMMANDS=1`).',
+                    'salvo `ARMOR_ALARM_COMMANDS=1`).'
+                    " Con el sistema armado, un radar tapado y el Wi-Fi de un nodo interferido también se envían como avisos, y desarmar por voz pide el PIN (de fábrica).",
                     '**Red local:** lo que informa el nodo ARMOR-NETWORK (dispositivos, internet, la dirección pública y quién la da), órdenes para el nodo (barrido, '
                     'ping, puertos, inspeccionar un dispositivo con un acceso que tú das), nombres, dispositivos ocultos y vigilados, y accesos que viajan **sellados '
                     'solo para el nodo**.',
@@ -328,7 +330,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Modes d'armement** (désactivés tant qu'un administrateur n'active pas `alarm.arming_modes`) : absent (tout est défendu, l'armement de toujours), à la maison et nuit (seulement les zones et capteurs marqués pour chacun, aucun au départ), une temporisation de sortie et une d'entrée par mode, un calendrier facultatif, `GET` et `PUT /api/v1/alarm/modes` et les modes de `POST /api/v1/mode`. Un mode sans zone assignée est refusé sauf confirmation ; passer à un mode qui défend moins demande le PIN comme un désarmement ; désarmer fonctionne toujours. Aucun firmware ni écran de nœud n'est modifié. Avec `alarm.mode_panel_sync` activé, choisir un mode demande aussi aux centrales d'alarme d'armer avec le profil correspondant (absent, à la maison, nuit) ; l'état indique si elles l'ont confirmé, et une centrale qui ne le fait pas est une alarme du centre d'alarmes (`mode_panel_sync_failed`). Armer avec le jeton de contrôle et par la voix revient à armer en mode absent, avec la même synchronisation.",
                     "**Centrales d'alarme :** l'état des nœuds ARMOR-NODE-ALARM, la **conception de l'alarme** avec ses versions, les **appareils Zigbee liés aux "
                     "zones** (le serveur dit à une centrale l'état d'une zone tant qu'il tient la radio) et des commandes d'armement / désarmement vers une centrale "
-                    '(désactivé sauf `ARMOR_ALARM_COMMANDS=1`).',
+                    '(désactivé sauf `ARMOR_ALARM_COMMANDS=1`).'
+                    " Système armé, un radar masqué et le Wi-Fi brouillé d'un nœud partent aussi en notifications, et désarmer à la voix demande le PIN (réglage d'origine).",
                     "**Réseau local :** ce que rapporte le nœud ARMOR-NETWORK (appareils, internet, l'adresse publique et qui la donne), des ordres pour le nœud "
                     '(balayage, ping, ports, inspecter un appareil avec un identifiant que vous donnez), noms, appareils masqués et surveillés, et identifiants qui '
                     'voyagent **scellés pour le seul nœud**.',
@@ -471,7 +474,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Modi di inserimento** (spenti finché un amministratore non attiva `alarm.arming_modes`): fuori (tutto difeso, l'inserimento di sempre), in casa e notte (solo le zone e i sensori marcati per ciascuno, nessuno all'inizio), un ritardo di uscita e uno di ingresso per modo, un calendario facoltativo, `GET` e `PUT /api/v1/alarm/modes` e i modi di `POST /api/v1/mode`. Un modo senza zone assegnate viene rifiutato salvo conferma; passare a un modo che difende meno chiede il PIN come un disinserimento; disinserire funziona sempre. Non cambia alcun firmware né display di nodo. Con `alarm.mode_panel_sync` attivo, scegliere una modalità chiede anche alle centrali d'allarme di inserirsi con il profilo corrispondente (fuori, in casa, notte); lo stato dice se hanno confermato, e una centrale che non lo fa è un allarme del centro allarmi (`mode_panel_sync_failed`). Inserire con il token di controllo e a voce equivale a inserire fuori, con la stessa sincronizzazione.",
                     "**Centrali d'allarme:** lo stato dei nodi ARMOR-NODE-ALARM, il **progetto dell'allarme** con le sue versioni, i **dispositivi Zigbee legati alle "
                     "zone** (il server dice a una centrale com'è una zona mentre tiene la radio) e comandi di inserimento / disinserimento a una centrale (spenti salvo "
-                    '`ARMOR_ALARM_COMMANDS=1`).',
+                    '`ARMOR_ALARM_COMMANDS=1`).'
+                    " A sistema inserito, un radar coperto e il Wi-Fi disturbato di un nodo vengono inviati anche come avvisi, e disinserire a voce chiede il PIN (di fabbrica).",
                     "**Rete locale:** ciò che riferisce il nodo ARMOR-NETWORK (dispositivi, internet, l'indirizzo pubblico e chi lo dà), ordini per il nodo (scansione, "
                     'ping, porte, ispezionare un dispositivo con un accesso che dai tu), nomi, dispositivi nascosti e sorvegliati, e accessi che viaggiano **sigillati '
                     'per il solo nodo**.',
@@ -612,7 +616,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Scharfschaltmodi** (aus, bis ein Administrator `alarm.arming_modes` einschaltet): abwesend (alles verteidigt, das Scharfschalten von jeher), zu Hause und Nacht (nur die für jeden markierten Zonen und Sensoren, anfangs keine), je Modus eine Austritts- und eine Eintrittsverzögerung, ein optionaler Zeitplan, `GET` und `PUT /api/v1/alarm/modes` und die Modi von `POST /api/v1/mode`. Ein Modus ohne zugewiesene Zonen wird abgelehnt, außer er wird bestätigt; der Wechsel zu einem Modus, der weniger verteidigt, verlangt die PIN wie ein Unscharfschalten; Unscharfschalten funktioniert immer. Es ändert keine Firmware und keine Knotenanzeige. Ist `alarm.mode_panel_sync` eingeschaltet, werden beim Wählen eines Modus auch die Alarmzentralen gebeten, mit dem passenden Profil scharf zu schalten (abwesend, zu Hause, Nacht); der Zustand meldet, ob sie es bestätigt haben, und eine Zentrale, die es nicht tut, ist ein Alarm der Alarmzentrale (`mode_panel_sync_failed`). Das Scharfschalten mit dem Control-Token und per Sprache ist das Scharfschalten im Modus abwesend, mit derselben Synchronisierung.",
                     '**Alarmzentralen:** der Zustand der ARMOR-NODE-ALARM-Knoten, der **Alarmplan** mit seinen Versionen, die **den Zonen zugeordneten Zigbee-Geräte** '
                     '(der Server sagt einer Zentrale, wie eine Zone ist, solange er das Funkmodul hält) und Scharf-/Unscharf-Befehle an eine Zentrale (aus, außer mit '
-                    '`ARMOR_ALARM_COMMANDS=1`).',
+                    '`ARMOR_ALARM_COMMANDS=1`).'
+                    " Bei scharfem System werden auch ein abgedeckter Radar und gestörtes WLAN eines Knotens als Meldungen verschickt, und Unscharfschalten per Sprache verlangt die PIN (Werkseinstellung).",
                     '**Lokales Netz:** was der ARMOR-NETWORK-Knoten meldet (Geräte, Internet, die öffentliche Adresse und wer sie liefert), Aufträge für den Knoten '
                     '(Scan, Ping, Ports, ein Gerät mit einem von Ihnen gegebenen Login prüfen), Namen, versteckte und beobachtete Geräte sowie Zugangsdaten, die **nur '
                     'für den Knoten versiegelt** reisen.',
@@ -734,7 +739,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     '**设备与自动化：**烟雾、燃气、漏水、门、窗、移动、气候、插座、灯、警笛、门锁、卷帘、大门或车库门和热水器设备，通过 MQTT 或经认证的推送接入，状态规范化，带可用性和命令；在发生事件时（包括阈值触发）切换设备的规则。',
                     '**能源：**逆变器和电池组（含每个电芯和容量）以及电气节点通过 HTTP 或 MQTT 到达，由共享契约验证，保存历史和每日能量，沉默时标记为过期，并触发报警（逆变器故障、电池电量低、电网丢失、电压、开关故障……）。电气设计和切换回路的规则保存在服务器上。',
                     "**布防模式**（管理员打开 `alarm.arming_modes` 之前保持关闭）：离家（全部守护，一直以来的布防）、在家和夜间（只守护为各模式标记的防区和传感器，初始为空）、每个模式各有离开与进入延迟、可选的时间表、`GET` 和 `PUT /api/v1/alarm/modes` 以及 `POST /api/v1/mode` 的各个模式。没有分配防区的模式会被拒绝，除非确认；切换到守护更少的模式需要像撤防一样输入 PIN；撤防始终可用。它不改变任何固件或节点显示。开启 `alarm.mode_panel_sync` 后，选择模式时也会要求报警面板用对应的配置（离家、在家、夜间）布防；状态会说明它们是否已确认，未确认的面板会成为报警中心的一条报警（`mode_panel_sync_failed`）。用控制令牌和语音布防即是以离家模式布防，并使用同样的同步。",
-                    '**报警主机：**ARMOR-NODE-ALARM 节点的状态、带版本的**报警设计**、**绑定到防区的 Zigbee 设备**（服务器持有无线电时，由它告诉主机某防区的状态），以及发给主机的布防 / 撤防命令（除非设置 `ARMOR_ALARM_COMMANDS=1`，否则关闭）。',
+                    '**报警主机：**ARMOR-NODE-ALARM 节点的状态、带版本的**报警设计**、**绑定到防区的 Zigbee 设备**（服务器持有无线电时，由它告诉主机某防区的状态），以及发给主机的布防 / 撤防命令（除非设置 `ARMOR_ALARM_COMMANDS=1`，否则关闭）。'
+                    "系统布防时，雷达被遮挡和节点 Wi-Fi 受干扰也会作为通知发出；语音撤防默认要求 PIN。",
                     '**本地网络：**ARMOR-NETWORK 节点报告的内容（设备、互联网、公网地址及其来源）、给节点的指令（扫描、ping、端口、用你提供的登录信息检查设备）、名称、隐藏和监视的设备，以及**仅为该节点加密封装**后传输的登录信息。',
                     '**语音、观察与维护：**文字和语音命令（封闭列表，八种语言，确认与人绑定）、观察服务的上下文（哪些雷达覆盖哪个摄像头）、从 Studio 逐个更新并显示进度的节点固件，以及通过维护助手完成的、来自 GitHub 的系统自身更新、操作系统更新和可选的 root 控制台。',
                     '**从家外使用：**服务器区分家中和外部（VPN 视为家中），外部会话更短，要求第二重验证（验证器应用，附恢复码），并在关键操作前再次要求密码；可选择外部会话能做什么（全部、仅操作警报、仅查看）；有人从新地点登录时通知警报接收渠道；并通过服务器打开节点的网页面板（绑定节点证书，其 Cookie '
@@ -815,7 +821,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     'で届き、共通コントラクトで検証され、履歴と日ごとのエネルギーとともに保存され、無応答なら古い扱いになり、警報（インバーター故障、バッテリー残量低下、系統喪失、電圧、スイッチ故障など）を出します。電気設計と回路を切り替えるルールはサーバーに保存されます。',
                     "**警戒モード**（管理者が `alarm.arming_modes` を有効にするまでオフ）：外出（すべてを守る従来の警戒）、在宅と夜間（それぞれに印を付けたゾーンとセンサーだけ、初期は空）、モードごとの退出遅延と入室遅延、任意のスケジュール、`GET` と `PUT /api/v1/alarm/modes`、`POST /api/v1/mode` のモード。ゾーンが割り当てられていないモードは確認しない限り拒否され、守る範囲が狭いモードへの切り替えは解除と同じ PIN を求め、解除は常に可能です。ファームウェアもノードの表示も変更しません。 `alarm.mode_panel_sync` を有効にすると、モードを選ぶときにアラームパネルにも対応するプロファイル（外出・在宅・夜間）で警戒するよう要求し、状態にその確認結果が示され、確認しないパネルはアラームセンターの 1 件のアラーム（`mode_panel_sync_failed`）になります。コントロールトークンや音声での警戒は外出モードでの警戒となり、同じ同期が行われます。",
                     '**警報盤：**ARMOR-NODE-ALARM ノードの状態、バージョン付きの**警報設計**、**ゾーンに結び付けた Zigbee デバイス**（サーバーが無線を持つ間、ゾーンの状態を警報盤に伝える）、警報盤への警戒・解除コマンド（`ARMOR_ALARM_COMMANDS=1` '
-                    'でなければオフ）。',
+                    'でなければオフ）。'
+                    "警戒中は、レーダーの遮蔽とノードの Wi-Fi 妨害も通知として送られます。音声での解除には、初期設定で PIN が必要です。",
                     '**ローカルネットワーク：**ARMOR-NETWORK '
                     'ノードの報告（デバイス、インターネット、公開アドレスとその提供元）、ノードへの指示（スキャン、ping、ポート、あなたが渡したログインでデバイスを調べる）、名前、非表示・監視デバイス、そして**そのノードだけに封印されて**届くログイン情報。',
                     '**音声、観察、保守：**文字と音声のコマンド（クローズドなリスト、8 言語、人に結び付いた確認）、観察サービス向けのコンテキスト（どのレーダーがどのカメラをカバーするか）、Studio から 1 台ずつ進捗付きで更新するノードのファームウェア、そして保守ヘルパー経由での GitHub '
@@ -920,7 +927,8 @@ LEGACY: dict[str, Any] = {'en': {'tagline': 'Central security coordinator: nodes
                     "**Modos de armar** (desligados até um administrador ativar `alarm.arming_modes`): fora (tudo defendido, o armar de sempre), em casa e noite (só as zonas e sensores marcados para cada um, nenhum ao início), um atraso de saída e outro de entrada por modo, um calendário opcional, `GET` e `PUT /api/v1/alarm/modes` e os modos de `POST /api/v1/mode`. Um modo sem zonas atribuídas é recusado, a menos que seja confirmado; passar para um modo que defende menos pede o PIN como um desarmar; desarmar funciona sempre. Não altera nenhum firmware nem ecrã de nó. Com `alarm.mode_panel_sync` ativado, ao escolher um modo pede-se também aos painéis de alarme que armem com o perfil correspondente (fora, em casa, noite); o estado diz se o confirmaram, e um painel que não o faça é um alarme do centro de alarmes (`mode_panel_sync_failed`). Armar com o token de controlo e por voz é armar fora, com a mesma sincronização.",
                     '**Centrais de alarme:** o estado dos nós ARMOR-NODE-ALARM, o **desenho do alarme** com as suas versões, os **dispositivos Zigbee ligados às zonas** '
                     '(o servidor diz a uma central como está uma zona enquanto tem o rádio) e comandos de armar / desarmar a uma central (desligados salvo '
-                    '`ARMOR_ALARM_COMMANDS=1`).',
+                    '`ARMOR_ALARM_COMMANDS=1`).'
+                    " Com o sistema armado, um radar tapado e o Wi-Fi de um nó com interferência também são enviados como avisos, e desarmar por voz pede o PIN (de fábrica).",
                     '**Rede local:** o que o nó ARMOR-NETWORK comunica (dispositivos, internet, o endereço público e quem o dá), ordens para o nó (varrimento, ping, '
                     'portas, inspecionar um dispositivo com um acesso que o utilizador dá), nomes, dispositivos ocultos e vigiados, e acessos que viajam **selados só '
                     'para o nó**.',

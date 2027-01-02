@@ -6,7 +6,8 @@ from readme_src._kit import structure
 FACTS = {
   "emoji": "🧱",
   "layout": "universal",
-  "license_badge": "License-GPL%203.0--or--later-blue",
+  "license_badge": "License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue",
+  "license_alt": "CERN-OHL-S 2.0 and GPL 3.0 or later",
   "status": [
     [
       "software",
@@ -42,6 +43,7 @@ FACTS = {
 TEXT = {
   "en": {
     "tagline": "Enclosures, electronics and the bench acceptance matrix",
+    "license_text": "Hardware designs: CERN-OHL-S-2.0, see [LICENSE](LICENSE). Code (tools, tests, scripts): GPL-3.0-or-later, see [LICENSE-GPL](LICENSE-GPL).",
     "honest": "The radar enclosure is a **printable mechanical starting point, not an IP, RF or thermal rating**, and the parametric box for the solar, electrical and alarm nodes is checked by the asserts of its source (the board fits, the cable holes fit, the lid clears the posts), and **enclosures have been printed and measured on the bench** (the board sizes come from data sheets; the touch panel has no printed box, it keeps its factory enclosure). Every row of the [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is *not tested*.",
     "glance": [
       [
@@ -70,7 +72,7 @@ TEXT = {
       ],
       [
         "License",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (designs), GPL-3.0-or-later (code)",
       ],
     ],
     "status": {
@@ -128,7 +130,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-See the [validation boundary](docs/VALIDATION.md). The intended hardware licence is CERN-OHL-S-2.0; add its full text before releasing the designs.""",
+See the [validation boundary](docs/VALIDATION.md). The designs are licensed under CERN-OHL-S-2.0 and the code under GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -140,6 +142,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | The box rendered by OpenSCAD: the size of every piece of every preset, a changed parameter, and what the asserts of the source refuse (10 need OpenSCAD) |
 | `test_slicer_projects.py` | 11 | The slicer projects against their sources: the record, the envelope, the cable hole and the cover thickness of their meshes |
 | `test_measurement_record.py` | 12 | A filled measurement record and the bench matrix that rests on it, with made-up lines |
+| `test_licences.py` | 3 | The two licences are said the same way everywhere |
 
 OpenSCAD renders every piece on a machine that has it: the radar base and cover, and the box and lid of the three presets. The [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is where a printed prototype is judged.""",
       "troubleshooting": r"""| You see | Because | Do |
@@ -152,7 +155,6 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
 
 * Enclosures have been printed and measured on the bench; the board sizes come from data sheets and no row of the bench acceptance matrix is filled in yet.
 * There are no volumes yet for the ESP32-S3-ETH-PoE board, the PoE magnetics, the PTC heater or the light-sensor window; the touch panel has no printed box (it keeps its factory enclosure).
-* The hardware licence intended for the designs is CERN-OHL-S-2.0, and its full text is not in the repository yet.
 
 **Next**
 
@@ -162,6 +164,7 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
   },
   "es": {
     "tagline": "Carcasas, electrónica y la matriz de aceptación de banco",
+    "license_text": "Diseños de hardware: CERN-OHL-S-2.0, véase [LICENSE](LICENSE). Código (herramientas, pruebas, scripts): GPL-3.0-or-later, véase [LICENSE-GPL](LICENSE-GPL).",
     "honest": "La carcasa del radar es un **punto de partida mecánico imprimible, no una clasificación IP, RF ni térmica**, y la caja paramétrica para los nodos solar, eléctrico y de alarma está comprobada por los `assert` de su fuente (la placa cabe, los agujeros de cables caben, la tapa libra los postes), y **se han impreso y medido cajas en el banco** (los tamaños de las placas salen de las hojas de datos; el panel táctil no tiene caja impresa, conserva su carcasa de fábrica). Cada fila de la [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) está *sin probar*.",
     "glance": [
       [
@@ -190,7 +193,7 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
       ],
       [
         "Licencia",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (diseños), GPL-3.0-or-later (código)",
       ],
     ],
     "status": {
@@ -248,7 +251,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Véase el [límite de validación](docs/VALIDATION.md). La licencia de hardware prevista es CERN-OHL-S-2.0; añade su texto completo antes de publicar los diseños.""",
+Véase el [límite de validación](docs/VALIDATION.md). Los diseños se publican bajo CERN-OHL-S-2.0 y el código bajo GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -260,6 +263,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | La caja renderizada con OpenSCAD: el tamaño de cada pieza de cada preset, un parámetro cambiado y lo que rechazan los asserts de la fuente (10 necesitan OpenSCAD) |
 | `test_slicer_projects.py` | 11 | Los proyectos de laminador contra sus fuentes: el registro, la envolvente, el agujero del cable y el grosor de la tapa de sus mallas |
 | `test_measurement_record.py` | 12 | Un registro de medidas relleno y la matriz de banco que se apoya en él, con líneas inventadas |
+| `test_licences.py` | 3 | Las dos licencias se dicen igual en todas partes |
 
 OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa del radar, y la caja y la tapa de los tres presets. La [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) es donde se juzga un prototipo impreso.""",
       "troubleshooting": r"""| Ves | Porque | Haz |
@@ -272,7 +276,6 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
 
 * Se han impreso y medido cajas en el banco; los tamaños de placa salen de hojas de datos y ninguna fila de la matriz de aceptación está rellenada todavía.
 * Aún no hay volúmenes para la placa ESP32-S3-ETH-PoE, las magnéticas PoE, el calefactor PTC ni la ventana del sensor de luz; el panel táctil no tiene caja impresa (conserva su carcasa de fábrica).
-* La licencia de hardware prevista para los diseños es CERN-OHL-S-2.0 y su texto completo aún no está en el repositorio.
 
 **Lo siguiente**
 
@@ -282,6 +285,7 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
   },
   "de": {
     "tagline": "Gehäuse, Elektronik und die Abnahmematrix am Prüfstand",
+    "license_text": "Hardware-Entwürfe: CERN-OHL-S-2.0, siehe [LICENSE](LICENSE). Code (Werkzeuge, Tests, Skripte): GPL-3.0-or-later, siehe [LICENSE-GPL](LICENSE-GPL).",
     "honest": "Das Radargehäuse ist ein **druckbarer mechanischer Ausgangspunkt, keine IP-, HF- oder Thermikeinstufung**, und die parametrische Box für die Knoten Solar, Elektro und Alarm wird von den `assert`-Prüfungen ihres Quelltexts geprüft (die Platine passt, die Kabellöcher passen, der Deckel liegt frei von den Pfosten), und **Gehäuse wurden auf dem Prüfstand gedruckt und vermessen** (die Platinengrößen stammen aus Datenblättern; das Touchpanel hat keine gedruckte Box, es behält sein Werksgehäuse). Jede Zeile der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) ist *ungetestet*.",
     "glance": [
       [
@@ -310,7 +314,7 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
       ],
       [
         "Lizenz",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (Entwürfe), GPL-3.0-or-later (Code)",
       ],
     ],
     "status": {
@@ -368,7 +372,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Siehe die [Validierungsgrenze](docs/VALIDATION.md). Die vorgesehene Hardware-Lizenz ist CERN-OHL-S-2.0; fügen Sie ihren vollständigen Text hinzu, bevor Sie die Entwürfe veröffentlichen.""",
+Siehe die [Validierungsgrenze](docs/VALIDATION.md). Die Entwürfe stehen unter CERN-OHL-S-2.0, der Code unter GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -380,6 +384,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | Die mit OpenSCAD gerenderte Box: die Größe jedes Teils jedes Presets, ein geänderter Parameter und was die Asserts der Quelle ablehnen (10 brauchen OpenSCAD) |
 | `test_slicer_projects.py` | 11 | Die Slicer-Projekte gegen ihre Quellen: das Verzeichnis, die Hüllmaße, die Kabelbohrung und die Deckeldicke ihrer Netze |
 | `test_measurement_record.py` | 12 | Ein ausgefülltes Messprotokoll und die Prüfstandmatrix, die darauf beruht, mit erfundenen Zeilen |
+| `test_licences.py` | 3 | Beide Lizenzen werden überall gleich genannt |
 
 OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -deckel sowie Box und Deckel der drei Presets. In der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) wird ein gedruckter Prototyp beurteilt.""",
       "troubleshooting": r"""| Sie sehen | Weil | Tun Sie |
@@ -392,7 +397,6 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
 
 * Gehäuse wurden auf dem Prüfstand gedruckt und gemessen; die Platinengrößen stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt.
 * Es gibt noch keine Volumen für die ESP32-S3-ETH-PoE-Platine, die PoE-Magnetik, die PTC-Heizung oder das Lichtsensorfenster; das Touchpanel hat keine gedruckte Box (es behält sein Werksgehäuse).
-* Die für die Entwürfe vorgesehene Hardwarelizenz ist CERN-OHL-S-2.0; ihr vollständiger Text liegt noch nicht im Repository.
 
 **Als Nächstes**
 
@@ -402,6 +406,7 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
   },
   "fr": {
     "tagline": "Boîtiers, électronique et matrice d'acceptation sur banc",
+    "license_text": "Conceptions matérielles : CERN-OHL-S-2.0, voir [LICENSE](LICENSE). Code (outils, tests, scripts) : GPL-3.0-or-later, voir [LICENSE-GPL](LICENSE-GPL).",
     "honest": "Le boîtier du radar est un **point de départ mécanique imprimable, pas un classement IP, RF ou thermique**, et la boîte paramétrique pour les nœuds solaire, électrique et alarme est vérifiée par les `assert` de sa source (la carte tient, les trous de câbles tiennent, le couvercle dégage les plots), et **des boîtiers ont été imprimés et mesurés sur le banc** (les dimensions des cartes viennent des fiches techniques ; le panneau tactile n'a pas de boîte imprimée, il garde son boîtier d'origine). Chaque ligne de la [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) est *non testée*.",
     "glance": [
       [
@@ -430,7 +435,7 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
       ],
       [
         "Licence",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (conceptions), GPL-3.0-or-later (code)",
       ],
     ],
     "status": {
@@ -488,7 +493,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Voir la [frontière de validation](docs/VALIDATION.md). La licence matérielle prévue est CERN-OHL-S-2.0 ; ajoutez son texte complet avant de publier les conceptions.""",
+Voir la [frontière de validation](docs/VALIDATION.md). Les conceptions sont sous licence CERN-OHL-S-2.0 et le code sous GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -500,6 +505,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | La boîte rendue par OpenSCAD : la taille de chaque pièce de chaque préréglage, un paramètre changé et ce que refusent les asserts de la source (10 demandent OpenSCAD) |
 | `test_slicer_projects.py` | 11 | Les projets de trancheur face à leurs sources : le registre, l'encombrement, le trou du câble et l'épaisseur du couvercle de leurs maillages |
 | `test_measurement_record.py` | 12 | Un relevé de mesures rempli et la matrice de banc qui s'appuie dessus, avec des lignes inventées |
+| `test_licences.py` | 3 | Les deux licences sont dites de la même façon partout |
 
 OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du radar, la boîte et le couvercle des trois préréglages. La [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) sert à juger un prototype imprimé.""",
       "troubleshooting": r"""| Vous voyez | Parce que | Faites |
@@ -512,7 +518,6 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
 
 * Des boîtiers ont été imprimés et mesurés sur le banc ; les tailles de carte viennent des fiches techniques et aucune ligne de la matrice d'acceptation n'est encore remplie.
 * Il n'y a pas encore de volumes pour la carte ESP32-S3-ETH-PoE, les magnétiques PoE, le chauffage PTC ni la fenêtre du capteur de lumière ; le panneau tactile n'a pas de boîte imprimée (il garde son boîtier d'origine).
-* La licence matérielle prévue pour les conceptions est CERN-OHL-S-2.0 et son texte complet n'est pas encore dans le dépôt.
 
 **Ensuite**
 
@@ -522,6 +527,7 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
   },
   "it": {
     "tagline": "Contenitori, elettronica e matrice di accettazione da banco",
+    "license_text": "Progetti hardware: CERN-OHL-S-2.0, vedi [LICENSE](LICENSE). Codice (strumenti, test, script): GPL-3.0-or-later, vedi [LICENSE-GPL](LICENSE-GPL).",
     "honest": "L'involucro del radar è un **punto di partenza meccanico stampabile, non una classificazione IP, RF o termica**, e la scatola parametrica per i nodi solare, elettrico e allarme è verificata dagli `assert` del suo sorgente (la scheda ci sta, i fori dei cavi ci stanno, il coperchio libera le colonnine), e **al banco sono state stampate e misurate delle scatole** (le dimensioni delle schede vengono dai datasheet; il pannello touch non ha una scatola stampata, mantiene il suo involucro di fabbrica). Ogni riga della [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) è *non provata*.",
     "glance": [
       [
@@ -550,7 +556,7 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
       ],
       [
         "Licenza",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (progetti), GPL-3.0-or-later (codice)",
       ],
     ],
     "status": {
@@ -608,7 +614,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Vedi il [confine di validazione](docs/VALIDATION.md). La licenza hardware prevista è CERN-OHL-S-2.0; aggiungi il suo testo completo prima di pubblicare i progetti.""",
+Vedi il [confine di validazione](docs/VALIDATION.md). I progetti sono distribuiti con licenza CERN-OHL-S-2.0 e il codice con GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -620,6 +626,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | La scatola resa con OpenSCAD: la dimensione di ogni pezzo di ogni preset, un parametro cambiato e ciò che rifiutano gli assert del sorgente (10 richiedono OpenSCAD) |
 | `test_slicer_projects.py` | 11 | I progetti dello slicer contro i sorgenti: il registro, l'ingombro, il foro del cavo e lo spessore del coperchio delle loro mesh |
 | `test_measurement_record.py` | 12 | Un registro di misure compilato e la matrice al banco che vi si appoggia, con righe inventate |
+| `test_licences.py` | 3 | Le due licenze sono dette allo stesso modo ovunque |
 
 OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base e coperchio del radar, scatola e coperchio dei tre preset. Nella [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) si giudica un prototipo stampato.""",
       "troubleshooting": r"""| Vedi | Perché | Fai |
@@ -632,7 +639,6 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
 
 * Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata.
 * Non ci sono ancora volumi per la scheda ESP32-S3-ETH-PoE, i magnetici PoE, il riscaldatore PTC né la finestra del sensore di luce; il pannello touch non ha una scatola stampata (conserva l'involucro di fabbrica).
-* La licenza hardware prevista per i progetti è CERN-OHL-S-2.0 e il suo testo completo non è ancora nel repository.
 
 **Prossimi passi**
 
@@ -642,6 +648,7 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
   },
   "ja": {
     "tagline": "筐体、電子部品、ベンチ受け入れマトリクス",
+    "license_text": "ハードウェア設計：CERN-OHL-S-2.0（[LICENSE](LICENSE)）。コード（ツール、テスト、スクリプト）：GPL-3.0-or-later（[LICENSE-GPL](LICENSE-GPL)）。",
     "honest": "レーダーの筐体は**印刷できる機構の出発点であり、IP・RF・熱の等級ではなく**、太陽光・電気・警報ノード用のパラメトリックボックスはソースの `assert` で検査されています（基板が収まる、ケーブル穴が収まる、蓋がポストを避ける）。**ベンチで筐体の印刷と計測を行いました**（基板の寸法はデータシート由来で、タッチパネルには印刷ボックスはなく、出荷時の筐体を使います）。[ベンチ受入マトリクス](docs/BENCH_ACCEPTANCE.md)のすべての行は*未テスト*です。",
     "glance": [
       [
@@ -670,7 +677,7 @@ OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base 
       ],
       [
         "ライセンス",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0（設計）、GPL-3.0-or-later（コード）",
       ],
     ],
     "status": {
@@ -728,7 +735,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-[検証の境界](docs/VALIDATION.md)を参照してください。想定しているハードウェアライセンスは CERN-OHL-S-2.0 で、設計を公開する前に全文を追加してください。""",
+[検証の境界](docs/VALIDATION.md)を参照してください。設計は CERN-OHL-S-2.0、コードは GPL-3.0-or-later でライセンスされています。""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -740,6 +747,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | OpenSCAD でレンダリングした箱：各プリセットの各部品の寸法、変更したパラメータ、ソースの assert が拒否するもの（10 件は OpenSCAD が必要） |
 | `test_slicer_projects.py` | 11 | スライサープロジェクトとソースの照合：記録、外形、メッシュのケーブル穴とカバー厚 |
 | `test_measurement_record.py` | 12 | 記入済みの測定記録と、それに基づくベンチマトリクス（架空の行を使用） |
+| `test_licences.py` | 3 | 2 つのライセンスがどこでも同じように記されていること |
 
 OpenSCAD が使える環境では各部品（レーダーのベースとカバー、3 つのプリセットの箱と蓋）をレンダリングします。印刷した試作品は[ベンチ受け入れマトリクス](docs/BENCH_ACCEPTANCE.md)で評価します。""",
       "troubleshooting": r"""| 症状 | 原因 | 対処 |
@@ -752,7 +760,6 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
 
 * ベンチで筐体の印刷と測定を行いました。基板サイズはデータシート由来で、ベンチ受け入れマトリクスはまだどの行も記入していません。
 * ESP32-S3-ETH-PoE 基板、PoE マグネティクス、PTC ヒーター、光センサー窓の立体はまだなく、タッチパネルには印刷した箱がありません（工場出荷時の筐体のままです）。
-* 設計に予定しているハードウェアライセンスは CERN-OHL-S-2.0 で、全文はまだリポジトリにありません。
 
 **今後**
 
@@ -762,6 +769,7 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
   },
   "zh": {
     "tagline": "外壳、电子器件和台架验收矩阵",
+    "license_text": "硬件设计：CERN-OHL-S-2.0，见 [LICENSE](LICENSE)。代码（工具、测试、脚本）：GPL-3.0-or-later，见 [LICENSE-GPL](LICENSE-GPL)。",
     "honest": "雷达外壳是**可打印的机械起点，不是 IP、射频或热学等级**；用于太阳能、电气和报警节点的参数化盒子由其源文件中的 `assert` 检查（板子放得下、电缆孔放得下、盖子避开立柱），并且**已在台架上打印并测量过外壳**（板子尺寸来自数据手册；触摸屏没有打印的盒子，沿用出厂外壳）。[台架验收矩阵](docs/BENCH_ACCEPTANCE.md)的每一行都是*未测试*。",
     "glance": [
       [
@@ -790,7 +798,7 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
       ],
       [
         "许可证",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0（设计），GPL-3.0-or-later（代码）",
       ],
     ],
     "status": {
@@ -848,7 +856,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-参见[验证边界](docs/VALIDATION.md)。预期的硬件许可证是 CERN-OHL-S-2.0；发布设计前请加入其完整文本。""",
+参见[验证边界](docs/VALIDATION.md)。设计采用 CERN-OHL-S-2.0 许可，代码采用 GPL-3.0-or-later 许可。""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -860,6 +868,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | 用 OpenSCAD 渲染的盒子：每个预设每个部件的尺寸、改变的参数，以及源文件的 assert 所拒绝的内容（其中 10 个需要 OpenSCAD） |
 | `test_slicer_projects.py` | 11 | 切片项目与源文件对照：记录、外形尺寸、网格中的电缆孔和盖板厚度 |
 | `test_measurement_record.py` | 12 | 已填写的测量记录以及以其为依据的台架矩阵（使用虚构行） |
+| `test_licences.py` | 3 | 两种许可证在各处的表述一致 |
 
 在装有 OpenSCAD 的机器上会渲染每个部件：雷达底座和盖板，以及三种预设的盒子和盖子。打印出的原型由[台架验收矩阵](docs/BENCH_ACCEPTANCE.md)评判。""",
       "troubleshooting": r"""| 现象 | 原因 | 处理 |
@@ -872,7 +881,6 @@ python -I tools/armor_ci_validate.py
 
 * 已在台架上打印并测量过外壳；电路板尺寸来自数据手册，台架验收矩阵还没有填写任何一行。
 * 尚未绘制 ESP32-S3-ETH-PoE 电路板、PoE 磁性元件、PTC 加热器和光传感器窗口的立体模型；触摸面板没有打印的盒子（保留出厂外壳）。
-* 设计拟采用的硬件许可证是 CERN-OHL-S-2.0，其全文尚未放入仓库。
 
 **下一步**
 
@@ -882,6 +890,7 @@ python -I tools/armor_ci_validate.py
   },
   "pt": {
     "tagline": "Caixas, eletrónica e a matriz de aceitação de bancada",
+    "license_text": "Desenhos de hardware: CERN-OHL-S-2.0, veja [LICENSE](LICENSE). Código (ferramentas, testes, scripts): GPL-3.0-or-later, veja [LICENSE-GPL](LICENSE-GPL).",
     "honest": "A caixa do radar é um **ponto de partida mecânico imprimível, não uma classificação IP, RF ou térmica**, e a caixa paramétrica para os nós solar, elétrico e de alarme é verificada pelos `assert` do seu código (a placa cabe, os furos dos cabos cabem, a tampa liberta os pilares), e **já foram impressas e medidas caixas na bancada** (os tamanhos das placas vêm das folhas de dados; o painel tátil não tem caixa impressa, mantém a sua caixa de fábrica). Cada linha da [matriz de aceitação em bancada](docs/BENCH_ACCEPTANCE.md) está *por testar*.",
     "glance": [
       [
@@ -910,7 +919,7 @@ python -I tools/armor_ci_validate.py
       ],
       [
         "Licença",
-        "GPL-3.0-or-later",
+        "CERN-OHL-S-2.0 (desenhos), GPL-3.0-or-later (código)",
       ],
     ],
     "status": {
@@ -968,7 +977,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Veja o [limite de validação](docs/VALIDATION.md). A licença de hardware prevista é CERN-OHL-S-2.0; acrescente o seu texto completo antes de publicar os desenhos.""",
+Veja o [limite de validação](docs/VALIDATION.md). Os desenhos estão sob a CERN-OHL-S-2.0 e o código sob a GPL-3.0-or-later.""",
       "testing": r"""```powershell
 python -m unittest discover -s tests   # {{fact:tests:ARMOR-HARDWARE}} tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
@@ -980,6 +989,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | A caixa renderizada com o OpenSCAD: o tamanho de cada peça de cada preset, um parâmetro alterado e o que os asserts da fonte recusam (10 precisam do OpenSCAD) |
 | `test_slicer_projects.py` | 11 | Os projetos de fatiador face às suas fontes: o registo, o volume envolvente, o furo do cabo e a espessura da tampa das suas malhas |
 | `test_measurement_record.py` | 12 | Um registo de medidas preenchido e a matriz de bancada que assenta nele, com linhas inventadas |
+| `test_licences.py` | 3 | As duas licenças são ditas da mesma forma em todo o lado |
 
 O OpenSCAD renderiza cada peça numa máquina que o tenha: a base e a tampa do radar, e a caixa e a tampa dos três presets. A [matriz de aceitação em bancada](docs/BENCH_ACCEPTANCE.md) é onde se avalia um protótipo impresso.""",
       "troubleshooting": r"""| Vê | Porque | Faça |
@@ -992,7 +1002,6 @@ O OpenSCAD renderiza cada peça numa máquina que o tenha: a base e a tampa do r
 
 * Já foram impressas e medidas caixas na bancada; os tamanhos das placas vêm de folhas de dados e nenhuma linha da matriz de aceitação está preenchida.
 * Ainda não há volumes para a placa ESP32-S3-ETH-PoE, os magnéticos PoE, o aquecedor PTC nem a janela do sensor de luz; o painel tátil não tem caixa impressa (mantém a caixa de fábrica).
-* A licença de hardware prevista para os desenhos é a CERN-OHL-S-2.0 e o seu texto completo ainda não está no repositório.
 
 **A seguir**
 

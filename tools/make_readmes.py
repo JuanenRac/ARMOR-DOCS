@@ -210,7 +210,7 @@ def render_universal(name: str, language: str, data) -> str:
     badges.append(["Version", info["version"], "0f6cbd"])
     badges.append(["Maturity", info["maturity"], MATURITY_COLOR[info["maturity"]]])
     alts = ui["u_alts"]
-    badge_html = f'  <img src="https://img.shields.io/badge/{facts["license_badge"]}.svg" alt="{alts["License"]}">\n' + "\n".join(
+    badge_html = f'  <img src="https://img.shields.io/badge/{facts["license_badge"]}.svg" alt="{facts.get('license_alt') or alts['License']}">\n' + "\n".join(
         f'  <img src="https://img.shields.io/badge/{label}-{value}-{color}.svg" alt="{alts.get(label, label)}">' for label, value, color in badges)
     bar = " |\n  ".join(f"{flag} <b>{title}</b>" if code == language else f'<a href="{file}">{flag} {title}</a>' for code, file, flag, title in LANGUAGES)
     emoji = facts["emoji"]
@@ -280,7 +280,7 @@ def render_universal(name: str, language: str, data) -> str:
         elif section == "author":
             out.append(f"## {headings[section]}\n\n**JuanenRac (Electro Hobby 3D)** · electrohobby3d@gmail.com\n")
         elif section == "license":
-            out.append(f"## {headings[section]}\n\n{ui['u_license_text']}\n")
+            out.append(f"## {headings[section]}\n\n{text.get('license_text') or ui['u_license_text']}\n")
     return "\n".join(out)
 
 
@@ -343,7 +343,7 @@ def render(name: str, language: str) -> str:
     text = with_trees(render_text(name, language), ROOT)
     TYPED_PROBLEMS.extend(typed_figure_problems(Path(name) / "README.md", text))
     head = (f"<!-- =============================================================================\n{name}\nCopyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>\n"
-            f"{'CERN-OHL-S-2.0' if name == 'ARMOR-HARDWARE' else 'GPL-3.0-or-later'} - see LICENSE\n============================================================================= -->\n\n")
+            f"{'CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)' if name == 'ARMOR-HARDWARE' else 'GPL-3.0-or-later - see LICENSE'}\n============================================================================= -->\n\n")
     return head + facts_in(text, f"{name}/{language}")
 
 

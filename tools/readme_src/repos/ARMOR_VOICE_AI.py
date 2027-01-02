@@ -140,7 +140,7 @@ The text that comes out of a speech recogniser is *untrusted input*. So it is no
 
 * It does not recognise or synthesise speech: those are programs the installation chooses.
 * It does not arm, disarm or silence anything: an accepted command is a recommendation to ARMOR-SERVER.
-* It does not disarm from the wall panel on its own: only when the server's policy allows it (no PIN asked), and always after a spoken yes to a question that names the action.""",
+* It does not disarm from the wall panel on its own: only when the server's policy allows it (no PIN asked; as delivered it asks one, so the panel says to use the screen), and always after a spoken yes to a question that names the action.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) asks this service, then authenticates and authorises the command as it would a click in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). It is meant to live behind the microphone of the [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) wall panel (push to talk) and it answers the written and spoken assistant of [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). On the test bench it is installed by [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | It talks to | How | What for |
@@ -259,7 +259,7 @@ With `--audit-file`, one JSON line per decision: time, intent, outcome and a key
 | Logs reveal what was said | Never logged; the audit has a hash only |
 | A stale turn acts late | Past nine seconds nothing is executed (504) |
 
-Disarming by voice asks **no PIN** by default: after a spoken yes it is carried out from the panel, the phone or a written command. ARMOR-SERVER's option `voice.disarm_pin_required` (or `alarm.disarm_pin` `always`) asks for the PIN again. Anybody who can be heard near a microphone can then disarm: turn the option on if that is not acceptable. Nothing here is a safety function: an accepted command is a recommendation that ARMOR-SERVER still authenticates and authorises. Read [docs/SAFETY.md](docs/SAFETY.md) for the full rules and [SECURITY.md](SECURITY.md) to report a vulnerability.""",
+Disarming by voice asks **for the PIN** as delivered: the panel says to use the screen, and a written or spoken command needs the PIN of the signed-in user. Turning ARMOR-SERVER's option `voice.disarm_pin_required` off (with `alarm.disarm_pin` not `always`) lets a spoken yes disarm; then anybody who can be heard near a microphone can disarm. Nothing here is a safety function: an accepted command is a recommendation that ARMOR-SERVER still authenticates and authorises. Read [docs/SAFETY.md](docs/SAFETY.md) for the full rules and [SECURITY.md](SECURITY.md) to report a vulnerability.""",
      "interfaces": r"""### HTTP service
 
 | Route | Auth | What it does |
@@ -324,6 +324,7 @@ Outcomes: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-needed
 | `ARMOR_WAKE_WORD` | optional | `on` starts the local wake word detector (openWakeWord, no cloud) behind `/v1/wake`; any other value leaves it off |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | optional | The folder of the detector's models and the path of a `wake_words.json` (phrase, model and threshold for each language; without it, English and Spanish) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | optional | `off` stops the lights from asking for a spoken yes (on by default); arming and disarming always ask, whatever this says |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | optional | `1` lets `/v1/turn` send to another machine over plain `http`; refused by default (the machine's own address is always accepted) |
 | `ARMOR_VOICE_GRAMMAR` | optional | `on` gives the speech program the closed grammar of the language in `ARMOR_VOICE_ENGINE_GRAMMAR` (off by default; `python -m armor_voice_ai.grammar LANGUAGE` prints it) |
 
 ### Command line
@@ -472,7 +473,7 @@ El texto que sale de un reconocedor de voz es *entrada no fiable*. Por eso no se
 
 * No reconoce ni sintetiza voz: son programas que elige la instalación.
 * No arma, desarma ni silencia nada: una orden aceptada es una recomendación para ARMOR-SERVER.
-* No desarma desde el panel de pared por su cuenta: solo cuando la política del servidor lo permite (sin pedir PIN), y siempre tras un sí hablado a una pregunta que nombra la acción.""",
+* No desarma desde el panel de pared por su cuenta: solo cuando la política del servidor lo permite (sin pedir PIN; de fábrica lo pide, así que el panel dice que uses la pantalla), y siempre tras un sí hablado a una pregunta que nombra la acción.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) consulta a este servicio y luego autentica y autoriza el comando como haría con un clic en [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Está pensado para vivir tras el micrófono del panel de pared [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (pulsar para hablar) y responde al asistente escrito y hablado de [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). En el banco de pruebas lo instala [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Habla con | Cómo | Para qué |
@@ -591,7 +592,7 @@ Con `--audit-file`, una línea JSON por decisión: hora, intención, resultado y
 | Los registros revelan lo dicho | Nunca se registra; la auditoría solo tiene un hash |
 | Un turno rancio actúa tarde | Pasados nueve segundos no se ejecuta nada (504) |
 
-Desarmar por voz **no pide PIN** por defecto: tras un sí hablado se ejecuta desde el panel, el móvil o una orden escrita. La opción `voice.disarm_pin_required` de ARMOR-SERVER (o `alarm.disarm_pin` en `always`) vuelve a pedir el PIN. Cualquiera a quien se oiga cerca de un micrófono puede desarmar: activa la opción si eso no es aceptable. Nada de esto es una función de seguridad certificada: una orden aceptada es una recomendación que ARMOR-SERVER aún autentica y autoriza. Lee [docs/SAFETY.md](docs/SAFETY.md) para las reglas completas y [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
+Desarmar por voz **pide el PIN** de fábrica: el panel dice que uses la pantalla, y una orden escrita o hablada necesita el PIN del usuario identificado. Al desactivar la opción `voice.disarm_pin_required` de ARMOR-SERVER (con `alarm.disarm_pin` distinto de `always`) basta un sí hablado; entonces cualquiera a quien se oiga cerca de un micrófono puede desarmar. Nada de esto es una función de seguridad certificada: una orden aceptada es una recomendación que ARMOR-SERVER aún autentica y autoriza. Lee [docs/SAFETY.md](docs/SAFETY.md) para las reglas completas y [SECURITY.md](SECURITY.md) para informar de una vulnerabilidad.""",
      "interfaces": r"""### Servicio HTTP
 
 | Ruta | Autenticación | Qué hace |
@@ -656,6 +657,7 @@ Resultados: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_WAKE_WORD` | opcional | `on` arranca el detector local de palabra de activación (openWakeWord, sin nube) detrás de `/v1/wake`; cualquier otro valor lo deja apagado |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | opcional | La carpeta de los modelos del detector y la ruta de un `wake_words.json` (frase, modelo y umbral de cada idioma; sin él, inglés y español) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | opcional | `off` hace que las luces no pidan un sí hablado (activo por defecto); armar y desarmar siempre lo piden, diga lo que diga esto |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | opcional | `1` permite que `/v1/turn` envíe a otro equipo por `http` sin cifrar; rechazado de fábrica (la dirección del propio equipo se admite siempre) |
 | `ARMOR_VOICE_GRAMMAR` | opcional | `on` da al programa de voz la gramática cerrada del idioma en `ARMOR_VOICE_ENGINE_GRAMMAR` (apagada por defecto; `python -m armor_voice_ai.grammar IDIOMA` la imprime) |
 
 ### Línea de órdenes
@@ -804,7 +806,7 @@ Le texte produit par un moteur de reconnaissance vocale est une *entrée non fia
 
 * Il ne reconnaît ni ne synthétise la parole : ce sont des programmes que choisit l'installation.
 * Il n'arme, ne désarme ni ne met rien en silence : une commande acceptée est une recommandation pour ARMOR-SERVER.
-* Il ne désarme pas de lui-même depuis le panneau mural : seulement quand la politique du serveur le permet (sans PIN), et toujours après un oui dit à une question qui nomme l'action.""",
+* Il ne désarme pas de lui-même depuis le panneau mural : seulement quand la politique du serveur le permet (sans PIN ; d'origine il en demande un, le panneau dit donc d'utiliser l'écran), et toujours après un oui dit à une question qui nomme l'action.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) interroge ce service, puis authentifie et autorise la commande comme pour un clic dans [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Il est conçu pour vivre derrière le microphone du panneau mural [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (appuyer pour parler) et il répond à l'assistant écrit et vocal d'[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Sur le banc d'essai, il est installé par [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Il parle à | Comment | Pour quoi faire |
@@ -923,7 +925,7 @@ Avec `--audit-file`, une ligne JSON par décision : heure, intention, résultat 
 | Les journaux révèlent ce qui a été dit | Jamais journalisé ; l'audit ne contient qu'un hachage |
 | Un tour périmé agit trop tard | Au-delà de neuf secondes, rien n'est exécuté (504) |
 
-Désarmer à la voix ne demande **aucun PIN** par défaut : après un oui, c'est exécuté depuis le panneau, le téléphone ou une commande écrite. L'option `voice.disarm_pin_required` d'ARMOR-SERVER (ou `alarm.disarm_pin` sur `always`) redemande le PIN. Toute personne que l'on entend près d'un micro peut désarmer : activez l'option si ce n'est pas acceptable. Rien ici n'est une fonction de sécurité certifiée : une commande acceptée est une recommandation qu'ARMOR-SERVER authentifie et autorise encore. Lisez [docs/SAFETY.md](docs/SAFETY.md) pour les règles complètes et [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
+Désarmer à la voix demande **le PIN** dans la configuration d'origine : le panneau dit d'utiliser l'écran, et une commande écrite ou dite exige le PIN de l'utilisateur connecté. Désactiver l'option `voice.disarm_pin_required` d'ARMOR-SERVER (avec `alarm.disarm_pin` différent de `always`) permet de désarmer avec un oui ; toute personne que l'on entend près d'un micro peut alors désarmer. Rien ici n'est une fonction de sécurité certifiée : une commande acceptée est une recommandation qu'ARMOR-SERVER authentifie et autorise encore. Lisez [docs/SAFETY.md](docs/SAFETY.md) pour les règles complètes et [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité.""",
      "interfaces": r"""### Service HTTP
 
 | Route | Authentification | Ce qu'elle fait |
@@ -988,6 +990,7 @@ Résultats : `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-nee
 | `ARMOR_WAKE_WORD` | facultative | `on` démarre le détecteur local de mot d'éveil (openWakeWord, sans cloud) derrière `/v1/wake` ; toute autre valeur le laisse éteint |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | facultatives | Le dossier des modèles du détecteur et le chemin d'un `wake_words.json` (phrase, modèle et seuil pour chaque langue ; sans lui, anglais et espagnol) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | facultative | `off` empêche les lumières de demander un oui prononcé (actif par défaut) ; armer et désarmer le demandent toujours, quoi que dise ceci |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | facultative | `1` autorise `/v1/turn` à envoyer à une autre machine en `http` non chiffré ; refusé par défaut (l'adresse de la machine elle-même est toujours admise) |
 | `ARMOR_VOICE_GRAMMAR` | facultative | `on` donne au programme de reconnaissance la grammaire fermée de la langue dans `ARMOR_VOICE_ENGINE_GRAMMAR` (désactivée par défaut ; `python -m armor_voice_ai.grammar LANGUE` l'affiche) |
 
 ### Ligne de commande
@@ -1136,7 +1139,7 @@ Il testo che esce da un riconoscitore vocale è un *input non attendibile*. Perc
 
 * Non riconosce né sintetizza la voce: sono programmi scelti dall'installazione.
 * Non inserisce, non disinserisce e non silenzia nulla: un comando accettato è una raccomandazione per ARMOR-SERVER.
-* Non disinserisce dal pannello a parete di propria iniziativa: solo quando la politica del server lo consente (senza PIN), e sempre dopo un sì detto a una domanda che nomina l'azione.""",
+* Non disinserisce dal pannello a parete di propria iniziativa: solo quando la politica del server lo consente (senza PIN; di fabbrica lo chiede, quindi il pannello dice di usare lo schermo), e sempre dopo un sì detto a una domanda che nomina l'azione.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) interroga questo servizio, poi autentica e autorizza il comando come farebbe con un clic in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). È pensato per vivere dietro il microfono del pannello a parete [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (premi per parlare) e risponde all'assistente scritto e vocale di [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Sul banco di prova è installato da [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Parla con | Come | A che scopo |
@@ -1255,7 +1258,7 @@ Con `--audit-file`, una riga JSON per decisione: ora, intento, esito e un'impron
 | I log rivelano ciò che è stato detto | Mai registrato; l'audit contiene solo un hash |
 | Un turno scaduto agisce in ritardo | Oltre i nove secondi non viene eseguito nulla (504) |
 
-Disinserire a voce **non chiede il PIN** per impostazione predefinita: dopo un sì viene eseguito dal pannello, dal telefono o da un comando scritto. L'opzione `voice.disarm_pin_required` di ARMOR-SERVER (o `alarm.disarm_pin` su `always`) torna a chiedere il PIN. Chiunque si faccia sentire vicino a un microfono può disinserire: attivare l'opzione se non è accettabile. Nulla qui è una funzione di sicurezza certificata: un comando accettato è una raccomandazione che ARMOR-SERVER autentica e autorizza comunque. Leggi [docs/SAFETY.md](docs/SAFETY.md) per le regole complete e [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
+Disinserire a voce **chiede il PIN** di fabbrica: il pannello dice di usare lo schermo, e un comando scritto o detto richiede il PIN dell'utente che ha effettuato l'accesso. Disattivando l'opzione `voice.disarm_pin_required` di ARMOR-SERVER (con `alarm.disarm_pin` diverso da `always`) basta un sì; allora chiunque si faccia sentire vicino a un microfono può disinserire. Nulla qui è una funzione di sicurezza certificata: un comando accettato è una raccomandazione che ARMOR-SERVER autentica e autorizza comunque. Leggi [docs/SAFETY.md](docs/SAFETY.md) per le regole complete e [SECURITY.md](SECURITY.md) per segnalare una vulnerabilità.""",
      "interfaces": r"""### Servizio HTTP
 
 | Rotta | Autenticazione | Cosa fa |
@@ -1320,6 +1323,7 @@ Esiti: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-needed`, 
 | `ARMOR_WAKE_WORD` | facoltativa | `on` avvia il rilevatore locale della parola di attivazione (openWakeWord, senza cloud) dietro `/v1/wake`; qualsiasi altro valore lo lascia spento |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | facoltative | La cartella dei modelli del rilevatore e il percorso di un `wake_words.json` (frase, modello e soglia per ogni lingua; senza, inglese e spagnolo) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | facoltativa | `off` evita che le luci chiedano un sì pronunciato (attivo di default); inserire e disinserire lo chiedono sempre, qualunque cosa dica questa |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | facoltativa | `1` consente a `/v1/turn` di inviare a un'altra macchina in `http` non cifrato; rifiutato di fabbrica (l'indirizzo della macchina stessa è sempre ammesso) |
 | `ARMOR_VOICE_GRAMMAR` | facoltativa | `on` dà al programma di riconoscimento la grammatica chiusa della lingua in `ARMOR_VOICE_ENGINE_GRAMMAR` (spenta di default; `python -m armor_voice_ai.grammar LINGUA` la stampa) |
 
 ### Riga di comando
@@ -1468,7 +1472,7 @@ Der Text, der aus einer Spracherkennung kommt, ist eine *nicht vertrauenswürdig
 
 * Er erkennt oder synthetisiert keine Sprache: Das sind Programme, die die Installation wählt.
 * Er schaltet nichts scharf, unscharf oder stumm: Ein akzeptierter Befehl ist eine Empfehlung an ARMOR-SERVER.
-* Es schaltet nicht von sich aus vom Wandpanel unscharf: nur wenn die Richtlinie des Servers es erlaubt (ohne PIN), und immer erst nach einem gesprochenen Ja auf eine Frage, die die Aktion nennt.""",
+* Es schaltet nicht von sich aus vom Wandpanel unscharf: nur wenn die Richtlinie des Servers es erlaubt (ohne PIN; ab Werk verlangt er eine, daher verweist das Panel auf den Bildschirm), und immer erst nach einem gesprochenen Ja auf eine Frage, die die Aktion nennt.""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) fragt diesen Dienst ab und authentifiziert und autorisiert den Befehl dann wie bei einem Klick in [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Er ist dafür gedacht, hinter dem Mikrofon des Wandpanels [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) zu leben (Push-to-Talk), und beantwortet den geschriebenen und gesprochenen Assistenten von [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Auf dem Prüfstand wird er von [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) installiert (`scripts/install_cm5.sh --with-voice`).
 
 | Er spricht mit | Wie | Wozu |
@@ -1587,7 +1591,7 @@ Mit `--audit-file` eine JSON-Zeile pro Entscheidung: Zeit, Absicht, Ergebnis und
 | Protokolle verraten, was gesagt wurde | Nie protokolliert; das Audit enthält nur einen Hash |
 | Ein veralteter Turn handelt zu spät | Nach neun Sekunden wird nichts mehr ausgeführt (504) |
 
-Unscharfschalten per Sprache verlangt standardmäßig **keine PIN**: Nach einem gesprochenen Ja wird es vom Panel, vom Telefon oder aus einem geschriebenen Befehl ausgeführt. Die Option `voice.disarm_pin_required` von ARMOR-SERVER (oder `alarm.disarm_pin` auf `always`) verlangt die PIN wieder. Wer in der Nähe eines Mikrofons zu hören ist, kann unscharf schalten: Schalten Sie die Option ein, wenn das nicht akzeptabel ist. Nichts davon ist eine zertifizierte Sicherheitsfunktion: Ein akzeptierter Befehl ist eine Empfehlung, die ARMOR-SERVER weiterhin authentifiziert und autorisiert. Lies [docs/SAFETY.md](docs/SAFETY.md) für die vollständigen Regeln und [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
+Unscharfschalten per Sprache verlangt ab Werk **die PIN**: Das Panel verweist auf den Bildschirm, und ein geschriebener oder gesprochener Befehl braucht die PIN des angemeldeten Benutzers. Wird die Option `voice.disarm_pin_required` von ARMOR-SERVER ausgeschaltet (und steht `alarm.disarm_pin` nicht auf `always`), genügt ein gesprochenes Ja; dann kann unscharf schalten, wer in der Nähe eines Mikrofons zu hören ist. Nichts davon ist eine zertifizierte Sicherheitsfunktion: Ein akzeptierter Befehl ist eine Empfehlung, die ARMOR-SERVER weiterhin authentifiziert und autorisiert. Lies [docs/SAFETY.md](docs/SAFETY.md) für die vollständigen Regeln und [SECURITY.md](SECURITY.md), um eine Schwachstelle zu melden.""",
      "interfaces": r"""### HTTP-Dienst
 
 | Route | Authentifizierung | Was sie tut |
@@ -1652,6 +1656,7 @@ Ergebnisse: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_WAKE_WORD` | optional | `on` startet den lokalen Aktivierungswort-Detektor (openWakeWord, ohne Cloud) hinter `/v1/wake`; jeder andere Wert lässt ihn aus |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | optional | Der Ordner der Modelle des Detektors und der Pfad einer `wake_words.json` (Phrase, Modell und Schwelle je Sprache; ohne sie Englisch und Spanisch) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | optional | `off` verhindert, dass das Licht ein gesprochenes Ja verlangt (standardmäßig an); Scharf- und Unscharfschalten verlangen es immer, was dies auch sagt |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | optional | `1` erlaubt `/v1/turn`, an einen anderen Rechner über unverschlüsseltes `http` zu senden; ab Werk abgelehnt (die eigene Adresse des Rechners gilt immer) |
 | `ARMOR_VOICE_GRAMMAR` | optional | `on` gibt dem Spracherkenner die geschlossene Grammatik der Sprache in `ARMOR_VOICE_ENGINE_GRAMMAR` (standardmäßig aus; `python -m armor_voice_ai.grammar SPRACHE` gibt sie aus) |
 
 ### Kommandozeile
@@ -1800,7 +1805,7 @@ GitHub Actions führt bei jedem Push und Pull Request die A.R.M.O.R.-Basis aus: 
 
 * 它不识别也不合成语音：这些是由安装方选择的程序。
 * 它不布防、不撤防，也不静音任何东西：被接受的命令只是对 ARMOR-SERVER 的一个建议。
-* 它不会自行从壁挂面板撤防：只有当服务器策略允许时（不要求 PIN），并且总是在对点明该操作的问题说“是”之后。""",
+* 它不会自行从壁挂面板撤防：只有当服务器策略允许时（不要求 PIN；出厂设置要求 PIN，因此面板会提示使用屏幕），并且总是在对点明该操作的问题说“是”之后。""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) 先查询本服务，然后像处理 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) 中的一次点击那样，对命令进行认证和授权。它设计为放在 [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) 壁挂面板的麦克风之后（按键说话），并为 [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) 的文字和语音助手提供应答。在测试台上，它由 [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) 安装（`scripts/install_cm5.sh --with-voice`）。
 
 | 对话对象 | 方式 | 用途 |
@@ -1919,7 +1924,7 @@ PIN（4 到 12 位数字，`ARMOR_VOICE_SILENCE_PIN`）以恒定时间比较，�
 | 日志泄露说过的话 | 绝不记录；审计中只有哈希 |
 | 过期的轮次延迟执行 | 超过九秒后不执行任何东西（504） |
 
-语音撤防默认**不要求 PIN**：说“是”之后即可从面板、手机或文字命令执行。ARMOR-SERVER 的选项 `voice.disarm_pin_required`（或把 `alarm.disarm_pin` 设为 `always`）会重新要求 PIN。任何能在麦克风附近被听到的人都可以撤防：如果这不可接受，请打开该选项。 这里的一切都不是安全功能：被接受的命令只是一个建议，ARMOR-SERVER 仍会对其认证和授权。完整规则请阅读 [docs/SAFETY.md](docs/SAFETY.md)，报告漏洞请见 [SECURITY.md](SECURITY.md)。""",
+语音撤防出厂默认**要求 PIN**：面板会提示使用屏幕，文字或语音命令需要已登录用户的 PIN。在 ARMOR-SERVER 中关闭选项 `voice.disarm_pin_required`（且 `alarm.disarm_pin` 不是 `always`）后，说一声“是”即可撤防；此时任何能在麦克风附近被听到的人都可以撤防。 这里的一切都不是安全功能：被接受的命令只是一个建议，ARMOR-SERVER 仍会对其认证和授权。完整规则请阅读 [docs/SAFETY.md](docs/SAFETY.md)，报告漏洞请见 [SECURITY.md](SECURITY.md)。""",
      "interfaces": r"""### HTTP 服务
 
 | 路由 | 认证 | 作用 |
@@ -1984,6 +1989,7 @@ PIN（4 到 12 位数字，`ARMOR_VOICE_SILENCE_PIN`）以恒定时间比较，�
 | `ARMOR_WAKE_WORD` | 可选 | `on` 会在 `/v1/wake` 之后启动本地唤醒词检测器（openWakeWord，无云）；其他任何值都保持关闭 |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | 可选 | 检测器模型所在的文件夹，以及 `wake_words.json` 的路径（每种语言的短语、模型和阈值；没有它则为英语和西班牙语） |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | 可选 | `off` 让灯光不再要求口头“是”（默认开启）；布防和撤防无论此项如何都始终要求 |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | 可选 | `1` 允许 `/v1/turn` 通过未加密的 `http` 发送到另一台机器；默认拒绝（本机自己的地址始终接受） |
 | `ARMOR_VOICE_GRAMMAR` | 可选 | `on` 在 `ARMOR_VOICE_ENGINE_GRAMMAR` 中向语音识别程序提供该语言的封闭语法（默认关闭；`python -m armor_voice_ai.grammar 语言` 可打印） |
 
 ### 命令行
@@ -2132,7 +2138,7 @@ GitHub Actions 在每次 push 和 pull request 时运行 A.R.M.O.R. 基线：先
 
 * 音声の認識も合成もしません。それは設備が選ぶプログラムです。
 * 警戒、解除、サイレンスは一切しません。受け入れられたコマンドは ARMOR-SERVER への推奨です。
-* 壁面パネルから勝手に解除することはありません。サーバーのポリシーが許可し（PIN 不要）、かつ操作名を含む質問に「はい」と答えた後だけです。""",
+* 壁面パネルから勝手に解除することはありません。サーバーのポリシーが許可し（PIN 不要。初期設定では PIN が必要なため、パネルは画面を使うよう案内します）、かつ操作名を含む質問に「はい」と答えた後だけです。""",
      "role": r"""[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) がこのサービスに問い合わせ、その後 [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO) でのクリックと同じようにコマンドを認証、認可します。[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) 壁面パネルのマイクの後ろ（プッシュトゥトーク）に置く想定で、[ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL) の文字・音声アシスタントにも応答します。テストベンチでは [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS)（`scripts/install_cm5.sh --with-voice`）がインストールします。
 
 | 連携先 | 方法 | 目的 |
@@ -2251,7 +2257,7 @@ PIN（4〜12 桁、`ARMOR_VOICE_SILENCE_PIN`）は一定時間で比較され、
 | ログから話した内容が分かる | 記録しない。監査にはハッシュのみ |
 | 古くなったターンが遅れて動く | 9 秒を超えたら何も実行しない（504） |
 
-音声での解除は、既定では **PIN を求めません**。「はい」と答えると、パネル、電話、文字コマンドから実行されます。ARMOR-SERVER のオプション `voice.disarm_pin_required`（または `alarm.disarm_pin` を `always`）で PIN を再び求めます。マイクの近くで声が届く人は誰でも解除できます。許容できない場合はオプションを有効にしてください。 ここにある何ものも安全機能ではありません。受け入れられたコマンドは推奨であり、ARMOR-SERVER が引き続き認証と認可を行います。完全なルールは [docs/SAFETY.md](docs/SAFETY.md)、脆弱性の報告は [SECURITY.md](SECURITY.md) をお読みください。""",
+音声での解除は、初期設定で **PIN が必要**です。パネルは画面を使うよう案内し、文字や音声のコマンドにはサインインしているユーザーの PIN が必要です。ARMOR-SERVER のオプション `voice.disarm_pin_required` をオフにすると（`alarm.disarm_pin` が `always` でない場合）、声の「はい」で解除できます。その場合、マイクの近くで声が届く人は誰でも解除できます。 ここにある何ものも安全機能ではありません。受け入れられたコマンドは推奨であり、ARMOR-SERVER が引き続き認証と認可を行います。完全なルールは [docs/SAFETY.md](docs/SAFETY.md)、脆弱性の報告は [SECURITY.md](SECURITY.md) をお読みください。""",
      "interfaces": r"""### HTTP サービス
 
 | ルート | 認証 | 内容 |
@@ -2316,6 +2322,7 @@ PIN（4〜12 桁、`ARMOR_VOICE_SILENCE_PIN`）は一定時間で比較され、
 | `ARMOR_WAKE_WORD` | 任意 | `on` で `/v1/wake` の背後にあるローカルのウェイクワード検出器（openWakeWord、クラウドなし）を起動する。他の値では無効のまま |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | 任意 | 検出器のモデルのフォルダと `wake_words.json` のパス（言語ごとのフレーズ、モデル、しきい値。なければ英語とスペイン語） |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | 任意 | `off` にすると照明は声での「はい」を求めなくなります（初期設定はオン）。警戒・解除はこの設定に関係なく常に求めます |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | 任意 | `1` にすると `/v1/turn` が暗号化なしの `http` で別のマシンへ送れます。初期設定では拒否します（自分のマシンのアドレスは常に許可） |
 | `ARMOR_VOICE_GRAMMAR` | 任意 | `on` にすると、その言語の閉じた文法を `ARMOR_VOICE_ENGINE_GRAMMAR` で音声認識プログラムに渡します（初期設定はオフ。`python -m armor_voice_ai.grammar 言語` で表示） |
 
 ### コマンドライン
@@ -2464,7 +2471,7 @@ O texto que sai de um reconhecedor de voz é *entrada não fiável*. Por isso n�
 
 * Não reconhece nem sintetiza voz: são programas que a instalação escolhe.
 * Não arma, não desarma nem silencia nada: um comando aceite é uma recomendação para o ARMOR-SERVER.
-* Não desarma a partir do painel de parede por sua conta: só quando a política do servidor o permite (sem pedir PIN), e sempre depois de um sim dito a uma pergunta que nomeia a ação.""",
+* Não desarma a partir do painel de parede por sua conta: só quando a política do servidor o permite (sem pedir PIN; de fábrica pede-o, por isso o painel manda usar o ecrã), e sempre depois de um sim dito a uma pergunta que nomeia a ação.""",
      "role": r"""O [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) consulta este serviço e depois autentica e autoriza o comando como faria com um clique no [ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO). Destina-se a viver atrás do microfone do painel de parede [ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI) (premir para falar) e responde ao assistente escrito e falado do [ARMOR-ANDROID-CONTROL](https://github.com/JuanenRac/ARMOR-ANDROID-CONTROL). Na bancada de testes é instalado pelo [ARMOR-DEVOPS](https://github.com/JuanenRac/ARMOR-DEVOPS) (`scripts/install_cm5.sh --with-voice`).
 
 | Fala com | Como | Para quê |
@@ -2583,7 +2590,7 @@ Com `--audit-file`, uma linha JSON por decisão: hora, intenção, resultado e u
 | Os registos revelam o que foi dito | Nunca se regista; a auditoria só tem um hash |
 | Um turno antigo atua tarde | Passados nove segundos não se executa nada (504) |
 
-Desarmar por voz **não pede PIN** por predefinição: depois de um sim dito, é executado a partir do painel, do telemóvel ou de um comando escrito. A opção `voice.disarm_pin_required` do ARMOR-SERVER (ou `alarm.disarm_pin` em `always`) volta a pedir o PIN. Quem se fizer ouvir perto de um microfone pode desarmar: ative a opção se isso não for aceitável. Nada disto é uma função de segurança: um comando aceite é uma recomendação que o ARMOR-SERVER ainda autentica e autoriza. Leia [docs/SAFETY.md](docs/SAFETY.md) para as regras completas e [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
+Desarmar por voz **pede o PIN** de fábrica: o painel manda usar o ecrã, e um comando escrito ou dito precisa do PIN do utilizador com sessão iniciada. Ao desligar a opção `voice.disarm_pin_required` do ARMOR-SERVER (com `alarm.disarm_pin` diferente de `always`), basta um sim dito; então quem se fizer ouvir perto de um microfone pode desarmar. Nada disto é uma função de segurança: um comando aceite é uma recomendação que o ARMOR-SERVER ainda autentica e autoriza. Leia [docs/SAFETY.md](docs/SAFETY.md) para as regras completas e [SECURITY.md](SECURITY.md) para comunicar uma vulnerabilidade.""",
      "interfaces": r"""### Serviço HTTP
 
 | Rota | Autenticação | O que faz |
@@ -2648,6 +2655,7 @@ Resultados: `accepted`, `confirmation-needed`, `confirmation-refused`, `pin-need
 | `ARMOR_WAKE_WORD` | opcional | `on` arranca o detetor local da palavra de ativação (openWakeWord, sem nuvem) por trás de `/v1/wake`; qualquer outro valor deixa-o desligado |
 | `ARMOR_WAKE_MODELS`, `ARMOR_WAKE_CONFIG` | opcional | A pasta dos modelos do detetor e o caminho de um `wake_words.json` (frase, modelo e limiar de cada idioma; sem ele, inglês e espanhol) |
 | `ARMOR_VOICE_CONFIRM_ACTIONS` | opcional | `off` impede que as luzes peçam um sim falado (ligado por omissão); armar e desarmar pedem-no sempre, diga isto o que disser |
+| `ARMOR_VOICE_ALLOW_PLAIN_SERVER` | opcional | `1` permite que `/v1/turn` envie para outra máquina por `http` sem cifra; recusado de fábrica (o endereço da própria máquina é sempre aceite) |
 | `ARMOR_VOICE_GRAMMAR` | opcional | `on` dá ao programa de reconhecimento a gramática fechada do idioma em `ARMOR_VOICE_ENGINE_GRAMMAR` (desligada por omissão; `python -m armor_voice_ai.grammar IDIOMA` imprime-a) |
 
 ### Linha de comandos
